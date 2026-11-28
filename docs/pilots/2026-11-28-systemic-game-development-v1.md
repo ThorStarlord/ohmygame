@@ -11,7 +11,7 @@ knowledge commit.
 **Atlas Midgard:** canonical `main`
 `5aab42d03b16cb8467822f195a45daedb33c42cc`; PR #93 `2e8d6e8`; PR #94
 `6a150e4`; PR #95 `4ffa931`; PR #96 runtime evidence at `4ece38a`, docs and
-evidence at `a4128ba`.
+evidence at `a4128ba`, cover-feedback cast-name fix at `17808ef`.
 **Preserved:** Superhero-Netorare-Parody #355 `e84b6122`, #363 `23b7f084`,
 #364 `270150dc`; unchanged.
 
@@ -386,4 +386,5 @@ encounter content.
 - Receipts:
   `.sensemaking/receipts/2026-11-28-systemic-game-development-v1.session.yaml`,
   `.sensemaking/receipts/2026-11-28-systemic-game-development-v1.query.yaml`
-- Atlas PR #96 at `a4128ba` (runtime evidence at `4ece38a`)
+- Atlas PR #96 at `17808ef` (runtime evidence at `4ece38a`; systemic docs and
+  captures at `a4128ba`)
