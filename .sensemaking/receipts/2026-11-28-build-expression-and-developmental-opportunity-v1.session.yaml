@@ -8,7 +8,7 @@ target_repository: ThorStarlord/ohmygame
 persistence: committed
 source_identity:
   start_ref: 705eedb7cf1060a94179c0df6eb3463034bef2d0
-  end_ref: PENDING
+  end_ref: 6192f02de15f58362a283a2d87d22fc6327e067e
   worktree_clean_at_end: true
 skill_identity:
   load_mode: harness_discovered
