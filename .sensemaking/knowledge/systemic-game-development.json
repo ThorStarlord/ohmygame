@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "observation:ep18-distributed-party-coverage",
+      "kind": "observation",
+      "statement": "At Atlas source 4ece38a, app-managed runs of the same Castellan encounter produced composition-dependent routes: a Vanguard direct party that accepted the first Rupture reached the later index-2 cast and Sigrid's Disrupting Arrow covered it for the 4-second window; an Acolyte full party broke Stability at 9.1 s and 15.1 s and killed the boss before the later cast; a Vanguard support party with Eira Acolyte showed no companion cover. An unheld default run with the player idle accepted the first cast and reached the later cast at 18.2 s, where Sigrid covered it.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-28-systemic-game-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One app-managed Godot Web encounter (the Riftbound Castellan) at source 4ece38a, sourceDirty=false, four controlled configurations.",
+        "original_outcome": "The same encounter demands produced different answer routes: player-owned first cast plus companion cover, Stability-pressure kill, uncovered support party, and an unheld accept-first route that reached the later cast.",
+        "revisit_when": "A natural-speed or human run measures whether the coverage cues and the later cast are understood and answered without a controlled hold; a different composition or build changes the route.",
+        "claim_ceiling": "Controlled development scenario at 1280x720; the unheld run has an idle player and is not a natural first-journey sample. Cover is composition- and run-dependent. One encounter, one build, no human qualification and no player-comprehension measurement."
+      }
+    },
+    {
+      "id": "observation:ep18-isolated-progression-consequences",
+      "kind": "observation",
+      "statement": "At the same source, a named dev-* profile prepared through the canonical milestone commands entered the Castellan at Attuned 7 / Rooted 4/5 with Wayfinder and exited at Mastered 10 / Connected 5/5 with History 3, 100 Gold / 5 Ore and the Riftbound contextual unlock; the Riftbound imprint applied to the equipped Wayfinder Core, survived reload, and survived a combat reset, while an explicit profile reset recreated the prepared trajectory.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-28-systemic-game-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One isolated development profile per trajectory, prepared and completed through the existing ProgressionService and ProfileStore at source 4ece38a.",
+        "original_outcome": "Authentic encounter completion produced persistent Attunement, Hearth, History, economy and imprint consequences; reload preserved them; a combat reset did not award a false clear; explicit reset recreated the prepared state.",
+        "revisit_when": "The earned build is compared with and without the imprint while composition and encounter are held constant; a different trajectory or progression mutation is investigated.",
+        "claim_ceiling": "One profile per trajectory and one game session family. The lab proves persistence, isolation and reload, not decision-level build expression or human-visible value. Development profiles are feature-gated and never live saves."
+      }
+    },
+    {
+      "id": "lesson:reachability-and-capability-are-separate-variables",
+      "kind": "lesson",
+      "statement": "A controlled party chosen to make a beat reachable can remove the very capability the beat is meant to test. A held run with a cover-capable party establishes capability; an unheld run with the same party establishes natural reachability; a configuration that removes the capability establishes only the uncovered-responsibility case. A single run cannot support a capability claim if the configuration removed the capability.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-28-systemic-game-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Systemic gameplay investigation where an encounter beat has a capability condition and a route or timing condition, and party composition can change independently of the encounter's rules.",
+        "conditions": [
+          "The beat has a capability condition distinct from its route or timing condition.",
+          "Party composition, controller kind, cooldown, range and readiness are recorded with the run.",
+          "The run records whether the capability was present and whether it was actually exercised.",
+          "Natural-route reachability is observed separately from a held or controlled route.",
+          "The claim names which configuration removed the capability."
+        ],
+        "counterevidence": "Deliberately removing a capability is valid when the question is whether the encounter remains viable with an uncovered responsibility; the conclusion must then be about the uncovered case, not the capability. A fast route that skips an optional beat is not a defect if the beat is optional depth. A held run can establish a rule path without establishing natural reachability, so neither replaces the other.",
+        "revisit_when": "A run holds composition constant while varying only the capability; a party that has the capability reaches the beat naturally; or the encounter's rules change.",
+        "claim_ceiling": "One encounter family and one build; the distinction is a methodological proposal, not measured across projects, players or genres."
+      }
+    },
+    {
+      "id": "lesson:systemic-quality-is-relational",
+      "kind": "lesson",
+      "statement": "Local feature correctness does not establish systemic quality when the claim depends on how separately correct features combine under a specific composition, progression state and route. The systemic object is the relationship among those features; each local test can pass while the intended combined experience is not reached.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-28-systemic-game-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Gameplay development where a claim spans at least two features or systems whose interaction is part of the intended experience.",
+        "conditions": [
+          "The claim spans two or more features or systems whose interaction matters.",
+          "Each feature has a local contract that can pass independently.",
+          "The intended experience has a composition, progression or route requirement.",
+          "The investigation exercises the combination, not only the separate features."
+        ],
+        "counterevidence": "A self-contained encounter or feature with no cross-system claim is adequately evaluated locally. A passing integration test can establish the relationship if it actually exercises the composition, progression state and route; 'systemic' does not mean every local test is insufficient.",
+        "revisit_when": "A bounded integration test or human run exercises the combined experience and disagrees with the local contracts; or the claimed relationship is shown to be incidental.",
+        "claim_ceiling": "One encounter pair, one engine and one bounded mission; this is candidate reasoning, not a general law of game quality."
+      }
+    },
+    {
+      "id": "lesson:capability-cues-must-match-capability",
+      "kind": "lesson",
+      "statement": "When a player-facing cue's meaning depends on party capability, the cue should be derived from the same capability and readiness predicate it claims. Otherwise the cue promises an answer the party does not have, and an uncovered responsibility reads as a broken or unfair encounter.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-28-systemic-game-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Party-dependent affordance cues in combat, especially cover, interrupt, cleanse or recovery prompts whose availability depends on seats, Jobs, controllers, range, cooldown or readiness.",
+        "conditions": [
+          "The cue is presented as an available answer or opportunity.",
+          "The capability depends on state the player can change through composition or commands.",
+          "The capability predicate can be evaluated when the cue is drawn.",
+          "The cue distinguishes unavailable capability from an unexercised capability."
+        ],
+        "counterevidence": "A neutral timing cue, such as a cast notch, is not necessarily a promise of cover and need not be conditioned on party capability. A cue that always names the universal fallback can remain truthful without listing every seat.",
+        "revisit_when": "Player comprehension of the cue is measured; or a cue is shown to be read as a timing marker rather than an availability promise.",
+        "claim_ceiling": "One encounter, one HUD and one build; the legibility result was tested through labels and contract assertions, not human comprehension."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel:reachability-learned-from-coverage",
+      "subject": "lesson:reachability-and-capability-are-separate-variables",
+      "predicate": "learned_from",
+      "object": "observation:ep18-distributed-party-coverage",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:reachability-contrasts-player-opportunity",
+      "subject": "lesson:reachability-and-capability-are-separate-variables",
+      "predicate": "references",
+      "object": "lesson:defining-mechanic-needs-opportunity",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "adapts: the player-side opportunity question gains a capability/reachability confound when party composition is a variable"
+      }
+    },
+    {
+      "id": "rel:systemic-quality-extends-isolated-correctness",
+      "subject": "lesson:systemic-quality-is-relational",
+      "predicate": "references",
+      "object": "lesson:isolated-mechanic-correctness-is-not-feature-quality",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "extends: the earlier lesson concerns one feature; this one concerns the relationship among features under composition and progression"
+      }
+    },
+    {
+      "id": "rel:coverage-observation-constrained-by-revision",
+      "subject": "observation:ep18-distributed-party-coverage",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:progression-observation-constrained-by-revision",
+      "subject": "observation:ep18-isolated-progression-consequences",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:capability-cue-learned-from-coverage",
+      "subject": "lesson:capability-cues-must-match-capability",
+      "predicate": "learned_from",
+      "object": "observation:ep18-distributed-party-coverage",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      ]
+    }
+  ]
+}

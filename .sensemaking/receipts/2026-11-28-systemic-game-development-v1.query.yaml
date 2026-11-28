@@ -1,0 +1,256 @@
+artifact_id: semantic_query_receipt
+schema_version: 1
+session_ref: 2026-11-28-systemic-game-development-v1
+state: final
+created_at: "2026-11-28T19:30:00Z"
+updated_at: "2026-11-28T20:00:00Z"
+target_repository: ThorStarlord/ohmygame
+modes: [RECALL]
+decision: "Retrieve prior player-side and temporal understanding for an authentic systemic development responsibility, then decide whether any earlier lesson applies directly, requires adaptation, or is irrelevant to party composition, companion coverage and persistent build progression."
+cli_identity:
+  sensemaking_source_ref: a6291c2d4815dec585526e3f21f142375169b98c
+  invocation_prefix: "uv tool run --from git+https://github.com/ThorStarlord/sensemaking-skills.git@a6291c2d4815dec585526e3f21f142375169b98c sensemaking-skills semantic"
+  version_output: "sensemaking-skills, version 1.0.0rc5.dev0"
+index:
+  indexed_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+  current_head: 6feda1e9e7eaf5a33fee56b827e9d9ef44d40bfa
+  worktree_clean: false
+  uncommitted_changes_not_indexed: true
+  note: "The reviewed DB predates the Episode 17 reconciliation commit; the pack files are unchanged, so the retrieved claims align with HEAD."
+queries:
+  - id: QY-1
+    operation: orientation-summary
+    terms: []
+    subject: null
+    query_text: null
+    expect_kinds: []
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 20
+      claim_ids: []
+      truncated: false
+      not_assessed_kinds: []
+      summary: "9 lessons, 8 observations, 2 capabilities and 1 constraint; semantic_truth_established=false."
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-2
+    operation: search
+    terms: ["lesson"]
+    subject: null
+    query_text: null
+    expect_kinds: []
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 9
+      claim_ids:
+        - "lesson:assistance-preserves-the-decision"
+        - "lesson:defining-mechanic-needs-opportunity"
+        - "lesson:feedback-separates-execution-from-consequence"
+        - "lesson:godot-evidence-layers"
+        - "lesson:investigation-needs-temporal-opportunity"
+        - "lesson:isolated-mechanic-correctness-is-not-feature-quality"
+        - "lesson:runtime-evidence-is-revision-bound"
+        - "lesson:separate-engine-findings-from-transferable-responsibility"
+        - "lesson:tests-do-not-establish-experiential-fulfillment"
+      truncated: false
+      not_assessed_kinds: []
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-3
+    operation: search
+    terms: ["observation"]
+    subject: null
+    query_text: null
+    expect_kinds: []
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 8
+      claim_ids:
+        - "observation:ep14-pre-revision-web-build"
+        - "observation:ep14-unexplained-shield-bash"
+        - "observation:ep14-companion-covered-opening"
+        - "observation:ep14-castellan-rupture-skipped"
+        - "observation:ep14-mark-succeeded-transfer-not"
+        - "observation:ep14-evidence-layers-recorded-separately"
+        - "observation:app-managed-cast-window-unreachable"
+        - "observation:temporal-hold-enabled-cast-investigation"
+      truncated: false
+      not_assessed_kinds: []
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-4
+    operation: search
+    terms: ["progression", "party", "composition", "build", "reward"]
+    subject: null
+    query_text: null
+    expect_kinds: []
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 4
+      claim_ids:
+        - "lesson:investigation-needs-temporal-opportunity"
+        - "lesson:runtime-evidence-is-revision-bound"
+        - "observation:ep14-evidence-layers-recorded-separately"
+        - "observation:ep14-pre-revision-web-build"
+      truncated: false
+      not_assessed_kinds: []
+    outcome: PARTIAL
+    decision_relevant: true
+  - id: QY-5
+    operation: search
+    terms: ["cover", "companion", "interrupt", "warden", "castellan"]
+    subject: null
+    query_text: null
+    expect_kinds: []
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 7
+      claim_ids:
+        - "observation:ep14-companion-covered-opening"
+        - "observation:temporal-hold-enabled-cast-investigation"
+        - "observation:ep14-mark-succeeded-transfer-not"
+        - "lesson:assistance-preserves-the-decision"
+        - "lesson:defining-mechanic-needs-opportunity"
+        - "observation:app-managed-cast-window-unreachable"
+        - "observation:ep14-castellan-rupture-skipped"
+      truncated: false
+      not_assessed_kinds: []
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-6
+    operation: file-read
+    terms: []
+    subject: ".sensemaking/knowledge/*.json"
+    query_text: null
+    expect_kinds: []
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 17
+      claim_ids: []
+      truncated: false
+      not_assessed_kinds: []
+      summary: "Confirmed the nine lessons and eight observations; no systemic, composition or progression claim exists in the reviewed pack."
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-7
+    operation: file-read
+    terms: []
+    subject: "Atlas .sensemaking/knowledge/*.json"
+    query_text: null
+    expect_kinds: []
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 6
+      claim_ids: []
+      truncated: false
+      not_assessed_kinds: []
+      summary: "Six Atlas packs; co-op and world-continuity only, no gameplay-systemic claims."
+    outcome: HIT
+    decision_relevant: true
+source_checks:
+  - claim_id: "lesson:defining-mechanic-needs-opportunity"
+    sources:
+      - "docs/pilots/2026-11-27-autonomous-feature-v1.md"
+      - "docs/pilots/2026-11-28-temporal-agency-gameplay-investigation-v1.md"
+    result: SUPPORTED
+  - claim_id: "lesson:investigation-needs-temporal-opportunity"
+    sources:
+      - "docs/pilots/2026-11-28-temporal-agency-gameplay-investigation-v1.md"
+    result: SUPPORTED_WITH_REVISION
+  - claim_id: "lesson:tests-do-not-establish-experiential-fulfillment"
+    sources:
+      - "docs/pilots/2026-11-27-autonomous-feature-v1.md"
+    result: SUPPORTED
+  - claim_id: "lesson:isolated-mechanic-correctness-is-not-feature-quality"
+    sources:
+      - "docs/pilots/2026-11-27-autonomous-multi-feature-v1.md"
+    result: SUPPORTED
+  - claim_id: "lesson:runtime-evidence-is-revision-bound"
+    sources:
+      - "docs/pilots/2026-11-27-autonomous-feature-v1.md"
+    result: SUPPORTED
+misses:
+  - id: M-1
+    query_ref: QY-4
+    needed_for: "A reviewed systemic, composition or persistent-build claim"
+    kind: NOT_ASSESSED
+    resolved_by: "None exists in the reviewed pack. The systemic conclusions are new reasoning, preserved as declared/observed claims in a separate proposal."
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-2
+    query_ref: QY-5
+    needed_for: "A reviewed companion-coverage or party-responsibility claim"
+    kind: NOT_ASSESSED
+    resolved_by: "The nearest claims are the player-side opportunity lesson and the temporal-investigation lesson; both require adaptation and neither establishes coverage."
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-3
+    query_ref: QY-4
+    needed_for: "A reviewed progression-creates-possibilities claim"
+    kind: NOT_ASSESSED
+    resolved_by: "The reviewed pack has no progression claim. The Episode 18 lab establishes persistence/reload, not decision-level build expression."
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+reconcile:
+  - claim_id: "lesson:defining-mechanic-needs-opportunity"
+    disposition: ADAPT
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+    note: "Adapted per composition and beat; the player-side opportunity question gains a capability/reachability confound."
+  - claim_id: "lesson:investigation-needs-temporal-opportunity"
+    disposition: REVISE
+    applied: true
+    proposal_ref: .sensemaking/knowledge/temporal-gameplay-investigation.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+    note: "Narrowed the claim, corrected conditions/counterevidence, added the hold learned_from and revision constraint; remains declared."
+  - claim_id: "lesson:isolated-mechanic-correctness-is-not-feature-quality"
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: "lesson:runtime-evidence-is-revision-bound"
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: "lesson:assistance-preserves-the-decision"
+    disposition: ADAPT
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+    note: "Applies to the player-owned first cast; the later cover is a delegated safety net, not the defining decision."
+  - claim_id: "lesson:tests-do-not-establish-experiential-fulfillment"
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: "lesson:reachability-and-capability-are-separate-variables"
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: "lesson:systemic-quality-is-relational"
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: "lesson:capability-cues-must-match-capability"
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: "observation:ep18-distributed-party-coverage"
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: "observation:ep18-isolated-progression-consequences"
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+persistence: committed
+action_authorized: false
+semantic_truth_established: false
+immutable: true
