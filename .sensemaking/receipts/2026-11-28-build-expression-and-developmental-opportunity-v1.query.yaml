@@ -1,0 +1,220 @@
+artifact_id: semantic_query_receipt
+schema_version: 1
+session_ref: 2026-11-28-build-expression-and-developmental-opportunity-v1
+state: final
+created_at: "2026-11-28T21:00:00Z"
+updated_at: "2026-11-28T23:30:00Z"
+target_repository: ThorStarlord/ohmygame
+modes: [RECALL, RECONCILE]
+decision: "Retrieve prior capability, opportunity and evidence-layer understanding for a build-expression investigation, then decide whether the Guardian protection exemplar answers Riftbound's decision-level deficit or whether opportunity structure, legibility, companion responsibility or no change is stronger."
+cli_identity:
+  sensemaking_source_ref: a6291c2d4815dec585526e3f21f142375169b98c
+  invocation_prefix: "uv tool run --from git+https://github.com/ThorStarlord/sensemaking-skills.git@a6291c2d4815dec585526e3f21f142375169b98c sensemaking-skills semantic"
+  version_output: "sensemaking-skills, version 1.0.0rc5.dev0"
+index:
+  indexed_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+  current_head: 705eedb7cf1060a94179c0df6eb3463034bef2d0
+  worktree_clean: false
+  uncommitted_changes_not_indexed: true
+  note: "The pinned DB predates the Episode 18 systemic pack and all Episode 19 claims. The workspace packs were read directly; the Episode 19 proposal was not treated as prior reviewed knowledge."
+queries:
+  - id: QY-1
+    operation: orientation-summary
+    terms: []
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 20
+      claim_ids: []
+      summary: "9 lessons, 8 observations, 2 capabilities, 1 constraint; semantic_truth_established=false."
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-2
+    operation: search
+    terms: ["decision", "build"]
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 6
+      claim_ids:
+        - "lesson:investigation-needs-temporal-opportunity"
+        - "lesson:assistance-preserves-the-decision"
+        - "lesson:runtime-evidence-is-revision-bound"
+        - "observation:ep14-companion-covered-opening"
+        - "observation:ep14-evidence-layers-recorded-separately"
+        - "observation:ep14-pre-revision-web-build"
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-3
+    operation: search
+    terms: ["opportunity", "legibility", "affordance"]
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 3
+      claim_ids:
+        - "lesson:defining-mechanic-needs-opportunity"
+        - "lesson:investigation-needs-temporal-opportunity"
+        - "lesson:separate-engine-findings-from-transferable-responsibility"
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-4
+    operation: search
+    terms: ["playtest", "preview", "game_use", "managed"]
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 8
+      claim_ids:
+        - "cap:godot-web-game-use"
+        - "constraint:godot-plugin-native-game-gap"
+        - "lesson:godot-evidence-layers"
+        - "observation:app-managed-cast-window-unreachable"
+        - "observation:temporal-hold-enabled-cast-investigation"
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-5
+    operation: search
+    terms: ["Riftbound", "Guardian", "expression"]
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 0
+      claim_ids: []
+    outcome: MISS
+    decision_relevant: true
+  - id: QY-6
+    operation: explain
+    subject: "lesson:defining-mechanic-needs-opportunity"
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 5
+      claim_ids:
+        - "lesson:defining-mechanic-needs-opportunity"
+        - "lesson:assistance-preserves-the-decision"
+        - "lesson:investigation-needs-temporal-opportunity"
+        - "observation:ep14-castellan-rupture-skipped"
+        - "observation:ep14-mark-succeeded-transfer-not"
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-7
+    operation: explain
+    subject: "lesson:reachability-and-capability-are-separate-variables"
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 0
+      claim_ids: []
+      summary: "Claim id not found; the DB predates the Episode 18 pack. NOT_ASSESSED."
+    outcome: MISS
+    decision_relevant: true
+  - id: QY-8
+    operation: explain
+    subject: "lesson:capability-cues-must-match-capability"
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 0
+      claim_ids: []
+      summary: "Claim id not found; the DB predates the Episode 18 pack. NOT_ASSESSED."
+    outcome: MISS
+    decision_relevant: true
+source_checks:
+  - claim_id: "lesson:defining-mechanic-needs-opportunity"
+    sources:
+      - "docs/pilots/2026-11-27-autonomous-feature-v1.md"
+      - "docs/pilots/2026-11-28-temporal-agency-gameplay-investigation-v1.md"
+    result: SUPPORTED
+  - claim_id: "lesson:assistance-preserves-the-decision"
+    sources:
+      - "docs/pilots/2026-11-27-autonomous-feature-v1.md"
+    result: SUPPORTED
+  - claim_id: "lesson:investigation-needs-temporal-opportunity"
+    sources:
+      - "docs/pilots/2026-11-28-temporal-agency-gameplay-investigation-v1.md"
+    result: SUPPORTED_WITH_REVISION
+  - claim_id: "lesson:runtime-evidence-is-revision-bound"
+    sources:
+      - "docs/pilots/2026-11-27-autonomous-feature-v1.md"
+      - "docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+    result: SUPPORTED
+  - claim_id: "lesson:reachability-and-capability-are-separate-variables"
+    sources:
+      - "docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      - "docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+    result: SUPPORTED_WITH_REVISION
+  - claim_id: "lesson:systemic-quality-is-relational"
+    sources:
+      - "docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      - "docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+    result: SUPPORTED_WITH_REVISION
+  - claim_id: "lesson:capability-cues-must-match-capability"
+    sources:
+      - "docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      - "docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+    result: SUPPORTED_WITH_REVISION
+misses:
+  - id: M-1
+    query_ref: QY-5
+    needed_for: "A reviewed build-expression or Riftbound decision-level claim"
+    kind: NOT_ASSESSED
+    resolved_by: "None exists. The build-expression conclusions are new observed/declared claims in the systemic pack."
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-2
+    query_ref: QY-7
+    needed_for: "The Episode 18 reachability/capability lesson"
+    kind: NOT_ASSESSED
+    resolved_by: "The pinned DB predates the Episode 18 pack. The workspace pack was read directly and revised."
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-3
+    query_ref: QY-8
+    needed_for: "The Episode 18 capability-cue lesson"
+    kind: NOT_ASSESSED
+    resolved_by: "The pinned DB predates the Episode 18 pack. The workspace pack was read directly and narrowed."
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+reconcile:
+  - claim_id: "lesson:defining-mechanic-needs-opportunity"
+    disposition: ADAPT
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+    note: "Extended from encounter mechanics to build consequences; the protection opportunity is incidental in the Castellan."
+  - claim_id: "lesson:assistance-preserves-the-decision"
+    disposition: NARROW
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+    note: "Sigrid's automatic cover can pre-empt the player's protection opportunity; the later-cast delegation is intentional but it displaces build expression."
+  - claim_id: "lesson:reachability-and-capability-are-separate-variables"
+    disposition: REVISE
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+    note: "Now records reach, presence, exercise and outcome separately; an unheld idle run is not natural reachability; a capability can be decision-inert."
+  - claim_id: "lesson:systemic-quality-is-relational"
+    disposition: NARROW
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+    note: "Reframed as evidence scoping for a claimed combination, not an evaluative theory of quality."
+  - claim_id: "lesson:capability-cues-must-match-capability"
+    disposition: NARROW
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+    note: "Separated availability cues from build descriptions and event reports; the coverage line remains composition-level, not readiness-level."
+  - claim_id: "lesson:build-capability-needs-opportunity-and-choice"
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: "observation:ep19-riftbound-no-decision-expression"
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: "observation:ep19-guardian-expression-consequences"
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+persistence: committed
+action_authorized: false
+semantic_truth_established: false
+immutable: true
