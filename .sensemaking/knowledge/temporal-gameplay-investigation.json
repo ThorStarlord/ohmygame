@@ -4,7 +4,7 @@
     {
       "id": "observation:app-managed-cast-window-unreachable",
       "kind": "observation",
-      "statement": "In the Episode 16 OhMyGame-managed Web session, the Castellan's 3.8-second first Rupture was not reliably captured: the Web game load varied from about 5 to 30 seconds, fixed waits missed the cast, and the scenario exposed no ready event or paused opening.",
+      "statement": "In the Episode 16 OhMyGame-managed Web session, the Castellan's first Rupture was not reliably captured: its decision point arrived about 3.8 seconds after encounter initialization, the cast lasted 1.8 seconds, the Web game load varied from about 5 to 30 seconds, fixed waits missed the cast, and the scenario exposed no ready event or paused opening.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-28-autonomous-gameplay-investigation-v1.md",
       "evidence_refs": [
@@ -15,13 +15,13 @@
         "scope": "One app-managed Godot Web investigation of the Atlas Castellan opening in Episode 16.",
         "original_outcome": "The managed loop reached the scenario, but the first 1.8-second cast and its 4-second interrupt were not captured.",
         "revisit_when": "When a ready signal, held opening or paused cast makes the first decision observable through the managed runtime.",
-        "claim_ceiling": "One project, one session and one timing window; the load-time range is observed, not a general Web-load benchmark."
+        "claim_ceiling": "One project, one session and one timing window; the load-time range is observed, not a general Web-load benchmark. The failure is self-recorded by the pilot that later built the control; the load range is not an independently reproduced benchmark."
       }
     },
     {
       "id": "observation:temporal-hold-enabled-cast-investigation",
       "kind": "observation",
-      "statement": "In Episode 17, a project-owned ready hold, a pause at the first Rupture and F10 reset made the real Castellan cast observable and repeatable through OhMyGame's managed Web runtime; A interrupted from the held cast for the real 4-second window, B accepted the Rupture and earned the 2-second outside-cast recovery, and C reached the later cast with the 60% cover notch, which completed without companion cover.",
+      "statement": "In Episode 17, a project-owned ready hold, a pause at the first Rupture and F10 reset made the first real Castellan cast observable and repeatable through OhMyGame's managed Web runtime; A interrupted from the held cast for the real 4-second window, B accepted the Rupture and later broke Stability outside the cast for the 2-second recovery, and C reached the later cast with the 60% interrupt-grace notch, which completed without a companion cover event.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-28-temporal-agency-gameplay-investigation-v1.md",
       "evidence_refs": [
@@ -30,15 +30,15 @@
       "epistemic_status": "observed",
       "attributes": {
         "scope": "One app-managed Web encounter, three controlled investigations and two source revisions.",
-        "original_outcome": "The first cast interrupt, accepted-cast recovery and later-cast cover notch became observable; the later 2-second cancel did not resolve.",
+        "original_outcome": "The first cast interrupt, accepted-cast recovery and later-cast cover notch became observable; the later 2-second cancel did not resolve and the later cover did not fire.",
         "revisit_when": "When a natural-speed or human run measures answerability, readability or cover under the unheld window.",
-        "claim_ceiling": "A/B used a6ddcb8 and C used dd91a5c; both sourceDirty=false. A and B held the cast; C used a support party. No human qualification or natural-route evidence."
+        "claim_ceiling": "A/B used a6ddcb8, C used dd91a5c; both sourceDirty=false. A/B held the first cast; C held the later cast in a support party and predates the PartyController prune fix at 77fab7f. C's cover did not resolve; the later 2-second Stability cancel is contract-only. No human qualification, natural-route evidence, or managed unheld comparison."
       }
     },
     {
       "id": "lesson:investigation-needs-temporal-opportunity",
       "kind": "lesson",
-      "statement": "An interaction that resolves faster than the investigator's end-to-end observe-reason-act cycle, including build, load, capture and tool latency, cannot be reliably investigated from an uncontrolled real-time run; the development environment needs an explicit, reversible temporal control that reaches and holds the interaction without changing its rules. Where the hold is placed determines what it preserves: a hold before the action can preserve execution timing while extending decision time; a hold during the action preserves neither. The controlled observation establishes the interaction's presentation, rules and consequences, not natural-speed answerability, readability, player experience or natural-route frequency.",
+      "statement": "An interaction that resolves faster than the investigator's end-to-end observe-reason-act cycle, including build, load, capture and tool latency, is not reliably investigable from an uncontrolled real-time run. The smallest reliable remedy observed here combines a deterministic readiness/entry point, an explicit hold or pause at the decision, and a repeatable reset, without changing the authored damage, cooldown, AI, reward or companion rules. The hold's placement is expected to change what the observation can establish: a hold before the action can preserve the action's uninterrupted execution while extending decision time; a hold during the action breaks the uninterrupted execution and cannot establish natural-speed answerability, though it can still exercise the rule path after resume. This placement distinction is a design hypothesis, not a tested comparison. The controlled observation establishes the interaction's presentation and executed rule path, and sometimes its immediate consequences; it does not establish all authored branches, persistent effects, natural-speed answerability, readability, player experience, or natural-route reachability, frequency or teaching. A held investigation also does not show that the expected player route reaches or teaches the mechanic; the player-side opportunity question remains separate.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-28-temporal-agency-gameplay-investigation-v1.md",
       "evidence_refs": [
@@ -51,14 +51,16 @@
         "conditions": [
           "The question depends on observing a transient rendered state or its resolution, not only an event log or deterministic contract.",
           "The investigator's cycle exceeds the interaction window, or the window's timing is otherwise uncontrollable.",
-          "A development-only control can hold the state without changing the interaction's rules, cooldowns, damage, AI or companion behavior; the held state is reachable on the natural route, and entry into the hold is verified against an unheld run.",
-          "The control is selectable, so the same scenario can produce held and unheld observations; the control, its placement and the build identity are recorded.",
+          "A development-only control holds the relevant state without changing the authored damage, cooldowns, AI, reward or companion rules. The held state is the real initialized scene (ready frame, full HP, no Fracture), and the specific route or composition that reaches it is recorded. Where the question is about the expected player route, reachability on that route must be shown separately; a controlled composition is not evidence that the expected route reaches the state. Entry into the hold should be verified against an unheld run; Episode 17 did not do this.",
+          "The control is selectable, so the same scenario can produce held and unheld observations; the control, its placement and the build identity are recorded. Episode 17 selected held runs and deterministic pause=none probes; it did not produce a managed unheld A/B/C comparison.",
           "A readiness signal or deterministic entry point replaces fixed waits.",
-          "The control does not reveal hidden state the player could not see, when the question is about player-readable information."
+          "The control does not reveal hidden state the player could not see, when the question is about player-readable information.",
+          "For persistent-state questions (rewards, History, Hearth, equipment), profile isolation, snapshot/reload and explicit reset are required; a temporal hold alone is not sufficient and may complete the interaction without making its persistent consequences observable or reversible.",
+          "The hold freezes the caster/ready state; verify whether companion AI, damage-over-time, projectiles or network peers are also held or resume afterwards. A hold that pauses only the caster is a partial time control."
         ],
-        "counterevidence": "A mechanical-contract question is adequately answered by telemetry or a deterministic probe; a hold adds fidelity cost without benefit. When the interaction's meaning is its time pressure (parry, multiplayer, horror), a hold removes the phenomenon and can show the rule but not the experience. A technically unfaithful hold (network, timers, animation, party pressure) can create a state the game cannot produce. When the natural route already reaches the interaction reliably, the hold may be unnecessary and may introduce lab artifacts. An intentionally rare interaction is not a defect; a controlled scenario is the right tool, not a design change.",
-        "revisit_when": "A human or natural-speed run measures readability or answerability under the real window; the harness supports deterministic replay or event-level inspection without pausing; or a held and an unheld investigation of the same interaction disagree.",
-        "claim_ceiling": "One encounter, one engine and three controlled investigations (A/B/C); no human play; A/B and C used different source revisions and parties; the hold's effect on readability and feasibility was not measured; the later 60% cover was observed but did not resolve."
+        "counterevidence": "A mechanical-contract question is adequately answered by telemetry or a deterministic probe; a hold adds fidelity cost without benefit. When the interaction's meaning is its time pressure (parry, multiplayer, horror), a hold removes the phenomenon and can show the rule but not the experience. A technically unfaithful hold (network, timers, animation, party pressure) can create a state the game cannot produce. When the natural route already reaches the interaction reliably, the hold may be unnecessary and may introduce lab artifacts. An intentionally rare interaction is not a defect; a controlled scenario is the right tool, not a design change. A high-frame-rate capture, post-hoc frame stepping, an input macro triggered by a log event, or deterministic replay can reach a transient interaction without a game-side hold; the hold is the smallest reliable remedy only when the rendered state must be observed and the runtime offers no event trigger. A hold that pauses only the caster does not hold companion AI, damage-over-time, projectiles or network peers; the observed outcome can depend on what resumes after the hold. Party composition and companion AI are part of the observed state, not neutral background. A temporal hold can make a barely legible interaction inspectable and hide that it is unreadable at natural speed; it does not establish legibility. For persistent systems, the decisive control is state isolation and reset, not time; a temporal hold can complete an encounter without revealing or reversing its persistent consequences.",
+        "revisit_when": "A human or natural-speed run measures readability or answerability under the real window; a managed unheld run is compared with the held run for the same interaction and build; a hold before the action is compared with a hold during the action; the harness supports deterministic replay or event-level inspection without pausing; the same lab records persistent progression so the temporal control can be compared with profile isolation/reset; or a held and an unheld investigation disagree.",
+        "claim_ceiling": "One encounter (the Castellan opening), one engine (Godot Web through OhMyGame's managed runtime) and three controlled investigations: A/B at a6ddcb8 and C at dd91a5c, both sourceDirty=false. A/B held the first cast; C held the later cast in a support party and predates the PartyController prune fix at 77fab7f. No human play, no natural-speed run and no managed unheld comparison (the pause=none probes were deterministic, not natural-speed). The hold-placement distinction is a design hypothesis, not a tested comparison: only a during-cast hold was exercised, and no before-cast hold was compared. The hold pauses the tree at the cast, but the resumed window still contains companion AI and party pressure; C's later cast completed without a cover event, the later 2-second Stability cancel remains contract-only, and a later uncommitted default-party held run produced a companion interrupt, so cover resolution is run/composition dependent. The controlled observation does not establish all authored branches, persistent effects, natural-speed answerability, readability, player experience or natural-route reachability, frequency or teaching. This is a declared proposal, not reviewed truth or owner-ratified guidance."
       }
     }
   ],
@@ -73,6 +75,24 @@
       ]
     },
     {
+      "id": "rel:temporal-opportunity-learned-from-hold",
+      "subject": "lesson:investigation-needs-temporal-opportunity",
+      "predicate": "learned_from",
+      "object": "observation:temporal-hold-enabled-cast-investigation",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-temporal-agency-gameplay-investigation-v1.md"
+      ]
+    },
+    {
+      "id": "rel:temporal-opportunity-constrained-by-revision",
+      "subject": "lesson:investigation-needs-temporal-opportunity",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-temporal-agency-gameplay-investigation-v1.md"
+      ]
+    },
+    {
       "id": "rel:temporal-opportunity-contrasts-player-opportunity",
       "subject": "lesson:investigation-needs-temporal-opportunity",
       "predicate": "references",
@@ -81,7 +101,7 @@
         "file:docs/pilots/2026-11-28-temporal-agency-gameplay-investigation-v1.md"
       ],
       "attributes": {
-        "conceptual_relation": "contrastsWith"
+        "conceptual_relation": "contrastsWith: investigator-side temporal reachability vs player-side expected-route opportunity; it does not satisfy or amend the player-side lesson"
       }
     },
     {
@@ -93,7 +113,7 @@
         "file:docs/pilots/2026-11-28-temporal-agency-gameplay-investigation-v1.md"
       ],
       "attributes": {
-        "conceptual_relation": "buildsOn"
+        "conceptual_relation": "appliesEpistemicBoundary"
       }
     }
   ]

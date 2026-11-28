@@ -1,0 +1,251 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-11-28-systemic-game-development-v1
+state: final
+created_at: "2026-11-28T19:30:00Z"
+updated_at: "2026-11-28T20:00:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+source_identity:
+  start_ref: 6feda1e9e7eaf5a33fee56b827e9d9ef44d40bfa
+  end_ref: PENDING
+  worktree_clean_at_end: true
+skill_identity:
+  load_mode: harness_discovered
+  sensemaking_source_ref: "clean a6291c2d4815dec585526e3f21f142375169b98c via pinned uv tool; installed copy 6321125E"
+goal:
+  statement: "Advance Autonomous Systemic Game Development v1 by constructing and investigating a coherent relationship among Job identity, party composition, companion assistance, encounter counterplay and persistent build progression, using Atlas Midgard with OhMyGame as the managed investigation instrument."
+  source: owner_message
+  source_ref: null
+delegation:
+  granted: [read, local_write, worktree, run_local_commands, commit, push, open_pr, merge_ohmygame_dev, knowledge_edit]
+  withheld: [atlas_canonical_merge, release, deploy, external_publication, shared_sensemaking_architecture]
+continuity:
+  resumes: 2026-11-28-temporal-agency-gameplay-investigation-v1
+  campaign_ref: null
+  resolves_questions:
+    - 2026-11-28-temporal-agency-gameplay-investigation-v1#Q-1
+    - 2026-11-28-temporal-agency-gameplay-investigation-v1#Q-2
+    - 2026-11-28-temporal-agency-gameplay-investigation-v1#Q-4
+responsibilities:
+  - id: R-1
+    responsibility: "Recover Atlas and OhMyGame state and select a bounded systemic direction"
+    capability: "git/PR inspection, canonical decisions, runtime reading, independent systemic architect"
+    status: completed
+    reason: "Distributed tactical responsibility was selected over universal counterplay and composition-responsive scaling. The encounter rules stay invariant; coverage is derived from the party's actual tools; a universal accept/break fallback remains."
+    artifact_refs:
+      - docs/pilots/2026-11-28-systemic-game-development-v1.md
+    validation:
+      - command: "git/PR state check and canonical authority review"
+        result: PASS
+      - command: "independent systemic architect review"
+        result: PASS
+  - id: R-2
+    responsibility: "Construct a party responsibility coverage surface and truthful cover feedback"
+    capability: "Atlas debug HUD, party seats, JobRuntime, AbilityDefinition tags, companion controller"
+    status: completed
+    reason: "A read-only PartyCoverage line derives interrupt, cover, cleanse, recovery, Stability and hold/protect from actual seats and tools. Companion cover is limited to AI Tank/DPS-Disruption interrupt tools; the later-cast notice names a capable seat or prints NO COMPANION COVER."
+    artifact_refs:
+      - docs/implementation/distributed-tactical-responsibility.md
+    validation:
+      - command: "smoke_party_responsibility_coverage.gd"
+        result: PASS
+      - command: "app-managed default and support captures"
+        result: PASS
+  - id: R-3
+    responsibility: "Expose build identity in the progression HUD"
+    capability: "ProgressionHud, ItemizationCatalog, JobDisciplineCatalog"
+    status: completed
+    reason: "The panel now shows the equipped Core and quality, the selected discipline and the contextual imprint by name, so an earned build is visible as a build rather than an imprint count."
+    artifact_refs:
+      - docs/implementation/distributed-tactical-responsibility.md
+    validation:
+      - command: "app-managed prepared and progressed captures"
+        result: PASS
+  - id: R-4
+    responsibility: "Construct an isolated progression laboratory on existing progression authority"
+    capability: "ProgressionService, ProfileStore, dev scenario parameters, canonical reward commands"
+    status: completed
+    reason: "Named dev-* profiles, profile_reset, prepare=causeway, progression=record, core, imprint, discipline and F9 reload reuse the existing save and reward paths. No second save system or injected final state."
+    artifact_refs:
+      - docs/implementation/distributed-tactical-responsibility.md
+    validation:
+      - command: "smoke_progression_lab.gd"
+        result: PASS
+      - command: "app-managed persisted/reloaded trajectories"
+        result: PASS
+  - id: R-5
+    responsibility: "Fix false encounter completion and isolate development progression"
+    capability: "EncounterDirector, dev bootstrap, ProfileStore, strike sources"
+    status: completed
+    reason: "A living last enemy freed by teardown, F10, retry or death no longer awards a clear. Development progression refuses non-isolated profiles; _fail suppresses before restore. Reset is atomic and clears locks. Freed strike sources are guarded."
+    artifact_refs:
+      - docs/implementation/distributed-tactical-responsibility.md
+    validation:
+      - command: "smoke_progression_lab.gd combat-reset/live-guard assertions"
+        result: PASS
+      - command: "playthrough_first_journey.gd console-clean"
+        result: PASS
+  - id: R-6
+    responsibility: "Investigate the Vanguard direct and Acolyte support trajectories through app-managed gameplay"
+    capability: "OhMyGame desktop, external MCP, game_use open/act/inspect/capture/close, engine_observations"
+    status: completed
+    reason: "Vanguard direct accepted the first cast, reached the later Rupture and Sigrid covered it for 4 s; the profile reached 10 Attunement and Riftbound. Acolyte full broke Stability at 9.1 s/15.1 s and killed before the later cast; it still reached 10 Attunement and Riftbound."
+    artifact_refs:
+      - docs/assets/systemic-investigation/evidence-log.md
+      - docs/pilots/2026-11-28-systemic-game-development-v1.md
+    validation:
+      - command: "game_use at source 4ece38a, sourceDirty=false, 1280x720"
+        result: PASS
+      - command: "index.pck BA39F538... identity"
+        result: PASS
+  - id: R-7
+    responsibility: "Test natural-route reachability and the uncovered-responsibility control"
+    capability: "pause=none deterministic probe, party=support control"
+    status: completed
+    reason: "The unheld default party accepted the first cast and reached the later Rupture at 18.2 s, where Sigrid covered it. The support party showed Cover - without patching the gap."
+    artifact_refs:
+      - docs/assets/systemic-investigation/evidence-log.md
+    validation:
+      - command: "game_use pause=none unheld run"
+        result: PASS
+      - command: "support party coverage capture"
+        result: PASS
+  - id: R-8
+    responsibility: "Retrieve prior understanding through a fresh beneficiary and evaluate applicability"
+    capability: "pinned Sensemaking CLI, reviewed OhMyGame pack, fresh agent context"
+    status: completed
+    reason: "The beneficiary found no systemic or progression claims in the reviewed pack, distinguished investigator-side reachability from player-side opportunity, and proposed the capability/reachability lesson now preserved."
+    artifact_refs:
+      - .sensemaking/knowledge/systemic-game-development.json
+      - .sensemaking/receipts/2026-11-28-systemic-game-development-v1.query.yaml
+    validation:
+      - command: "semantic knowledge queries and applicability report"
+        result: PASS
+  - id: R-9
+    responsibility: "Independently review the temporal pack and revise overclaims"
+    capability: "pinned Sensemaking CLI, independent reviewer, source review"
+    status: completed
+    reason: "The pack was revised: 'cannot' became 'is not reliably investigable'; the false 'hold during the action preserves neither' became a placement hypothesis; consequences were narrowed; conditions 3/4, counterevidence, relations and ceiling were corrected. It remains declared."
+    artifact_refs:
+      - .sensemaking/knowledge/temporal-gameplay-investigation.json
+    validation:
+      - command: "knowledge-proposal-check"
+        result: PASS
+  - id: R-10
+    responsibility: "Reconcile independent architecture and progression reviews"
+    capability: "independent subagents, focused tests, managed runs"
+    status: completed
+    reason: "The scheduled second lesson was not implemented because the unheld accept-first route reaches the later cast. The Acolyte Repulse cover gate was not added. The progression lab's false-clear, isolation, atomic-reset and lock defects were fixed."
+    artifact_refs:
+      - docs/pilots/2026-11-28-systemic-game-development-v1.md
+    validation:
+      - command: "focused smokes, full journey, managed A/B/D/C"
+        result: PASS
+  - id: R-11
+    responsibility: "Preserve outcomes and select the next developmental frontier"
+    capability: "Atlas docs/captures, OhMyGame pilot/knowledge/receipts, draft PR #96"
+    status: completed
+    reason: "Outcomes are preserved as a reviewable Atlas candidate and merged OhMyGame documentation. The next frontier is a build-only imprint comparison in the isolated lab, then persistent companion or multi-Saga developmental progression."
+    artifact_refs:
+      - docs/pilots/2026-11-28-systemic-game-development-v1.md
+    validation:
+      - command: "artifact and PR inspection"
+        result: PASS
+findings:
+  - id: F-1
+    statement: "The same Castellan encounter produced composition-dependent routes: Vanguard direct accepted the first cast, reached the later Rupture and Sigrid covered it for 4 s; Acolyte full broke Stability at 9.1 s and 15.1 s and killed before the later cast; support showed no cover."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      - "docs/assets/systemic-investigation/evidence-log.md"
+    disposition: handed_off
+  - id: F-2
+    statement: "The later Rupture is reachable on the default route without a development hold when the first cast is accepted: the unheld run reached index 2 at 18.2 s and Sigrid interrupted it. The interrupt-first high-DPS kill is a legitimate skip."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/pilots/2026-11-28-systemic-game-development-v1.md"
+    disposition: resolved
+  - id: F-3
+    statement: "The support party's missing cover is a role-composition cost, not broken cover AI. The coverage line states Cover - and the fallback instead of implying an answer."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/pilots/2026-11-28-systemic-game-development-v1.md"
+    disposition: resolved
+  - id: F-4
+    statement: "The isolated progression laboratory produced Attuned 7 / Rooted 4/5 before the Castellan and Mastered 10 / Connected 5/5 with History 3, 100 Gold / 5 Ore and the Riftbound unlock after it, through canonical commands only."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/assets/systemic-investigation/evidence-log.md"
+    disposition: handed_off
+  - id: F-5
+    statement: "Riftbound applied to the equipped Wayfinder Core and persisted through F9 reload and F10 combat reset; active modifiers became role gain 1.12, Stability 1.25 and interrupt +8.0. Explicit profile reset recreated the prepared trajectory."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/assets/systemic-investigation/evidence-log.md"
+    disposition: handed_off
+  - id: F-6
+    statement: "Scene teardown, F10, retry and death previously awarded a false Castellan first clear, and a restored live profile could accept development progression. Both are now refused and tested."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/pilots/2026-11-28-systemic-game-development-v1.md"
+    disposition: resolved
+  - id: F-7
+    statement: "The Riftbound build's decision-level effect is not isolated: composition pressure and the player's Stability tools were not controlled separately. The build is proven persistent and visible, not proven to change a chosen answer."
+    epistemic_status: INFERRED
+    evidence_refs:
+      - "docs/pilots/2026-11-28-systemic-game-development-v1.md"
+    disposition: open
+  - id: F-8
+    statement: "The reviewed knowledge pack contains no systemic, composition or progression claims. The fresh beneficiary therefore adapted rather than applied the player-side and temporal lessons, and proposed the capability/reachability distinction."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - ".sensemaking/knowledge/systemic-game-development.json"
+    disposition: handed_off
+  - id: F-9
+    statement: "The temporal pack overclaimed that a hold during the action preserves neither and that the controlled observation establishes consequences. The review narrowed it to a placement hypothesis and an executed rule path; the pack stays declared."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - ".sensemaking/knowledge/temporal-gameplay-investigation.json"
+    disposition: resolved
+  - id: F-10
+    statement: "No new OhMyGame product capability was warranted: the existing game_use surface carried scenario entry, real input, console markers, captures, reload observation and build identity, while Atlas owned profile and progression semantics."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/pilots/2026-11-28-systemic-game-development-v1.md"
+    disposition: resolved
+open_questions:
+  - id: Q-1
+    question: "Does Riftbound Mastery change the player's chosen Stability answer when composition, encounter and route are held constant?"
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-11-28-systemic-game-development-v1.md
+  - id: Q-2
+    question: "Can a human read the coverage line, the no-cover feedback, the build panel, LOCKED and the 60% notch at 1280x720 under real time?"
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-11-28-systemic-game-development-v1.md
+  - id: Q-3
+    question: "Would persistent companion development or multi-Saga progression create a later answer-mix change that this single first-clear build cannot?"
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-11-28-systemic-game-development-v1.md
+  - id: Q-4
+    question: "Does the later 2 s Stability cancel become a real player decision under any tested party-pressure configuration?"
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-11-28-systemic-game-development-v1.md
+  - id: Q-5
+    question: "Should the official Godot plugin Web export be repaired upstream or the consumer static preview remain the supported development path?"
+    source: repository_evidence
+    blocking: false
+    durable_ref: docs/pilots/2026-11-28-systemic-game-development-v1.md
+stop:
+  disposition: GOAL_SATISFIED
+  reason: "A coherent distributed-responsibility relationship, two distinguishable composition routes, an isolated progression laboratory with authentic rewards and reload/reset, truthful coverage feedback, revised semantic knowledge and a bounded next frontier are established. Human readability and the build-only decision effect remain qualification and follow-up gaps."
+next:
+  warranted_responsibility: "Run a build-only comparison in the isolated progression laboratory: hold composition, encounter and player route constant; exercise the player's Stability tools with and without Riftbound Mastery; then extend to persistent companion or multi-Saga developmental progression if the build changes a decision."
+  blocked_on: []
+claim_ceiling: "Atlas runtime evidence at 4ece38a, sourceDirty=false, 1280x720; docs at a4128ba. One encounter family, one engine, controlled development scenarios. The unheld run has an idle player. Cover is composition- and run-dependent. No human readability or natural first-journey evidence. The Riftbound decision effect is not isolated. Knowledge claims are declared/observed, not reviewed truth or owner-ratified guidance."
+action_authorized_by_receipt: false
+immutable: true
