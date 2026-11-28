@@ -1,0 +1,214 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-11-28-build-expression-and-developmental-opportunity-v1
+state: final
+created_at: "2026-11-28T21:00:00Z"
+updated_at: "2026-11-28T22:30:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+source_identity:
+  start_ref: 705eedb7cf1060a94179c0df6eb3463034bef2d0
+  end_ref: PENDING
+  worktree_clean_at_end: true
+skill_identity:
+  load_mode: harness_discovered
+  sensemaking_source_ref: "clean a6291c2d4815dec585526e3f21f142375169b98c via pinned uv tool; installed copy 6321125E"
+goal:
+  statement: "Advance from persistent build configuration to persistent build expression by isolating Riftbound Mastery's decision-level effect, understanding the opportunity structure, and constructing a warranted build-expression improvement in Atlas with OhMyGame as the managed instrument."
+  source: owner_message
+  source_ref: null
+delegation:
+  granted: [read, local_write, worktree, run_local_commands, commit, push, open_pr, merge_ohmygame_dev, knowledge_edit]
+  withheld: [atlas_canonical_merge, release, deploy, external_publication, shared_sensemaking_architecture]
+continuity:
+  resumes: 2026-11-28-systemic-game-development-v1
+  campaign_ref: null
+  resolves_questions:
+    - 2026-11-28-systemic-game-development-v1#Q-1
+    - 2026-11-28-systemic-game-development-v1#Q-2
+    - 2026-11-28-systemic-game-development-v1#Q-3
+responsibilities:
+  - id: R-1
+    responsibility: "Recover the Riftbound contracts, modifier ownership and action thresholds"
+    capability: "Atlas source reading, prior pilots, progression reports, AbilityExecutor and Combatant inspection"
+    status: completed
+    reason: "The Wayfinder role gain is the Core's; Riftbound adds Stability 1.25 and interrupt +8; the interrupt consumer only checks presence; solo Shield Strike changes 14 to 17.5 and 23 to 19 hits."
+    artifact_refs:
+      - docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md
+    validation:
+      - command: "source inspection and Riftbound threshold smoke"
+        result: PASS
+  - id: R-2
+    responsibility: "Run a controlled build-only comparison and distinguish the modifier from composition"
+    capability: "isolated dev profiles, F10 preservation, app-managed game_use, native post-opening probe"
+    status: completed
+    reason: "Baseline and Riftbound profiles reached the later cast with the same Stability 116/health 87 and the same Sigrid cover; party pressure broke at about 28.2 s and 28.5 s with the player idle."
+    artifact_refs:
+      - docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md
+      - docs/assets/build-expression/evidence-log.md
+    validation:
+      - command: "game_use at e3707cc, sourceDirty=false, 1280x720"
+        result: PASS
+      - command: "index.pck 158D8544..."
+        result: PASS
+  - id: R-3
+    responsibility: "Select the construction direction from the actual limitation"
+    capability: "threshold/opportunity/responsibility/communication/build-layer/dominance analysis"
+    status: completed
+    reason: "The limitation was layered: inert interrupt modifier, party-pressure displacement, dominant 4-second interrupt, and a coefficient-only imprint. Direction D, a bounded transformative exemplar, was selected instead of raising the modifier or changing encounter scaling."
+    artifact_refs:
+      - docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md
+    validation:
+      - command: "mechanical comparison and managed A/B"
+        result: PASS
+  - id: R-4
+    responsibility: "Implement a bounded Guardian protection-expression slice"
+    capability: "existing item imprints, ProgressionService, Combatant protection path, PlayerController, Vanguard Intercept, HUD"
+    status: completed
+    reason: "Warden of Grace and Counterpressure Guardian are mutually exclusive earned expressions on the equipped Core. They convert a real Intercept protection into 16 restoration (-15% damage) or +25% damage for 3s (no restoration), with no new ability, resource or save authority."
+    artifact_refs:
+      - docs/implementation/guardian-build-expression.md
+    validation:
+      - command: "smoke_guardian_build_expression.gd"
+        result: PASS
+      - command: "full journey 3/3, zero defeats, console-clean"
+        result: PASS
+  - id: R-5
+    responsibility: "Exercise the expressions through managed gameplay and observe consequences"
+    capability: "OhMyGame game_use, F10 profile preservation, captures"
+    status: completed
+    reason: "Managed play produced DEV_KEYSTONE Warden of Grace 16 restored to Sigrid and Counterpressure Guardian +25% damage for 3s; captures show the build summary and proc feedback."
+    artifact_refs:
+      - docs/assets/build-expression/evidence-log.md
+    validation:
+      - command: "game_use at e3707cc, sourceDirty=false"
+        result: PASS
+  - id: R-6
+    responsibility: "Preserve reversibility, earned state and anti-regret"
+    capability: "PersistentItem contextual imprints, field-crafting expression switch, reload"
+    status: completed
+    reason: "Expressions replace only the Riftbound family imprint; History, Mastery, unlock and the rest of the item remain. F10 and reload preserve the choice; the earned family is not deleted."
+    artifact_refs:
+      - docs/implementation/guardian-build-expression.md
+    validation:
+      - command: "smoke_guardian_build_expression.gd reload/switch assertions"
+        result: PASS
+  - id: R-7
+    responsibility: "Retrieve prior understanding and evaluate it in the new responsibility"
+    capability: "pinned Sensemaking CLI, prior reviewed packs, fresh beneficiary"
+    status: completed
+    reason: "The Episode 18 pack supplied the capability/reachability distinction but no build-expression claim; Episode 19 extends it with opportunity, choice and consequence, preserved as a declared lesson with conditions and ceiling."
+    artifact_refs:
+      - .sensemaking/knowledge/systemic-game-development.json
+      - .sensemaking/receipts/2026-11-28-build-expression-and-developmental-opportunity-v1.query.yaml
+    validation:
+      - command: "knowledge-proposal-check"
+        result: PASS
+  - id: R-8
+    responsibility: "Reconcile independent review and preserve the next frontier"
+    capability: "independent reviewers, pilot, receipts, Git/PR"
+    status: completed
+    reason: "The fresh beneficiary, systemic-pack reviewer and engineering reviewer findings are reconciled in the pilot; the next frontier is managed decision divergence for the expressions, then persistent companion or multi-Saga progression."
+    artifact_refs:
+      - docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md
+    validation:
+      - command: "independent reviews"
+        result: PASS
+findings:
+  - id: F-1
+    statement: "Riftbound Mastery's +8 interrupt bonus is inert because interrupt resolution checks only interrupt_power > 0; the Stability 1.25 bonus changes solo Shield Strike 14 to 17.5 and 23 to 19 hits."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+    disposition: resolved
+  - id: F-2
+    statement: "Under the full default party, baseline and Riftbound broke Stability at about 28.2 s and 28.5 s with the player idle and reached the later cast with identical Stability 116 and boss health 87; Sigrid covered both casts for 4 s. A controlled active-player probe (Shield Strike every 1.0 s) broke Stability at 7 s and killed at 13 s for both builds."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/assets/build-expression/evidence-log.md"
+    disposition: handed_off
+  - id: F-3
+    statement: "The Riftbound limitation is layered: no threshold for the interrupt bonus, party-pressure displacement, dominance of the 4 s interrupt, and a coefficient-only build layer. Increasing the modifier would not address it."
+    epistemic_status: INFERRED
+    evidence_refs:
+      - "docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+    disposition: resolved
+  - id: F-4
+    statement: "Warden of Grace and Counterpressure Guardian are mutually exclusive earned expressions that convert real Intercept protection into restoration or a damage window, with explicit damage/restoration tradeoffs."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/implementation/guardian-build-expression.md"
+    disposition: handed_off
+  - id: F-5
+    statement: "Managed play produced Warden of Grace 16 restored to Sigrid and Counterpressure Guardian +25% damage for 3s; the expressions survived F10 and reload without deleting the earned family."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/assets/build-expression/evidence-log.md"
+    disposition: handed_off
+  - id: F-6
+    statement: "The expressions demonstrate different consequences from the same protection opportunity; they do not yet demonstrate that a human player would choose differently or find the timing legible."
+    epistemic_status: INFERRED
+    evidence_refs:
+      - "docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+    disposition: open
+  - id: F-7
+    statement: "The reviewed systemic pack contained no build-expression claim; Episode 19 extends its capability/reachability distinction with opportunity, choice and differentiated consequence as a declared lesson."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - ".sensemaking/knowledge/systemic-game-development.json"
+    disposition: handed_off
+  - id: F-8
+    statement: "No new OhMyGame product capability was required; the existing game_use surface carried scenario entry, real input, consoles, captures and source identity."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+    disposition: resolved
+  - id: F-9
+    statement: "Independent engineering review found off-Saga expressions active, family exclusivity bypassable on load/direct add, split unlock gates, and a stale reload/completion path. Fixed with active-Saga filtering, load/add/modifier exclusivity, family unlock at mastery, unified gates, Hearth cycling, stable protection ties and scene/profile completion tokens."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/implementation/guardian-build-expression.md"
+      - "tests/smoke_guardian_build_expression.gd"
+    disposition: resolved
+  - id: F-10
+    statement: "Independent reviews judged the expressions a bounded capability/presentation proof, not the answer to Riftbound's decision-level deficit. The Castellan has no clear hold/protect demand; the protection opportunity is incidental and companion cover/interrupt can pre-empt it."
+    epistemic_status: INFERRED
+    evidence_refs:
+      - "docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+    disposition: open
+  - id: F-11
+    statement: "The systemic knowledge pack was narrowed: configuration-dependent routes, separate reach/presence/exercise/outcome, relational evidence scoping rather than a quality theory, and cue classes for availability/build description/event report. It remains declared/observed."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - ".sensemaking/knowledge/systemic-game-development.json"
+    disposition: handed_off
+open_questions:
+  - id: Q-1
+    question: "Do the two expressions change a human or natural-speed player's timing and purpose for Intercept, or only the consequence of the same scripted action?"
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md
+  - id: Q-2
+    question: "Does the encounter present the protection opportunity early and legibly enough for the player to choose it, or does companion cover/party pressure resolve it first?"
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md
+  - id: Q-3
+    question: "Would persistent companion development or multi-Saga progression create a stronger answer-mix change than another Vanguard imprint?"
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md
+  - id: Q-4
+    question: "Can a human read the build summary, the Intercept timing and the proc feedback at 1280x720 under real time?"
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md
+stop:
+  disposition: GOAL_SATISFIED
+  reason: "The Riftbound question was isolated, the limitation was explained, a bounded transformative exemplar was constructed and exercised, persistence/reversibility were preserved, prior understanding was adapted, and independent review was commissioned. Human decision divergence and companion/Saga progression remain follow-up work."
+next:
+  warranted_responsibility: "Construct or identify a bounded hold/protect demand that the Guardian's Intercept answers and that the 4-second interrupt, Stability break and companion cover cannot fully pre-empt; then test natural-speed decision divergence. If the demand is illegible or always pre-empted, extend to persistent companion development or multi-Saga progression."
+  blocked_on: []
+claim_ceiling: "Atlas runtime e3707cc, sourceDirty=false, 1280x720; docs/captures 13b3da5. One character/Job/encounter family, controlled scenarios. Riftbound A/B player idle; expressions use an investigator-chosen Intercept policy. No human readability, preference or natural first-journey evidence. The exemplar is a contextual-imprint prototype, not full transformative buildcraft. Knowledge claims are declared/observed, not reviewed truth or owner-ratified guidance."
+action_authorized_by_receipt: false
+immutable: true

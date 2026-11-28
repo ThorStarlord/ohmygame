@@ -4,7 +4,7 @@
     {
       "id": "observation:ep18-distributed-party-coverage",
       "kind": "observation",
-      "statement": "At Atlas source 4ece38a, app-managed runs of the same Castellan encounter produced composition-dependent routes: a Vanguard direct party that accepted the first Rupture reached the later index-2 cast and Sigrid's Disrupting Arrow covered it for the 4-second window; an Acolyte full party broke Stability at 9.1 s and 15.1 s and killed the boss before the later cast; a Vanguard support party with Eira Acolyte showed no companion cover. An unheld default run with the player idle accepted the first cast and reached the later cast at 18.2 s, where Sigrid covered it.",
+      "statement": "At Atlas source 4ece38a, app-managed runs of the same Castellan encounter produced configuration-dependent routes. A Vanguard direct party under pause=all, accepting the first cast, reached the later index-2 cast and Sigrid's Disrupting Arrow covered it for 4 s. An Acolyte full party under pause=all broke Stability at 9.1 s and 15.1 s and killed before the later cast. A support party (Vanguard + Eira Acolyte) was an uncovered-composition control, not a route. An unheld default run under pause=none with the player idle accepted the first cast and reached the later cast at 18.2 s, where Sigrid covered it.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-28-systemic-game-development-v1.md",
       "evidence_refs": [
@@ -12,16 +12,17 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "One app-managed Godot Web encounter (the Riftbound Castellan) at source 4ece38a, sourceDirty=false, four controlled configurations.",
-        "original_outcome": "The same encounter demands produced different answer routes: player-owned first cast plus companion cover, Stability-pressure kill, uncovered support party, and an unheld accept-first route that reached the later cast.",
-        "revisit_when": "A natural-speed or human run measures whether the coverage cues and the later cast are understood and answered without a controlled hold; a different composition or build changes the route.",
-        "claim_ceiling": "Controlled development scenario at 1280x720; the unheld run has an idle player and is not a natural first-journey sample. Cover is composition- and run-dependent. One encounter, one build, no human qualification and no player-comprehension measurement."
+        "scope": "One app-managed Godot Web encounter (the Riftbound Castellan) at source 4ece38a, sourceDirty=false, four configurations with different pause and player-action policies.",
+        "primary_evidence": "Atlas docs/assets/systemic-investigation/evidence-log.md; build index.pck BA39F538A632635B8B327E59EAA390E60363B4444BC059F11C421C1B2C70BF46.",
+        "original_outcome": "The configurations produced different routes and answer mixes: player-owned first cast plus companion cover, Stability-pressure kill, uncovered support control, and an unheld accept-first route that reached the later cast.",
+        "revisit_when": "A natural-speed, non-idle human run measures whether the coverage cues and the later cast are understood and answered without a controlled hold; a different composition or build changes the route.",
+        "claim_ceiling": "Controlled development scenario at 1280x720; held and unheld runs differ in pause mode and player policy; the unheld player is idle and is not a natural first-journey sample. Cover is composition- and run-dependent. One encounter, one build, no human qualification and no player-comprehension measurement."
       }
     },
     {
       "id": "observation:ep18-isolated-progression-consequences",
       "kind": "observation",
-      "statement": "At the same source, a named dev-* profile prepared through the canonical milestone commands entered the Castellan at Attuned 7 / Rooted 4/5 with Wayfinder and exited at Mastered 10 / Connected 5/5 with History 3, 100 Gold / 5 Ore and the Riftbound contextual unlock; the Riftbound imprint applied to the equipped Wayfinder Core, survived reload, and survived a combat reset, while an explicit profile reset recreated the prepared trajectory.",
+      "statement": "At the same source, a named dev-* profile prepared through the canonical milestone commands entered the Castellan at Attuned 7 / Rooted 4/5 with Wayfinder and exited at Mastered 10 / Connected 5/5 with History 3, 100 Gold / 5 Ore and the Riftbound contextual unlock. Riftbound Mastery applied to the equipped Wayfinder Core (revision 8), survived an F9 reload, and survived an F10 scene reset into a second run. A focused smoke_progression_lab.gd contract additionally verified that a combat reset during a live fight did not award a false clear and that profile_reset=1 recreated the prepared trajectory; those results are test evidence, not app-managed captures.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-28-systemic-game-development-v1.md",
       "evidence_refs": [
@@ -29,40 +30,103 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "One isolated development profile per trajectory, prepared and completed through the existing ProgressionService and ProfileStore at source 4ece38a.",
-        "original_outcome": "Authentic encounter completion produced persistent Attunement, Hearth, History, economy and imprint consequences; reload preserved them; a combat reset did not award a false clear; explicit reset recreated the prepared state.",
+        "scope": "One app-managed trajectory plus focused smoke contracts, prepared and completed through the existing ProgressionService and ProfileStore at source 4ece38a.",
+        "primary_evidence": "Atlas docs/assets/systemic-investigation/evidence-log.md; build index.pck BA39F538A632635B8B327E59EAA390E60363B4444BC059F11C421C1B2C70BF46; tests/smoke_progression_lab.gd.",
+        "original_outcome": "Authentic encounter completion produced persistent Attunement, Hearth, History, economy and Riftbound Mastery consequences; reload and a scene reset preserved them. The no-award combat reset and explicit reset recreation are smoke-test evidence.",
         "revisit_when": "The earned build is compared with and without the imprint while composition and encounter are held constant; a different trajectory or progression mutation is investigated.",
-        "claim_ceiling": "One profile per trajectory and one game session family. The lab proves persistence, isolation and reload, not decision-level build expression or human-visible value. Development profiles are feature-gated and never live saves."
+        "claim_ceiling": "One app-managed trajectory and focused smoke contracts. The lab proves persistence, isolation, reload and reset behavior, not decision-level build expression or human-visible value. Development profiles are feature-gated and never live saves."
+      }
+    },
+    {
+      "id": "observation:ep19-riftbound-no-decision-expression",
+      "kind": "observation",
+      "statement": "At Atlas source e3707cc, a managed comparison of identical earned Vanguard profiles differing only in Riftbound Mastery produced the same later-Castellan state and cover: both reached the index-2 cast at grace 0.60 and Sigrid's Disrupting Arrow opened the same 4-second window. A separate native post-opening probe measured Stability 116 and boss health 87 at that cast for both, and party Stability breaks at about 28.2 s baseline and 28.5 s with Riftbound while the player was idle. A live AbilityExecutor threshold probe measured solo Shield Strike 14 vs 17.5 and 23 vs 19 hits; the +8 interrupt bonus had no threshold consumer. A controlled active-player probe using Shield Strike every 1.0 s broke Stability at 7 s and defeated the boss at 13 s for both builds.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One managed Castellan comparison at e3707cc, one native post-opening probe, one live AbilityExecutor threshold probe, and one controlled active-player probe; identical earned Vanguard profiles, party, Job, discipline, Core and encounter, differing only in the Riftbound imprint.",
+        "primary_evidence": "Atlas docs/assets/build-expression/evidence-log.md; tests/smoke_riftbound_thresholds.gd; build index.pck 158D8544DB3B51FF2DD1612AD33ACDEC60276628D734E1179F9011D744A4AB14.",
+        "original_outcome": "Riftbound's solo Stability threshold did not cross the party-level threshold in idle or fixed-cadence active play; its interrupt bonus was inert; the managed later-cast state and cover were identical.",
+        "revisit_when": "A different composition, a no-cover route, a solo/reduced party, a different active cadence, or a changed interrupt threshold gives the Stability or interrupt modifier a decision-level opportunity.",
+        "claim_ceiling": "One encounter family, one Vanguard configuration and one controlled lifecycle. The managed comparison and the fixed Shield-Strike cadence are not natural-speed human play. The active probe did not vary policy adaptively. No human decision-quality measurement."
+      }
+    },
+    {
+      "id": "observation:ep19-guardian-expression-consequences",
+      "kind": "observation",
+      "statement": "At the same source, two earned contextual expressions converted the same class of deliberate Intercept protection into different consequences: in managed play Warden of Grace restored 16 health to Sigrid, and Counterpressure Guardian granted +25% damage for 3 seconds. The -15% Grace damage cost and the +25% multiplier were verified by smoke_guardian_build_expression.gd; the managed expressions were mutually exclusive on the equipped Core, survived F10 and reload, and did not delete the earned family, History or Mastery. The runs did not observe a human-selected choice.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One managed Godot Web lifecycle per expression plus a focused contract, source e3707cc, sourceDirty=false; one character (Guardian), one Job (Vanguard), one encounter family.",
+        "primary_evidence": "Atlas docs/assets/build-expression/evidence-log.md; tests/smoke_guardian_build_expression.gd; build index.pck 158D8544DB3B51FF2DD1612AD33ACDEC60276628D734E1179F9011D744A4AB14.",
+        "original_outcome": "The same class of deliberate protection produced restoration in one build and a damage window in the other; the expression persisted and remained reversible. The player's selection was investigator-chosen.",
+        "revisit_when": "A human or natural-speed run measures whether the timing and purpose of Intercept actually diverge; or a different encounter fails to present a protection opportunity.",
+        "claim_ceiling": "The managed Intercept was an investigator-chosen policy, not a human preference. One encounter, one party and one controlled lifecycle; no readability or fun measurement. The choice leg is not observed."
+      }
+    },
+    {
+      "id": "lesson:build-capability-needs-opportunity-and-choice",
+      "kind": "lesson",
+      "statement": "A build capability is decision-level only when the encounter presents at least one reachable opportunity where exercising it is preferable to a meaningful alternative. A capability may be real and still remain configuration when its consumer does not change resolution, when companion or party pressure resolves the relevant problem first, or when the dominant answer is always better. The expression claim requires a capability, an encountered opportunity, a selected choice and a differentiated consequence; an investigator-instructed action does not establish a player-selected choice.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Build-expression investigation where a persistent capability is claimed to change tactical play rather than only numbers.",
+        "conditions": [
+          "The capability has an actual consumer or threshold; a modifier that does not change the consumer's resolution is not a capability difference.",
+          "The encounter presents at least one reachable opportunity where the capability can matter.",
+          "At least one meaningful alternative exists, such as a companion answer, a different action, or accepting the consequence.",
+          "The consequence differs in a way the investigator records, not only in a coefficient.",
+          "The selected action policy is recorded; an investigator-instructed action is not evidence of a player-selected choice.",
+          "Party pressure, companion automation and the dominant answer are checked before attributing expression to the build."
+        ],
+        "counterevidence": "A situational or rare capability can still be valuable if its opportunity is legible and the fallback remains viable. A numeric threshold can create genuine expression when it changes timing or availability. Absence of expression may be absence of opportunity rather than absence of capability, and absence of a decision may be a legitimate simple build. Future preparation or a later encounter can make a currently inactive capability valuable.",
+        "revisit_when": "The same build is tested in an encounter with a clear opportunity and no dominant companion answer; a human run measures whether the choice is understood; or a different build layer changes the decision.",
+        "claim_ceiling": "One encounter family, one Job and one build family; the capability/opportunity/choice/consequence distinction is candidate reasoning and a diagnostic, not a general law or a mandatory ontology. No player-selected choice or human preference was measured."
       }
     },
     {
       "id": "lesson:reachability-and-capability-are-separate-variables",
       "kind": "lesson",
-      "statement": "A controlled party chosen to make a beat reachable can remove the very capability the beat is meant to test. A held run with a cover-capable party establishes capability; an unheld run with the same party establishes natural reachability; a configuration that removes the capability establishes only the uncovered-responsibility case. A single run cannot support a capability claim if the configuration removed the capability.",
+      "statement": "In the tested Castellan configurations, the configuration that reached a beat and the configuration that could answer it varied independently. Record four things separately: whether the beat was reached; whether the answering capability was present; whether it was exercised; and whether it changed the outcome. A held run establishes a rule path only for the beat it actually reaches; an unheld run establishes route reachability only for its composition, control mode and action policy; a run with the capability removed establishes only the uncovered-responsibility case. A run whose configuration removed the capability cannot support a claim about answerability, and a capability that is present and reachable can still be decision-inert.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-28-systemic-game-development-v1.md",
       "evidence_refs": [
-        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md",
+        "file:docs/pilots/2026-11-28-temporal-agency-gameplay-investigation-v1.md"
       ],
       "epistemic_status": "declared",
       "attributes": {
-        "scope": "Systemic gameplay investigation where an encounter beat has a capability condition and a route or timing condition, and party composition can change independently of the encounter's rules.",
+        "scope": "Systemic gameplay investigation where an encounter beat has a capability condition and a route or timing condition, and party composition, controller or action policy can change independently of the encounter's rules.",
         "conditions": [
-          "The beat has a capability condition distinct from its route or timing condition.",
-          "Party composition, controller kind, cooldown, range and readiness are recorded with the run.",
-          "The run records whether the capability was present and whether it was actually exercised.",
-          "Natural-route reachability is observed separately from a held or controlled route.",
-          "The claim names which configuration removed the capability."
+          "The beat has a capability condition and a route or timing condition that can vary independently.",
+          "Record party/Job/controller/AI, ability, range, cooldown, readiness, pause mode, player action policy, progression state, source and build.",
+          "Record reach, presence, exercise and outcome separately; do not infer one from another.",
+          "Do not call an unheld idle-player run natural reachability, or a held run natural answerability.",
+          "Name the configuration that supplied or removed the capability."
         ],
-        "counterevidence": "Deliberately removing a capability is valid when the question is whether the encounter remains viable with an uncovered responsibility; the conclusion must then be about the uncovered case, not the capability. A fast route that skips an optional beat is not a defect if the beat is optional depth. A held run can establish a rule path without establishing natural reachability, so neither replaces the other.",
-        "revisit_when": "A run holds composition constant while varying only the capability; a party that has the capability reaches the beat naturally; or the encounter's rules change.",
-        "claim_ceiling": "One encounter family and one build; the distinction is a methodological proposal, not measured across projects, players or genres."
+        "counterevidence": "Deliberately removing a capability is valid when the question is whether the encounter remains viable with an uncovered responsibility; the conclusion must then be about the uncovered case, not the capability. A fast route that skips an optional beat is not a defect if the beat is optional depth. A held run can establish a rule path without establishing natural reachability, so neither replaces the other. A capability can be present, reachable and mechanically exercised yet decision-inert (Episode 19 Riftbound), so absence of expression is not evidence the capability is absent.",
+        "revisit_when": "A natural-speed, non-idle human run measures the expected route; a second encounter or build changes the opportunity; or a composition holds the beat reachable while varying only the answer capability.",
+        "claim_ceiling": "One encounter family, one exported build and one engine; Episode 17 Vanguard + Eira, Episode 18 Vanguard/Acolyte/unheld/support, and Episode 19 Riftbound A/B. Methodological proposal, not measured across projects, players, genres or natural-speed play; no human comprehension."
       }
     },
     {
       "id": "lesson:systemic-quality-is-relational",
       "kind": "lesson",
-      "statement": "Local feature correctness does not establish systemic quality when the claim depends on how separately correct features combine under a specific composition, progression state and route. The systemic object is the relationship among those features; each local test can pass while the intended combined experience is not reached.",
+      "statement": "A claim that an experience depends on a specific combination of features, composition, progression state or route cannot be established by the separate feature contracts alone. The evidence must exercise the claimed combination. The testable form is: hold the combination fixed, vary the claimed feature or relationship, and observe whether the claimed experience changes. Relationality is a property of the claim, not a measure of quality.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-28-systemic-game-development-v1.md",
       "evidence_refs": [
@@ -70,22 +134,22 @@
       ],
       "epistemic_status": "declared",
       "attributes": {
-        "scope": "Gameplay development where a claim spans at least two features or systems whose interaction is part of the intended experience.",
+        "scope": "Gameplay development where a claim depends on a specific combination of features, composition, progression state or route.",
         "conditions": [
-          "The claim spans two or more features or systems whose interaction matters.",
+          "The claim names the features and the composition/progression/route condition.",
           "Each feature has a local contract that can pass independently.",
-          "The intended experience has a composition, progression or route requirement.",
-          "The investigation exercises the combination, not only the separate features."
+          "The combination is exercised with the claimed condition present and, where feasible, absent.",
+          "The observation distinguishes a missing opportunity from a missing capability or a dominant alternative."
         ],
-        "counterevidence": "A self-contained encounter or feature with no cross-system claim is adequately evaluated locally. A passing integration test can establish the relationship if it actually exercises the composition, progression state and route; 'systemic' does not mean every local test is insufficient.",
+        "counterevidence": "A self-contained feature or encounter with no cross-system claim is adequately evaluated locally. A passing integration test can establish the relationship if it actually exercises the composition, progression state and route. A relationship can be present and still be low quality; systemic does not mean every local test is insufficient, and relationality is not sufficient for quality.",
         "revisit_when": "A bounded integration test or human run exercises the combined experience and disagrees with the local contracts; or the claimed relationship is shown to be incidental.",
-        "claim_ceiling": "One encounter pair, one engine and one bounded mission; this is candidate reasoning, not a general law of game quality."
+        "claim_ceiling": "One encounter pair, one engine and one bounded mission; no general law of game quality and no human quality measurement. This is evidence scoping, not an evaluative theory."
       }
     },
     {
       "id": "lesson:capability-cues-must-match-capability",
       "kind": "lesson",
-      "statement": "When a player-facing cue's meaning depends on party capability, the cue should be derived from the same capability and readiness predicate it claims. Otherwise the cue promises an answer the party does not have, and an uncovered responsibility reads as a broken or unfair encounter.",
+      "statement": "When a player-facing cue is presented as an available answer and its availability depends on party capability, derive the availability qualifier from the same capability and readiness predicate that decides whether the answer can be used. A cue that only names composition-level potential should say so; otherwise it can promise an answer the party lacks. A neutral timing cue, a build description and a post-event report are different cue classes: a build description must state its trigger conditions and costs, and a post-event report must report the actual event, but neither is a party-availability promise.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-28-systemic-game-development-v1.md",
       "evidence_refs": [
@@ -93,16 +157,17 @@
       ],
       "epistemic_status": "declared",
       "attributes": {
-        "scope": "Party-dependent affordance cues in combat, especially cover, interrupt, cleanse or recovery prompts whose availability depends on seats, Jobs, controllers, range, cooldown or readiness.",
+        "scope": "Player-facing affordance and build cues whose meaning depends on party capability, readiness or an event outcome.",
         "conditions": [
-          "The cue is presented as an available answer or opportunity.",
+          "The cue is presented as an available answer or opportunity, not a timing marker, build description or outcome report.",
           "The capability depends on state the player can change through composition or commands.",
-          "The capability predicate can be evaluated when the cue is drawn.",
-          "The cue distinguishes unavailable capability from an unexercised capability."
+          "The capability predicate can be evaluated when the cue is drawn; if not, label the cue as potential or defer the qualifier.",
+          "The cue distinguishes not present, present but not currently available, and available but not exercised.",
+          "The cue declares which layer it is: composition potential or current readiness."
         ],
-        "counterevidence": "A neutral timing cue, such as a cast notch, is not necessarily a promise of cover and need not be conditioned on party capability. A cue that always names the universal fallback can remain truthful without listing every seat.",
-        "revisit_when": "Player comprehension of the cue is measured; or a cue is shown to be read as a timing marker rather than an availability promise.",
-        "claim_ceiling": "One encounter, one HUD and one build; the legibility result was tested through labels and contract assertions, not human comprehension."
+        "counterevidence": "A neutral timing cue such as a cast notch is not necessarily a promise of cover. A cue that always names the universal fallback can remain truthful without listing every seat. A composition-level coverage line can be truthful if labeled potential cover seats; it is not a readiness promise. Episode 19's build summary and proc feedback match the applied build and the actual prevention event, but they do not test this party-availability lesson. The shipped PartyCoverage line is composition-level and does not use the full can_cover_interrupts predicate, so the lesson is not fully implemented.",
+        "revisit_when": "Player comprehension of the cue is measured; the coverage line is changed to call the runtime predicate or is explicitly labeled potential; or a cue is shown to be read as a timing marker rather than an availability promise.",
+        "claim_ceiling": "One encounter, one HUD and one build; tested through labels, contract assertions and source inspection, not human comprehension. The only observed misreading was an investigator's initial reading of the 60% notch, later corrected; the coverage line's static composition predicate and the later-cast notice's runtime predicate are different surfaces."
       }
     }
   ],
@@ -137,7 +202,7 @@
         "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
       ],
       "attributes": {
-        "conceptual_relation": "extends: the earlier lesson concerns one feature; this one concerns the relationship among features under composition and progression"
+        "conceptual_relation": "refines: the earlier lesson concerns one feature; this one adds the requirement to exercise the claimed composition, progression state and route, not a theory of systemic quality"
       }
     },
     {
@@ -165,6 +230,82 @@
       "object": "observation:ep18-distributed-party-coverage",
       "evidence_refs": [
         "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:reachability-inherits-temporal",
+      "subject": "lesson:reachability-and-capability-are-separate-variables",
+      "predicate": "references",
+      "object": "lesson:investigation-needs-temporal-opportunity",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md",
+        "file:docs/pilots/2026-11-28-temporal-agency-gameplay-investigation-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "inherits: the held/unheld distinction, and adds the capability/reachability confound"
+      }
+    },
+    {
+      "id": "rel:capability-cue-applies-feedback",
+      "subject": "lesson:capability-cues-must-match-capability",
+      "predicate": "references",
+      "object": "lesson:feedback-separates-execution-from-consequence",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-systemic-game-development-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "applies: availability, execution and outcome are distinct cue layers"
+      }
+    },
+    {
+      "id": "rel:build-expression-learned-from-riftbound",
+      "subject": "lesson:build-capability-needs-opportunity-and-choice",
+      "predicate": "learned_from",
+      "object": "observation:ep19-riftbound-no-decision-expression",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+      ]
+    },
+    {
+      "id": "rel:build-expression-learned-from-guardian",
+      "subject": "lesson:build-capability-needs-opportunity-and-choice",
+      "predicate": "learned_from",
+      "object": "observation:ep19-guardian-expression-consequences",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+      ],
+      "attributes": {
+        "evidence_gap": "The managed Intercept was investigator-chosen; the observation establishes capability and consequence, not a player-selected choice."
+      }
+    },
+    {
+      "id": "rel:build-expression-extends-reachability",
+      "subject": "lesson:build-capability-needs-opportunity-and-choice",
+      "predicate": "references",
+      "object": "lesson:reachability-and-capability-are-separate-variables",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "extends: capability must also meet an opportunity and a preferable choice, not only be reachable"
+      }
+    },
+    {
+      "id": "rel:ep19-riftbound-constrained-by-revision",
+      "subject": "observation:ep19-riftbound-no-decision-expression",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep19-guardian-constrained-by-revision",
+      "subject": "observation:ep19-guardian-expression-consequences",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
       ]
     }
   ]
