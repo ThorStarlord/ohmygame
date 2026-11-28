@@ -89,8 +89,9 @@ the live party seats. It shows:
 
 Cover is not a role label. A companion counts only when it is AI-controlled,
 has an interrupt tool and belongs to a Tank or DPS-Disruption Job. The player is
-never listed as companion cover. A Support companion can appear as an
-interrupt source without being mislabelled as cover.
+never listed as companion cover. A Support companion is not listed as cover;
+the support control shows only the player under interrupt, which is the
+operational truth for autonomous cover.
 
 The later-cast companion notice now names a companion that can actually cover,
 or prints `NO COMPANION COVER - interrupt or accept the Rupture`. The 60%
