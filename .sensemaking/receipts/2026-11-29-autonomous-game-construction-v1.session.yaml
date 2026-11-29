@@ -8,7 +8,7 @@ target_repository: ThorStarlord/ohmygame
 persistence: committed
 source_identity:
   start_ref: fa79b1a0942c13fbd7fc9925582278fa972c542b
-  end_ref: docs/episode-21-autonomous-game-construction
+  end_ref: b81be9711b192a12d575091d6ea8ffc12e20b70b
   worktree_clean_at_end: true
 skill_identity:
   load_mode: direct_file_reads
