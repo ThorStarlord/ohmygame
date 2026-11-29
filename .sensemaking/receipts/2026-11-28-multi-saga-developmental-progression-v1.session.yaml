@@ -1,0 +1,207 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-11-28-multi-saga-developmental-progression-v1
+state: final
+created_at: "2026-11-28T23:00:00Z"
+updated_at: "2026-11-29T01:00:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+source_identity:
+  start_ref: 71cd7695f51d5ef9270d50d7da73dc407310c864
+  end_ref: PENDING
+  worktree_clean_at_end: true
+skill_identity:
+  load_mode: harness_discovered
+  sensemaking_source_ref: "clean a6291c2d4815dec585526e3f21f142375169b98c via pinned uv tool; installed copy 6321125E"
+goal:
+  statement: "Construct and investigate an evolving relationship between persistent character development, contextual gameplay demands, build adaptation, companion responsibilities, and future possibilities across the Ruined Causeway and Silent Archive."
+  source: owner_message
+  source_ref: null
+delegation:
+  granted: [read, local_write, worktree, run_local_commands, commit, push, open_pr, merge_ohmygame_dev, knowledge_edit]
+  withheld: [atlas_canonical_merge, release, deploy, external_publication, shared_sensemaking_architecture]
+continuity:
+  resumes: 2026-11-28-build-expression-and-developmental-opportunity-v1
+  campaign_ref: null
+  resolves_questions:
+    - 2026-11-28-build-expression-and-developmental-opportunity-v1#Q-1
+    - 2026-11-28-build-expression-and-developmental-opportunity-v1#Q-2
+    - 2026-11-28-build-expression-and-developmental-opportunity-v1#Q-3
+responsibilities:
+  - id: R-1
+    responsibility: "Resolve the isolated-profile successful-exit lifecycle"
+    capability: "DevScenario F8 exit, ProgressionService restore_live_profile, scene/profile tokens, tests"
+    status: completed
+    reason: "F8 suppresses progression, restores the live profile, clears the scenario request and returns to the title. F9/F10 and Saga travel keep isolation. A failed restore stays isolated and reports failure."
+    artifact_refs:
+      - docs/implementation/multi-saga-contextual-development.md
+    validation:
+      - command: "smoke_dev_scenario_exit.gd"
+        result: PASS
+      - command: "managed F8 exit"
+        result: PASS
+  - id: R-2
+    responsibility: "Investigate an authored protection opportunity beyond the Castellan"
+    capability: "Chain Warden Command Roar, marked-ally pressure, Reaver empowerment, Intercept"
+    status: completed
+    reason: "Command Roar marks the lowest-health ally and empowers Reavers. Lowering the meaningful-prevention threshold from 8 to 4 made the authored mark eligible. Grace restored 16 (Eira 50->53); Counterpressure restored nothing (Eira 50->37) and granted +25% for 3s."
+    artifact_refs:
+      - docs/implementation/guardian-build-expression.md
+      - docs/assets/multi-saga-investigation/evidence-log.md
+    validation:
+      - command: "smoke_warden_protection.gd"
+        result: PASS
+      - command: "managed Command Roar mark and F8 exit"
+        result: PASS
+  - id: R-3
+    responsibility: "Resolve Riftbound's inert interrupt promise"
+    capability: "itemization definition, threshold probe, progression-lab contract"
+    status: completed
+    reason: "The +8 bonus was retired. Interrupt consumers only test interrupt_power > 0; the imprint ID is stable, so earned items and History remain. Riftbound is now a truthful Stability expression."
+    artifact_refs:
+      - docs/implementation/guardian-build-expression.md
+    validation:
+      - command: "smoke_riftbound_thresholds.gd"
+        result: PASS
+      - command: "smoke_progression_lab.gd"
+        result: PASS
+  - id: R-4
+    responsibility: "Measure Grace's actual role and Counterpressure's effective value"
+    capability: "Warden protection probe, lethal-boundary test, controlled damage comparison"
+    status: completed
+    reason: "Grace is post-survival recovery: a 10-health ally hit for 28 dies and is not healed. Counterpressure's guarded Shield Strike measured 4.00 -> 5.00 health damage (real but small); its vulnerability-window value remains timing-dependent."
+    artifact_refs:
+      - docs/implementation/guardian-build-expression.md
+    validation:
+      - command: "smoke_guardian_build_expression.gd"
+        result: PASS
+      - command: "smoke_warden_protection.gd"
+        result: PASS
+  - id: R-5
+    responsibility: "Construct and exercise multi-Saga contextual continuity"
+    capability: "same Evergreen Core, Riftbound and Silence Resonance, active Saga resolver, prepared milestones, scene transitions"
+    status: completed
+    reason: "Riftbound was dormant in Silent Archive while Silence Resonance was active; Grace reactivated in Causeway and Silence became dormant. Both imprints and both Sagas' History survived reload. Archive Intel and all three regional preparations were available."
+    artifact_refs:
+      - docs/implementation/multi-saga-contextual-development.md
+    validation:
+      - command: "smoke_multi_saga_context.gd"
+        result: PASS
+      - command: "full First Journey 3/3, zero defeats, console-clean"
+        result: PASS
+  - id: R-6
+    responsibility: "Exercise travel authorization, preparation and return"
+    capability: "SagaTravelArea, Hearth services, RegionalPreparationCatalog, scene transition"
+    status: completed
+    reason: "Causeway-to-Silent-Archive travel was authorized by the connected Causeway Hearth; the prompt named Silent Archive. Archive Intel was selected at the Skald Archive Hearth after both Hearths connected. Return reactivated Causeway context."
+    artifact_refs:
+      - docs/assets/multi-saga-investigation/evidence-log.md
+    validation:
+      - command: "smoke_multi_saga_context.gd travel/preparation assertions"
+        result: PASS
+  - id: R-7
+    responsibility: "Retrieve prior understanding and evaluate contextual applicability"
+    capability: "pinned Sensemaking CLI, prior knowledge packs, fresh beneficiary"
+    status: completed
+    reason: "The prior pack supplied capability/opportunity and evidence-layer lessons; Episode 20 extended them with context-relative value, dormancy and trigger-scale matching. The new lesson remains declared."
+    artifact_refs:
+      - .sensemaking/knowledge/systemic-game-development.json
+      - .sensemaking/receipts/2026-11-28-multi-saga-developmental-progression-v1.query.yaml
+    validation:
+      - command: "knowledge-proposal-check"
+        result: PASS
+  - id: R-8
+    responsibility: "Reconcile independent review and preserve the next frontier"
+    capability: "fresh beneficiary, engineering critic, pilot, receipts, Git/PR"
+    status: completed
+    reason: "Review findings are reconciled in the pilot; the next frontier is a preparation or companion consequence that changes a later Saga decision."
+    artifact_refs:
+      - docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md
+    validation:
+      - command: "independent reviews"
+        result: PASS
+findings:
+  - id: F-1
+    statement: "F8 now restores the live profile and returns to the title; F9/F10/travel keep the isolated profile. A failed restore stays isolated and reports failure."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/assets/multi-saga-investigation/evidence-log.md"
+    disposition: resolved
+  - id: F-2
+    statement: "The Chain Warden's Command Roar creates an authored protection demand: it marks the lowest-health ally and empowers nearby Reavers against that ally for 6s."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/implementation/guardian-build-expression.md"
+    disposition: handed_off
+  - id: F-3
+    statement: "The meaningful-prevention threshold had to drop from 8 to 4 because marked Reavers prevent only ~4.3 through Intercept. At 4, the same protection produced Grace 16 restoration versus Counterpressure +25% with no restoration; Eira finished at 53 vs 37."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/assets/multi-saga-investigation/evidence-log.md"
+    disposition: handed_off
+  - id: F-4
+    statement: "Grace is post-survival recovery, not a lethal save. An ally at 10 health hit for 28 with Intercept dies and is not healed."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/implementation/guardian-build-expression.md"
+    disposition: resolved
+  - id: F-5
+    statement: "Counterpressure's guarded-phase effective damage is real but small: Shield Strike 4.00 -> 5.00 health damage under the Castellan ×0.2 guard. Its value is vulnerability-window/timing dependent."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/implementation/guardian-build-expression.md"
+    disposition: open
+  - id: F-6
+    statement: "Riftbound's +8 interrupt bonus was retired because no consumer compares interrupt power to a required value; the imprint ID and earned state remain."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/implementation/guardian-build-expression.md"
+    disposition: resolved
+  - id: F-7
+    statement: "One earned Core carried Riftbound Grace and Silence Resonance. Silent Archive activated Silence (damage taken 0.94, role 1.288) and made Riftbound dormant; Causeway reactivated Grace and made Silence dormant. Both Histories and imprints survived reload."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/assets/multi-saga-investigation/evidence-log.md"
+    disposition: handed_off
+  - id: F-8
+    statement: "Causeway-to-Silent-Archive travel authorization, Archive Intel preparation and both Hearth services were exercised; the full First Journey separately exercises actual route-marker travel across three Sagas."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/assets/multi-saga-investigation/evidence-log.md"
+    disposition: handed_off
+  - id: F-9
+    statement: "The multi-Saga contract uses prepared Silent Archive milestones and a direct scene transition; it is not a naturally played Silent Archive campaign, and the managed Warden run did not land the expression proc."
+    epistemic_status: INFERRED
+    evidence_refs:
+      - "docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+    disposition: open
+open_questions:
+  - id: Q-1
+    question: "Does Archive Intel, Silence Resonance or a companion development consequence change a natural Silent Archive decision rather than only a modifier?"
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md
+  - id: Q-2
+    question: "Can a managed, natural-speed run land the Warden Intercept on the marked ally and show the Grace/Counter divergence?"
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md
+  - id: Q-3
+    question: "Is Counterpressure's guarded-phase contribution worth its opportunity cost, or should its conversion timing change?"
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md
+  - id: Q-4
+    question: "Does a naturally played Silent Archive campaign preserve the same dormancy/reactivation relationships?"
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md
+stop:
+  disposition: GOAL_SATISFIED
+  reason: "Lifecycle integrity, the Warden protection opportunity, Riftbound's disposition, Grace/Counter actual consequences, multi-Saga dormancy/reactivation, preparation, travel authorization and return were exercised. Natural-speed and human qualification remain follow-up."
+next:
+  warranted_responsibility: "Test a preparation or companion consequence that changes a later Saga decision, then select persistent companion development or autonomous game construction."
+  blocked_on: []
+claim_ceiling: "Atlas runtime/docs fe6245e, sourceDirty=false, 1280x720. One Warden context, one prepared multi-Saga contract and one Guardian family. Managed Warden mark/exit only; headless expression comparison. No human readability or natural-speed decision divergence. The protection callback is not a typed event bus. Knowledge claims are declared/observed, not reviewed truth or owner-ratified guidance."
+action_authorized_by_receipt: false
+immutable: true
