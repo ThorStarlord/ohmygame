@@ -535,6 +535,9 @@ responsibility than construction.
   relations)
 - `.sensemaking/receipts/2026-11-29-autonomous-game-construction-v1.session.yaml`
 - `.sensemaking/receipts/2026-11-29-autonomous-game-construction-v1.query.yaml`
+- OhMyGame PR #42, merged at
+  `b81be9711b192a12d575091d6ea8ffc12e20b70b`; review-boundary PR #43 at
+  `abc79ff620a022718ba5d1ce18d7cee0b0b2265b`.
 - Lantern Keep `H:\GithubRepositories\lantern-keep`: gameplay `20bb7a3`,
   evidence `99a840e`, dead-metadata cleanup `7fe9bb1`, qualification docs
   `367bc57`, plus the delivery commits for `serve.mjs` and the storage guard.
