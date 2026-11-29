@@ -247,6 +247,186 @@
         "revisit_when": "Player comprehension of the cue is measured; the coverage line is changed to call the runtime predicate or is explicitly labeled potential; or a cue is shown to be read as a timing marker rather than an availability promise.",
         "claim_ceiling": "One encounter, one HUD and one build; tested through labels, contract assertions and source inspection, not human comprehension. The only observed misreading was an investigator's initial reading of the 60% notch, later corrected; the coverage line's static composition predicate and the later-cast notice's runtime predicate are different surfaces."
       }
+    },
+    {
+      "id": "observation:ep21-lantern-keep-managed-journey",
+      "kind": "observation",
+      "statement": "At Lantern Keep gameplay commit 4aecfa3, an OhMyGame-managed Web journey from the title through six authored nights reached The Light Holds with five ships saved, twelve hope, six stores, three wall and three oil. A leave/continue sequence at Night 2 restored oil 6, stores 9, timber 6, hope 6, wall 1 and no assignments. A replay reset to the initial Night 1 state. A second journey kept the light through Night 5 and left the final fleet unlit, reaching The Long Dark with two ships, nine hope, fourteen stores, three wall and five oil; a new watch after failure then completed a lit Night 1 and reached Night 2. The engine tests passed 10/10 at the same gameplay commit.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-29-autonomous-game-construction-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One zero-dependency static Web game at gameplay commit 4aecfa334c58d7c0a4b043f9b327c0cc26c140fa, evidence commit 175bd29, sourceDirty=false; managed OhMyGame Web game_use at 1280x800; sessions 29245abb-e36b-448b-b86b-b8c5d372ac69 (winning), baca78ac-a7dd-4276-91c8-0aa73baad9c0 (leave/continue), 5aeca269-e026-49f9-a1f8-43fb3363befd (failure/recovery).",
+        "primary_evidence": "Lantern Keep docs/evidence/README.md and its captured title, day, night, upgrade, ending, continue and restart images; node --test tests/engine.test.mjs.",
+        "original_outcome": "The complete managed watch reached a light ending, the in-window save/continue preserved the Night 2 state, restart reset the watch, and a deliberate no-tend final night reached the dark ending with abundant resources still in hand.",
+        "revisit_when": "A human plays the final candidate, a later balance or content revision changes the journeys, or cross-process local-storage persistence is exercised.",
+        "claim_ceiling": "One game, two full managed journeys, one in-window continue sequence and one restart/recovery sequence; agent input rather than human play; playtest storage is isolated per window; no audible verification and no human accessibility qualification."
+      }
+    },
+    {
+      "id": "observation:ep21-fleet-provision-reconsideration",
+      "kind": "observation",
+      "statement": "The first complete Lantern Keep managed watch ended with twelve stores, four wall, twelve hope and three oil, and its final-night third keeper was assigned to mend even though no later night could use the wall; the ending text called the stores thin. After the relief fleet was changed to consume eight stores, with a shortfall costing two hope, the same winning path ended with six stores and assigned the final worker to forage. A no-tend final night then produced The Long Dark with fourteen stores and five oil. The revision also gave Root Cellar a real use at the Night 4 improvement choice.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-29-autonomous-game-construction-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One before/after design revision inside Lantern Keep, comparing the pre-revision managed winning path with the post-revision managed winning and failure/recovery paths.",
+        "primary_evidence": "Lantern Keep DESIGN.md 'Consequential decisions'; docs/evidence/ending-light.jpg and ending-dark.jpg; managed sessions 29245abb-e36b-448b-b86b-b8c5d372ac69 and 5aeca269-e026-49f9-a1f8-43fb3363befd.",
+        "original_outcome": "The revision converted a decorative final action and a contradictory ending line into a state-dependent final decision, and changed the relative value of an existing Night 4 upgrade.",
+        "revisit_when": "A human compares the two finales, a different fleet requirement is tried, or another upgrade becomes dominant under the provision cost.",
+        "claim_ceiling": "One game, one final-night rule revision and agent play; no human comparison, no measurement of player preference, and no claim that eight stores is the best possible requirement.",
+        "superseded_by": "observation:ep21-independent-review-balance-revision"
+      }
+    },
+    {
+      "id": "lesson:culmination-needs-a-decision-not-only-a-check",
+      "kind": "lesson",
+      "statement": "A culminating encounter should present a decision whose alternatives change the outcome or its meaning. A final check that only confirms a resource already accumulated makes the remaining workers, upgrades or choices decorative; a stronger culmination exposes a new use for an established system or a cost that makes the ending answer the game's question.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-29-autonomous-game-construction-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Bounded games with a final encounter and a recurring worker, action or resource economy whose ending is meant to resolve the game's central tension.",
+        "conditions": [
+          "The final encounter is the culmination of a decision economy rather than a purely ceremonial epilogue.",
+          "At least one established action or upgrade can be given a final, state-dependent use.",
+          "The ending prose or evaluation is expected to reflect the player's actual state."
+        ],
+        "counterevidence": "A deliberately ceremonial or expressive finale may have no decision, and a final endurance check can be the intended point when the game is about surviving rather than choosing.",
+        "revisit_when": "A human compares a decision-bearing and a check-only finale, or a different genre's culmination provides contrary evidence.",
+        "claim_ceiling": "One game and one final-night revision; no human comparison of the revised and unrevised finales and no general theory of endings."
+      }
+    },
+    {
+      "id": "lesson:presentation-constraints-are-gameplay-constraints",
+      "kind": "lesson",
+      "statement": "Player-facing layout and accessibility are part of a game's decision surface: a primary action below the viewport, an inaccessible control name, or a consequence rendered with the wrong tone can make a mechanically correct rule unusable. Presentation findings from actual play should be treated as gameplay defects when they prevent the intended action or understanding.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-29-autonomous-game-construction-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Player-facing games whose primary actions, resource feedback and controls are expected to be understood and executed in the ordinary UI.",
+        "conditions": [
+          "The action is not optional, purely decorative or intentionally hidden by the fiction.",
+          "The player must be able to find, name and interpret the action from the rendered interface."
+        ],
+        "counterevidence": "A deliberately diegetic or hidden action can make apparent inaccessibility part of the design, and a purely mechanical contract can be adequate when no player-facing claim is made.",
+        "revisit_when": "A human accessibility audit or a different viewport and input method measures comprehension and operability.",
+        "claim_ceiling": "One game, one agent-played 1280x800 viewport and a small set of layout/accessibility repairs; no human accessibility audit and no comparative usability study."
+      }
+    },
+    {
+      "id": "lesson:cross-game-transfer-needs-mechanic-and-scale-revalidation",
+      "kind": "lesson",
+      "statement": "A design or evidence lesson can transfer across games at the level of decision structure, but its specific mechanics, trigger scales, resource economy and runtime evidence do not transfer without revalidation. Applying Atlas protection or Interrupt vocabulary to a worker-assignment lighthouse game would be a category error; applying the capability/opportunity/choice structure to its tasks and upgrades was useful.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-29-autonomous-game-construction-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Cross-game or cross-engine retrieval of design and evidence lessons, especially from a long-running combat/Saga project to a different genre.",
+        "conditions": [
+          "The retrieved lesson is stated at the level of decision structure or evidence method.",
+          "The new game's mechanics, content scale and runtime differ materially from the source context."
+        ],
+        "counterevidence": "A shared engine, genre or direct port can make specific findings transferable, and a deliberately reused mechanic can preserve the original scale.",
+        "revisit_when": "A later cross-genre construction measures whether retrieved lessons change a design decision or improve the resulting game.",
+        "claim_ceiling": "One new game and one prior Atlas-derived pack; no measured improvement in agent decision quality and no claim of domain-general transfer."
+      }
+    },
+    {
+      "id": "observation:ep21-independent-review-balance-revision",
+      "kind": "observation",
+      "statement": "An independent experiential review and a fresh beneficiary found that the first fleet-provision revision was still dominated by a constant salvage/forage/tend plan: it reached The Light Holds with five hope and no wall, the fleet's eight-store need did not bite, the long storm was strictly worse when lit, and the day screen revealed tomorrow's threat from a live watch assignment. The candidate was revised to require eight hope, two wall and three ships for the light ending, to consume fourteen stores at the fleet with a shortfall costing five hope and two ships, and to cost two hope for an unlit storm. The constant plan now reaches A Dim Mercy; the balanced plan reaches The Light Holds with five ships, twelve hope and zero stores left. The live forecast was removed, and the ending now names the shortfall or dark reason.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-29-autonomous-game-construction-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Lantern Keep gameplay 20bb7a3, evidence 99a840e, sourceDirty=false; managed sessions 6c654c29-ee06-4ecd-b7f3-a5bf01e9b684, e0a3d427-a2dc-4531-92da-9f713fd08681 and 0f12da20-f56a-4e32-b06f-2a195b255de9.",
+        "primary_evidence": "Lantern Keep docs/evidence/ending-light.jpg and ending-dark.jpg, the managed winning/failed/title-save sessions, and the independent experiential and beneficiary reports.",
+        "original_outcome": "The first revision still allowed a constant plan to win and left the wall, watch and fleet provisions optional; the second revision makes the omitted systems and the final forage necessary.",
+        "revisit_when": "A human plays the revised candidate, a different requirement or threshold is tried, or a second playthrough finds another dominant schedule.",
+        "claim_ceiling": "One game, two independent agent reviews and a small number of managed journeys; the reviews are agent evidence, not human playtesting. The nine-to-eight-to-fourteen progression is a design history, not a general law."
+      }
+    },
+    {
+      "id": "observation:ep21-save-and-presentation-defects",
+      "kind": "observation",
+      "statement": "The independent engineering review found accepted save states that stalled or crashed Continue (an upgrade phase at night 3, an invalid nextThreatId, duplicate assignments, missing ending fields and fractional resources), an unguarded localStorage read in the audio constructor that could blank the game, clipped night and upgrade modals at short landscape sizes, focus loss and non-modal dialogs, and title Begin overwriting a save. The candidate now validates phase/night invariants, unique assignments, integer resources and ending fields; guards all audio storage access; scrolls overlay cards with a sticky footer; restores focus and marks the background inert; makes Continue primary when a save exists and confirms New watch; orders the mobile threat above the tasks; and warns when saving is unavailable. The engine tests pass 11/11.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-29-autonomous-game-construction-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One zero-dependency static Web game, one independent engineering review in headless Chrome at 1280x800, 740x360, 667x375 and 390x844, and the final code at 20bb7a3.",
+        "primary_evidence": "The engineering review; Lantern Keep tests/engine.test.mjs; docs/evidence/help.jpg, title-new-watch.jpg and continue-night-2.jpg.",
+        "original_outcome": "Type-valid but inconsistent saves and presentation omissions were real player-facing failures despite passing rule tests; the repairs add cross-field validation, storage guards, scrollable modals, focus/inert behavior, a save warning and a visible help/goal modal.",
+        "revisit_when": "A human accessibility pass, a real browser with blocked storage, a short-viewport device, or a later save-schema change exercises the same surfaces.",
+        "claim_ceiling": "One game and one engineering review; the fixes are verified by code inspection, 11 tests and managed screenshots, not by a human accessibility audit. The review's headless Chrome is not the managed runtime for every viewport."
+      }
+    },
+    {
+      "id": "lesson:dominant-repeatable-plan-needs-a-binding-constraint",
+      "kind": "lesson",
+      "statement": "A repeated assignment plan remains dominant when the resources or systems it omits are not required by the ending or by a night's consequence. Adding a cost to a final check is not enough if the plan's income covers it; the design needs a binding constraint, an unlit branch, or a threshold that the plan cannot satisfy while repeating its loop.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-29-autonomous-game-construction-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Authored turn-based or economic games with a small repeatable action set and a final evaluation that can be reached by a constant assignment.",
+        "conditions": [
+          "The game claims that several resources, roles or preparations matter.",
+          "A final check can be satisfied by accumulated income rather than by the omitted systems.",
+          "The same assignment can be repeated without an unlit or unavailable branch."
+        ],
+        "counterevidence": "A deliberately gentle narrative game may accept a dominant schedule as the intended low-friction path; a game about execution rather than choice may not need a binding economic constraint.",
+        "revisit_when": "A human second playthrough converges on the same plan, or a different genre shows a constant plan that still produces a valued experience.",
+        "claim_ceiling": "One game and two agent reviews; the revised thresholds were simulated exhaustively against the rules but not human-played, and the nominal best plan is still relatively regular."
+      }
+    },
+    {
+      "id": "lesson:persistence-validation-needs-cross-field-invariants",
+      "kind": "lesson",
+      "statement": "Save validation must enforce cross-field state invariants, not only types: phase/night compatibility, unique assignments, valid forecast identifiers, ending fields and integer resources. A type-valid save can still open an empty mandatory dialog or crash a renderer.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-29-autonomous-game-construction-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Local or remote persistence for a game whose renderer trusts the restored state and whose phases have mandatory transitions.",
+        "conditions": [
+          "The save is loaded into a renderer that assumes referenced IDs and phase combinations are valid.",
+          "A rejected save has a safe recovery path, such as starting a new game."
+        ],
+        "counterevidence": "A very short game may choose to discard all saves on any schema change, and a state machine that validates before rendering may not need the same load-time checks.",
+        "revisit_when": "A later save-schema migration or a different renderer exposes a new cross-field assumption.",
+        "claim_ceiling": "One game and one engineering review; the validation is tested against representative corrupt states, not a full state-space fuzzing campaign."
+      }
     }
   ],
   "relations": [
@@ -441,6 +621,135 @@
       ],
       "attributes": {
         "conceptual_relation": "extends: the opportunity and trigger scale are properties of the operating context, not only the build"
+      }
+    },
+    {
+      "id": "rel:ep21-journey-constrained-by-revision",
+      "subject": "observation:ep21-lantern-keep-managed-journey",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep21-fleet-revision-learned-from-journey",
+      "subject": "lesson:culmination-needs-a-decision-not-only-a-check",
+      "predicate": "learned_from",
+      "object": "observation:ep21-fleet-provision-reconsideration",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep21-fleet-revision-references-opportunity",
+      "subject": "observation:ep21-fleet-provision-reconsideration",
+      "predicate": "references",
+      "object": "lesson:build-capability-needs-opportunity-and-choice",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "adapts: the final worker's mend capability had no reachable future opportunity; the provision cost gives forage a consequence and a meaningful alternative."
+      }
+    },
+    {
+      "id": "rel:ep21-presentation-learned-from-journey",
+      "subject": "lesson:presentation-constraints-are-gameplay-constraints",
+      "predicate": "learned_from",
+      "object": "observation:ep21-lantern-keep-managed-journey",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep21-complete-journey-extends-tests-lesson",
+      "subject": "observation:ep21-lantern-keep-managed-journey",
+      "predicate": "references",
+      "object": "lesson:tests-do-not-establish-experiential-fulfillment",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "extends: the unit is a complete game journey with entry, development, culmination, failure, restart and recovery, not one feature."
+      }
+    },
+    {
+      "id": "rel:ep21-transfer-adapts-context-relative",
+      "subject": "lesson:cross-game-transfer-needs-mechanic-and-scale-revalidation",
+      "predicate": "references",
+      "object": "lesson:capability-value-is-context-relative",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "adapts: context-relative value across games, not only across Sagas inside one game."
+      }
+    },
+    {
+      "id": "rel:ep21-presentation-references-feedback",
+      "subject": "lesson:presentation-constraints-are-gameplay-constraints",
+      "predicate": "references",
+      "object": "lesson:feedback-separates-execution-from-consequence",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "extends: the feedback layer includes layout and accessible control names, not only event messaging."
+      }
+    },
+    {
+      "id": "rel:ep21-fleet-revision-references-systemic-quality",
+      "subject": "observation:ep21-fleet-provision-reconsideration",
+      "predicate": "references",
+      "object": "lesson:systemic-quality-is-relational",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "applies: the final night, the upgrade set and the ending prose had to be evaluated together."
+      }
+    },
+    {
+      "id": "rel:ep21-balance-review-learned-from",
+      "subject": "lesson:dominant-repeatable-plan-needs-a-binding-constraint",
+      "predicate": "learned_from",
+      "object": "observation:ep21-independent-review-balance-revision",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep21-balance-review-references-opportunity",
+      "subject": "observation:ep21-independent-review-balance-revision",
+      "predicate": "references",
+      "object": "lesson:build-capability-needs-opportunity-and-choice",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "adapts: the wall and watch were affordable capabilities with no preferred night; the new thresholds and storm branch give them a consequence."
+      }
+    },
+    {
+      "id": "rel:ep21-save-lesson-learned-from",
+      "subject": "lesson:persistence-validation-needs-cross-field-invariants",
+      "predicate": "learned_from",
+      "object": "observation:ep21-save-and-presentation-defects",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep21-presentation-references-review",
+      "subject": "lesson:presentation-constraints-are-gameplay-constraints",
+      "predicate": "references",
+      "object": "observation:ep21-save-and-presentation-defects",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-29-autonomous-game-construction-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "extends: the save warning, help modal, focus/inert behavior and short-viewport scrolling are part of the same player-facing surface as event tone and accessible names."
       }
     }
   ]

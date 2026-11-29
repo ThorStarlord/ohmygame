@@ -1,0 +1,351 @@
+artifact_id: semantic_query_receipt
+schema_version: 1
+session_ref: 2026-11-29-autonomous-game-construction-v1
+state: final
+created_at: 2026-11-29T05:00:00Z
+updated_at: 2026-11-29T21:00:00Z
+target_repository: ThorStarlord/ohmygame
+modes:
+  - RECALL
+  - RECONCILE
+decision: Retrieve prior systemic game-development understanding for a
+  complete-game construction responsibility, decide how its
+  capability/opportunity/choice structure applies to Lantern Keep, and reject
+  Atlas-specific mechanics and evidence scales that do not transfer.
+cli_identity:
+  sensemaking_source_ref: direct-file-reads
+  invocation_prefix: No semantic CLI was invoked in the primary session; the
+    workspace knowledge packs and pilots were read directly.
+  version_output: null
+index:
+  indexed_ref: null
+  current_head: fa79b1a0942c13fbd7fc9925582278fa972c542b
+  worktree_clean: false
+  uncommitted_changes_not_indexed: true
+  note: The pinned knowledge is workspace Markdown/JSON, not a reviewed semantic
+    index. Episodes 18-20 claims are declared/observed, not semantic truth.
+queries:
+  - id: QY-1
+    operation: file-read
+    subject: .sensemaking/knowledge/systemic-game-development.json
+    terms: []
+    target_ref: fa79b1a0942c13fbd7fc9925582278fa972c542b
+    result:
+      hit_count: 19
+      claim_ids:
+        - lesson:build-capability-needs-opportunity-and-choice
+        - lesson:capability-value-is-context-relative
+        - lesson:reachability-and-capability-are-separate-variables
+        - lesson:systemic-quality-is-relational
+        - lesson:capability-cues-must-match-capability
+      summary: 12 claims / 19 relations before Episode 21; Atlas combat, Saga and
+        protection scope.
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-2
+    operation: file-read
+    subject: .sensemaking/knowledge/development-methodology.json
+    terms: []
+    target_ref: fa79b1a0942c13fbd7fc9925582278fa972c542b
+    result:
+      hit_count: 13
+      claim_ids:
+        - lesson:defining-mechanic-needs-opportunity
+        - lesson:tests-do-not-establish-experiential-fulfillment
+        - lesson:feedback-separates-execution-from-consequence
+        - lesson:runtime-evidence-is-revision-bound
+      summary: 13 methodology claims; evidence-layer and opportunity lessons relevant
+        to a first complete game.
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-3
+    operation: file-read
+    subject: .sensemaking/knowledge/temporal-gameplay-investigation.json
+    terms: []
+    target_ref: fa79b1a0942c13fbd7fc9925582278fa972c542b
+    result:
+      hit_count: 3
+      claim_ids:
+        - lesson:investigation-needs-temporal-opportunity
+      summary: Temporal opportunity for investigation; adapted to one-shot managed
+        game sessions.
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-4
+    operation: file-read
+    subject: docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md
+    terms: []
+    target_ref: fa79b1a0942c13fbd7fc9925582278fa972c542b
+    result:
+      hit_count: 1
+      claim_ids: []
+      summary: "Episode 20 continuity: context-relative value, dormancy, protected
+        multi-context development, and the next frontier."
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-5
+    operation: file-read
+    subject: H:/GithubRepositories/lantern-keep README.md, DESIGN.md,
+      src/engine.mjs, src/ui.mjs, tests/engine.test.mjs
+    terms: []
+    target_ref: fa79b1a0942c13fbd7fc9925582278fa972c542b
+    result:
+      hit_count: 1
+      claim_ids: []
+      summary: The new game's actual rules, scope, decision surface and evidence. No
+        prior claim was treated as a design specification.
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-6
+    operation: file-read
+    subject: Fresh beneficiary report (subagent ses_dda3dac41ffeVlz17j5OiMBCjv)
+    terms: []
+    target_ref: fa79b1a0942c13fbd7fc9925582278fa972c542b
+    result:
+      hit_count: 1
+      claim_ids: []
+      summary: Fresh beneficiary reproduced the constant-plan win, 50% random light
+        rate, 60/60 early slack, zero-store fleet light ending, storm inversion
+        and free forecast leak; recommended making the beacon the binding
+        budget.
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-7
+    operation: independent-review
+    subject: experiential critic, engineering critic, fresh beneficiary
+    terms: []
+    target_ref: 20bb7a3
+    result:
+      hit_count: 3
+      claim_ids:
+        - observation:ep21-independent-review-balance-revision
+        - observation:ep21-save-and-presentation-defects
+      summary: "Three independent agent reports: the constant loop still dominated,
+        the fleet check did not bite, modals clipped, saves were
+        under-validated, title Begin overwrote a save, and Atlas-specific
+        mechanics did not transfer."
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-8
+    operation: file-read
+    subject: .sensemaking/knowledge/systemic-game-development.json
+    terms: []
+    target_ref: 20bb7a3
+    result:
+      hit_count: 31
+      claim_ids:
+        - observation:ep21-independent-review-balance-revision
+        - observation:ep21-save-and-presentation-defects
+        - lesson:dominant-repeatable-plan-needs-a-binding-constraint
+        - lesson:persistence-validation-needs-cross-field-invariants
+      summary: 21 claims / 31 relations after the review and second revision; 11
+        observed, 10 declared; all relation endpoints and evidence paths resolve
+        locally.
+    outcome: HIT
+    decision_relevant: true
+source_checks:
+  - claim_id: lesson:defining-mechanic-needs-opportunity
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED_WITH_ADAPTATION
+  - claim_id: lesson:build-capability-needs-opportunity-and-choice
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED_WITH_ADAPTATION
+  - claim_id: lesson:runtime-evidence-is-revision-bound
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:tests-do-not-establish-experiential-fulfillment
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:feedback-separates-execution-from-consequence
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED_WITH_ADAPTATION
+  - claim_id: lesson:capability-value-is-context-relative
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED_WITH_ADAPTATION
+  - claim_id: lesson:assistance-preserves-the-decision
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: NOT_APPLICABLE
+  - claim_id: lesson:investigation-needs-temporal-opportunity
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED_WITH_ADAPTATION
+  - claim_id: lesson:culmination-needs-a-decision-not-only-a-check
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED_WITH_EXTENSION
+  - claim_id: lesson:dominant-repeatable-plan-needs-a-binding-constraint
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED_WITH_ADAPTATION
+  - claim_id: lesson:presentation-constraints-are-gameplay-constraints
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:persistence-validation-needs-cross-field-invariants
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:cross-game-transfer-needs-mechanic-and-scale-revalidation
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED_WITH_LIMITS
+misses:
+  - id: M-1
+    query_ref: QY-1
+    needed_for: Complete-game scope selection, a decision-bearing culmination,
+      cross-genre transfer, and presentation-as-gameplay
+    kind: NOT_ASSESSED
+    resolved_by: Episode 21 adds two balance observations, a review-defect
+      observation, and four declared lessons.
+    follow_up: RESOLVED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-2
+    query_ref: QY-6
+    needed_for: Fresh-beneficiary evaluation of the next improvement and of
+      Atlas-to-Lantern transfer
+    kind: NOT_ASSESSED
+    resolved_by: The fresh beneficiary report is recorded and reconciled in the pilot.
+    follow_up: RESOLVED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-3
+    query_ref: QY-7
+    needed_for: A claim about dominant repeatable schedules and ending thresholds in
+      an economic game
+    kind: NOT_ASSESSED
+    resolved_by: No prior claim existed;
+      lesson:dominant-repeatable-plan-needs-a-binding-constraint is added as
+      declared.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+reconcile:
+  - claim_id: lesson:defining-mechanic-needs-opportunity
+    disposition: ADAPT
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: The final-night mend had no reachable future opportunity; the fleet
+      provision gives the final worker a consequence.
+  - claim_id: lesson:build-capability-needs-opportunity-and-choice
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: The final worker choice was decorative until the provision cost made it a
+      decision.
+  - claim_id: lesson:runtime-evidence-is-revision-bound
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: Managed journeys and tests are tied to gameplay commit 4aecfa3; evidence
+      commit 175bd29.
+  - claim_id: lesson:tests-do-not-establish-experiential-fulfillment
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: Ten passing engine tests did not catch the below-fold action, misleading
+      tones, inaccessible names or the decorative final action.
+  - claim_id: lesson:feedback-separates-execution-from-consequence
+    disposition: ADAPT
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: Deliberate task costs are now neutral; threat consequences remain bad.
+  - claim_id: lesson:capability-value-is-context-relative
+    disposition: ADAPT
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: Root Cellar's value depends on the fleet provision; the Atlas Saga context
+      itself does not transfer.
+  - claim_id: lesson:assistance-preserves-the-decision
+    disposition: REJECT
+    applied: false
+    proposal_ref: null
+    proposal_check: NOT_APPLICABLE
+    note: Lantern Keep has no companions or automated cover; importing the mechanic
+      would be a category error.
+  - claim_id: observation:ep21-lantern-keep-managed-journey
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+  - claim_id: observation:ep21-fleet-provision-reconsideration
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: Historical first revision; superseded by the second balance observation.
+  - claim_id: lesson:culmination-needs-a-decision-not-only-a-check
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+  - claim_id: lesson:presentation-constraints-are-gameplay-constraints
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+  - claim_id: lesson:cross-game-transfer-needs-mechanic-and-scale-revalidation
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+  - claim_id: observation:ep21-independent-review-balance-revision
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: Added from the independent-review and second-revision evidence; declared
+      unless observed.
+  - claim_id: observation:ep21-save-and-presentation-defects
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: Added from the independent-review and second-revision evidence; declared
+      unless observed.
+  - claim_id: lesson:dominant-repeatable-plan-needs-a-binding-constraint
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: Added from the independent-review and second-revision evidence; declared
+      unless observed.
+  - claim_id: lesson:persistence-validation-needs-cross-field-invariants
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: Added from the independent-review and second-revision evidence; declared
+      unless observed.
+  - claim_id: lesson:culmination-needs-a-decision-not-only-a-check
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: Confirmed against the revised candidate and the independent reviews.
+  - claim_id: lesson:presentation-constraints-are-gameplay-constraints
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: Confirmed against the revised candidate and the independent reviews.
+  - claim_id: lesson:cross-game-transfer-needs-mechanic-and-scale-revalidation
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: LOCAL_STRUCTURE_VALID
+    note: Confirmed against the revised candidate and the independent reviews.
+persistence: committed
+action_authorized: false
+semantic_truth_established: false
+immutable: true
