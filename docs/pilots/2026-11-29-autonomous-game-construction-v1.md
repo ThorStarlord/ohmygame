@@ -384,6 +384,12 @@ first-time experience and a second playthrough remains open. Its note that the
 game README cited a pilot that did not yet exist is resolved by this pilot and
 its receipts.
 
+The independent reviews examined the pre-second-revision candidate. The second
+revision was re-exercised by the primary agent through the managed winning,
+failure and title/save journeys. A fresh independent review of the revised
+candidate is the first task of the next refinement frontier, not a claim made
+here.
+
 ## OhMyGame capabilities and limitations
 
 Exercised:
