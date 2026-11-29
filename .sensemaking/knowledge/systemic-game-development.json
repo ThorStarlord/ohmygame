@@ -74,6 +74,42 @@
       }
     },
     {
+      "id": "observation:ep20-warden-protection-context",
+      "kind": "observation",
+      "statement": "At Atlas source fe6245e, the Chain Warden's Command Roar marked Eira and empowered two Reavers against her. With the meaningful-prevention threshold lowered from 8 to 4, the same Intercept protection prevented 13 health damage in both expressions: Warden of Grace restored 16 health and Eira finished at 53; Counterpressure Guardian restored nothing, Eira finished at 37, and it granted +25% damage for 3 seconds. Managed Warden runs established the Command Roar mark on Sigrid and F8 exit restoration but did not land the expression proc; the expression comparison is headless.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One headless Chain Warden protection probe plus managed mark/exit sessions at fe6245e, sourceDirty=false; one Vanguard/Guardian build family.",
+        "primary_evidence": "Atlas docs/assets/multi-saga-investigation/evidence-log.md; tests/smoke_warden_protection.gd; build index.pck F302BD61666520D8445AB43623723276328FDFF0EC55D6AF91FED6B37A1657F0.",
+        "original_outcome": "The authored mark created a real protection demand once the threshold matched its damage scale; Grace produced survival-oriented recovery and Counterpressure produced an offensive window without restoration.",
+        "revisit_when": "A natural-speed managed run lands the Intercept on the marked ally, or a different protection context uses a different damage scale.",
+        "claim_ceiling": "One Warden context, one party and one controlled probe. The Reavers were placed in the marked ally's threat space; pathing and natural targeting were not measured. No human decision-quality measurement."
+      }
+    },
+    {
+      "id": "observation:ep20-multi-saga-context-dormancy",
+      "kind": "observation",
+      "statement": "At the same source, one earned Wayfinder Core carried Riftbound Grace and Silence Resonance. In Silent Archive, the Riftbound resolver was empty and Silence Resonance was active (damage taken 0.94, role gain 1.288); back in the Causeway, Grace reactivated, inactive Riftbound Mastery did not leak Stability, and Silence Resonance was dormant. Both imprints and both Saga Histories survived disk reload, and Archive Intel was available and selected at the Skald Archive Hearth.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One multi-Saga contract at fe6245e, sourceDirty=false; prepared Silent Archive milestones, direct scene transition after real Causeway-to-Silent-Archive travel authorization, one earned Core.",
+        "primary_evidence": "Atlas docs/assets/multi-saga-investigation/evidence-log.md; tests/smoke_multi_saga_context.gd; build index.pck F302BD61666520D8445AB43623723276328FDFF0EC55D6AF91FED6B37A1657F0.",
+        "original_outcome": "Contextual ownership persisted while only the active Saga's expression affected gameplay; both Sagas' History and preparations remained durable.",
+        "revisit_when": "A naturally played Silent Archive campaign, a return through the Chronos historical context, or a companion/preparation consequence changes the later Saga decision.",
+        "claim_ceiling": "One multi-Saga contract with prepared milestones and a direct scene transition. The full First Journey separately exercises actual route-marker travel headlessly. No human readability or natural-speed decision divergence."
+      }
+    },
+    {
       "id": "lesson:build-capability-needs-opportunity-and-choice",
       "kind": "lesson",
       "statement": "A build capability is decision-level only when the encounter presents at least one reachable opportunity where exercising it is preferable to a meaningful alternative. A capability may be real and still remain configuration when its consumer does not change resolution, when companion or party pressure resolves the relevant problem first, or when the dominant answer is always better. The expression claim requires a capability, an encountered opportunity, a selected choice and a differentiated consequence; an investigator-instructed action does not establish a player-selected choice.",
@@ -96,6 +132,48 @@
         "counterevidence": "A situational or rare capability can still be valuable if its opportunity is legible and the fallback remains viable. A numeric threshold can create genuine expression when it changes timing or availability. Absence of expression may be absence of opportunity rather than absence of capability, and absence of a decision may be a legitimate simple build. Future preparation or a later encounter can make a currently inactive capability valuable.",
         "revisit_when": "The same build is tested in an encounter with a clear opportunity and no dominant companion answer; a human run measures whether the choice is understood; or a different build layer changes the decision.",
         "claim_ceiling": "One encounter family, one Job and one build family; the capability/opportunity/choice/consequence distinction is candidate reasoning and a diagnostic, not a general law or a mandatory ontology. No player-selected choice or human preference was measured."
+      }
+    },
+    {
+      "id": "observation:ep20-cross-saga-job-training",
+      "kind": "observation",
+      "statement": "At the same source, completing both Saga Histories satisfied Commander training requirements; training through the canonical Commander source added the Job to the isolated profile, and the player selected the trained Commander in Silent Archive. Archive Intel's stability 1.15 was active and its former +4 interrupt bonus was retired.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One multi-Saga contract at fe6245e, sourceDirty=false; both Histories prepared through canonical completion, Commander training committed, and the Job selected in Silent Archive.",
+        "primary_evidence": "Atlas docs/assets/multi-saga-investigation/evidence-log.md; tests/smoke_multi_saga_context.gd.",
+        "original_outcome": "Earlier Saga completion created a later-context Job possibility; this is a cross-Saga developmental consequence, not only contextual dormancy.",
+        "revisit_when": "A naturally played route earns both Histories and uses the trained Job in a later encounter; or the Job choice changes a later decision/outcome.",
+        "claim_ceiling": "One training source and one prepared multi-Saga contract. The Histories were prepared, not naturally played; no combat/decision difference from the Job choice was measured."
+      }
+    },
+    {
+      "id": "lesson:capability-value-is-context-relative",
+      "kind": "lesson",
+      "statement": "An owned capability's practical value depends on the operating context's demands, opportunities, alternatives and costs. Ownership can persist while the current effect is dormant; dormancy is not loss. A capability that is inert in one context can become meaningful in another when an authored demand exposes its trigger, and the same capability can be mis-gated by a threshold that does not match the context's damage scale.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Persistent build capabilities that can be active, dormant or irrelevant across materially different Saga contexts.",
+        "conditions": [
+          "The capability has an actual trigger and effect in at least one context.",
+          "Ownership, current activation, readiness and event outcome are recorded separately.",
+          "The operating context exposes a demand at the capability's trigger scale.",
+          "The alternative responses and their costs are considered.",
+          "Dormancy is distinguished from deletion, ineligibility and failure."
+        ],
+        "counterevidence": "A simple build that remains useful without changing context is legitimate. A capability may be intentionally situational or rare. Contextual diversity is not a requirement that every build change every Saga, and compulsory per-Saga loadout switching is optimization pressure, not developmental depth. A capability can be owned and dormant without being valuable in the current context.",
+        "revisit_when": "A naturally played multi-Saga campaign, a companion/preparation consequence, or a different damage-scale context changes the capability's relevance or the cost of adaptation.",
+        "claim_ceiling": "One Warden protection context, one prepared multi-Saga contract and one Guardian family; candidate reasoning, not a general law of context design. No human readability or natural-speed decision divergence."
       }
     },
     {
@@ -307,6 +385,63 @@
       "evidence_refs": [
         "file:docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
       ]
+    },
+    {
+      "id": "rel:ep20-warden-constrained-by-revision",
+      "subject": "observation:ep20-warden-protection-context",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep20-multi-saga-constrained-by-revision",
+      "subject": "observation:ep20-multi-saga-context-dormancy",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+      ]
+    },
+    {
+      "id": "rel:context-relative-learned-from-warden",
+      "subject": "lesson:capability-value-is-context-relative",
+      "predicate": "learned_from",
+      "object": "observation:ep20-warden-protection-context",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+      ]
+    },
+    {
+      "id": "rel:context-relative-learned-from-multi-saga",
+      "subject": "lesson:capability-value-is-context-relative",
+      "predicate": "learned_from",
+      "object": "observation:ep20-multi-saga-context-dormancy",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+      ]
+    },
+    {
+      "id": "rel:context-relative-learned-from-training",
+      "subject": "lesson:capability-value-is-context-relative",
+      "predicate": "learned_from",
+      "object": "observation:ep20-cross-saga-job-training",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+      ]
+    },
+    {
+      "id": "rel:context-relative-extends-build-expression",
+      "subject": "lesson:capability-value-is-context-relative",
+      "predicate": "references",
+      "object": "lesson:build-capability-needs-opportunity-and-choice",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "extends: the opportunity and trigger scale are properties of the operating context, not only the build"
+      }
     }
   ]
 }

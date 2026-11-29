@@ -1,0 +1,164 @@
+artifact_id: semantic_query_receipt
+schema_version: 1
+session_ref: 2026-11-28-multi-saga-developmental-progression-v1
+state: final
+created_at: "2026-11-28T23:00:00Z"
+updated_at: "2026-11-29T01:00:00Z"
+target_repository: ThorStarlord/ohmygame
+modes: [RECALL, RECONCILE]
+decision: "Retrieve prior capability, opportunity and evidence-layer understanding for a multi-Saga developmental responsibility, then decide whether the Warden protection context and Causeway/Silent Archive continuity demonstrate meaningful contextual progression or only contextual configuration."
+cli_identity:
+  sensemaking_source_ref: a6291c2d4815dec585526e3f21f142375169b98c
+  invocation_prefix: "uv tool run --from git+https://github.com/ThorStarlord/sensemaking-skills.git@a6291c2d4815dec585526e3f21f142375169b98c sensemaking-skills semantic"
+  version_output: "sensemaking-skills, version 1.0.0rc5.dev0"
+index:
+  indexed_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+  current_head: 71cd7695f51d5ef9270d50d7da73dc407310c864
+  worktree_clean: false
+  uncommitted_changes_not_indexed: true
+  note: "The pinned DB predates Episodes 18–20. The workspace packs were read directly; Episode 20 claims are not prior reviewed knowledge."
+queries:
+  - id: QY-1
+    operation: orientation-summary
+    terms: []
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 20
+      claim_ids: []
+      summary: "9 lessons, 8 observations, 2 capabilities, 1 constraint; semantic_truth_established=false."
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-2
+    operation: search
+    terms: ["context", "saga", "travel", "dormant"]
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 0
+      claim_ids: []
+    outcome: MISS
+    decision_relevant: true
+  - id: QY-3
+    operation: search
+    terms: ["opportunity", "legibility", "affordance"]
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 3
+      claim_ids:
+        - "lesson:defining-mechanic-needs-opportunity"
+        - "lesson:investigation-needs-temporal-opportunity"
+        - "lesson:separate-engine-findings-from-transferable-responsibility"
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-4
+    operation: search
+    terms: ["decision", "build"]
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 6
+      claim_ids:
+        - "lesson:investigation-needs-temporal-opportunity"
+        - "lesson:assistance-preserves-the-decision"
+        - "lesson:runtime-evidence-is-revision-bound"
+        - "observation:ep14-companion-covered-opening"
+        - "observation:ep14-evidence-layers-recorded-separately"
+        - "observation:ep14-pre-revision-web-build"
+    outcome: HIT
+    decision_relevant: true
+  - id: QY-5
+    operation: explain
+    subject: "lesson:build-capability-needs-opportunity-and-choice"
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 0
+      claim_ids: []
+      summary: "Not found; the DB predates Episodes 18–19. NOT_ASSESSED."
+    outcome: MISS
+    decision_relevant: true
+  - id: QY-6
+    operation: file-read
+    subject: ".sensemaking/knowledge/*.json"
+    target_ref: a5974eabccf180ce3ffd81e9b8f76d31fa59b790
+    result:
+      hit_count: 8
+      claim_ids: []
+      summary: "Read the current workspace packs directly; the Episode 18/19 systemic and temporal packs are newer than the DB."
+    outcome: HIT
+    decision_relevant: true
+source_checks:
+  - claim_id: "lesson:defining-mechanic-needs-opportunity"
+    sources:
+      - "docs/pilots/2026-11-27-autonomous-feature-v1.md"
+      - "docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+    result: SUPPORTED
+  - claim_id: "lesson:assistance-preserves-the-decision"
+    sources:
+      - "docs/pilots/2026-11-27-autonomous-feature-v1.md"
+      - "docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+    result: SUPPORTED
+  - claim_id: "lesson:build-capability-needs-opportunity-and-choice"
+    sources:
+      - "docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md"
+      - "docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+    result: SUPPORTED_WITH_EXTENSION
+  - claim_id: "lesson:capability-value-is-context-relative"
+    sources:
+      - "docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+    result: SUPPORTED_WITH_REVISION
+  - claim_id: "lesson:runtime-evidence-is-revision-bound"
+    sources:
+      - "docs/pilots/2026-11-27-autonomous-feature-v1.md"
+      - "docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+    result: SUPPORTED
+misses:
+  - id: M-1
+    query_ref: QY-2
+    needed_for: "Reviewed contextual dormancy, Saga travel or multi-context development claims"
+    kind: NOT_ASSESSED
+    resolved_by: "None exist in the pinned pack. The multi-Saga conclusions are new observed/declared claims."
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-2
+    query_ref: QY-5
+    needed_for: "The Episode 19 build-expression lesson"
+    kind: NOT_ASSESSED
+    resolved_by: "The DB predates Episode 19; the workspace pack was read directly."
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+reconcile:
+  - claim_id: "lesson:defining-mechanic-needs-opportunity"
+    disposition: ADAPT
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+    note: "The Warden's authored Command Roar provides the protection demand; the threshold must match its damage scale."
+  - claim_id: "lesson:assistance-preserves-the-decision"
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+    note: "Companion cover can still displace the player's protection decision; the Warden mark gives the player a distinct responsibility."
+  - claim_id: "lesson:build-capability-needs-opportunity-and-choice"
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+    note: "Episode 20 supplies a stronger opportunity than the Castellan; the choice remains investigator-selected."
+  - claim_id: "lesson:capability-value-is-context-relative"
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: "observation:ep20-warden-protection-context"
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: "observation:ep20-multi-saga-context-dormancy"
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+persistence: committed
+action_authorized: false
+semantic_truth_established: false
+immutable: true
