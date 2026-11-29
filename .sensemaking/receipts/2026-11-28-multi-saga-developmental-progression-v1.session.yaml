@@ -164,7 +164,7 @@ findings:
       - "docs/assets/multi-saga-investigation/evidence-log.md"
     disposition: handed_off
   - id: F-8
-    statement: "Causeway-to-Silent-Archive travel authorization, Archive Intel preparation and both Hearth services were exercised; the full First Journey separately exercises actual route-marker travel across three Sagas."
+    statement: "Causeway-to-Silent-Archive travel authorization, Archive Intel preparation, both Hearth services and Commander training were exercised. Both Histories unlocked Commander; the trained Commander was selected in Silent Archive. Archive Intel stability 1.15 was active and its inert +4 interrupt bonus was retired."
     epistemic_status: OBSERVED
     evidence_refs:
       - "docs/assets/multi-saga-investigation/evidence-log.md"
@@ -175,6 +175,12 @@ findings:
     evidence_refs:
       - "docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
     disposition: open
+  - id: F-10
+    statement: "Independent engineering review found stale +8 expectations, a non-bound completion token, Hold-the-Line proc attribution, suppression loss after travel, partial isolation state on failure, job-switch proc farming, double restore and F8/F10 races. These were fixed with bound run tokens, protection kind, scene metadata propagation, staged isolation rollback, a 6s proc lockout, skip-restore and phase guards."
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - "docs/implementation/multi-saga-contextual-development.md"
+    disposition: resolved
 open_questions:
   - id: Q-1
     question: "Does Archive Intel, Silence Resonance or a companion development consequence change a natural Silent Archive decision rather than only a modifier?"

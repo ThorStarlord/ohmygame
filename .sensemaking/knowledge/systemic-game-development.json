@@ -135,6 +135,24 @@
       }
     },
     {
+      "id": "observation:ep20-cross-saga-job-training",
+      "kind": "observation",
+      "statement": "At the same source, completing both Saga Histories satisfied Commander training requirements; training through the canonical Commander source added the Job to the isolated profile, and the player selected the trained Commander in Silent Archive. Archive Intel's stability 1.15 was active and its former +4 interrupt bonus was retired.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One multi-Saga contract at fe6245e, sourceDirty=false; both Histories prepared through canonical completion, Commander training committed, and the Job selected in Silent Archive.",
+        "primary_evidence": "Atlas docs/assets/multi-saga-investigation/evidence-log.md; tests/smoke_multi_saga_context.gd.",
+        "original_outcome": "Earlier Saga completion created a later-context Job possibility; this is a cross-Saga developmental consequence, not only contextual dormancy.",
+        "revisit_when": "A naturally played route earns both Histories and uses the trained Job in a later encounter; or the Job choice changes a later decision/outcome.",
+        "claim_ceiling": "One training source and one prepared multi-Saga contract. The Histories were prepared, not naturally played; no combat/decision difference from the Job choice was measured."
+      }
+    },
+    {
       "id": "lesson:capability-value-is-context-relative",
       "kind": "lesson",
       "statement": "An owned capability's practical value depends on the operating context's demands, opportunities, alternatives and costs. Ownership can persist while the current effect is dormant; dormancy is not loss. A capability that is inert in one context can become meaningful in another when an authored demand exposes its trigger, and the same capability can be mis-gated by a threshold that does not match the context's damage scale.",
@@ -400,6 +418,15 @@
       "subject": "lesson:capability-value-is-context-relative",
       "predicate": "learned_from",
       "object": "observation:ep20-multi-saga-context-dormancy",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
+      ]
+    },
+    {
+      "id": "rel:context-relative-learned-from-training",
+      "subject": "lesson:capability-value-is-context-relative",
+      "predicate": "learned_from",
+      "object": "observation:ep20-cross-saga-job-training",
       "evidence_refs": [
         "file:docs/pilots/2026-11-28-multi-saga-developmental-progression-v1.md"
       ]

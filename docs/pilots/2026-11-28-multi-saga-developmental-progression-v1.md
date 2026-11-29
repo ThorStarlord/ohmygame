@@ -109,7 +109,7 @@ Observed:
 ```text
 MULTI_SAGA_CONTEXT_OK
 preparations=[route_support, archive_intel, relief_support]
-causeway_history=true silent_history=true
+causeway_history=true silent_history=true commander=true archive_stability=1.15
 ```
 
 The same Core held:
@@ -135,6 +135,13 @@ Back in Causeway:
 
 This is contextual dormancy, not loss. It is the central multi-Saga
 relationship of the episode.
+
+The same earlier Histories also unlocked **Commander** training. The Commander
+was trained through the canonical training source and selected successfully in
+Silent Archive. This is a bounded cross-Saga developmental consequence: earlier
+Saga completion changed the later context's available Job, not only a dormant
+modifier. Archive Intel's stability 1.15 was active; its former inert +4
+interrupt bonus was retired alongside Riftbound's unsupported +8.
 
 ## Travel, preparation and services
 
@@ -170,12 +177,52 @@ Episode 20 adds a context-specific candidate lesson:
 This is not a demand that every capability matter everywhere, and not a
 justification for compulsory per-Saga loadouts.
 
-## Independent review
+## Independent review and reconciliation
 
-Two bounded reviews were commissioned: a fresh multi-context beneficiary and
-an engineering/lifecycle critic. Their consequential findings and revisions
-are recorded after reconciliation. No review result is treated as semantic
-truth or owner ratification.
+**Fresh multi-context beneficiary (continuity, not yet development).** The
+beneficiary judged the episode a verified continuity/scoping contract, not
+developmental progression: the multi-Saga fixture assembled both histories and
+dormancy is non-leakage rather than cross-Saga interaction. It identified the
+strongest untested surface: History-gated Job training (Duelist/Arcanist/
+Commander) and Archive Intel's actual effect. It also found Archive Intel's +4
+interrupt bonus inert, the managed Warden proc absent, and the 8→4 threshold
+fitted to the only authored hit.
+
+Reconciliation:
+
+- **Commander training** is now exercised after both Histories, and the trained
+  Commander is selected in Silent Archive. This creates one real cross-Saga
+  developmental consequence: earlier completion changes a later available Job.
+- **Archive Intel's +4 was retired**; its stability 1.15 is measured. The
+  description is now truthful.
+- The Warden threshold remains 4 because the marked Reaver hit only prevents
+  ~4.3; the once-per-Intercept lockout and Hold-the-Line exclusion do the
+  anti-farming work.
+- The multi-Saga fixture still prepares both histories; the training and later
+  selection are real commits, but the campaign is not naturally played.
+
+**Engineering critic (revise).** Findings and fixes:
+
+- Stale verifier tests still expected `+8`; package 11/12/13 and Archive Intel
+  tests now expect `0.0`.
+- The completion token was not bound to a run; a monotonic `_run_token` is
+  bound into the signal and checked with scene/profile/phase. Exit increments
+  it and clears run fields.
+- Hold the Line could satisfy the Intercept proc; `protection_info_for()`
+  returns the applied kind, Combatant passes it, and the player requires
+  `intercept`. Hold-the-Line-only and one-proc lockout are tested.
+- Suppression metadata was lost after Saga travel; `tree_changed` propagation
+  now marks every scene in an active run. The exit test travels and asserts it.
+- `use_isolated_profile` could leave partial state on delete/load failure; it
+  now stages and rolls back.
+- Job-switch cooldown reset allowed proc farming; a 6-second expression lockout
+  prevents repeated procs.
+- Exit failure could restore twice; `_fail` accepts `skip_restore`.
+- F8/F10/F9 race and incomplete field clearing are guarded; `_start` is
+  dev-gated.
+- Remaining: the exit test calls `_exit_scenario` directly rather than pressing
+  F8; managed evidence still lacks the expression proc; counter damage is
+  measured in its worst guarded case.
 
 ## Limits
 
@@ -197,12 +244,12 @@ truth or owner ratification.
 
 ## Next developmental frontier
 
-Use the multi-Saga context to test a **preparation or companion consequence**
-that changes a later Saga decision. Archive Intel is prepared; the next
-question is whether it, Silence Resonance or companion development changes the
-player's approach to the Silent Archive rather than only a modifier. If the
-context still cannot create a meaningful decision, the next frontier is
-persistent companion development or autonomous game construction.
+The next responsibility is **deeper multi-context development**: measure whether
+the Commander Job unlocked by both Histories, or Archive Intel's stability
+preparation, changes a later Silent Archive encounter decision rather than only
+available configuration. If that link cannot be made consequential, the next
+frontier is persistent companion development. Do not add another expression or
+another Saga first.
 
 ## Artifacts
 
