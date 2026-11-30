@@ -778,7 +778,7 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "H:/GithubRepositories/the-tide-house at code 52e4293, docs/evidence c78e18d, tag episode-24-candidate; static Web; agent construction.",
+        "scope": "H:/GithubRepositories/the-tide-house at code 52e4293, docs/evidence 05370e01, tag episode-24-candidate; static Web; agent construction.",
         "primary_evidence": "The Tide House README, DESIGN, source, tests and docs/evidence; Episode 24 pilot.",
         "original_outcome": "A complete local game candidate with a materially different spatial-puzzle grammar from Atlas and Lantern Keep.",
         "revisit_when": "A later revision changes the level, water rules, crates, save schema or presentation; a human plays the game.",
@@ -788,7 +788,7 @@
     {
       "id": "observation:ep24-tide-house-play",
       "kind": "observation",
-      "statement": "The Tide House was played end-to-end in OhMyGame's managed Web game_use at 1280x800 (session 7344240a-2dbf-40f2-a7af-173f715fd004): title, Observatory, Salt Cellar pressure latch and Salt Plate, kitchen crate preparation, high tide, Kitchen Plate, half tide, Library Plate, engine finale, and the survey-boat ending The House Lets Go. A separate Chrome pass verified the observatory note, pause/resume, the Salt Plate checkpoint, reload Continue, reset to the last plate, a 740x360 layout, wide-touch controls at 1024x768, a 320x568 landscape-hint fallback, the library and cellar legibility, and that the ending removes the save and returns to a title with no Continue or stale prompt. The game's docs/evidence includes the managed action script, browser journey and save logs, captures and a SHA-256 manifest.",
+      "statement": "The Tide House was played end-to-end in OhMyGame's managed Web game_use at 1280x800 (session 06f741b2-5ca8-4e70-ac91-b22b1924a8f5): title, Observatory, Salt Cellar pressure latch and Salt Plate, kitchen crate preparation, high tide, Kitchen Plate, half tide, Library Plate, engine finale, and the survey-boat ending The House Lets Go. A separate Chrome pass verified the observatory note, pause/resume, the Salt Plate checkpoint, reload Continue, reset to the last plate, a 740x360 layout, wide-touch controls at 1024x768, a 320x568 landscape-hint fallback, the library and cellar legibility, and that the ending removes the save and returns to a title with no Continue or stale prompt. The game's docs/evidence includes the managed action script, browser journey and save logs, captures and a SHA-256 manifest.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
       "evidence_refs": [
@@ -796,7 +796,7 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "The Tide House final code 52e4293; managed OhMyGame Web game_use at 1280x800, session 7344240a; Chrome static-server checks at 1280x800, 740x360, 1024x768 touch and 320x568 portrait; agent input.",
+        "scope": "The Tide House final code 52e4293; managed OhMyGame Web game_use at 1280x800, session 06f741b2; Chrome static-server checks at 1280x800, 740x360, 1024x768 touch and 320x568 portrait; agent input.",
         "primary_evidence": "The Tide House docs/evidence/ managed and browser captures; Episode 24 pilot.",
         "original_outcome": "A complete managed journey reached the ending with three plates and high tide; the checkpoint, Continue and reset paths worked in Chrome.",
         "revisit_when": "A human plays, a different route or save/load path is exercised, or the final code changes.",
@@ -859,7 +859,7 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "The Tide House final code 52e4293/docs c78e18d; engineering critic, fresh beneficiary, partial experiential critic; agent evidence.",
+        "scope": "The Tide House final code 52e4293/docs 05370e01; engineering critic, fresh beneficiary, partial experiential critic; agent evidence.",
         "primary_evidence": "Episode 24 pilot independent-review section; The Tide House docs/evidence; final managed and browser runs.",
         "original_outcome": "The candidate is retained as a complete local cross-genre experiment; the named consequential fixes and the targeted first-player legibility fixes were implemented; human qualification and a full independent experiential review remain outstanding.",
         "revisit_when": "A human plays The Tide House, the unavailable experiential review is completed, or a later revision changes the game.",

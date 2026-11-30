@@ -3,7 +3,7 @@
 **Date:** 2026-11-30
 **Status:** Episode 24. A new standalone game, **The Tide House**, was conceived,
 constructed, played, reviewed and retained as a complete local candidate at
-code `52e4293`, with design/evidence at `c78e18d` and the final capture
+code `52e4293`, with design/evidence at `05370e01` and the final capture
 not published and has not been human-qualified. The previous beneficiaries —
 Atlas Midgard, Lantern Keep, The Cinder Coast and Superhero-Netorare-Parody —
 remain preserved.
@@ -113,7 +113,8 @@ reduced-motion support, and a 740×360 layout check.
 ## Evidence exercised
 
 **Managed journey** through OhMyGame `game_use` at 1280×800, session
-`7344240a-2dbf-40f2-a7af-173f715fd004`:
+`06f741b2-5ca8-4e70-ac91-b22b1924a8f5` (reopened from the bridge startup
+session `7344240a-2dbf-40f2-a7af-173f715fd004`):
 
 1. Title → Begin.
 2. Observatory, low tide.
@@ -373,9 +374,9 @@ strength of one small game; do not start a standing production program.
 ## Artifacts
 
 - **The Tide House:** `H:\GithubRepositories\the-tide-house`, code
-  `52e4293`, docs/evidence `c78e18d`, tag `episode-24-candidate`; local only.
+  `52e4293`, docs/evidence `05370e01`, tag `episode-24-candidate`; local only.
 - **Evidence:** `docs/evidence/` in the game repository; managed session
-  `7344240a-2dbf-40f2-a7af-173f715fd004`; 16/16 tests; action log, browser
+  `06f741b2-5ca8-4e70-ac91-b22b1924a8f5`; 16/16 tests; action log, browser
   journey/save logs and capture hashes included.
 - **OhMyGame:** pilot, knowledge and query/session receipts committed.
 - **Preserved:** Atlas `5aab42d` / PR #96 `4787d53`; Lantern `18cb573`;
