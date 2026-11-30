@@ -778,7 +778,7 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "H:/GithubRepositories/the-tide-house at code 52e4293, docs/evidence 05370e01, tag episode-24-candidate; static Web; agent construction.",
+        "scope": "H:/GithubRepositories/the-tide-house at code 52e4293, docs/evidence 541fa7cd, tag episode-24-candidate; static Web; agent construction.",
         "primary_evidence": "The Tide House README, DESIGN, source, tests and docs/evidence; Episode 24 pilot.",
         "original_outcome": "A complete local game candidate with a materially different spatial-puzzle grammar from Atlas and Lantern Keep.",
         "revisit_when": "A later revision changes the level, water rules, crates, save schema or presentation; a human plays the game.",
@@ -859,7 +859,7 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "The Tide House final code 52e4293/docs 05370e01; engineering critic, fresh beneficiary, partial experiential critic; agent evidence.",
+        "scope": "The Tide House final code 52e4293/docs 541fa7cd; engineering critic, fresh beneficiary, partial experiential critic; agent evidence.",
         "primary_evidence": "Episode 24 pilot independent-review section; The Tide House docs/evidence; final managed and browser runs.",
         "original_outcome": "The candidate is retained as a complete local cross-genre experiment; the named consequential fixes and the targeted first-player legibility fixes were implemented; human qualification and a full independent experiential review remain outstanding.",
         "revisit_when": "A human plays The Tide House, the unavailable experiential review is completed, or a later revision changes the game.",

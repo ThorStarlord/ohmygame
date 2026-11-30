@@ -3,7 +3,7 @@
 **Date:** 2026-11-30
 **Status:** Episode 24. A new standalone game, **The Tide House**, was conceived,
 constructed, played, reviewed and retained as a complete local candidate at
-code `52e4293`, with design/evidence at `05370e01` and the final capture
+code `52e4293`, with design/evidence at `541fa7cd` and the final capture
 not published and has not been human-qualified. The previous beneficiaries —
 Atlas Midgard, Lantern Keep, The Cinder Coast and Superhero-Netorare-Parody —
 remain preserved.
@@ -374,7 +374,7 @@ strength of one small game; do not start a standing production program.
 ## Artifacts
 
 - **The Tide House:** `H:\GithubRepositories\the-tide-house`, code
-  `52e4293`, docs/evidence `05370e01`, tag `episode-24-candidate`; local only.
+  `52e4293`, docs/evidence `541fa7cd`, tag `episode-24-candidate`; local only.
 - **Evidence:** `docs/evidence/` in the game repository; managed session
   `06f741b2-5ca8-4e70-ac91-b22b1924a8f5`; 16/16 tests; action log, browser
   journey/save logs and capture hashes included.
