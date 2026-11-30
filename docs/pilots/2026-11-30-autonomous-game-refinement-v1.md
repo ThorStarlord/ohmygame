@@ -638,10 +638,16 @@ The most consequential opportunity is not more content. It is a **deeper
 stewardship trajectory**: a small number of authored situations in which the
 player's interpretation of stewardship (the light, the survivors, the keep, the
 fleet) changes what they prepare for and what they are willing to sacrifice,
-without turning the game into a combat RPG or a procedural sandbox. A second
-credible direction is **deliberate preservation**: keep Lantern Keep as a small
-complete game and build the next game where the same creative and evidence
-discipline can be applied to a different experiential question.
+without turning the game into a combat RPG or a procedural sandbox. The
+strongest specific candidate is a **second authored scenario or coast with a
+different threat grammar and a real delayed consequence for light continuity**
+— or an explicit ledger of what the light cost the coast — rather than another
+polish pass on the same six nights. That would address the solved replay and
+the dark-early dominance without adding more nights to the existing journey.
+
+A second credible direction is **deliberate preservation**: keep Lantern Keep
+as a small complete game and build the next game where the same creative and
+evidence discipline can be applied to a different experiential question.
 
 The evolution decision should compare:
 
