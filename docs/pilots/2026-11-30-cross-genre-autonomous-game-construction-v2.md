@@ -377,7 +377,6 @@ strength of one small game; do not start a standing production program.
 - **Evidence:** `docs/evidence/` in the game repository; managed session
   `7344240a-2dbf-40f2-a7af-173f715fd004`; 16/16 tests; action log, browser
   journey/save logs and capture hashes included.
-- **OhMyGame:** pilot and knowledge committed; query/session receipts pending
-  finalization.
+- **OhMyGame:** pilot, knowledge and query/session receipts committed.
 - **Preserved:** Atlas `5aab42d` / PR #96 `4787d53`; Lantern `18cb573`;
   Cinder `b4f0caa` / `episode-23-candidate`; Superhero #355/#363/#364.
