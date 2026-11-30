@@ -539,14 +539,42 @@ python -m sensemaking_skills.cli semantic knowledge-proposal-check
   --json
 ```
 
-returned `SEMANTIC_KNOWLEDGE_PROPOSAL_VALID`: `valid: true`, 29 claims checked,
-56 relations checked, 6 existing cross-pack endpoints checked, 0 affected
+returned `SEMANTIC_KNOWLEDGE_PROPOSAL_VALID`: `valid: true`, 30 claims checked,
+60 relations checked, 6 existing cross-pack endpoints checked, 0 affected
 incoming relations, all local evidence paths resolved, and
 `semantic_truth_established: false`. The check validates the authored schema,
 paths and relation endpoints; it does not establish semantic truth, owner intent
-or behavioral correctness. The pack now holds 29 claims and 56 relations
-(16 observed, 13 declared). This resolves the Episode 21 limitation in which the
+or behavioral correctness. The pack now holds 30 claims and 60 relations
+(17 observed, 13 declared). This resolves the Episode 21 limitation in which the
 formal proposal check was not run.
+
+### Fresh beneficiary applicability check
+
+A fresh beneficiary then read the pilot, the 29-claim pack, both receipts,
+`DESIGN.md` and `README.md`, and used the semantic CLI at `27dfa58f`. It found
+seven of the eight Episode 22 claims sound at their stated scope, and the
+final-review observation overbroad on commit coverage: the exhaustive reviews
+covered `9a5597e`/`5e10da2`/`a15ac8f`, while only targeted closure checks
+covered `c09565b`. The final-review claim is narrowed accordingly.
+
+It recommended a **bounded evolution decision**, not a standing AGE v1 program:
+
+- gate the decision with one human playthrough and accessibility check of the
+  current candidate;
+- if that confirms the expression gap is player-facing, build one
+  second-coast/threat-grammar slice that preserves the six-night, authored,
+  no-combat identity;
+- keep “light continuity consequences” as an explicit hypothesis, not a
+  premise;
+- do not add nights, resources, upgrades, meta-progression or procedural
+  content.
+
+It identified the unresolved owner intent — one complete authored journey plus
+mastery replay versus multiple meaningful stewardship expressions — as the
+claim that most changes the recommendation. The design documents currently say
+the former; the tagline and governing question imply the latter. That question
+is recorded as an open owner-intent boundary for the evolution mission, not
+decided here.
 
 ## Methodological understanding
 
@@ -638,12 +666,17 @@ The most consequential opportunity is not more content. It is a **deeper
 stewardship trajectory**: a small number of authored situations in which the
 player's interpretation of stewardship (the light, the survivors, the keep, the
 fleet) changes what they prepare for and what they are willing to sacrifice,
-without turning the game into a combat RPG or a procedural sandbox. The
-strongest specific candidate is a **second authored scenario or coast with a
-different threat grammar and a real delayed consequence for light continuity**
-— or an explicit ledger of what the light cost the coast — rather than another
-polish pass on the same six nights. That would address the solved replay and
-the dark-early dominance without adding more nights to the existing journey.
+without turning the game into a combat RPG or a procedural sandbox.
+
+The evidence supports a **bounded evolution decision**, not a standing program.
+The strongest specific candidate is **one second authored coast/scenario with a
+different threat grammar**, gated by a human playtest and accessibility check of
+the current candidate. If that check confirms the expression gap is
+player-facing, the slice should preserve the six-night, authored, no-combat
+identity and should treat “light continuity consequences” as an explicit
+hypothesis to test, not a premise. An explicit ledger of what the light cost the
+coast is a smaller variant of the same question. It should not start by adding
+nights, resources, upgrades, meta-progression or procedural content.
 
 A second credible direction is **deliberate preservation**: keep Lantern Keep
 as a small complete game and build the next game where the same creative and
@@ -657,17 +690,21 @@ The evolution decision should compare:
   events and endings;
 - preserving Lantern Keep and constructing another game.
 
-It should not start by adding nights, resources or upgrades. The selection
-should turn on what would change the player's relationship with the
-responsibility of keeping the light, and on whether the existing game's finite
-scope is already its strongest expression. That is a strategic creative
-decision, not an automatic continuation of refinement.
+The unresolved owner-intent question is whether Lantern Keep is meant to be
+**one complete authored journey plus mastery replay** or a game that delivers
+**multiple meaningful stewardship expressions**. The design documents currently
+say the former; the tagline and governing question imply the latter. That
+question should be answered before a second scenario is treated as a committed
+direction. The selection should turn on what would change the player's
+relationship with the responsibility of keeping the light, and on whether the
+existing game's finite scope is already its strongest expression. That is a
+strategic creative decision, not an automatic continuation of refinement.
 
 ## Artifacts
 
 - `docs/pilots/2026-11-30-autonomous-game-refinement-v1.md`
-- `.sensemaking/knowledge/systemic-game-development.json` (29 claims, 56
-  relations; 16 observed, 13 declared; semantic proposal check valid)
+- `.sensemaking/knowledge/systemic-game-development.json` (30 claims, 60
+  relations; 17 observed, 13 declared; semantic proposal check valid)
 - `.sensemaking/receipts/2026-11-30-autonomous-game-refinement-v1.session.yaml`
 - `.sensemaking/receipts/2026-11-30-autonomous-game-refinement-v1.query.yaml`
 - Lantern Keep `H:\GithubRepositories\lantern-keep`: baseline tag
@@ -677,5 +714,6 @@ decision, not an automatic continuation of refinement.
   tests 13/13.
 - Lantern Keep `docs/evidence/episode-22/` (fleet lock, fleet report, light and
   dark endings, provenance).
-- OhMyGame pull request and merge revision: recorded after the documentation
-  PR is merged.
+- OhMyGame Episode 22 documentation PR #45, merged at
+  `9a58a08c2adbfe86c77feb056e2561ff48cf9b8b`; beneficiary follow-up PR
+  recorded after merge.

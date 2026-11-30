@@ -573,7 +573,7 @@
     {
       "id": "observation:ep22-final-review",
       "kind": "observation",
-      "statement": "Two independent final critics reviewed the refined candidate after the fleet lock and closing changes. The experiential critic played two complete managed watches: A Dim Mercy (3 ships, 7 hope, 0 stores, 2 wall, 4 oil; 12 delivered/0 remain) and The Light Holds (5 ships, 12 hope, 1 store, 3 wall, 2 oil; 14 delivered/1 remain). It found the closing account the strongest part; the fleet lock a real correction but mostly restrictive; the fleet watch a mechanically unearned no-op; the Night-6 Tomorrow panel contradictory; and a 3/6- or 4/6-lit best ending self-contradictory when the prose claimed a steady watch. The engineering critic reviewed 9a5597e/5e10da2/a15ac8f and found the legacy null-save blocker, a lit-but-zero-hope/early-ending prose contradiction, silent Night-6 assignment clearing, a crafted-save resource bypass, nightsLit overflow, and test/evidence gaps. The candidate was revised at c09565b: late-light subtitle and prose; Night-6 Tomorrow text; a ceremonial fleet-watch label; Dim reason grammar; zero-store and dim prose; neutral supplied-fleet tone and 'fleet ships'; day-save feasibility; nightsLit bounds; a migration notice; recap accessibility labels; and expanded assertions. The hard lit-night gate was reconsidered and rejected because it would remove the dark strategy and add a final check; the late-light prose now acknowledges it. Targeted regression tests pass. The reviewers did not re-run an exhaustive review of c09565b.",
+      "statement": "Two independent final critics reviewed the refinement after the fleet lock. The experiential critic played two complete managed watches at the pre-c09565b candidate; the engineering critic reviewed 9a5597e/5e10da2/a15ac8f. Targeted closure checks at c09565b verified the named fixes. The experiential critic found the closing account the strongest part; the fleet lock a real correction but mostly restrictive; the fleet watch a mechanically unearned no-op; the Night-6 Tomorrow panel contradictory; and a 3/6- or 4/6-lit best ending self-contradictory when the prose claimed a steady watch. The engineering critic found the legacy null-save blocker, a lit-but-zero-hope/early-ending prose contradiction, silent Night-6 assignment clearing, a crafted-save resource bypass, nightsLit overflow, and test/evidence gaps. The candidate was revised at c09565b: late-light subtitle and prose; Night-6 Tomorrow text; a ceremonial fleet-watch label; Dim reason grammar; zero-store and dim prose; neutral supplied-fleet tone and 'fleet ships'; day-save feasibility; nightsLit bounds; a migration notice; recap accessibility labels; and expanded assertions. The hard lit-night gate was reconsidered and rejected because it would remove the dark strategy and add a final check; the late-light prose now acknowledges it. Targeted regression tests pass. The reviewers did not re-run an exhaustive review of c09565b.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
       "evidence_refs": [
@@ -583,11 +583,31 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "Lantern Keep final candidate c09565b, evidence 18cb573; two independent agent critics, one experiential (two managed watches) and one engineering (targeted probes); agent evidence at 1280x800 and source inspection.",
+        "scope": "Lantern Keep refinement candidate; exhaustive reviews at 9a5597e/5e10da2/a15ac8f; targeted closure at c09565b; two agent critics; agent evidence at 1280x800 and source inspection.",
         "primary_evidence": "Episode 22 pilot final-review section; Lantern Keep tests/engine.test.mjs; docs/evidence/episode-22/.",
         "original_outcome": "Both critics preferred the candidate to the baseline with named fixes. The consequential findings were fixed or explicitly dispositioned; the fleet watch remains a transparent ceremonial no-op, the dark strategy remains, and human qualification is absent.",
         "revisit_when": "A human playthrough or accessibility audit, a later rule/save revision, or a different candidate tests whether the late-light prose, fleet-watch transparency and save hardening are sufficient.",
-        "claim_ceiling": "Two agent critics, no human evidence. The experiential critic largely saw the pre-c09565b candidate; the engineering critic saw 9a5597e/5e10da2/a15ac8f plus targeted probes. A targeted closure check was requested, but no exhaustive second review of c09565b and no human qualification."
+        "claim_ceiling": "Two agent critics, no human evidence. The exhaustive passes did not cover c09565b; only targeted closure did. No human playthrough or accessibility audit."
+      }
+    },
+    {
+      "id": "observation:ep22-fresh-beneficiary",
+      "kind": "observation",
+      "statement": "A fresh beneficiary read the Episode 22 pilot, the 29-claim pack, both receipts, DESIGN.md and README.md, and used the semantic CLI at 27dfa58f. It found seven of the eight Episode 22 claims sound at their stated scope and the final-review observation overbroad on commit coverage: the exhaustive reviews covered 9a5597e/5e10da2/a15ac8f, while only targeted closure covered c09565b. It recommended a bounded evolution decision rather than a standing AGE v1 program: gate with one human playthrough and accessibility check; if the expression gap is player-facing, build one second-coast/threat-grammar slice; keep light continuity as a hypothesis, not a premise; add no nights, resources, upgrades, meta-progression or procedural content. It identified the one-journey versus multiple-expression owner intent as the most decision-changing claim.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
+        "file:.sensemaking/receipts/2026-11-30-autonomous-game-refinement-v1.session.yaml",
+        "file:.sensemaking/receipts/2026-11-30-autonomous-game-refinement-v1.query.yaml"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Episode 22 pilot, 29-claim pack, both receipts, DESIGN.md and README.md; semantic CLI at 27dfa58f; one fresh agent; no human evidence.",
+        "primary_evidence": "Fresh-beneficiary report summarized in the Episode 22 pilot; semantic query receipt.",
+        "original_outcome": "Seven of eight claims sound at scope; final-review coverage overbroad; recommendation narrowed to a human-gated bounded evolution decision with a second-coast slice as a hypothesis, not a committed program.",
+        "revisit_when": "A human playthrough/accessibility check, an owner decision on one-journey versus multiple expressions, or a second-scenario test changes the recommendation.",
+        "claim_ceiling": "One fresh agent's applicability judgment; lexical search, not semantic similarity; no human qualification; the recommendation is a proposal, not authorization."
       }
     }
   ],
@@ -1133,6 +1153,42 @@
     {
       "id": "rel:ep22-final-review-constrained-by-revision",
       "subject": "observation:ep22-final-review",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-beneficiary-learned-from-final-review",
+      "subject": "observation:ep22-fresh-beneficiary",
+      "predicate": "learned_from",
+      "object": "observation:ep22-final-review",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-beneficiary-references-expression",
+      "subject": "observation:ep22-fresh-beneficiary",
+      "predicate": "references",
+      "object": "lesson:strategic-expression-needs-contextual-alternatives",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-beneficiary-references-finite",
+      "subject": "observation:ep22-fresh-beneficiary",
+      "predicate": "references",
+      "object": "lesson:finite-authored-games-can-value-mastery-without-replay-diversity",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-beneficiary-constrained-by-revision",
+      "subject": "observation:ep22-fresh-beneficiary",
       "predicate": "constrained_by",
       "object": "lesson:runtime-evidence-is-revision-bound",
       "evidence_refs": [
