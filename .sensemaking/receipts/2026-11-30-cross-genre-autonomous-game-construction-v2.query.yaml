@@ -1,0 +1,143 @@
+artifact_id: semantic_query_receipt
+schema_version: 1
+session_ref: 2026-11-30-cross-genre-autonomous-game-construction-v2
+state: final
+created_at: "2026-11-30T19:35:00Z"
+updated_at: "2026-11-30T19:45:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+immutable: true
+modes:
+  - RECALL
+  - RECONCILE
+decision: >-
+  Retrieve prior systemic game-development understanding for a materially
+  different spatial-puzzle game, test which concepts, methods and judgments
+  transfer, and preserve the resulting applicability limits without treating
+  lexical retrieval or one game's construction as causal proof.
+cli_identity:
+  sensemaking_source_ref: sensemaking-skills 1.0.0rc5.dev0
+  invocation_prefix: >-
+    python -m sensemaking_skills.cli semantic workspace-query --operation search
+  version_output: python -m sensemaking_skills.cli, version 1.0.0rc5.dev0
+index:
+  indexed_ref: 6427de135176d6badd8a5a5681c77817b5cba417
+  current_head: 6427de135176d6badd8a5a5681c77817b5cba417
+  worktree_clean: true
+  uncommitted_changes_not_indexed: false
+  index_path: >-
+    C:/Users/Admin/AppData/Local/sensemaking-skills/index/a8c07ea665454562/6427de135176d6badd8a5a5681c77817b5cba417.sqlite
+  repository: ThorStarlord/ohmygame
+  repository_identity_source: origin_remote
+queries:
+  - id: QY-1
+    operation: search
+    subject: null
+    terms: []
+    query_text: >-
+      cross-genre spatial puzzle environmental affordance visual communication
+      discovery authored journey
+    expect_kinds:
+      - lesson
+      - observation
+      - decision
+    target_ref: 6427de135176d6badd8a5a5681c77817b5cba417
+    result:
+      hit_count: 26
+      claim_ids:
+        - lesson:cross-genre-transfer-is-relational-not-mechanical
+        - lesson:spatial-puzzle-needs-environmental-readability
+        - decision:ep24-cross-genre-autonomous-game-construction-v2
+        - lesson:finite-authored-games-can-value-mastery-without-replay-diversity
+        - observation:ep24-tide-house-construction
+        - observation:ep24-final-review
+        - decision:ep23-authored-journey-with-expressive-stewardship
+        - observation:ep21-lantern-keep-managed-journey
+        - observation:ep22-fresh-player-two-watches
+        - lesson:capability-value-is-context-relative
+      not_assessed_kinds:
+        - cross-genre-transfer-effect
+        - human-readability
+      truncated: true
+    outcome: PARTIAL
+    decision_relevant: true
+source_checks:
+  - claim_id: lesson:cross-genre-transfer-is-relational-not-mechanical
+    sources:
+      - docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md
+    result: SUPPORTED
+  - claim_id: lesson:spatial-puzzle-needs-environmental-readability
+    sources:
+      - docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md
+    result: SUPPORTED
+  - claim_id: lesson:capability-value-is-context-relative
+    sources:
+      - docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md
+    result: SUPPORTED
+  - claim_id: lesson:presentation-constraints-are-gameplay-constraints
+    sources:
+      - docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md
+    result: SUPPORTED
+  - claim_id: lesson:persistence-validation-needs-cross-field-invariants
+    sources:
+      - docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md
+    result: SUPPORTED
+  - claim_id: lesson:strategic-expression-needs-contextual-alternatives
+    sources:
+      - docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md
+    result: SUPPORTED
+misses:
+  - id: M-1
+    query_ref: QY-1
+    needed_for: >-
+      A directly verified cross-genre transfer effect and a human readability
+      result for the spatial-puzzle affordances.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      Episode 24 adds construction, play, review and legibility observations
+      and two declared lessons. It does not add a controlled comparison or
+      human evidence; those remain open.
+    follow_up: ADDED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+reconcile:
+  - claim_id: lesson:cross-genre-transfer-is-relational-not-mechanical
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:spatial-puzzle-needs-environmental-readability
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:capability-value-is-context-relative
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:presentation-constraints-are-gameplay-constraints
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:persistence-validation-needs-cross-field-invariants
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:strategic-expression-needs-contextual-alternatives
+    disposition: NO_MODEL_CHANGE
+    applied: false
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: decision:ep24-cross-genre-autonomous-game-construction-v2
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+claim_ceiling: >-
+  This receipt records lexical retrieval, source checks and declared
+  applicability judgments. It does not establish semantic truth, causal
+  transfer, human readability or authority to act.
+action_authorized: false
+semantic_truth_established: false
