@@ -3,7 +3,7 @@
 **Date:** 2026-11-30
 **Status:** Episode 24. A new standalone game, **The Tide House**, was conceived,
 constructed, played, reviewed and retained as a complete local candidate at
-code `7e51811` / final fix `b01d4e7`, with design/evidence at `d185af3`. It is
+code `3ef8d3c`, with design/evidence at `9acc0f4` (`episode-24-candidate`) and the final capture
 not published and has not been human-qualified. The previous beneficiaries —
 Atlas Midgard, Lantern Keep, The Cinder Coast and Superhero-Netorare-Parody —
 remain preserved.
@@ -87,7 +87,7 @@ The game is a zero-dependency static Web project:
 | `src/render.mjs` | Canvas cutaway, water, objects, player, rain, dust, title/ending art |
 | `src/main.mjs` | Input, view loop, dialogs, checkpoints, audio wiring |
 | `src/audio.mjs` | Synthesized WebAudio ambience and interaction sounds |
-| `tests/engine.test.mjs` | 12 tests including the complete three-plate journey |
+| `tests/engine.test.mjs` | 16 tests including the complete three-plate journey |
 | `serve.mjs` | Dependency-free static launcher |
 
 The house has five levels: Observatory, Library, Kitchen, Cellar and Tide
@@ -113,7 +113,7 @@ reduced-motion support, and a 740×360 layout check.
 ## Evidence exercised
 
 **Managed journey** through OhMyGame `game_use` at 1280×800, session
-`fd395133-647a-440d-b909-308510d525b0`:
+`aeaefe23-8e5a-407e-82f8-eaa0f08d078b`:
 
 1. Title → Begin.
 2. Observatory, low tide.
@@ -184,10 +184,10 @@ and persistence claims. The applicability judgments for The Tide House are:
 | `lesson:contextual-stewardship-needs-choice-consequences` | **Not applicable** | There are no stewardship choices or resource alternatives. |
 | `lesson:presentation-constraints-are-gameplay-constraints` | **Confirm** | The water surface, shelf height, player silhouette, room temperature and HUD readability are gameplay constraints. The first playable's dark scene and water-surface bypass were real presentation/rule defects. |
 | `lesson:runtime-evidence-is-revision-bound` | **Confirm** | The managed journey and browser checks were recaptured at the final code after crate-lock, water-surface, brightness and touch changes. |
-| `lesson:tests-do-not-establish-experiential-fulfillment` | **Confirm** | Eleven engine tests and a full journey establish rules and route completion, not human comprehension, enjoyment or accessibility. |
+| `lesson:tests-do-not-establish-experiential-fulfillment` | **Confirm** | Sixteen engine tests and a full journey establish rules and route completion, not human comprehension, enjoyment or accessibility. |
 | `lesson:persistence-validation-needs-cross-field-invariants` | **Adapt** | The new game has checkpoint saves; the validator now rejects out-of-bounds players, wall positions, duplicate crates, finale saves without all plates, and ending saves without an ending. |
-| `lesson:culmination-needs-a-decision-not-only-a-check` | **Adapt** | The Tide House's culmination is an authored spatial ascent, not a final provisioning check; the engine set changes the house state and the player must traverse the consequence. |
-| `lesson:preparation-gates-need-explicit-consequences` | **Confirm / extend** | The half-tide door and the crate-beside-shelf preparation are explicit, previewed by the object and the note, and change later opportunity. |
+| `lesson:culmination-needs-a-decision-not-only-a-check` | **Reinterpreted; experiential effect unassessed** | The Tide House's culmination is an authored spatial ascent, not a final provisioning check; the engine set changes the house state and the player must traverse the consequence. It is consequence-bearing, not decision-bearing; whether it satisfies is a human question. |
+| `lesson:preparation-gates-need-explicit-consequences` | **Adapt** | The half-tide door is a spatial state condition, not a chosen watch; the crate-beside-shelf setup is spatial preparation. The lesson transfers as a state dependency, not as a confirmation of the watch mechanism. |
 
 The largest actual transfer was **judgment**, not a solution: the prior lessons
 helped identify that a second context or a new mechanic is not enough, and that
@@ -196,8 +196,70 @@ engine, all art and all audio were newly developed for this context.
 
 ## Independent reviews
 
-_Pending. This section will be completed after the experiential, engineering
-and fresh-beneficiary reviews return and are reconciled._
+**Engineering critic — retain with named fixes; fixes reconciled.** The critic
+inspected the candidate around `b8f4464`, ran the 12-test suite and syntax
+checks, and independently found a blocker and several consequential issues:
+
+- **Ending save contract:** the ending path removed the save and then
+  `saveNow()` wrote the finale checkpoint back. Fixed: ending skips/removes
+  persistence; browser final check shows `localStorage` null and Return to title
+  with no Continue.
+- **High-tide cellar bypass:** the pressure door was one tile at y=16; at high
+  tide the player could swim over it at y=15 and collect the Salt Plate without
+  the latch. Fixed: the door spans y=15–16; a regression test blocks the
+  swim-over until the latch.
+- **Finale valve:** the valve still cycled tide after the sea gate opened.
+  Fixed: the finale locks the valve and `cycleTide`/`setTide`; test added.
+- **Touch/small screens:** wide touch devices lacked controls; 320×568 clipped
+  the title and overlapped controls. Fixed: touch is gated by actual
+  touch/coarse pointer, includes pause, and is tested at 1024×768; the compact
+  title is scrollable and a landscape hint replaces the cramped portrait pad.
+- **Stale prompt/toast and mute focus:** hidden screens kept stale text, and the
+  mute re-render moved focus. Fixed: prompt/toast are cleared on hidden screens;
+  mute labels update in place without re-focusing.
+- **Rules/API edges:** `roomAt` floor rows, `setTide` upper-room teleport,
+  pre-rail kitchen saves, ending HTML injection and malformed URL handling were
+  fixed; the cellar/rail/water invariants now have tests. The one-way kitchen
+  rail is drawn as a brass strip.
+
+The critic also noted the evidence package was stale and lacked an action log;
+the final evidence is now pinned to `3ef8d3c`, includes the managed action
+script, browser log and capture hashes. Residual limits: no automated browser
+test suite, no human evidence, and the portrait phone is a fallback notice
+rather than a supported orientation.
+
+**Fresh Sensemaking beneficiary — bounded yes; retain, do not overclaim.** The
+beneficiary read the pilot, knowledge pack, game source and evidence and ran
+the semantic query; it could not complete a fresh playthrough because the shared
+managed bridge and app failed, and it had already read the source, so it
+explicitly did not claim blind-player evidence. Its judgment:
+
+- The gameplay grammar is **materially different**: spatial state, water as a
+  volume, crate positioning, pressure/tide doors, traversal and an ascent
+  finale; not a Lantern worker/resource reskin or an Atlas combat game.
+- The difference is **portfolio-relative**, not genre invention; the game is a
+  conventional small spatial puzzle in game-history terms.
+- The journey is **functionally complete but experientially thin**: one route,
+  one ending, three puzzles, one strong “aha” (the floating crate), a fixed
+  ending and no human qualification. “15–25 minutes” and “satisfying” are design
+  intentions, not measured claims.
+- The strongest transfers were **methods and judgment** (revision-bound
+  evidence, full-journey tests, corrupt-save validation, presentation-as-
+  gameplay, reachability vs capability, rejecting combat/economy/build
+  imports); transfer was not causally measured.
+- Its recommendation: retain as a complete local cross-genre candidate, do not
+  publish, and put **human qualification first**—Cinder/Lantern and The Tide
+  House—then choose **cross-game methodological development**, not autonomous
+  production, long-horizon development or multi-beneficiary allocation.
+
+**Experiential review — not obtained.** An independent experiential critic was
+launched against the managed game, but the OhMyGame app/bridge failed during
+its session and it did not return a usable report before closure. This is an
+unavailable review, not a negative result. The primary agent's managed journey
+at `3ef8d3c` and the browser save/continue/ending checks provide the direct
+experiential surface evidence; the engineering critic also played a full
+browser journey on the pre-fix equivalent. No human or independent first-player
+claim is made.
 
 ## OhMyGame capabilities and limitations
 
@@ -226,34 +288,54 @@ preview and `game_use` path were sufficient.
 
 ## Final creative disposition
 
-_Pending the independent reviews. The current disposition is: retain The Tide
-House as a complete local candidate; do not publish; preserve the previous
-beneficiaries; human qualification remains outstanding._
+**Retain The Tide House as a complete local cross-genre candidate; do not
+publish; preserve the previous beneficiaries; defer definitive adoption and
+human-qualified claims.** The game is a complete short authored journey with a
+materially different gameplay grammar, a working managed path, a clean final
+save contract and an evidence package. It is not a validated product,
+human-qualified experience, genre invention or standing production program.
+The Episode 22 and Episode 23 candidates remain untouched; the Cinder human gate
+remains outstanding.
 
 ## Limits
 
 - One authored solution and one ending; no exhaustive crate/tide state search.
-- One managed full journey and one browser save/continue path; not exhaustive
-  coverage.
+  The plate order has some freedom, and solution tolerance was not exhaustively
+  bounded.
+- One managed full journey at `3ef8d3c` and one browser save/continue/ending
+  path; not exhaustive coverage.
 - Agent evidence only: no human playtest, human accessibility audit,
-  screen-reader pass or audible verification.
+  screen-reader pass or audible verification. The independent experiential
+  review was unavailable.
 - The game is a static Web preview, not a native package or public release.
-- One game, one genre slice; no claim of domain-general design truth.
+- One game, one genre slice; no claim of domain-general design truth, repeatable
+  autonomous production or causal transfer.
+- 320×568 portrait is a fallback notice; the game is landscape-first.
 
 ## Next frontier
 
-_Pending the independent reviews. The strongest subsequent OhMyGame frontier
-will be selected from autonomous creative production, integrated creative
-development, long-horizon game development, cross-game methodological
-development, multi-beneficiary allocation, reusable creative instruments, and
-Lantern Keep human qualification._
+**Human qualification first.** Run the existing non-leading protocols for the
+retained Lantern Keep/Cinder watches and for The Tide House, then record
+first-minute understanding, route, confusion, time, device/input, keyboard
+operation, 1280×800 and 740×360, reduced motion, mute and ending response.
+Human qualification is the gate for adoption and for any claim that the games
+are experientially complete.
+
+**After that gate, cross-game methodological development is the strongest
+construction frontier.** The portfolio now spans Atlas combat/build,
+Lantern/Cinder worker/resource/choice and Tide House spatial puzzle. A bounded
+comparison can test what transferred, what was re-derived, what was rejected and
+whether the method improved decisions. Do not choose autonomous creative
+production, long-horizon game development or multi-beneficiary allocation on the
+strength of one small game; do not start a standing production program.
 
 ## Artifacts
 
 - **The Tide House:** `H:\GithubRepositories\the-tide-house`, code
-  `7e51811` / final fix `b01d4e7`, docs `d185af3`; local only.
+  `3ef8d3c`, docs `9acc0f4`, tag `episode-24-candidate`; local only.
 - **Evidence:** `docs/evidence/` in the game repository; managed session
-  `fd395133-647a-440d-b909-308510d525b0`; 12/12 tests.
+  `aeaefe23-8e5a-407e-82f8-eaa0f08d078b`; 16/16 tests; action log and
+  capture hashes included.
 - **OhMyGame:** pilot, knowledge and receipts pending in this episode.
 - **Preserved:** Atlas `5aab42d` / PR #96 `4787d53`; Lantern `18cb573`;
   Cinder `b4f0caa` / `episode-23-candidate`; Superhero #355/#363/#364.

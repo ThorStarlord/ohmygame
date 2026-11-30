@@ -770,7 +770,7 @@
     {
       "id": "observation:ep24-tide-house-construction",
       "kind": "observation",
-      "statement": "At The Tide House code 7e51811/b01d4e7 and docs e4c10eb, a new standalone zero-dependency static Web spatial puzzle was built: a side-view cutaway house with five levels, three brass plates, three tide states, a pressure latch, a floating crate, a half-tide door, a three-socket engine and a boat ending. The game uses only Canvas 2D, DOM overlays, WebAudio synthesis and Node's static server; no external assets, fonts, packages or network calls are bundled. Twelve engine tests pass, including a complete three-plate journey and the water-surface rule.",
+      "statement": "At The Tide House code 3ef8d3c and docs 9acc0f4 (tag episode-24-candidate), a new standalone zero-dependency static Web spatial puzzle was built: a side-view cutaway house with five levels, three brass plates, three tide states, a two-tile pressure latch, a one-way floating crate, a half-tide door, a three-socket engine and a boat ending. The game uses only Canvas 2D, DOM overlays, WebAudio synthesis and Node's static server; no external assets, fonts, packages or network calls are bundled. Sixteen engine tests pass, including a complete three-plate journey, the water-surface rule, the high-tide cellar-door bypass, the one-way kitchen rail, the finale lock, save validation and old-save repair.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
       "evidence_refs": [
@@ -778,7 +778,7 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "H:/GithubRepositories/the-tide-house at code 7e51811/b01d4e7, docs e4c10eb; static Web; agent construction.",
+        "scope": "H:/GithubRepositories/the-tide-house at code 3ef8d3c, docs 9acc0f4, tag episode-24-candidate; static Web; agent construction.",
         "primary_evidence": "The Tide House README, DESIGN, source, tests and docs/evidence; Episode 24 pilot.",
         "original_outcome": "A complete local game candidate with a materially different spatial-puzzle grammar from Atlas and Lantern Keep.",
         "revisit_when": "A later revision changes the level, water rules, crates, save schema or presentation; a human plays the game.",
@@ -788,7 +788,7 @@
     {
       "id": "observation:ep24-tide-house-play",
       "kind": "observation",
-      "statement": "The Tide House was played end-to-end in OhMyGame's managed Web game_use at 1280x800 (session fd395133-647a-440d-b909-308510d525b0): title, Observatory, Cellar pressure latch and Salt Plate, kitchen crate preparation, high tide, Kitchen Plate, half tide, Library Plate, engine finale, and the survey-boat ending The House Lets Go. A separate Chrome pass verified the observatory note, pause/resume, the Salt Plate checkpoint, reload Continue, reset to the last plate, and a 740x360 layout with no runtime errors. The captures and provenance are in the game's docs/evidence.",
+      "statement": "The Tide House was played end-to-end in OhMyGame's managed Web game_use at 1280x800 (session aeaefe23-8e5a-407e-82f8-eaa0f08d078b): title, Observatory, Cellar pressure latch and Salt Plate, kitchen crate preparation, high tide, Kitchen Plate, half tide, Library Plate, engine finale, and the survey-boat ending The House Lets Go. A separate Chrome pass verified the observatory note, pause/resume, the Salt Plate checkpoint, reload Continue, reset to the last plate, a 740x360 layout, wide-touch controls at 1024x768, a 320x568 landscape-hint fallback, and that the ending removes the save and returns to a title with no Continue or stale prompt. The game's docs/evidence includes the managed action script, browser log, captures and a SHA-256 manifest.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
       "evidence_refs": [
@@ -796,7 +796,7 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "The Tide House final code b01d4e7; managed OhMyGame Web game_use at 1280x800, session fd395133; Chrome static-server checks at 1280x800 and 740x360; agent input.",
+        "scope": "The Tide House final code 3ef8d3c; managed OhMyGame Web game_use at 1280x800, session aeaefe23; Chrome static-server checks at 1280x800, 740x360, 1024x768 touch and 320x568 portrait; agent input.",
         "primary_evidence": "The Tide House docs/evidence/ managed and browser captures; Episode 24 pilot.",
         "original_outcome": "A complete managed journey reached the ending with three plates and high tide; the checkpoint, Continue and reset paths worked in Chrome.",
         "revisit_when": "A human plays, a different route or save/load path is exercised, or the final code changes.",
@@ -845,6 +845,24 @@
         "scope": "Autonomous game development across materially different genres.",
         "revisit_when": "A later cross-genre game reuses a solution successfully or fails because a prior lesson was misapplied.",
         "claim_ceiling": "One new game and one agent construction; no controlled comparison of agents with and without the prior knowledge."
+      }
+    },
+    {
+      "id": "observation:ep24-final-review",
+      "kind": "observation",
+      "statement": "The Tide House was independently reviewed by an engineering critic and a fresh Sensemaking beneficiary, and the findings were reconciled at final code 3ef8d3c/docs 9acc0f4. The engineering critic returned retain-with-named-fixes and found an ending-save contract bug, a high-tide cellar-door bypass, a finale valve loophole, wide-touch and 320x568 layout gaps, stale prompt/toast state, a mute-focus jump, room-label and setTide edge cases, old-save softlock risk, ending HTML injection and malformed-URL handling. The fixes added the two-tile cellar door, ending persistence removal, finale valve lock, touch/portrait handling, prompt/mute repairs, room/tide/save validation, URL guard, reduced-motion freeze and regression tests; the final managed and browser runs were recaptured. The fresh beneficiary judged the game a bounded yes: a complete local cross-genre candidate with materially different spatial grammar, but portfolio-relative rather than genre invention, functionally complete yet experientially thin, with methods/judgment transferring and no causal transfer or human evidence. The independent experiential critic did not return a usable report because the OhMyGame app/bridge failed; that is unavailable review, not negative evidence. Disposition: retain as a complete local candidate, do not publish, defer adoption and human-qualified claims; human qualification is the next gate.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "The Tide House final code 3ef8d3c/docs 9acc0f4; engineering critic, fresh beneficiary, unavailable experiential critic; agent evidence.",
+        "primary_evidence": "Episode 24 pilot independent-review section; The Tide House docs/evidence; final managed and browser runs.",
+        "original_outcome": "The candidate is retained as a complete local cross-genre experiment; all named consequential fixes were implemented; human qualification and independent experiential evidence remain outstanding.",
+        "revisit_when": "A human plays The Tide House, the unavailable experiential review is completed, or a later revision changes the game.",
+        "claim_ceiling": "One game, two independent agent reviews plus one unavailable review; no human evidence, no causal transfer and no production-scale claim."
       }
     }
   ],
@@ -1725,6 +1743,42 @@
       "subject": "lesson:cross-genre-transfer-is-relational-not-mechanical",
       "predicate": "references",
       "object": "lesson:tests-do-not-establish-experiential-fulfillment",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-final-review-constrained-by-revision",
+      "subject": "observation:ep24-final-review",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-final-review-references-construction",
+      "subject": "observation:ep24-final-review",
+      "predicate": "references",
+      "object": "observation:ep24-tide-house-construction",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-final-review-references-play",
+      "subject": "observation:ep24-final-review",
+      "predicate": "references",
+      "object": "observation:ep24-tide-house-play",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-final-review-references-decision",
+      "subject": "observation:ep24-final-review",
+      "predicate": "references",
+      "object": "decision:ep24-cross-genre-autonomous-game-construction-v2",
       "evidence_refs": [
         "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
       ]
