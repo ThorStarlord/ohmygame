@@ -3,7 +3,7 @@
 **Date:** 2026-11-30
 **Status:** Episode 24. A new standalone game, **The Tide House**, was conceived,
 constructed, played, reviewed and retained as a complete local candidate at
-code `3ef8d3c`, with design/evidence at `9acc0f4` (`episode-24-candidate`) and the final capture
+code `52e4293`, with design/evidence at `c78e18d` and the final capture
 not published and has not been human-qualified. The previous beneficiaries —
 Atlas Midgard, Lantern Keep, The Cinder Coast and Superhero-Netorare-Parody —
 remain preserved.
@@ -95,7 +95,7 @@ Engine. The east stair is the only dry vertical route. The sea valve cycles
 three tides: low (basement), half (cellar) and high (kitchen). The three plate
 puzzles are:
 
-- **Salt Plate, cellar:** push the crate onto the brass pressure plate; the
+- **Salt Plate, Salt Cellar:** push the crate onto the brass pressure plate; the
   counterweight latches the cellar door; the crate settles into the recess and
   the player climbs over it to the plate.
 - **Kitchen Plate:** push the kitchen crate beside the high shelf; leave; set
@@ -113,11 +113,11 @@ reduced-motion support, and a 740×360 layout check.
 ## Evidence exercised
 
 **Managed journey** through OhMyGame `game_use` at 1280×800, session
-`aeaefe23-8e5a-407e-82f8-eaa0f08d078b`:
+`7344240a-2dbf-40f2-a7af-173f715fd004`:
 
 1. Title → Begin.
 2. Observatory, low tide.
-3. Cellar: push crate, latch the door, collect Salt Plate (1/3).
+3. Salt Cellar: push crate, latch the door, collect Salt Plate (1/3).
 4. Kitchen: position the crate beside the shelf.
 5. Tide Engine: turn the valve to high tide.
 6. Kitchen: swim to the crate, climb it, collect Kitchen Plate (2/3).
@@ -134,9 +134,15 @@ The evidence captures are in `H:\GithubRepositories\the-tide-house\docs\evidence
 - Note dialog opens, is focusable, and closes with Escape.
 - Pause dialog opens and resumes.
 - The Salt Plate checkpoint saves; reload offers Continue; Continue resumes in
-  the cellar with the plate preserved.
+  the Salt Cellar with the plate preserved.
 - `R` returns to the last plate.
+- Ending removes the save; Return to title has no Continue and no stale prompt.
 - 740×360 has no page overflow; HUD and prompt remain usable.
+- 1024×768 touch emulation shows the pad and pause button; 320×568 portrait
+  shows the landscape hint.
+- Arrival shows the east-stair hint and ladder bracket; the Salt Cellar door
+  renders across both blocking tiles with the latch conduit; the library
+  partition and open/closed HALF TIDE door are visible; plates are named.
 - No browser runtime errors were recorded.
 
 ## Consequential reconsiderations
@@ -163,9 +169,23 @@ too dark to read the furniture and the player. Room-specific temperature,
 sconces, a larger player silhouette, and a brighter interior made the house
 legible without losing the storm.
 
-**Touch controls are gated by width and touch capability.** A browser check
-showed the touch pad on a desktop-width headless window; the final UI shows it
-only on narrow touch devices. Keyboard remains the primary path.
+**Touch controls are gated by actual touch capability.** A browser check showed
+the touch pad on a desktop-width headless window. The final UI gates on
+touch/coarse input, works on wide tablets, includes pause, and shows a landscape
+hint instead of a cramped pad in portrait. Keyboard remains the primary path.
+
+**First-player legibility pass.** The partial experiential report exposed
+affordance problems that the mechanical tests could not: the library's blocking
+surface did not read as the visible arched window, the Salt Cellar's two-tile
+door was drawn as one tile, room subtitles repeated a global tide line, plates
+read as decoration, and pushing a crate was not taught. The final build draws a
+library partition with a framed HALF TIDE door, draws the cellar door across
+both blocking tiles with a latch conduit, names the plates, gives rooms their
+own subtitles, highlights the east stair, teaches the push in help and in the
+contextual prompt, adds dashed proximity rings, raises HUD contrast, and adds a
+polite live region for room/tide/plates/door state. These corrections were
+checked in the browser and the managed journey was recaptured at `52e4293`; they
+are not a fresh experiential validation.
 
 **No timer, no death, no fail state.** The house is a puzzle, not a survival
 test. R restores the last plate; the player can always retry a crate placement.
@@ -183,7 +203,7 @@ and persistence claims. The applicability judgments for The Tide House are:
 | `lesson:capability-value-is-context-relative` | **Adapt** | The crate's value changes with water level and position; the concept transfers as a spatial affordance, not as a build capability. |
 | `lesson:contextual-stewardship-needs-choice-consequences` | **Not applicable** | There are no stewardship choices or resource alternatives. |
 | `lesson:presentation-constraints-are-gameplay-constraints` | **Confirm** | The water surface, shelf height, player silhouette, room temperature and HUD readability are gameplay constraints. The first playable's dark scene and water-surface bypass were real presentation/rule defects. |
-| `lesson:runtime-evidence-is-revision-bound` | **Confirm** | The managed journey and browser checks were recaptured at the final code after crate-lock, water-surface, brightness and touch changes. |
+| `lesson:runtime-evidence-is-revision-bound` | **Confirm** | The managed journey and browser checks were recaptured at `52e4293` after crate-lock, water-surface, brightness, touch and first-player legibility changes. |
 | `lesson:tests-do-not-establish-experiential-fulfillment` | **Confirm** | Sixteen engine tests and a full journey establish rules and route completion, not human comprehension, enjoyment or accessibility. |
 | `lesson:persistence-validation-needs-cross-field-invariants` | **Adapt** | The new game has checkpoint saves; the validator now rejects out-of-bounds players, wall positions, duplicate crates, finale saves without all plates, and ending saves without an ending. |
 | `lesson:culmination-needs-a-decision-not-only-a-check` | **Reinterpreted; experiential effect unassessed** | The Tide House's culmination is an authored spatial ascent, not a final provisioning check; the engine set changes the house state and the player must traverse the consequence. It is consequence-bearing, not decision-bearing; whether it satisfies is a human question. |
@@ -223,10 +243,14 @@ checks, and independently found a blocker and several consequential issues:
   rail is drawn as a brass strip.
 
 The critic also noted the evidence package was stale and lacked an action log;
-the final evidence is now pinned to `3ef8d3c`, includes the managed action
-script, browser log and capture hashes. Residual limits: no automated browser
-test suite, no human evidence, and the portrait phone is a fallback notice
-rather than a supported orientation.
+the final evidence is now pinned to `52e4293`, includes the managed action
+script, browser journey and save logs, legibility captures and capture hashes.
+Residual limits: no automated browser test suite, no human evidence, and the
+portrait phone is a fallback notice rather than a supported orientation. The
+engineering critic's full source and browser coverage was on `b8f4464`; the
+review fixes at `3ef8d3c` and the first-player legibility fixes at `52e4293`
+were checked by the final tests, browser runs and managed journey, not by a
+second exhaustive engineering review.
 
 **Fresh Sensemaking beneficiary — bounded yes; retain, do not overclaim.** The
 beneficiary read the pilot, knowledge pack, game source and evidence and ran
@@ -252,14 +276,30 @@ explicitly did not claim blind-player evidence. Its judgment:
   House—then choose **cross-game methodological development**, not autonomous
   production, long-horizon development or multi-beneficiary allocation.
 
-**Experiential review — not obtained.** An independent experiential critic was
-launched against the managed game, but the OhMyGame app/bridge failed during
-its session and it did not return a usable report before closure. This is an
-unavailable review, not a negative result. The primary agent's managed journey
-at `3ef8d3c` and the browser save/continue/ending checks provide the direct
-experiential surface evidence; the engineering critic also played a full
-browser journey on the pre-fix equivalent. No human or independent first-player
-claim is made.
+**Experiential review — partial, not closed.** An independent critic played
+through the managed window until the bridge failed in the Tide Engine, then
+continued on the static build. It did not complete the game: no plates were
+collected, the tide stayed low, and it did not reach the ending. While
+recovering the dead bridge it opened a temporary route script, so some intended
+sequencing was spoiled. Its report is therefore onboarding and legibility
+evidence, not a full experiential verdict. It praised the cutaway identity, the
+water-as-place conceit and the note writing, and found: the library's actual
+blocker did not read as the visible arched window; the Salt Cellar latch and
+its two-tile door were hard to confirm; pushing a crate was not taught; plate
+symbols read as decoration; room subtitles repeated a global tide line; the HUD
+"Salt" label did not map to "The Cellar"; interaction radii felt small; the
+east stair was easy to fumble; and some text and plates were low-contrast. It
+could not assess the ending, audio, pacing or human accessibility.
+
+The final build responds to those concrete findings: a visible library
+partition with a framed HALF TIDE door; a two-tile Salt Cellar door with a brass
+conduit from the pressure plate; named plates; room-specific subtitles; an
+east-stair arrival hint and bracket; a push prompt and help line; dashed
+proximity rings for nearby interactables; higher HUD contrast; and a polite live
+region describing room, tide, plate count and cellar-door state. These were
+checked in the browser and the managed journey was recaptured at `52e4293`.
+They are targeted corrections, not a fresh experiential validation. No human or
+independent full-playthrough claim is made.
 
 ## OhMyGame capabilities and limitations
 
@@ -302,11 +342,12 @@ remains outstanding.
 - One authored solution and one ending; no exhaustive crate/tide state search.
   The plate order has some freedom, and solution tolerance was not exhaustively
   bounded.
-- One managed full journey at `3ef8d3c` and one browser save/continue/ending
+- One managed full journey at `52e4293` and one browser save/continue/ending
   path; not exhaustive coverage.
 - Agent evidence only: no human playtest, human accessibility audit,
   screen-reader pass or audible verification. The independent experiential
-  review was unavailable.
+  review was partial, did not reach the ending, and was partly spoiled by a
+  route script; it is onboarding evidence, not a full experiential verdict.
 - The game is a static Web preview, not a native package or public release.
 - One game, one genre slice; no claim of domain-general design truth, repeatable
   autonomous production or causal transfer.
@@ -332,10 +373,11 @@ strength of one small game; do not start a standing production program.
 ## Artifacts
 
 - **The Tide House:** `H:\GithubRepositories\the-tide-house`, code
-  `3ef8d3c`, docs `9acc0f4`, tag `episode-24-candidate`; local only.
+  `52e4293`, docs/evidence `c78e18d`, tag `episode-24-candidate`; local only.
 - **Evidence:** `docs/evidence/` in the game repository; managed session
-  `aeaefe23-8e5a-407e-82f8-eaa0f08d078b`; 16/16 tests; action log and
-  capture hashes included.
-- **OhMyGame:** pilot, knowledge and receipts pending in this episode.
+  `7344240a-2dbf-40f2-a7af-173f715fd004`; 16/16 tests; action log, browser
+  journey/save logs and capture hashes included.
+- **OhMyGame:** pilot and knowledge committed; query/session receipts pending
+  finalization.
 - **Preserved:** Atlas `5aab42d` / PR #96 `4787d53`; Lantern `18cb573`;
   Cinder `b4f0caa` / `episode-23-candidate`; Superhero #355/#363/#364.

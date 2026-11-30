@@ -770,7 +770,7 @@
     {
       "id": "observation:ep24-tide-house-construction",
       "kind": "observation",
-      "statement": "At The Tide House code 3ef8d3c and docs 9acc0f4 (tag episode-24-candidate), a new standalone zero-dependency static Web spatial puzzle was built: a side-view cutaway house with five levels, three brass plates, three tide states, a two-tile pressure latch, a one-way floating crate, a half-tide door, a three-socket engine and a boat ending. The game uses only Canvas 2D, DOM overlays, WebAudio synthesis and Node's static server; no external assets, fonts, packages or network calls are bundled. Sixteen engine tests pass, including a complete three-plate journey, the water-surface rule, the high-tide cellar-door bypass, the one-way kitchen rail, the finale lock, save validation and old-save repair.",
+      "statement": "At The Tide House code 52e4293 (final docs/evidence commit tagged episode-24-candidate), a new standalone zero-dependency static Web spatial puzzle was built: a side-view cutaway house with five levels, three brass plates, three tide states, a two-tile pressure latch, a one-way floating crate, a half-tide door, a three-socket engine and a boat ending. The game uses only Canvas 2D, DOM overlays, WebAudio synthesis and Node's static server; no external assets, fonts, packages or network calls are bundled. Sixteen engine tests pass, including a complete three-plate journey, the water-surface rule, the high-tide cellar-door bypass, the one-way kitchen rail, the finale lock, save validation and old-save repair. The final first-player legibility pass adds a visible library partition, a two-tile cellar door with a latch conduit, named plates, room-specific subtitles, an east-stair hint, proximity rings and a polite state description.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
       "evidence_refs": [
@@ -778,7 +778,7 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "H:/GithubRepositories/the-tide-house at code 3ef8d3c, docs 9acc0f4, tag episode-24-candidate; static Web; agent construction.",
+        "scope": "H:/GithubRepositories/the-tide-house at code 52e4293, docs/evidence c78e18d, tag episode-24-candidate; static Web; agent construction.",
         "primary_evidence": "The Tide House README, DESIGN, source, tests and docs/evidence; Episode 24 pilot.",
         "original_outcome": "A complete local game candidate with a materially different spatial-puzzle grammar from Atlas and Lantern Keep.",
         "revisit_when": "A later revision changes the level, water rules, crates, save schema or presentation; a human plays the game.",
@@ -788,7 +788,7 @@
     {
       "id": "observation:ep24-tide-house-play",
       "kind": "observation",
-      "statement": "The Tide House was played end-to-end in OhMyGame's managed Web game_use at 1280x800 (session aeaefe23-8e5a-407e-82f8-eaa0f08d078b): title, Observatory, Cellar pressure latch and Salt Plate, kitchen crate preparation, high tide, Kitchen Plate, half tide, Library Plate, engine finale, and the survey-boat ending The House Lets Go. A separate Chrome pass verified the observatory note, pause/resume, the Salt Plate checkpoint, reload Continue, reset to the last plate, a 740x360 layout, wide-touch controls at 1024x768, a 320x568 landscape-hint fallback, and that the ending removes the save and returns to a title with no Continue or stale prompt. The game's docs/evidence includes the managed action script, browser log, captures and a SHA-256 manifest.",
+      "statement": "The Tide House was played end-to-end in OhMyGame's managed Web game_use at 1280x800 (session 7344240a-2dbf-40f2-a7af-173f715fd004): title, Observatory, Salt Cellar pressure latch and Salt Plate, kitchen crate preparation, high tide, Kitchen Plate, half tide, Library Plate, engine finale, and the survey-boat ending The House Lets Go. A separate Chrome pass verified the observatory note, pause/resume, the Salt Plate checkpoint, reload Continue, reset to the last plate, a 740x360 layout, wide-touch controls at 1024x768, a 320x568 landscape-hint fallback, the library and cellar legibility, and that the ending removes the save and returns to a title with no Continue or stale prompt. The game's docs/evidence includes the managed action script, browser journey and save logs, captures and a SHA-256 manifest.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
       "evidence_refs": [
@@ -796,7 +796,7 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "The Tide House final code 3ef8d3c; managed OhMyGame Web game_use at 1280x800, session aeaefe23; Chrome static-server checks at 1280x800, 740x360, 1024x768 touch and 320x568 portrait; agent input.",
+        "scope": "The Tide House final code 52e4293; managed OhMyGame Web game_use at 1280x800, session 7344240a; Chrome static-server checks at 1280x800, 740x360, 1024x768 touch and 320x568 portrait; agent input.",
         "primary_evidence": "The Tide House docs/evidence/ managed and browser captures; Episode 24 pilot.",
         "original_outcome": "A complete managed journey reached the ending with three plates and high tide; the checkpoint, Continue and reset paths worked in Chrome.",
         "revisit_when": "A human plays, a different route or save/load path is exercised, or the final code changes.",
@@ -806,7 +806,7 @@
     {
       "id": "lesson:spatial-puzzle-needs-environmental-readability",
       "kind": "lesson",
-      "statement": "A spatial puzzle's movement rules and presentation must agree with its intended affordances. If a water surface looks like a floor and is walkable, the player can bypass a crate-and-shelf puzzle that the author intended to require the crate; if a latched crate can be pushed away, the cause-and-effect object can leave the room. The Tide House had to make the water a volume rather than a walkable surface and lock the latched cellar crate into its recess, with the player climbing over it. Environmental readability is therefore a rule-level and presentation-level responsibility, not only an art task.",
+      "statement": "A spatial puzzle's movement rules and presentation must agree with its intended affordances. If a water surface looks like a floor and is walkable, the player can bypass a crate-and-shelf puzzle that the author intended to require the crate; if a latched crate can be pushed away, the cause-and-effect object can leave the room; if a blocking door is invisible or drawn as a window, the player cannot connect the rule to the space. The Tide House had to make the water a volume rather than a walkable surface, lock the latched cellar crate into its recess, draw the two-tile cellar door and its conduit, and turn the library's collision into a visible partition with a framed half-tide door. It also had to name the plates, give rooms their own subtitles, teach the crate push, and highlight nearby interactables. Environmental readability is therefore a rule-level, presentation-level and onboarding responsibility, not only an art task.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
       "evidence_refs": [
@@ -817,12 +817,13 @@
         "conditions": [
           "The puzzle's intended solution depends on a spatial affordance or a state change.",
           "A movement or interaction rule could produce an unintended alternative route.",
-          "The player must be able to recognize the affordance before or while acting."
+          "The player must be able to recognize the affordance before or while acting.",
+          "The blocking surface, objective plate and interaction verb are visible and named; a partial first-player report is treated as onboarding evidence, not proof."
         ],
         "counterevidence": "A game may intentionally allow multiple routes through a spatial puzzle; the lesson is about agreement between intended and actual affordances, not about forcing one solution. A walkable water surface can be a legitimate mechanic if the puzzle is designed around it.",
         "scope": "Authored spatial, environmental or grid-based puzzle games.",
         "revisit_when": "A different spatial puzzle intentionally makes water walkable, or a human reports that an affordance was unreadable despite the rule.",
-        "claim_ceiling": "One game and one agent playthrough; no human readability measurement. The rule was found and corrected in construction; the lesson is bounded to this context."
+        "claim_ceiling": "One game, one full agent playthrough and one partial experiential report; no human readability measurement. The rules and legibility fixes were found and corrected in construction; the lesson is bounded to this context."
       }
     },
     {
@@ -850,7 +851,7 @@
     {
       "id": "observation:ep24-final-review",
       "kind": "observation",
-      "statement": "The Tide House was independently reviewed by an engineering critic and a fresh Sensemaking beneficiary, and the findings were reconciled at final code 3ef8d3c/docs 9acc0f4. The engineering critic returned retain-with-named-fixes and found an ending-save contract bug, a high-tide cellar-door bypass, a finale valve loophole, wide-touch and 320x568 layout gaps, stale prompt/toast state, a mute-focus jump, room-label and setTide edge cases, old-save softlock risk, ending HTML injection and malformed-URL handling. The fixes added the two-tile cellar door, ending persistence removal, finale valve lock, touch/portrait handling, prompt/mute repairs, room/tide/save validation, URL guard, reduced-motion freeze and regression tests; the final managed and browser runs were recaptured. The fresh beneficiary judged the game a bounded yes: a complete local cross-genre candidate with materially different spatial grammar, but portfolio-relative rather than genre invention, functionally complete yet experientially thin, with methods/judgment transferring and no causal transfer or human evidence. The independent experiential critic did not return a usable report because the OhMyGame app/bridge failed; that is unavailable review, not negative evidence. Disposition: retain as a complete local candidate, do not publish, defer adoption and human-qualified claims; human qualification is the next gate.",
+      "statement": "The Tide House was independently reviewed by an engineering critic and a fresh Sensemaking beneficiary, and an independent experiential critic returned a partial report; the findings were reconciled at final code 52e4293. The engineering critic returned retain-with-named-fixes and found an ending-save contract bug, a high-tide cellar-door bypass, a finale valve loophole, wide-touch and 320x568 layout gaps, stale prompt/toast state, a mute-focus jump, room-label and setTide edge cases, old-save softlock risk, ending HTML injection and malformed-URL handling. The fixes added the two-tile cellar door, ending persistence removal, finale valve lock, touch/portrait handling, prompt/mute repairs, room/tide/save validation, URL guard, reduced-motion freeze and regression tests. The experiential critic played only a partial route to the Tide Engine, with no plates and no ending, and was partly spoiled by a route script; it praised the identity and notes but found the library blocker, Salt Cellar latch, crate push, plate symbols, Salt/Cellar naming, stale room subtitles, interaction radii and contrast hard to read. The final legibility pass added a library partition, a two-tile cellar door with a latch conduit, named plates, room-specific subtitles, an east-stair hint, a push prompt, dashed proximity rings, higher HUD contrast and a polite live state description, then recaptured the managed and browser evidence. The fresh beneficiary judged the game a bounded yes: a complete local cross-genre candidate with materially different spatial grammar, but portfolio-relative rather than genre invention, functionally complete yet experientially thin, with methods/judgment transferring and no causal transfer or human evidence. Disposition: retain as a complete local candidate, do not publish, defer adoption and human-qualified claims; human qualification is the next gate.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
       "evidence_refs": [
@@ -858,11 +859,11 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "The Tide House final code 3ef8d3c/docs 9acc0f4; engineering critic, fresh beneficiary, unavailable experiential critic; agent evidence.",
+        "scope": "The Tide House final code 52e4293/docs c78e18d; engineering critic, fresh beneficiary, partial experiential critic; agent evidence.",
         "primary_evidence": "Episode 24 pilot independent-review section; The Tide House docs/evidence; final managed and browser runs.",
-        "original_outcome": "The candidate is retained as a complete local cross-genre experiment; all named consequential fixes were implemented; human qualification and independent experiential evidence remain outstanding.",
+        "original_outcome": "The candidate is retained as a complete local cross-genre experiment; the named consequential fixes and the targeted first-player legibility fixes were implemented; human qualification and a full independent experiential review remain outstanding.",
         "revisit_when": "A human plays The Tide House, the unavailable experiential review is completed, or a later revision changes the game.",
-        "claim_ceiling": "One game, two independent agent reviews plus one unavailable review; no human evidence, no causal transfer and no production-scale claim."
+        "claim_ceiling": "One game, two independent agent reviews plus one partial experiential review; no human evidence, no causal transfer and no production-scale claim."
       }
     }
   ],
