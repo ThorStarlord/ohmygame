@@ -1,0 +1,152 @@
+artifact_id: semantic_query_receipt
+schema_version: 1
+session_ref: 2026-11-30-autonomous-game-evolution-v1
+state: final
+created_at: "2026-11-30T18:00:00Z"
+updated_at: "2026-11-30T19:15:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+modes:
+  - RECALL
+  - RECONCILE
+decision: Retrieve prior systemic game-development understanding for a bounded
+  contextual second-watch construction, test which strategic-expression,
+  finite-mastery, capability, presentation and persistence lessons apply, and
+  reconcile the Cinder Coast evidence without reopening Episode 22.
+cli_identity:
+  sensemaking_source_ref: sensemaking-skills 1.0.0rc5.dev0
+  invocation_prefix: python -m sensemaking_skills.cli semantic workspace-query
+    --operation search
+  version_output: python -m sensemaking_skills.cli, version 1.0.0rc5.dev0
+index:
+  indexed_ref: 7b90b6c8958d33d10069d3219cdfb81f96f7ba9a
+  current_head: 7b90b6c8958d33d10069d3219cdfb81f96f7ba9a
+  worktree_clean: true
+  uncommitted_changes_not_indexed: false
+  index_path: C:/Users/Admin/AppData/Local/sensemaking-skills/index/a8c07ea665454562/7b90b6c8958d33d10069d3219cdfb81f96f7ba9a.sqlite
+  repository: ThorStarlord/ohmygame
+  repository_identity_source: origin_remote
+queries:
+  - id: QY-1
+    operation: search
+    subject: null
+    terms: []
+    query_text: contextual stewardship second coast meaningful choice strategic expression
+    expect_kinds:
+      - lesson
+      - observation
+    target_ref: 7b90b6c8958d33d10069d3219cdfb81f96f7ba9a
+    result:
+      hit_count: 8
+      claim_ids:
+        - lesson:finite-authored-games-can-value-mastery-without-replay-diversity
+        - observation:ep19-guardian-expression-consequences
+        - lesson:strategic-expression-needs-contextual-alternatives
+        - lesson:build-capability-needs-opportunity-and-choice
+        - observation:ep20-warden-protection-context
+        - observation:ep22-fresh-beneficiary
+        - observation:ep18-isolated-progression-consequences
+        - observation:ep19-riftbound-no-decision-expression
+      not_assessed_kinds:
+        - second-coast-construction
+      truncated: true
+    outcome: PARTIAL
+    decision_relevant: true
+source_checks:
+  - claim_id: lesson:strategic-expression-needs-contextual-alternatives
+    sources:
+      - docs/pilots/2026-11-30-autonomous-game-refinement-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:finite-authored-games-can-value-mastery-without-replay-diversity
+    sources:
+      - docs/pilots/2026-11-30-autonomous-game-refinement-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:build-capability-needs-opportunity-and-choice
+    sources:
+      - docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:presentation-constraints-are-gameplay-constraints
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:persistence-validation-needs-cross-field-invariants
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED
+misses:
+  - id: M-1
+    query_ref: QY-1
+    needed_for: A concrete design relationship for a second authored context
+      that changes stewardship decisions without adding resources
+    kind: NOT_ASSESSED
+    resolved_by: Episode 23 adds the owner decision, Cinder construction and
+      comparison observations, the final-review observation and three declared
+      lessons; the overbroad light-continuity claim is superseded by the
+      preparation-gate lesson.
+    follow_up: ADDED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+reconcile:
+  - claim_id: lesson:strategic-expression-needs-contextual-alternatives
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:finite-authored-games-can-value-mastery-without-replay-diversity
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:build-capability-needs-opportunity-and-choice
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:presentation-constraints-are-gameplay-constraints
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:persistence-validation-needs-cross-field-invariants
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: decision:ep23-authored-journey-with-expressive-stewardship
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: observation:ep23-cinder-coast-construction
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: observation:ep23-contextual-choice-comparison
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:contextual-stewardship-needs-choice-consequences
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:light-continuity-needs-a-consequence-not-a-threshold
+    disposition: SUPERSEDE
+    applied: true
+    superseded_by: lesson:preparation-gates-need-explicit-consequences
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:preparation-gates-need-explicit-consequences
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: observation:ep23-final-review
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+action_authorized: false
+semantic_truth_established: false
+immutable: true

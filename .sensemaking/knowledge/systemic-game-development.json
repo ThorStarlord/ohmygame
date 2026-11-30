@@ -609,6 +609,147 @@
         "revisit_when": "A human playthrough/accessibility check, an owner decision on one-journey versus multiple expressions, or a second-scenario test changes the recommendation.",
         "claim_ceiling": "One fresh agent's applicability judgment; lexical search, not semantic similarity; no human qualification; the recommendation is a proposal, not authorization."
       }
+    },
+    {
+      "id": "decision:ep23-authored-journey-with-expressive-stewardship",
+      "kind": "decision",
+      "statement": "The owner selected 'authored journey with expressive stewardship' for Lantern Keep: preserve the finite authored experience while developing meaningful differences in how the player exercises stewardship. A complete authored journey, mastery through repeated play, different interpretations and context-sensitive strategic expression are complementary; mastery should involve understanding the consequences of one's priorities rather than discovering a universally correct schedule. The decision resolves the one-journey-versus-multiple-expressions ambiguity recorded in Episode 22.",
+      "authority_kind": "owner",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-evolution-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Lantern Keep's next bounded evolution mission; the owner explicitly selected the direction in the Episode 23 request.",
+        "decision_source": "Owner message recorded in the Episode 23 pilot; this is a direction for Lantern Keep, not a general product thesis.",
+        "claim_ceiling": "An owner decision recorded from one request. It does not establish that the Cinder Coast realizes the intent, that players understand it, or that the direction generalizes to other games."
+      }
+    },
+    {
+      "id": "observation:ep23-cinder-coast-construction",
+      "kind": "observation",
+      "statement": "At Lantern Keep final candidate 0af0d9f (evidence b4f0caa), The Cinder Coast was built as a separate scenario with separate local save. It reuses the three keepers, tasks, resource vocabulary, six nights and final convoy grammar; adds a Night-2 Wreckers' Toll choice (pay 3 stores and the wall is left alone, or defy for stores -2 to the floor, wall -1, hope +2) with a settled day-board card, a Sena-only Night-4 watch that reveals a refugee boat, a Night-5 take/share/send choice, and a state-aware choice ending. Cinder hope is 14 rather than 12, the Cinder Storm resolves normally, and pre-gate saves with watchUsed migrate once. There are 22 engine tests. A managed pay/take Lens+Cellar journey ended The Channel Holds with 5 ships, 12 hope, 2 stores, 3 wall and 2 oil, 6/6 nights lit, 14 convoy provisions delivered and 2 remaining; the subtitle was 'The channel holds. The keep made room.' Chrome checks established choice focus, Escape not dismissing the mandatory choice, Tab/Enter selection, separate lantern/cinder saves, Night-2 continuation, old Episode 22 save loading and the alternate defy/send ending.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-evolution-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md",
+        "file:.sensemaking/receipts/2026-11-30-autonomous-game-evolution-v1.query.yaml"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Lantern Keep evolution branch evolution/episode-23 at final code 0af0d9f, evidence b4f0caa; managed session e23c72f6 at 1280x800; Chrome save/choice/alternate-ending checks; agent input.",
+        "primary_evidence": "Lantern Keep docs/evidence/episode-23/; the managed journey, Chrome checks and 22 engine tests summarized in the Episode 23 pilot.",
+        "original_outcome": "The second watch is playable, separately saved, Sena-gated, state-aware in its ending and choice recap, and its evidence matches the final code. The original Lantern Keep remains the default.",
+        "revisit_when": "A human plays the second watch, a different choice/upgrade path is exercised, or the Sena gate/save schema/balance changes.",
+        "claim_ceiling": "One managed path plus two Chrome paths, not exhaustive coverage of choices, upgrades or failures. Agent input, not human play. The weather spine is reused; the five upgrades remain mostly insurance. No public release or adoption."
+      }
+    },
+    {
+      "id": "observation:ep23-contextual-choice-comparison",
+      "kind": "observation",
+      "statement": "A 12,000-run seeded random legal-play sample found the original Lantern Keep light rate 1,537/12,000 (12.8%) and The Cinder Coast 1,221/12,000 (10.2%), with the Cinder at 7,621 dim and 3,158 dark. Forced-choice rates were pay/take 8.4%, pay/share 9.2%, pay/send 9.2%, defy/take 10.9%, defy/share 12.3% and defy/send 12.6%. The refugee choice only occurs when Sena watches Night 4; a watchless path records 'No boat came out of the fog' and skips the choice, but watchless light paths still exist. A representative comparative test after the storm resolves normally gives Take 9 stores/11 hope/3 wall, Share 10/9/2 and Send 11/6/2 before the same day, so no option is strictly dominated. Sena's watch is a content and route-robustness gate, not a best-ending requirement. The upgrades remain mostly insurance.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-evolution-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Lantern Keep final Cinder code 0af0d9f; 12,000 seeded random legal plays per watch; forced choice policies; targeted watch and watchless plans; comparative Take/Share/Send test; counterfactual upgrade pairs.",
+        "primary_evidence": "Episode 23 pilot comparative section; the final engine sample, targeted plans and comparative test summarized there.",
+        "original_outcome": "The choices change light rates and resource paths; Sena's watch gates the refugee content. Take/Share/Send are distinct trades after the storm discount was removed. The upgrade layer remains insurance rather than a choice-dependent build gate.",
+        "revisit_when": "A human plays the choices, a different choice/upgrade policy is tested, or the Sena gate/final thresholds/balance changes.",
+        "claim_ceiling": "Sampled engine evidence, not exhaustive and not human play. Forced-choice rates include only paths where Sena watched. Targeted plans are agent policies. No claim of build diversity or player preference."
+      }
+    },
+    {
+      "id": "lesson:contextual-stewardship-needs-choice-consequences",
+      "kind": "lesson",
+      "statement": "A second authored context creates strategic expression only when its choices spend or preserve existing resources in ways that change later opportunities, risks, preparation and the meaning of the ending. Reusing the same weather spine is not by itself a reskin if the social/economic choices and preparation gates are new; conversely, new content without a changed decision relationship is a remix. The Cinder Coast's toll, Sena-gated refugee boat and choice-aware ending are a bounded example; the upgrade layer remained insurance, so this does not establish build diversity.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-evolution-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The second context reuses enough grammar to be comparable but changes at least one meaningful decision relationship.",
+          "The choices spend or preserve resources that later obligations still need.",
+          "The ending or recap acknowledges the choices so the path has meaning beyond final numbers."
+        ],
+        "counterevidence": "A second context can legitimately be a remix if the goal is a variant mode rather than expression. New content with a new schedule can still be worthwhile as authored variation. Upgrades need not be choice-dependent for every game.",
+        "scope": "Authored games with a small worker/resource grammar and a possible second context or contrasting watch.",
+        "revisit_when": "A human reports the choices as cosmetic, a different second context produces choice-dependent builds, or a variant-mode implementation is compared with a separate watch.",
+        "claim_ceiling": "One game, one second watch, agent evidence and sampled engine counts. No human comprehension or preference. The upgrade limitation is part of the claim, not a solved result."
+      }
+    },
+    {
+      "id": "lesson:light-continuity-needs-a-consequence-not-a-threshold",
+      "kind": "lesson",
+      "statement": "Superseded by lesson:preparation-gates-need-explicit-consequences. This claim originally generalized from the Cinder Coast's Sena watch gate to beacon light continuity, which the evidence did not test. The Cinder imposed no minimum-lit-night threshold; its one continuity-like relationship was a preparation/attention gate. The original Episode 22 light-continuity hypothesis remains open.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-evolution-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ],
+      "epistemic_status": "superseded",
+      "attributes": {
+        "conditions": [
+          "The light or watch is a recurring commitment with a later opportunity that can be previewed.",
+          "The consequence is legible before the player commits, rather than a hidden lit-night count.",
+          "The light still has per-night costs or benefits; continuity is not merely a final checklist."
+        ],
+        "counterevidence": "A game about steady duty may legitimately make a lit-night threshold the intended promise. A watch-gated consequence can make the lookout mandatory rather than the light; the mechanism is contextual, not universal.",
+        "scope": "Authored lighthouse, night-watch or survival games with a recurring beacon and a possible later opportunity.",
+        "revisit_when": "A human compares a lit-threshold and a consequence-based version, or a different game shows a threshold creating genuine expression.",
+        "claim_ceiling": "One game, one slice and agent evidence. The Cinder Coast did not ship a lit-threshold comparison. No human qualification and no general rule.",
+        "superseded_by": "lesson:preparation-gates-need-explicit-consequences",
+        "supersession_reason": "The Cinder evidence tested a Sena watch gate, not continuous beacon lighting or a lit-night threshold."
+      }
+    },
+    {
+      "id": "lesson:preparation-gates-need-explicit-consequences",
+      "kind": "lesson",
+      "statement": "An explicit preparation or attention gate can make earlier choices consequential when it is previewed, changes a later opportunity, and is recorded in the ending; it does not require a continuous-lighting threshold. In the Cinder Coast, Sena's Night-4 watch reveals the refugee boat, and a watchless path records 'No boat came out of the fog.' This is a content and route-robustness gate, not a best-ending requirement. The beacon itself remains a per-night choice. The Cinder did not test continuous beacon lighting; the Episode 22 light-continuity hypothesis remains open.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-evolution-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md",
+        "file:.sensemaking/receipts/2026-11-30-autonomous-game-evolution-v1.query.yaml"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The gate is previewed before the player commits the relevant day.",
+          "The gate changes a later opportunity, risk or meaning, not only a final score.",
+          "The consequence is recorded in the night log or ending so the player can connect preparation to outcome."
+        ],
+        "counterevidence": "A game about steady duty may legitimately make continuous lighting the intended promise. A watch gate can make the lookout mandatory rather than the light. The mechanism is contextual, not universal, and this pack has not tested a lit-threshold alternative.",
+        "scope": "Authored lighthouse, night-watch or survival games with a recurring preparation choice and a later opportunity.",
+        "revisit_when": "A human compares the Cinder gate with a lit-threshold version, or another game shows preparation gates creating or failing to create expression.",
+        "claim_ceiling": "One game, one slice and agent evidence. The Cinder did not ship a lit-threshold comparison. No human qualification and no general rule about light continuity."
+      }
+    },
+    {
+      "id": "observation:ep23-final-review",
+      "kind": "observation",
+      "statement": "Episode 23's independent final reviews (experiential, engineering, fresh Sensemaking beneficiary) were reconciled at final code 0af0d9f/evidence b4f0caa. The experiential critic returned retain-and-revise: the toll and Sena gate were consequential, but gate wording, toll retaliation copy, hope cap, dead convoy watch and ending differentiation needed work. The engineering critic returned retain-with-fixes: evidence was stale; Take dominated Share through a Take-only storm discount; hope 14 and the storm change were undocumented; a pre-gate Night-4 save could lose the boat; test claims exceeded coverage; Cinder help/report/toll-card copy leaked; the shortfall detail was inaccurate. The fresh beneficiary returned retain-as-experiment/defer-adoption: the Cinder is a contextual variant with choice consequences, not proof of full contextual strategic expression; the ending was choice-aware but not state-aware; choice history was only type-validated; the light-continuity claim was overbroad; human qualification should come first. Reconciled fixes: storm discount removed with a Take/Share/Send comparative test; hope 14 and the normal storm documented and tested; pre-gate watchUsed migration; full-watch, early-ending and ending-prose tests; help/watcher/settled-toll copy; state-aware ending; choice-history validation; evidence recaptured at 0af0d9f. Residual limits: weather spine reused, upgrades mostly insurance, no human play, one managed path plus two Chrome paths.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-evolution-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md",
+        "file:.sensemaking/receipts/2026-11-30-autonomous-game-evolution-v1.query.yaml"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Lantern Keep final Cinder candidate 0af0d9f/b4f0caa; independent experiential, engineering and fresh Sensemaking beneficiary reviews; agent evidence.",
+        "primary_evidence": "Episode 23 pilot independent-review and reconciliation section; Lantern Keep docs/evidence/episode-23/; 22 engine tests.",
+        "original_outcome": "All named consequential review findings were reconciled or narrowed; the Cinder is retained as an experimental second watch and definitive adoption is deferred. The original Lantern Keep remains the default.",
+        "revisit_when": "Human qualification is run, a new review challenge appears, or a further Cinder revision changes the ending/gate/balance.",
+        "claim_ceiling": "Agent review and agent play, not human evidence. The reviews do not establish comprehension, enjoyment, accessibility or a player-experienced difference in stewardship priorities. The weather spine and upgrade limitation remain."
+      }
     }
   ],
   "relations": [
@@ -1193,6 +1334,195 @@
       "object": "lesson:runtime-evidence-is-revision-bound",
       "evidence_refs": [
         "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-decision-references-expression",
+      "subject": "decision:ep23-authored-journey-with-expressive-stewardship",
+      "predicate": "references",
+      "object": "lesson:strategic-expression-needs-contextual-alternatives",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-decision-references-mastery",
+      "subject": "decision:ep23-authored-journey-with-expressive-stewardship",
+      "predicate": "references",
+      "object": "lesson:finite-authored-games-can-value-mastery-without-replay-diversity",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-construction-constrained-by-revision",
+      "subject": "observation:ep23-cinder-coast-construction",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-construction-references-decision",
+      "subject": "observation:ep23-cinder-coast-construction",
+      "predicate": "references",
+      "object": "decision:ep23-authored-journey-with-expressive-stewardship",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-comparison-constrained-by-revision",
+      "subject": "observation:ep23-contextual-choice-comparison",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-comparison-references-expression",
+      "subject": "observation:ep23-contextual-choice-comparison",
+      "predicate": "references",
+      "object": "lesson:strategic-expression-needs-contextual-alternatives",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-choice-lesson-learned-from-construction",
+      "subject": "lesson:contextual-stewardship-needs-choice-consequences",
+      "predicate": "learned_from",
+      "object": "observation:ep23-cinder-coast-construction",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-choice-lesson-learned-from-comparison",
+      "subject": "lesson:contextual-stewardship-needs-choice-consequences",
+      "predicate": "learned_from",
+      "object": "observation:ep23-contextual-choice-comparison",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-choice-lesson-references-expression",
+      "subject": "lesson:contextual-stewardship-needs-choice-consequences",
+      "predicate": "references",
+      "object": "lesson:strategic-expression-needs-contextual-alternatives",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-choice-lesson-references-build",
+      "subject": "lesson:contextual-stewardship-needs-choice-consequences",
+      "predicate": "references",
+      "object": "lesson:build-capability-needs-opportunity-and-choice",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-light-lesson-learned-from-construction",
+      "subject": "lesson:light-continuity-needs-a-consequence-not-a-threshold",
+      "predicate": "learned_from",
+      "object": "observation:ep23-cinder-coast-construction",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-light-lesson-learned-from-comparison",
+      "subject": "lesson:light-continuity-needs-a-consequence-not-a-threshold",
+      "predicate": "learned_from",
+      "object": "observation:ep23-contextual-choice-comparison",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-light-lesson-references-expression",
+      "subject": "lesson:light-continuity-needs-a-consequence-not-a-threshold",
+      "predicate": "references",
+      "object": "lesson:strategic-expression-needs-contextual-alternatives",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-final-review-constrained-by-revision",
+      "subject": "observation:ep23-final-review",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-final-review-references-construction",
+      "subject": "observation:ep23-final-review",
+      "predicate": "references",
+      "object": "observation:ep23-cinder-coast-construction",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-final-review-references-comparison",
+      "subject": "observation:ep23-final-review",
+      "predicate": "references",
+      "object": "observation:ep23-contextual-choice-comparison",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-final-review-references-decision",
+      "subject": "observation:ep23-final-review",
+      "predicate": "references",
+      "object": "decision:ep23-authored-journey-with-expressive-stewardship",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-preparation-lesson-learned-from-construction",
+      "subject": "lesson:preparation-gates-need-explicit-consequences",
+      "predicate": "learned_from",
+      "object": "observation:ep23-cinder-coast-construction",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-preparation-lesson-learned-from-final-review",
+      "subject": "lesson:preparation-gates-need-explicit-consequences",
+      "predicate": "learned_from",
+      "object": "observation:ep23-final-review",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-preparation-lesson-references-expression",
+      "subject": "lesson:preparation-gates-need-explicit-consequences",
+      "predicate": "references",
+      "object": "lesson:strategic-expression-needs-contextual-alternatives",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep23-preparation-lesson-supersedes-light-lesson",
+      "subject": "lesson:preparation-gates-need-explicit-consequences",
+      "predicate": "supersedes",
+      "object": "lesson:light-continuity-needs-a-consequence-not-a-threshold",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
       ]
     }
   ]
