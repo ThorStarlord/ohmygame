@@ -427,6 +427,148 @@
         "revisit_when": "A later save-schema migration or a different renderer exposes a new cross-field assumption.",
         "claim_ceiling": "One game and one engineering review; the validation is tested against representative corrupt states, not a full state-space fuzzing campaign."
       }
+    },
+    {
+      "id": "observation:ep22-fresh-player-two-watches",
+      "kind": "observation",
+      "statement": "At Lantern Keep baseline 367bc57, a fresh agent player with no source or prior-strategy access completed two managed watches, both reaching The Light Holds. The first watch (Brass Lens + Spare Cask) ended with 5 ships, 12 hope, 2 stores, 2 wall and 3 oil; the second (Storm Shutters + Root Cellar) ended with 3 ships, 12 hope, 3 stores, 3 wall and 1 oil, showing that Brass Lens was not required if both ship nights were lit. The first watch was discovery and triage; the second was a mastery/victory lap with the same weather sequence, task grammar and improvements-as-insurance logic. The player identified the tend slot as the binding labour choice, oil as the beacon floor, stores as a pre-consumption finish line, hope as the easiest resource to refill and wall as a threshold. Presentation findings: the fleet's 14-store consumption read as a failed threshold until the ending; improvements are chosen after the night they are labelled for; nominal yields ignored caps; ship acquisition was opaque; both endings shared identical prose; background task buttons remained reachable in the accessibility tree behind the night report; and improvement glyphs polluted accessible names.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Lantern Keep gameplay 367bc57, two agent-managed watches through the OhMyGame Web runtime at 1280x800; the player had no source, design-document or prior-strategy access before both watches.",
+        "primary_evidence": "Fresh-player report recorded in the Episode 22 pilot; managed bridge session reported by the persistent play bridge (the session expired before the candidate journey and was reopened).",
+        "original_outcome": "Both watches reached The Light Holds; the second was a solved mastery/victory lap rather than a different expression of stewardship. The player found the fleet accounting, improvement timing, capped yields, ship opacity and identical ending prose as the main presentation problems.",
+        "revisit_when": "A human first playthrough, a failed or mixed agent first watch, or a second watch with a deliberately different priority tests whether the discovery/mastery pattern and the presentation findings generalize.",
+        "claim_ceiling": "Two agent watches, both light, one fixed authored sequence and one source revision. No failed or mixed first playthrough was observed. No human comprehension, enjoyment, replay-value or accessibility measurement. The report is agent evidence, not human playtesting."
+      }
+    },
+    {
+      "id": "observation:ep22-final-repair-strategy",
+      "kind": "observation",
+      "statement": "At Lantern Keep baseline 367bc57, an independent systems investigation found that 0 of 60 strictly constant assignment plans reached The Light Holds; 18 were legal and all ended dim or dark. A one-night variant B (tend/forage/salvage on nights 1-5, then mend/tend/watch on night 6) reached The Light Holds under all six upgrade pairs: under Brass Lens + Root Cellar it ended with 5 ships, 8 hope, 2 wall and 4 stores; under Storm Shutters + Signal Bell, 3 ships, 11 hope, 3 wall and 0 stores. It survived 263-295 of 300 one-night changes on nights 1-5 (88-98%). Exact enumeration over a line-for-line reimplementation validated on 19,432 night resolutions found 4.037B of 18.586B legal schedules light under lens+cellar (21.7%) and 1.008B of 18.653B under shutters+cask (5.4%); a 300k uniform sample of light paths produced 289k distinct four-night prefixes. The Navigator, Protector and Provider orientations all fit the same six-night skeleton with one or two substitutions. Keep Watch's forecast was dead information: the next day board shows the same threat for free and the night report arrives after assignment. A four-lit-night requirement still let B win and cut the light rate to 16.8%. A fleet-night lock allowing only tend, forage and salvage invalidated B; the closest light path was two changes away and 743.8M light paths remained. Stores upkeep, wall decay and a 16-store fleet were rejected as tightness without a new decision.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Lantern Keep engine rules at 367bc57; a line-for-line reimplementation validated against the shipped engine on 19,432 night resolutions with zero mismatches; exact enumeration, a 200,000-run random-policy sample and a 300,000-path uniform sample; counterfactual rules tested on the same engine.",
+        "primary_evidence": "Independent strategic systems report summarized in the Episode 22 pilot; the counts are engine-level, not human-play observations.",
+        "original_outcome": "A near-constant default rotation plus a final repair was the salient winning policy despite the absence of any strictly constant winner. Endgame thresholds and upgrade choices were not enough to create distinct stewardship strategies.",
+        "revisit_when": "A human second playthrough, a different revision of the rules, or a different game with a final repair turn tests whether variant B and the final-repair mechanism are general.",
+        "claim_ceiling": "One game, one revision and one validated reimplementation. The exhaustive enumeration used the reimplementation, not the shipped engine directly; the 19,432-resolution validation limits but does not eliminate drift risk. The random policies and orientations are agent constructs, not human play. The counterfactual rules (steady-light, upkeep, decay, 16-store fleet, fleet lock) were not shipped in the baseline and their counts are not directly comparable to the baseline legal set. No human preference or enjoyment was measured."
+      }
+    },
+    {
+      "id": "observation:ep22-managed-fleet-lock",
+      "kind": "observation",
+      "statement": "At candidate 9a5597e (final a15ac8f adds only save and task-restriction fixes), two OhMyGame-managed journeys exercised the fleet-night provisioning lock. A balanced Lens+Cask watch (salvage/forage/tend; mend/tend/watch with Lens; salvage/forage/tend; mend/tend/watch with Cask; salvage/forage/tend; forage/tend/fleet watch) reached The Light Holds with 5 ships, 11 hope, 0 stores, 3 wall and 3 oil, 6/6 nights lit, Brass Lens and Spare Cask, and fleet provisions 14 delivered / 0 remaining. The Night-6 board exposed mend as focusable but unavailable with the reason 'The fleet is already in sight; the wall must hold as it is.' and offered the ceremonial fleet watch; the report stated 14 stores given and 0 remain. A second watch with the same first five nights then assigned forage/salvage/fleet watch and left the beacon dark, reaching The Long Dark with 2 ships, 7 hope, 14 stores, 3 wall and 5 oil, and 5/6 nights lit; the dark prose said the stores were full and no one came to eat them. Chrome journeys separately reached light with Shutters+Cellar (3 ships, 11 hope, 3 stores, 4 wall, 1 oil; 3 provisions remain) and a different recap.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
+        "file:.sensemaking/receipts/2026-11-30-autonomous-game-refinement-v1.session.yaml",
+        "file:.sensemaking/receipts/2026-11-30-autonomous-game-refinement-v1.query.yaml"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Lantern Keep candidate 9a5597e, visual evidence d06c7c3, final a15ac8f (non-UI fixes); two managed journeys at 1280x800 in OhMyGame session 62a6150f plus two Chrome journeys; agent input.",
+        "primary_evidence": "Lantern Keep docs/evidence/episode-22/ (night-6-fleet-lock.jpg, night-6-fleet-report.jpg, ending-light.jpg, ending-dark.jpg) and the managed journey log in the Episode 22 pilot.",
+        "original_outcome": "The fleet-night lock closed the final repair, retained a light path and a dark path, and made the delivered/remaining provision accounting visible. The ceremonial fleet watch preserved the deliberate dark choice.",
+        "revisit_when": "A human journey, a different upgrade pair, or a later rule revision tests whether the lock remains understandable and whether the fleet watch feels like a real choice rather than a filler action.",
+        "claim_ceiling": "Two managed candidate journeys plus two Chrome journeys; not exhaustive upgrade or ending coverage. Agent input, not human play. The visual evidence predates the non-UI 5e10da2/a15ac8f fixes. No audio, screen-reader or human accessibility qualification."
+      }
+    },
+    {
+      "id": "observation:ep22-browser-accessibility-persistence",
+      "kind": "observation",
+      "statement": "At candidate 9a5597e and final a15ac8f, real Chrome execution established initial focus on Begin the watch and Enter activation; focus moving to the first task after starting; Enter selecting a task and returning focus to it with aria-pressed true; an unavailable task being focusable with aria-disabled, its reason in the accessible name/title, and a visible status notice when activated; committing opening the night report, setting the game background inert and moving focus to the dawn action; Escape closing help and restart confirmations but not the mandatory night report; and a 740x360 viewport keeping the dawn action inside the view with a scrollable card and sticky footer. Local storage survived a real Chrome process restart (a Night-2 save restored to Night 2). A legacy save without nightsLit loaded, re-saved and reloaded at Night 2 with nightsLit null after the 5e10da2 fix. Managed playtest windows remained isolated by design.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
+        "file:.sensemaking/receipts/2026-11-30-autonomous-game-refinement-v1.session.yaml",
+        "file:.sensemaking/receipts/2026-11-30-autonomous-game-refinement-v1.query.yaml"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Lantern Keep candidate at 9a5597e/a15ac8f; headless Chrome at 1280x800 and 740x360; one real Chrome process restart; one legacy save without nightsLit; source-controlled test at 5e10da2.",
+        "primary_evidence": "Episode 22 pilot and the browser scripts described there; Lantern Keep tests/engine.test.mjs 13/13; docs/evidence/episode-22/README.md.",
+        "original_outcome": "The previously open focus-routing, inert-background, Escape, disabled-reason, short-viewport, cross-process persistence and legacy-save round-trip gaps were exercised. The managed window's storage isolation was preserved.",
+        "revisit_when": "A human keyboard/screen-reader audit, a different viewport or input method, a later save-schema change, or a managed-runtime keyboard capability tests the same surfaces.",
+        "claim_ceiling": "Headless Chrome automation, not a human accessibility audit. One viewport pair, one legacy save and one process restart. No screen-reader or audible verification. Managed cross-window persistence was intentionally not established."
+      }
+    },
+    {
+      "id": "lesson:strategic-expression-needs-contextual-alternatives",
+      "kind": "lesson",
+      "statement": "Strategic expressiveness is not established by the number of feasible winning schedules. A broad space of legal paths can coexist with one salient skeleton when a single universal repair or dominant action absorbs the variation. The stronger evidence is whether coherent player priorities encounter contextual constraints that make earlier commitments, risk acceptance, upgrade value and the meaning of the ending differ. Feasible, legible and attractive alternatives are separate: a path can be legal and understandable yet not worth choosing. This is a diagnostic, not a universal design law; a deterministic puzzle or a deliberately gentle game may legitimately favour one coherent solution.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The game claims that more than one stewardship priority, build or strategy is meaningful.",
+          "The alternative paths differ in more than final resource margins or cosmetic sequencing.",
+          "The constraints that make the alternatives consequential are visible or learnable before the player commits."
+        ],
+        "counterevidence": "A finite authored puzzle, a deliberately gentle game or a narrative experience may be designed around one coherent solution; a single solution is not automatically a flaw. A path count can still be useful evidence of tolerance even when it is not evidence of expression.",
+        "scope": "Authored turn-based or economic games with a small action set and multiple apparent priorities.",
+        "revisit_when": "A human player describes different stewardship intentions that lead to different commitments, or a different game shows that a broad legal space does produce distinct player-selected strategies.",
+        "claim_ceiling": "One game, one revision, two agent watches and engine-level enumeration. The distinction is an agent judgment, not a measured player preference. No universal theory of strategic depth."
+      }
+    },
+    {
+      "id": "lesson:final-night-repair-collapses-deferred-pressure",
+      "kind": "lesson",
+      "statement": "A final turn that can satisfy multiple deferred obligations at once can collapse the strategic pressure of earlier nights. If wall, hope, light and provisioning can all be repaired on the last night, a five-night default rotation plus a final repair can outperform a varied plan even when the ending thresholds are individually binding. The refinement should change which obligations can be deferred and when they must be settled, not merely raise a final threshold. A ceremonial no-op alternative can preserve a deliberate dark or opt-out choice while closing the repair loophole.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The game has a final turn or encounter with multiple accumulated obligations.",
+          "The ending separately checks resources that earlier turns can defer.",
+          "A single assignment, action or purchase can repair more than one of those obligations."
+        ],
+        "counterevidence": "A final repair can be the intended fantasy of a generous or ceremonial finale, and a deliberately gentle game may not need the pressure. A lock can feel arbitrary if the fiction does not explain why the obligations cannot be repaired at the end.",
+        "scope": "Authored games with a final turn and multiple accumulated obligations, especially worker-assignment or resource-management games.",
+        "revisit_when": "A human journey shows that the lock makes ordinary play fail too often, or a different game's finale successfully combines repair and provisioning without collapsing the earlier decisions.",
+        "claim_ceiling": "One game and engine counterfactuals; the lock was exercised in two managed journeys and two Chrome journeys. No human comparison of the locked and unlocked finale and no general law of endings."
+      }
+    },
+    {
+      "id": "lesson:finite-authored-games-can-value-mastery-without-replay-diversity",
+      "kind": "lesson",
+      "statement": "A finite authored game can succeed as a first-play discovery and a second-play mastery/victory lap even when the second watch converges on a solved schedule; that convergence is not by itself a refinement failure. Replay value, expressive value and mastery value are different claims. If the game promises replayability or multiple stewardship expressions, the second watch must expose a different meaningful priority, not merely different insurance; if it promises one complete authored journey, a solved second watch is a legitimate outcome. The distinction should be stated in the design and evidence, not assumed.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The game is finite and authored rather than an indefinitely replayable systems game.",
+          "The second-play experience is being used as evidence about the game's value or its refinement needs.",
+          "The design claims, or does not claim, multiple meaningful stewardship expressions."
+        ],
+        "counterevidence": "A game that markets replayability or multiple builds can fail that promise even if its first journey is complete. A second watch can also reveal a genuine expression problem rather than a legitimate mastery lap.",
+        "scope": "Finite authored games whose first and second playthrough are being compared, especially short narrative or puzzle-strategy games.",
+        "revisit_when": "A human second playthrough reports a different meaningful priority, or a game with an explicit replayability promise shows that a solved second watch undermines its intended value.",
+        "claim_ceiling": "One game, two agent watches and agent critics. No human enjoyment, replay-value or mastery measurement. The distinction does not excuse a game that promises diversity it does not deliver."
+      }
     }
   ],
   "relations": [
@@ -751,6 +893,186 @@
       "attributes": {
         "conceptual_relation": "extends: the save warning, help modal, focus/inert behavior and short-viewport scrolling are part of the same player-facing surface as event tone and accessible names."
       }
+    },
+    {
+      "id": "rel:ep22-fresh-player-constrained-by-revision",
+      "subject": "observation:ep22-fresh-player-two-watches",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-strategy-constrained-by-revision",
+      "subject": "observation:ep22-final-repair-strategy",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-managed-lock-constrained-by-revision",
+      "subject": "observation:ep22-managed-fleet-lock",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-accessibility-constrained-by-revision",
+      "subject": "observation:ep22-browser-accessibility-persistence",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-expression-learned-from-fresh",
+      "subject": "lesson:strategic-expression-needs-contextual-alternatives",
+      "predicate": "learned_from",
+      "object": "observation:ep22-fresh-player-two-watches",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-expression-learned-from-strategy",
+      "subject": "lesson:strategic-expression-needs-contextual-alternatives",
+      "predicate": "learned_from",
+      "object": "observation:ep22-final-repair-strategy",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-expression-references-build-expression",
+      "subject": "lesson:strategic-expression-needs-contextual-alternatives",
+      "predicate": "references",
+      "object": "lesson:build-capability-needs-opportunity-and-choice",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-expression-references-context-relative",
+      "subject": "lesson:strategic-expression-needs-contextual-alternatives",
+      "predicate": "references",
+      "object": "lesson:capability-value-is-context-relative",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-final-repair-learned-from-strategy",
+      "subject": "lesson:final-night-repair-collapses-deferred-pressure",
+      "predicate": "learned_from",
+      "object": "observation:ep22-final-repair-strategy",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-final-repair-learned-from-managed",
+      "subject": "lesson:final-night-repair-collapses-deferred-pressure",
+      "predicate": "learned_from",
+      "object": "observation:ep22-managed-fleet-lock",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-final-repair-extends-dominant",
+      "subject": "lesson:final-night-repair-collapses-deferred-pressure",
+      "predicate": "references",
+      "object": "lesson:dominant-repeatable-plan-needs-a-binding-constraint",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-final-repair-references-culmination",
+      "subject": "lesson:final-night-repair-collapses-deferred-pressure",
+      "predicate": "references",
+      "object": "lesson:culmination-needs-a-decision-not-only-a-check",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-finite-mastery-learned-from-fresh",
+      "subject": "lesson:finite-authored-games-can-value-mastery-without-replay-diversity",
+      "predicate": "learned_from",
+      "object": "observation:ep22-fresh-player-two-watches",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-finite-mastery-references-tests",
+      "subject": "lesson:finite-authored-games-can-value-mastery-without-replay-diversity",
+      "predicate": "references",
+      "object": "lesson:tests-do-not-establish-experiential-fulfillment",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-managed-lock-references-culmination",
+      "subject": "observation:ep22-managed-fleet-lock",
+      "predicate": "references",
+      "object": "lesson:culmination-needs-a-decision-not-only-a-check",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-accessibility-references-presentation",
+      "subject": "observation:ep22-browser-accessibility-persistence",
+      "predicate": "references",
+      "object": "lesson:presentation-constraints-are-gameplay-constraints",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-accessibility-references-persistence",
+      "subject": "observation:ep22-browser-accessibility-persistence",
+      "predicate": "references",
+      "object": "lesson:persistence-validation-needs-cross-field-invariants",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-fresh-player-references-presentation",
+      "subject": "observation:ep22-fresh-player-two-watches",
+      "predicate": "references",
+      "object": "lesson:presentation-constraints-are-gameplay-constraints",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-fresh-player-references-build",
+      "subject": "observation:ep22-fresh-player-two-watches",
+      "predicate": "references",
+      "object": "lesson:build-capability-needs-opportunity-and-choice",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-strategy-references-systemic-quality",
+      "subject": "observation:ep22-final-repair-strategy",
+      "predicate": "references",
+      "object": "lesson:systemic-quality-is-relational",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
     }
   ]
 }

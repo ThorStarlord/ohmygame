@@ -1,0 +1,189 @@
+artifact_id: semantic_query_receipt
+schema_version: 1
+session_ref: 2026-11-30-autonomous-game-refinement-v1
+state: final
+created_at: "2026-11-30T04:00:00Z"
+updated_at: "2026-11-30T04:00:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+modes:
+  - RECALL
+  - RECONCILE
+decision: Retrieve prior systemic game-development understanding for Lantern
+  Keep's refinement, test the dominance, culmination, build-expression,
+  presentation and persistence lessons, and extend them with final-repair and
+  strategic-expression evidence without importing Atlas mechanics.
+cli_identity:
+  sensemaking_source_ref: sensemaking-skills 1.0.0rc5.dev0
+  invocation_prefix: python -m sensemaking_skills.cli semantic workspace-query
+    --operation search
+  version_output: python -m sensemaking_skills.cli, version 1.0.0rc5.dev0
+index:
+  indexed_ref: f65b1423d2311ca88f494704810617f951b423db
+  current_head: f65b1423d2311ca88f494704810617f951b423db
+  worktree_clean: true
+  uncommitted_changes_not_indexed: false
+  index_path: C:/Users/Admin/AppData/Local/sensemaking-skills/index/a8c07ea665454562/f65b1423d2311ca88f494704810617f951b423db.sqlite
+  repository: ThorStarlord/ohmygame
+  repository_identity_source: origin_remote
+queries:
+  - id: QY-1
+    operation: search
+    subject: null
+    terms: []
+    query_text: strategic expressiveness dominant repeatable plan culmination
+    expect_kinds:
+      - lesson
+      - observation
+    target_ref: f65b1423d2311ca88f494704810617f951b423db
+    result:
+      hit_count: 7
+      claim_ids:
+        - lesson:dominant-repeatable-plan-needs-a-binding-constraint
+        - lesson:culmination-needs-a-decision-not-only-a-check
+        - lesson:investigation-needs-temporal-opportunity
+        - observation:temporal-hold-enabled-cast-investigation
+        - lesson:build-capability-needs-opportunity-and-choice
+        - observation:ep14-unexplained-shield-bash
+        - observation:ep21-independent-review-balance-revision
+      not_assessed_kinds:
+        - strategic-expressiveness
+      truncated: false
+    outcome: PARTIAL
+    decision_relevant: true
+  - id: QY-2
+    operation: search
+    subject: null
+    terms: []
+    query_text: presentation accessibility save persistence focus disabled
+    expect_kinds:
+      - lesson
+      - observation
+    target_ref: f65b1423d2311ca88f494704810617f951b423db
+    result:
+      hit_count: 8
+      claim_ids:
+        - observation:ep21-save-and-presentation-defects
+        - lesson:presentation-constraints-are-gameplay-constraints
+        - lesson:persistence-validation-needs-cross-field-invariants
+        - lesson:investigation-needs-temporal-opportunity
+        - lesson:tests-do-not-establish-experiential-fulfillment
+        - observation:ep14-mark-succeeded-transfer-not
+      not_assessed_kinds: []
+      truncated: true
+    outcome: PARTIAL
+    decision_relevant: true
+source_checks:
+  - claim_id: lesson:dominant-repeatable-plan-needs-a-binding-constraint
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:culmination-needs-a-decision-not-only-a-check
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:build-capability-needs-opportunity-and-choice
+    sources:
+      - docs/pilots/2026-11-28-build-expression-and-developmental-opportunity-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:presentation-constraints-are-gameplay-constraints
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:persistence-validation-needs-cross-field-invariants
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED
+  - claim_id: observation:ep21-independent-review-balance-revision
+    sources:
+      - docs/pilots/2026-11-29-autonomous-game-construction-v1.md
+    result: SUPPORTED
+misses:
+  - id: M-1
+    query_ref: QY-1
+    needed_for: A claim that distinguishes feasible strategic breadth from
+      expressive, player-selected stewardship alternatives
+    kind: NOT_ASSESSED
+    resolved_by: Episode 22 adds
+      lesson:strategic-expression-needs-contextual-alternatives as declared,
+      plus the final-repair and finite-mastery lessons.
+    follow_up: ADDED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-2
+    query_ref: QY-2
+    needed_for: The legacy-save null round-trip and the final-candidate
+      accessibility operability claim
+    kind: NOT_ASSESSED
+    resolved_by: Episode 22 adds observation:ep22-browser-accessibility-persistence
+      and fixes the null round-trip at 5e10da2.
+    follow_up: ADDED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+reconcile:
+  - claim_id: lesson:dominant-repeatable-plan-needs-a-binding-constraint
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:culmination-needs-a-decision-not-only-a-check
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:build-capability-needs-opportunity-and-choice
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:presentation-constraints-are-gameplay-constraints
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:persistence-validation-needs-cross-field-invariants
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: observation:ep21-independent-review-balance-revision
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: observation:ep22-fresh-player-two-watches
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: observation:ep22-final-repair-strategy
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: observation:ep22-managed-fleet-lock
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: observation:ep22-browser-accessibility-persistence
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:strategic-expression-needs-contextual-alternatives
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:final-night-repair-collapses-deferred-pressure
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:finite-authored-games-can-value-mastery-without-replay-diversity
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+action_authorized: false
+semantic_truth_established: false
+immutable: true
