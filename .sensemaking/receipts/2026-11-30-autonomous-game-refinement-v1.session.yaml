@@ -74,7 +74,7 @@ responsibilities:
     responsibility: "Implement the fleet-night lock, closing account and consequential accessibility repairs"
     capability: "pure engine rules, UI rendering, focus management, save compatibility, tests"
     status: completed
-    reason: "The candidate adds the fleet-night task lock and fleet watch, delivered/remaining provisions, state-specific ending prose, a run recap, capped yields, timing/specialty copy, focus routing, inert backgrounds, Escape, focusable unavailable tasks with reasons and legacy-save handling. Tests pass 13/13."
+    reason: "The candidate adds the fleet-night task lock and fleet watch, delivered/remaining provisions, ending prose, a run recap, capped yields, focus routing, inert backgrounds, Escape, focusable unavailable tasks and legacy-save fixes. Thirteen test blocks include expanded regression assertions."
     artifact_refs:
       - docs/pilots/2026-11-30-autonomous-game-refinement-v1.md
     validation:
@@ -86,7 +86,7 @@ responsibilities:
     responsibility: "Exercise the retained candidate and compare it with the preserved baseline"
     capability: "managed journeys, Chrome journeys, accessibility and persistence checks, comparative judgment"
     status: completed
-    reason: "Two managed candidate journeys, two Chrome light paths, keyboard and viewport checks, a process-restart test and a legacy-save round trip were exercised. The candidate closes the final repair and improves the closing/accessibility evidence but does not create distinct stewardship builds."
+    reason: "Two managed candidate journeys, two Chrome light paths, keyboard and viewport checks, a process-restart test and a legacy-save round trip were exercised. The candidate closes the final repair and improves the evidence without creating distinct stewardship builds."
     artifact_refs:
       - docs/pilots/2026-11-30-autonomous-game-refinement-v1.md
     validation:
@@ -108,7 +108,7 @@ responsibilities:
     responsibility: "Retrieve prior methodological understanding and validate cumulative semantic knowledge"
     capability: "semantic workspace-query, proposal-check CLI, knowledge pack update, receipts"
     status: completed
-    reason: "The semantic CLI retrieved the Episode 21 dominance, culmination, build-expression, presentation and persistence claims at f65b1423. The new claims were added; the formal proposal check returned SEMANTIC_KNOWLEDGE_PROPOSAL_VALID with 28 claims and 51 relations."
+    reason: "The semantic CLI retrieved the Episode 21 dominance, culmination, build-expression, presentation and persistence claims at f65b1423. The new claims were added; the formal proposal check returned SEMANTIC_KNOWLEDGE_PROPOSAL_VALID with 29 claims and 56 relations."
     artifact_refs:
       - .sensemaking/knowledge/systemic-game-development.json
       - .sensemaking/receipts/2026-11-30-autonomous-game-refinement-v1.query.yaml
@@ -163,15 +163,15 @@ findings:
       - "H:/GithubRepositories/lantern-keep/tests/engine.test.mjs"
     disposition: resolved
   - id: F-6
-    statement: "A legacy save without nightsLit failed on re-save because null failed the integer check; 5e10da2 allows null and adds a round-trip test. The fleet watch was UI-hidden off Night 6 but not engine-rejected; a15ac8f restricts it and save validation."
+    statement: "A legacy save without nightsLit failed on re-save because null failed the integer check; 5e10da2 fixes it. The fleet watch is Night-6 only; day saves reject infeasible tend/mend; nightsLit is bounded; a legacy Night-6 save gets a migration notice."
     epistemic_status: OBSERVED
     evidence_refs:
       - "H:/GithubRepositories/lantern-keep/src/engine.mjs"
       - "H:/GithubRepositories/lantern-keep/tests/engine.test.mjs"
     disposition: resolved
   - id: F-7
-    statement: "The final independent experiential and engineering reviews have not yet been reconciled; the candidate's final review status is open."
-    epistemic_status: UNRESOLVED
+    statement: "Two independent final reviews found the candidate preferable to the baseline with named fixes. The experiential closure check verified the late-light, Night-6, fleet-watch, Dim-grammar and Long Storm fixes at c09565b and found no new blocker. The engineering closure check is pending."
+    epistemic_status: OBSERVED
     evidence_refs:
       - "docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
     disposition: open
@@ -214,6 +214,6 @@ stop:
 next:
   warranted_responsibility: "Complete the independent final reviews and reconciliation, run the semantic proposal check, merge the OhMyGame documentation, then select the Autonomous Game Evolution v1 direction."
   blocked_on: []
-claim_ceiling: "Baseline 367bc57; candidate a15ac8f. Two fresh-player baseline watches, two managed candidate journeys, two Chrome paths, one restart and one legacy save. Agent input, not human play; systems counts use a validated reimplementation. No human accessibility, audible or comprehension qualification."
+claim_ceiling: "Baseline 367bc57; candidate 18cb573 (gameplay c09565b). Two fresh-player watches, two managed journeys, two Chrome paths, one restart and one legacy save. Agent input, not human play; engine counts use a validated reimplementation. No human accessibility, audible or comprehension qualification."
 action_authorized_by_receipt: false
 immutable: false

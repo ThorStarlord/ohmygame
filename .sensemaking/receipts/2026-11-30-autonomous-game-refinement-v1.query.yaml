@@ -184,6 +184,11 @@ reconcile:
     applied: true
     proposal_ref: .sensemaking/knowledge/systemic-game-development.json
     proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: observation:ep22-final-review
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
 action_authorized: false
 semantic_truth_established: false
 immutable: true

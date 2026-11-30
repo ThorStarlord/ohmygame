@@ -467,7 +467,7 @@
     {
       "id": "observation:ep22-managed-fleet-lock",
       "kind": "observation",
-      "statement": "At candidate 9a5597e (final a15ac8f adds only save and task-restriction fixes), two OhMyGame-managed journeys exercised the fleet-night provisioning lock. A balanced Lens+Cask watch (salvage/forage/tend; mend/tend/watch with Lens; salvage/forage/tend; mend/tend/watch with Cask; salvage/forage/tend; forage/tend/fleet watch) reached The Light Holds with 5 ships, 11 hope, 0 stores, 3 wall and 3 oil, 6/6 nights lit, Brass Lens and Spare Cask, and fleet provisions 14 delivered / 0 remaining. The Night-6 board exposed mend as focusable but unavailable with the reason 'The fleet is already in sight; the wall must hold as it is.' and offered the ceremonial fleet watch; the report stated 14 stores given and 0 remain. A second watch with the same first five nights then assigned forage/salvage/fleet watch and left the beacon dark, reaching The Long Dark with 2 ships, 7 hope, 14 stores, 3 wall and 5 oil, and 5/6 nights lit; the dark prose said the stores were full and no one came to eat them. Chrome journeys separately reached light with Shutters+Cellar (3 ships, 11 hope, 3 stores, 4 wall, 1 oil; 3 provisions remain) and a different recap.",
+      "statement": "At final candidate c09565b (evidence 18cb573), two OhMyGame-managed journeys exercised the fleet-night provisioning lock. A balanced Lens+Cask watch (salvage/forage/tend; mend/tend/watch with Lens; salvage/forage/tend; mend/tend/watch with Cask; salvage/forage/tend; forage/tend/fleet watch) reached The Light Holds with 5 ships, 11 hope, 0 stores, 3 wall and 3 oil, 6/6 nights lit, Brass Lens and Spare Cask, and fleet provisions 14 delivered / 0 remaining. The Night-6 board exposed mend as focusable but unavailable with the accessible reason 'The fleet is already in sight; the wall must hold as it is.', labelled the fleet watch 'Ceremonial · no effect', and replaced the Tomorrow panel with 'The fleet is here.' The report stated 14 stores given, 0 remain, and 3 fleet ships saved. A second watch with the same first five nights then assigned forage/salvage/fleet watch and left the beacon dark, reaching The Long Dark with 2 ships, 7 hope, 14 stores, 3 wall, 5 oil and 5/6 nights lit; the dark prose said the stores were full and no one came to eat them. Chrome journeys separately reached light with Shutters+Cellar (3 ships, 11 hope, 3 stores, 4 wall, 1 oil; 3 provisions remain) and a different recap.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
       "evidence_refs": [
@@ -477,17 +477,17 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "Lantern Keep candidate 9a5597e, visual evidence d06c7c3, final a15ac8f (non-UI fixes); two managed journeys at 1280x800 in OhMyGame session 62a6150f plus two Chrome journeys; agent input.",
+        "scope": "Lantern Keep final candidate c09565b, evidence 18cb573; two managed journeys at 1280x800 in OhMyGame session 045c36fc plus two Chrome journeys; agent input.",
         "primary_evidence": "Lantern Keep docs/evidence/episode-22/ (night-6-fleet-lock.jpg, night-6-fleet-report.jpg, ending-light.jpg, ending-dark.jpg) and the managed journey log in the Episode 22 pilot.",
         "original_outcome": "The fleet-night lock closed the final repair, retained a light path and a dark path, and made the delivered/remaining provision accounting visible. The ceremonial fleet watch preserved the deliberate dark choice.",
         "revisit_when": "A human journey, a different upgrade pair, or a later rule revision tests whether the lock remains understandable and whether the fleet watch feels like a real choice rather than a filler action.",
-        "claim_ceiling": "Two managed candidate journeys plus two Chrome journeys; not exhaustive upgrade or ending coverage. Agent input, not human play. The visual evidence predates the non-UI 5e10da2/a15ac8f fixes. No audio, screen-reader or human accessibility qualification."
+        "claim_ceiling": "Two managed candidate journeys plus two Chrome journeys; not exhaustive upgrade or ending coverage. Agent input, not human play. No audio, screen-reader or human accessibility qualification."
       }
     },
     {
       "id": "observation:ep22-browser-accessibility-persistence",
       "kind": "observation",
-      "statement": "At candidate 9a5597e and final a15ac8f, real Chrome execution established initial focus on Begin the watch and Enter activation; focus moving to the first task after starting; Enter selecting a task and returning focus to it with aria-pressed true; an unavailable task being focusable with aria-disabled, its reason in the accessible name/title, and a visible status notice when activated; committing opening the night report, setting the game background inert and moving focus to the dawn action; Escape closing help and restart confirmations but not the mandatory night report; and a 740x360 viewport keeping the dawn action inside the view with a scrollable card and sticky footer. Local storage survived a real Chrome process restart (a Night-2 save restored to Night 2). A legacy save without nightsLit loaded, re-saved and reloaded at Night 2 with nightsLit null after the 5e10da2 fix. Managed playtest windows remained isolated by design.",
+      "statement": "At final candidate c09565b, real Chrome execution established initial focus on Begin the watch and Enter activation; focus moving to the first task after starting; Enter selecting a task and returning focus to it with aria-pressed true; an unavailable task being focusable with aria-disabled, its reason in the accessible name/title, and a visible status notice when activated; committing opening the night report, setting the game background inert and moving focus to the dawn action; Escape closing help and restart confirmations but not the mandatory night report; and a 740x360 viewport keeping the dawn action inside the view with a scrollable card and sticky footer. Local storage survived a real Chrome process restart (a Night-2 save restored to Night 2). A legacy save without nightsLit loaded, re-saved and reloaded at Night 2 with nightsLit null after the 5e10da2 fix. Managed playtest windows remained isolated by design.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
       "evidence_refs": [
@@ -497,7 +497,7 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "Lantern Keep candidate at 9a5597e/a15ac8f; headless Chrome at 1280x800 and 740x360; one real Chrome process restart; one legacy save without nightsLit; source-controlled test at 5e10da2.",
+        "scope": "Lantern Keep final candidate c09565b; headless Chrome at 1280x800 and 740x360; one real Chrome process restart; one legacy save without nightsLit; source-controlled tests at c09565b.",
         "primary_evidence": "Episode 22 pilot and the browser scripts described there; Lantern Keep tests/engine.test.mjs 13/13; docs/evidence/episode-22/README.md.",
         "original_outcome": "The previously open focus-routing, inert-background, Escape, disabled-reason, short-viewport, cross-process persistence and legacy-save round-trip gaps were exercised. The managed window's storage isolation was preserved.",
         "revisit_when": "A human keyboard/screen-reader audit, a different viewport or input method, a later save-schema change, or a managed-runtime keyboard capability tests the same surfaces.",
@@ -568,6 +568,26 @@
         "scope": "Finite authored games whose first and second playthrough are being compared, especially short narrative or puzzle-strategy games.",
         "revisit_when": "A human second playthrough reports a different meaningful priority, or a game with an explicit replayability promise shows that a solved second watch undermines its intended value.",
         "claim_ceiling": "One game, two agent watches and agent critics. No human enjoyment, replay-value or mastery measurement. The distinction does not excuse a game that promises diversity it does not deliver."
+      }
+    },
+    {
+      "id": "observation:ep22-final-review",
+      "kind": "observation",
+      "statement": "Two independent final critics reviewed the refined candidate after the fleet lock and closing changes. The experiential critic played two complete managed watches: A Dim Mercy (3 ships, 7 hope, 0 stores, 2 wall, 4 oil; 12 delivered/0 remain) and The Light Holds (5 ships, 12 hope, 1 store, 3 wall, 2 oil; 14 delivered/1 remain). It found the closing account the strongest part; the fleet lock a real correction but mostly restrictive; the fleet watch a mechanically unearned no-op; the Night-6 Tomorrow panel contradictory; and a 3/6- or 4/6-lit best ending self-contradictory when the prose claimed a steady watch. The engineering critic reviewed 9a5597e/5e10da2/a15ac8f and found the legacy null-save blocker, a lit-but-zero-hope/early-ending prose contradiction, silent Night-6 assignment clearing, a crafted-save resource bypass, nightsLit overflow, and test/evidence gaps. The candidate was revised at c09565b: late-light subtitle and prose; Night-6 Tomorrow text; a ceremonial fleet-watch label; Dim reason grammar; zero-store and dim prose; neutral supplied-fleet tone and 'fleet ships'; day-save feasibility; nightsLit bounds; a migration notice; recap accessibility labels; and expanded assertions. The hard lit-night gate was reconsidered and rejected because it would remove the dark strategy and add a final check; the late-light prose now acknowledges it. Targeted regression tests pass. The reviewers did not re-run an exhaustive review of c09565b.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md",
+        "file:.sensemaking/receipts/2026-11-30-autonomous-game-refinement-v1.session.yaml",
+        "file:.sensemaking/receipts/2026-11-30-autonomous-game-refinement-v1.query.yaml"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Lantern Keep final candidate c09565b, evidence 18cb573; two independent agent critics, one experiential (two managed watches) and one engineering (targeted probes); agent evidence at 1280x800 and source inspection.",
+        "primary_evidence": "Episode 22 pilot final-review section; Lantern Keep tests/engine.test.mjs; docs/evidence/episode-22/.",
+        "original_outcome": "Both critics preferred the candidate to the baseline with named fixes. The consequential findings were fixed or explicitly dispositioned; the fleet watch remains a transparent ceremonial no-op, the dark strategy remains, and human qualification is absent.",
+        "revisit_when": "A human playthrough or accessibility audit, a later rule/save revision, or a different candidate tests whether the late-light prose, fleet-watch transparency and save hardening are sufficient.",
+        "claim_ceiling": "Two agent critics, no human evidence. The experiential critic largely saw the pre-c09565b candidate; the engineering critic saw 9a5597e/5e10da2/a15ac8f plus targeted probes. A targeted closure check was requested, but no exhaustive second review of c09565b and no human qualification."
       }
     }
   ],
@@ -1070,6 +1090,51 @@
       "subject": "observation:ep22-final-repair-strategy",
       "predicate": "references",
       "object": "lesson:systemic-quality-is-relational",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-final-review-learned-from-managed",
+      "subject": "observation:ep22-final-review",
+      "predicate": "learned_from",
+      "object": "observation:ep22-managed-fleet-lock",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-final-review-learned-from-browser",
+      "subject": "observation:ep22-final-review",
+      "predicate": "learned_from",
+      "object": "observation:ep22-browser-accessibility-persistence",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-final-review-references-expression",
+      "subject": "observation:ep22-final-review",
+      "predicate": "references",
+      "object": "lesson:strategic-expression-needs-contextual-alternatives",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-final-review-references-presentation",
+      "subject": "observation:ep22-final-review",
+      "predicate": "references",
+      "object": "lesson:presentation-constraints-are-gameplay-constraints",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep22-final-review-constrained-by-revision",
+      "subject": "observation:ep22-final-review",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
       "evidence_refs": [
         "file:docs/pilots/2026-11-30-autonomous-game-refinement-v1.md"
       ]

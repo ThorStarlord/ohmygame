@@ -2,9 +2,9 @@
 
 **Date:** 2026-11-30
 **Status:** Episode 22. Lantern Keep final candidate
-`558c6f3b385c17b5224a88220f48bb817e20fc84` (gameplay
-`a15ac8f4ecf402e3ad8f785784b5ba20923a8210`); visual evidence commit
-`d06c7c3ffb3f0a06159a1e50da810b41278ceff3`; preserved Episode 21 baseline
+`18cb573b6e889aef8f0e4e3e62c5d736a760925f` (gameplay
+`c09565b46145d119463d54a96cd164cbe635a88c`); visual evidence commit
+`18cb573b6e889aef8f0e4e3e62c5d736a760925f`; preserved Episode 21 baseline
 `episode-21-baseline` at `367bc57dc05d6f3e6e3b596f7877aea2fa3d34d6`.
 Locally playable and managed-playable; not published and not human-qualified.
 OhMyGame documentation changes merged into `dev` (revision recorded below).
@@ -251,19 +251,20 @@ The following were considered and rejected or deferred:
 ## What changed in play
 
 The candidate was exercised through the managed runtime and through real
-Chrome. The managed visual evidence is from `9a5597e`; `5e10da2` adds the
-legacy-save fix and `a15ac8f` restricts the fleet watch to Night 6. Neither
-later commit changes the visible UI.
+Chrome. The managed evidence was recaptured at the final gameplay commit
+`c09565b` (evidence `18cb573`).
 
 **Managed light journey.** Night 1 salvage/forage/tend; Night 2 mend/tend/watch
 with Brass Lens; Night 3 salvage/forage/tend; Night 4 mend/tend/watch with Spare
 Cask; Night 5 salvage/forage/tend; Night 6 forage/tend/fleet watch.
 
 - Night 6 exposed mend as focusable but unavailable: “The fleet is already in
-  sight; the wall must hold as it is.” The weather watch was gone; the fleet
-  watch was offered.
-- The Night-6 report stated: “The keep gives them 14 stores; 0 remain. 3 ships
-  saved.” The fleet's total was 5 ships after the ship night.
+  sight; the wall must hold as it is.” The reason is in the accessible name and
+  the status notice, and the threat preview says the wall cannot be mended. The
+  weather watch was gone; the fleet watch was offered and labelled
+  “Ceremonial · no effect.” The Tomorrow panel said “The fleet is here.”
+- The Night-6 report stated: “The keep gives them 14 stores; 0 remain. 3 fleet
+  ships saved.” The fleet's total was 5 ships after the ship night.
 - **The Light Holds**: 5 ships, 11 hope, 0 stores, 3 wall, 3 oil; Brass Lens and
   Spare Cask; 6/6 nights lit; 14 provisions delivered, 0 remain.
 - The ending prose reflected the thin stores and the full ship answer.
@@ -308,7 +309,7 @@ audit, screen-reader pass or audible verification is claimed.
 
 ## Baseline versus candidate
 
-| Dimension | Baseline `367bc57` | Candidate `a15ac8f` |
+| Dimension | Baseline `367bc57` | Candidate `c09565b` |
 | --- | --- | --- |
 | First-play discovery | Fresh agent found role, tend slot and tradeoffs; both watches light | Same core discovery; fleet lock does not change the opening |
 | Second-play mastery | Solved schedule; improvements as insurance; identical ending text | Still a mastery path, but the final repair is closed and the ending distinguishes paths |
@@ -332,10 +333,125 @@ same. A second watch can still converge on a reliable rotation.
 
 ## Final independent review
 
-_This section is completed after the independent experiential and engineering
-reviews of the retained final candidate. The reviews were started after the
-consequential fleet-lock, closing-account and accessibility changes, not before
-them._
+The retained candidate received independent experiential and engineering
+reviews after the fleet-night lock, closing account and accessibility changes.
+The experiential critic played two complete managed watches; the engineering
+critic reviewed `9a5597e`, `5e10da2` and `a15ac8f`, with targeted probes. Their
+consequential findings were reconciled in `c09565b`, and the managed evidence
+was recaptured at `18cb573`.
+
+### Experiential review
+
+The critic played two complete six-night watches:
+
+| Run | Plan shape | Result |
+| --- | --- | --- |
+| 1 | Tend/forage/watch opening; mend before Wreckers; salvage for oil; forage on the fleet night | **A Dim Mercy** — 6/6 lit, 3 ships, 7 hope, 0 stores, 2 wall, 4 oil; 12 delivered / 0 remain |
+| 2 | Tend every night; mend on Nights 2 and 5; forage to 14 stores; fleet watch on Night 6 | **The Light Holds** — 6/6 lit, 5 ships, 12 hope, 1 store, 3 wall, 2 oil; 14 delivered / 1 remain |
+
+The two endings felt genuinely different. The “two ships turn for the far
+port, looking for a meal” line in A Dim Mercy was the strongest moment; “Every
+hull that could answer did” felt earned after provisioning from Night 1. The
+closing account was the refinement's strongest part.
+
+The critic's consequential findings and dispositions:
+
+1. **The best ending tolerates a mostly dark watch.** Reachable best endings
+   with 3/6 or 4/6 lit nights had equal or better counted resources than the
+   all-lit path, and a 4/6-lit ending rendered “No one had to be told to keep
+   the light” next to the late-light acknowledgment. **Disposition:** the light
+   gate was reconsidered and rejected. A 4+ lit requirement would remove some
+   dark strategies and add a final check without creating a new decision; the
+   late light remains a deliberate expression of what the light is for. The
+   light ending now uses the subtitle “Kept when it mattered.” and never uses
+   the steady-watch hope line when `nightsLit < 6`. Tests cover the late light
+   and the lit-but-zero-hope dark variant.
+2. **The fleet lock improves the finale but mostly by restriction.** The critic
+   would keep the lock; the final night is a provisioning audit rather than a
+   new decision. **Disposition:** retained. The lock closes the final repair and
+   forces wall and hope to be settled by Night 5; the drama is in the preceding
+   nights. This is accepted as the intended shape, not claimed as a new
+   final-night mechanic.
+3. **The fleet watch is a mechanically unearned no-op.** It is strictly
+   dominated by forage or salvage when those are useful and “The fleet is
+   counted” implied an effect it did not have. **Disposition:** retained as a
+   deliberately ceremonial action and relabelled “Ceremonial · no effect” in
+   the task, yield preview and help. It is the third assignment that lets a
+   player commit a dark final night under the lock; removing it would remove the
+   dark choice, and giving it a resource effect would make it another mandatory
+   task.
+4. **Night 6 still said “Tomorrow — Unknown — Sena can see it.”** **Disposition:**
+   fixed. The final board says “The fleet is here / The light and the stores are
+   the whole of it.”
+5. **A Dim Mercy joined shortcomings with commas** (“hope, provisions”).
+   **Disposition:** fixed with an “and” list formatter.
+6. **The remaining presentation limitations** are small task text, help only
+   from the title, no undo after commit, and no human accessibility audit. These
+   remain explicit limits; none is a mechanical defect.
+
+The critic also reported managed-interface selector/testId and coordinate-click
+oddities. These are harness behavior, not confirmed game defects; the same
+buttons work through ordinary selector clicks and keyboard activation in the
+Chrome checks.
+
+A targeted closure check at `c09565b` confirmed the five named issues closed and
+found no new blocker. The late-light ending was reproduced at 4/6 lit and read
+consistently. The Night-6 section heading remains literally “Tomorrow,” now
+followed by “The fleet is here”; the misleading invitation is gone. Small task
+text, help only on the title, no undo after commit and the absence of a human
+audit remain explicit limits.
+
+### Engineering review
+
+The engineering critic's findings and dispositions:
+
+1. **Blocker: a legacy save without `nightsLit` loaded once, then became
+   unreadable after re-saving** because `null` failed the integer check at
+   `9a5597e`. **Disposition:** fixed at `5e10da2`; a real Chrome profile loaded,
+   re-saved and reloaded the legacy save at Night 2 with `nightsLit = null`.
+2. **Dark ending prose/subtitle/lighthouse contradicted a lit-but-zero-hope
+   state, and early endings described a fleet that had not arrived.**
+   **Disposition:** `endingFor` now branches on `beaconLit` and `lastNight.night`;
+   the subtitle, reason, text and lighthouse rendering distinguish an early
+   ending, a lit-but-empty keep and a dark fleet night. Tests cover all three.
+3. **Old Night-6 day mend/watch assignments were silently cleared.**
+   **Disposition:** the migration now adds a visible “The fleet night rules
+   changed…” notice to the keeper's log; old `Improvement:` log entries are
+   labelled “Dawn”; a legacy Night-6 fixture is tested.
+4. **A crafted save could bypass resource prerequisites.** **Disposition:** day
+   saves now reject tend at zero oil and mend below two timber or at the wall
+   cap; night/upgrade/ending saves keep their historical assignments. Tests
+   cover the two named cases.
+5. **`nightsLit` could be spoofed above the current night or overflow to an
+   unsavable 7.** **Disposition:** saves reject `nightsLit > night` and the
+   increment clamps at 6; tests cover the impossible save.
+6. **State-specific prose defects:** zero stores said “nearly empty,” the dim
+   ending said “the fleet makes do” even when fully provisioned, and the dim
+   text could double-space. **Disposition:** fixed; the fleet event is neutral
+   when supplied, the final ship event says “fleet ships,” and the dim reason
+   uses natural list grammar.
+7. **Test coverage was narrower than the claims.** **Disposition:** the existing
+   13 tests now assert the documented best-path values, forced Night-6
+   mend/watch no-ops, unlit `provisions: null`, the empty-store note, the
+   impossible `nightsLit`, infeasible day saves, the legacy Night-6 migration,
+   late-light prose and the early/lit-dark variants. The suite remains 13
+   test blocks; the assertions are substantially broader.
+8. **Remaining minor issues:** the save schema stays at version 1 despite new
+   fields; local save strings are rendered as HTML (a crafted local-save
+   self-XSS surface); `savedShips` and `provisions` are not bounded; small task
+   text, help only on the title, and no undo remain. These are recorded as
+   limits rather than expanded in this bounded refinement.
+
+### Review verdict
+
+Both critics found the candidate preferable to the preserved baseline, with
+named fixes. The fixes are implemented at `c09565b`; the evidence was
+recaptured at `18cb573`; the suite passes 13/13; the managed light journey
+(5 ships, 11 hope, 0 stores, 3 wall, 3 oil, 6/6 lit, 14/0 provisions) and dark
+journey (2 ships, 7 hope, 14 stores, 3 wall, 5 oil, 5/6 lit) still hold. The
+critics did not re-run an exhaustive review of `c09565b`; a targeted
+finding-specific closure check was requested. The final candidate is
+agent-qualified, not human-qualified.
 
 ## Sensemaking retrieval and application
 
@@ -409,13 +525,13 @@ python -m sensemaking_skills.cli semantic knowledge-proposal-check
   --json
 ```
 
-returned `SEMANTIC_KNOWLEDGE_PROPOSAL_VALID`: `valid: true`, 28 claims checked,
-51 relations checked, 6 existing cross-pack endpoints checked, 0 affected
+returned `SEMANTIC_KNOWLEDGE_PROPOSAL_VALID`: `valid: true`, 29 claims checked,
+56 relations checked, 6 existing cross-pack endpoints checked, 0 affected
 incoming relations, all local evidence paths resolved, and
 `semantic_truth_established: false`. The check validates the authored schema,
 paths and relation endpoints; it does not establish semantic truth, owner intent
-or behavioral correctness. The pack now holds 28 claims and 51 relations
-(15 observed, 13 declared). This resolves the Episode 21 limitation in which the
+or behavioral correctness. The pack now holds 29 claims and 56 relations
+(16 observed, 13 declared). This resolves the Episode 21 limitation in which the
 formal proposal check was not run.
 
 ## Methodological understanding
@@ -479,9 +595,9 @@ game refinement.
   human playtesting, human comprehension or human accessibility evidence.
 - The managed candidate journeys are two agent journeys at 1280x800. The
   browser journeys and accessibility checks are separate Chrome evidence.
-- The final visual evidence is from `9a5597e`; `5e10da2` adds the legacy-save
-  null round-trip fix and `a15ac8f` restricts the fleet watch to Night 6. The
-  managed journeys were not re-captured after those non-UI fixes.
+- The final managed evidence is at `18cb573` (gameplay `c09565b`). The
+  late-light and early/lit-dark ending variants are covered by tests, not by
+  the four managed captures.
 - The systems counts come from a validated reimplementation, not the shipped
   engine for the exhaustive enumeration; the 19,432-resolution validation and
   the shipped-engine journeys limit, but do not eliminate, implementation-drift
@@ -530,14 +646,15 @@ decision, not an automatic continuation of refinement.
 ## Artifacts
 
 - `docs/pilots/2026-11-30-autonomous-game-refinement-v1.md`
-- `.sensemaking/knowledge/systemic-game-development.json` (28 claims, 51
-  relations; 15 observed, 13 declared; semantic proposal check valid)
+- `.sensemaking/knowledge/systemic-game-development.json` (29 claims, 56
+  relations; 16 observed, 13 declared; semantic proposal check valid)
 - `.sensemaking/receipts/2026-11-30-autonomous-game-refinement-v1.session.yaml`
 - `.sensemaking/receipts/2026-11-30-autonomous-game-refinement-v1.query.yaml`
 - Lantern Keep `H:\GithubRepositories\lantern-keep`: baseline tag
   `episode-21-baseline` at `367bc57`; refinement `refine/episode-22` at
-  `558c6f3`; candidate worktree `H:\GithubRepositories\lantern-keep-refine`;
-  visual evidence `d06c7c3`; evidence docs `558c6f3`; tests 13/13.
+  `18cb573`; candidate tag `episode-22-candidate`; candidate worktree
+  `H:\GithubRepositories\lantern-keep-refine`; managed evidence `18cb573`;
+  tests 13/13.
 - Lantern Keep `docs/evidence/episode-22/` (fleet lock, fleet report, light and
   dark endings, provenance).
 - OhMyGame pull request and merge revision: recorded after the documentation
