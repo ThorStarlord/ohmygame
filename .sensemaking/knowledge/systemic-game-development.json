@@ -750,6 +750,102 @@
         "revisit_when": "Human qualification is run, a new review challenge appears, or a further Cinder revision changes the ending/gate/balance.",
         "claim_ceiling": "Agent review and agent play, not human evidence. The reviews do not establish comprehension, enjoyment, accessibility or a player-experienced difference in stewardship priorities. The weather spine and upgrade limitation remain."
       }
+    },
+    {
+      "id": "decision:ep24-cross-genre-autonomous-game-construction-v2",
+      "kind": "decision",
+      "statement": "The owner authorized Cross-Genre Autonomous Game Construction v2: conceive, construct, experience, reconsider, refine and complete an original game whose gameplay grammar differs materially from Atlas Midgard and Lantern Keep. The preferred exploratory direction was a spatial puzzle adventure, but the concept and engine remained delegated. The mission was explicitly separated from Lantern Keep's Cinder adoption decision; the Cinder human gate remains in force but is not a repository-wide prohibition on constructing another game.",
+      "authority_kind": "owner",
+      "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Episode 24 cross-genre construction mission; one standalone local game; no publication or deployment.",
+        "decision_source": "Owner message recorded in the Episode 24 pilot.",
+        "claim_ceiling": "An owner mission direction, not evidence that the game realizes the intention or that the direction generalizes."
+      }
+    },
+    {
+      "id": "observation:ep24-tide-house-construction",
+      "kind": "observation",
+      "statement": "At The Tide House code 7e51811/b01d4e7 and docs e4c10eb, a new standalone zero-dependency static Web spatial puzzle was built: a side-view cutaway house with five levels, three brass plates, three tide states, a pressure latch, a floating crate, a half-tide door, a three-socket engine and a boat ending. The game uses only Canvas 2D, DOM overlays, WebAudio synthesis and Node's static server; no external assets, fonts, packages or network calls are bundled. Twelve engine tests pass, including a complete three-plate journey and the water-surface rule.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "H:/GithubRepositories/the-tide-house at code 7e51811/b01d4e7, docs e4c10eb; static Web; agent construction.",
+        "primary_evidence": "The Tide House README, DESIGN, source, tests and docs/evidence; Episode 24 pilot.",
+        "original_outcome": "A complete local game candidate with a materially different spatial-puzzle grammar from Atlas and Lantern Keep.",
+        "revisit_when": "A later revision changes the level, water rules, crates, save schema or presentation; a human plays the game.",
+        "claim_ceiling": "One game, one authored route and agent construction; no human play, accessibility or enjoyment evidence."
+      }
+    },
+    {
+      "id": "observation:ep24-tide-house-play",
+      "kind": "observation",
+      "statement": "The Tide House was played end-to-end in OhMyGame's managed Web game_use at 1280x800 (session fd395133-647a-440d-b909-308510d525b0): title, Observatory, Cellar pressure latch and Salt Plate, kitchen crate preparation, high tide, Kitchen Plate, half tide, Library Plate, engine finale, and the survey-boat ending The House Lets Go. A separate Chrome pass verified the observatory note, pause/resume, the Salt Plate checkpoint, reload Continue, reset to the last plate, and a 740x360 layout with no runtime errors. The captures and provenance are in the game's docs/evidence.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "The Tide House final code b01d4e7; managed OhMyGame Web game_use at 1280x800, session fd395133; Chrome static-server checks at 1280x800 and 740x360; agent input.",
+        "primary_evidence": "The Tide House docs/evidence/ managed and browser captures; Episode 24 pilot.",
+        "original_outcome": "A complete managed journey reached the ending with three plates and high tide; the checkpoint, Continue and reset paths worked in Chrome.",
+        "revisit_when": "A human plays, a different route or save/load path is exercised, or the final code changes.",
+        "claim_ceiling": "One managed path and one browser path; agent play, not human qualification; no exhaustive state-space coverage or audio verification."
+      }
+    },
+    {
+      "id": "lesson:spatial-puzzle-needs-environmental-readability",
+      "kind": "lesson",
+      "statement": "A spatial puzzle's movement rules and presentation must agree with its intended affordances. If a water surface looks like a floor and is walkable, the player can bypass a crate-and-shelf puzzle that the author intended to require the crate; if a latched crate can be pushed away, the cause-and-effect object can leave the room. The Tide House had to make the water a volume rather than a walkable surface and lock the latched cellar crate into its recess, with the player climbing over it. Environmental readability is therefore a rule-level and presentation-level responsibility, not only an art task.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The puzzle's intended solution depends on a spatial affordance or a state change.",
+          "A movement or interaction rule could produce an unintended alternative route.",
+          "The player must be able to recognize the affordance before or while acting."
+        ],
+        "counterevidence": "A game may intentionally allow multiple routes through a spatial puzzle; the lesson is about agreement between intended and actual affordances, not about forcing one solution. A walkable water surface can be a legitimate mechanic if the puzzle is designed around it.",
+        "scope": "Authored spatial, environmental or grid-based puzzle games.",
+        "revisit_when": "A different spatial puzzle intentionally makes water walkable, or a human reports that an affordance was unreadable despite the rule.",
+        "claim_ceiling": "One game and one agent playthrough; no human readability measurement. The rule was found and corrected in construction; the lesson is bounded to this context."
+      }
+    },
+    {
+      "id": "lesson:cross-genre-transfer-is-relational-not-mechanical",
+      "kind": "lesson",
+      "statement": "Transferring game-development understanding across genres is primarily relational judgment, not importing a solution. From a worker/resource survival game and a combat/decision game, The Tide House could reuse concepts and methods such as revision-bound evidence, presentation-as-gameplay, persistence invariants and culmination-as-consequence, while rejecting strategic-expression, build-diversity, resource-economy and combat specifics. The new game required new spatial-puzzle composition, environmental readability, water/crate mechanics and a cutaway presentation. A changed engine or theme alone would not have established the cross-genre difference.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The new context has a materially different player responsibility or core loop.",
+          "The earlier lessons are treated as scoped claims, not universal rules.",
+          "The agent can distinguish solutions, concepts, methods and judgment."
+        ],
+        "counterevidence": "A game can legitimately reuse a proven mechanic in a new genre; cross-genre construction does not require every solution to be new. Transfer can be valuable even when a specific lesson is rejected.",
+        "scope": "Autonomous game development across materially different genres.",
+        "revisit_when": "A later cross-genre game reuses a solution successfully or fails because a prior lesson was misapplied.",
+        "claim_ceiling": "One new game and one agent construction; no controlled comparison of agents with and without the prior knowledge."
+      }
     }
   ],
   "relations": [
@@ -1523,6 +1619,114 @@
       "object": "lesson:light-continuity-needs-a-consequence-not-a-threshold",
       "evidence_refs": [
         "file:docs/pilots/2026-11-30-autonomous-game-evolution-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-decision-references-transfer",
+      "subject": "decision:ep24-cross-genre-autonomous-game-construction-v2",
+      "predicate": "references",
+      "object": "lesson:cross-game-transfer-needs-mechanic-and-scale-revalidation",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-construction-constrained-by-revision",
+      "subject": "observation:ep24-tide-house-construction",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-construction-references-decision",
+      "subject": "observation:ep24-tide-house-construction",
+      "predicate": "references",
+      "object": "decision:ep24-cross-genre-autonomous-game-construction-v2",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-construction-references-presentation",
+      "subject": "observation:ep24-tide-house-construction",
+      "predicate": "references",
+      "object": "lesson:presentation-constraints-are-gameplay-constraints",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-play-constrained-by-revision",
+      "subject": "observation:ep24-tide-house-play",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-play-references-construction",
+      "subject": "observation:ep24-tide-house-play",
+      "predicate": "references",
+      "object": "observation:ep24-tide-house-construction",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-readability-learned-from-construction",
+      "subject": "lesson:spatial-puzzle-needs-environmental-readability",
+      "predicate": "learned_from",
+      "object": "observation:ep24-tide-house-construction",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-readability-learned-from-play",
+      "subject": "lesson:spatial-puzzle-needs-environmental-readability",
+      "predicate": "learned_from",
+      "object": "observation:ep24-tide-house-play",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-readability-references-presentation",
+      "subject": "lesson:spatial-puzzle-needs-environmental-readability",
+      "predicate": "references",
+      "object": "lesson:presentation-constraints-are-gameplay-constraints",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-transfer-learned-from-play",
+      "subject": "lesson:cross-genre-transfer-is-relational-not-mechanical",
+      "predicate": "learned_from",
+      "object": "observation:ep24-tide-house-play",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-transfer-references-prior-transfer",
+      "subject": "lesson:cross-genre-transfer-is-relational-not-mechanical",
+      "predicate": "references",
+      "object": "lesson:cross-game-transfer-needs-mechanic-and-scale-revalidation",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep24-transfer-references-tests",
+      "subject": "lesson:cross-genre-transfer-is-relational-not-mechanical",
+      "predicate": "references",
+      "object": "lesson:tests-do-not-establish-experiential-fulfillment",
+      "evidence_refs": [
+        "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
       ]
     }
   ]
