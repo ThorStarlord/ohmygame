@@ -448,10 +448,24 @@ Both critics found the candidate preferable to the preserved baseline, with
 named fixes. The fixes are implemented at `c09565b`; the evidence was
 recaptured at `18cb573`; the suite passes 13/13; the managed light journey
 (5 ships, 11 hope, 0 stores, 3 wall, 3 oil, 6/6 lit, 14/0 provisions) and dark
-journey (2 ships, 7 hope, 14 stores, 3 wall, 5 oil, 5/6 lit) still hold. The
-critics did not re-run an exhaustive review of `c09565b`; a targeted
-finding-specific closure check was requested. The final candidate is
-agent-qualified, not human-qualified.
+journey (2 ships, 7 hope, 14 stores, 3 wall, 5 oil, 5/6 lit) still hold.
+
+Targeted closure checks then re-ran the named findings at `18cb573`:
+
+- the experiential check reproduced the 4/6-lit ending and confirmed the
+  late-light prose, Night-6 panel, fleet-watch label, Dim grammar and Long Storm
+  preview fixes, with no new blocker;
+- the engineering check re-ran the suite (13/13), confirmed the legacy save,
+  ending prose, migration notice, feasibility, `nightsLit` bound, prose and
+  evidence fixes, and returned **retain as-is** with no new blocker.
+
+The engineering check noted non-blocking residuals: an unlit fleet night with
+hope already at zero names hope rather than the dark beacon; one dark-ending
+fixture omits `lastNight.night: 6` and therefore exercises the early branch; the
+keeper's log and ships delta remain generic; the README still says “At nights 2
+and 4” in one place; and schema hardening/versioning remains partial. None
+changes a gameplay outcome, save compatibility or the retained candidate. The
+final candidate is agent-qualified, not human-qualified.
 
 ## Sensemaking retrieval and application
 
