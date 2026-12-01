@@ -806,7 +806,7 @@
     {
       "id": "lesson:spatial-puzzle-needs-environmental-readability",
       "kind": "lesson",
-      "statement": "A spatial puzzle's movement rules and presentation must agree with its intended affordances. If a water surface looks like a floor and is walkable, the player can bypass a crate-and-shelf puzzle that the author intended to require the crate; if a latched crate can be pushed away, the cause-and-effect object can leave the room; if a blocking door is invisible or drawn as a window, the player cannot connect the rule to the space. The Tide House had to make the water a volume rather than a walkable surface, lock the latched cellar crate into its recess, draw the two-tile cellar door and its conduit, and turn the library's collision into a visible partition with a framed half-tide door. It also had to name the plates, give rooms their own subtitles, teach the crate push, and highlight nearby interactables. Environmental readability is therefore a rule-level, presentation-level and onboarding responsibility, not only an art task.",
+      "statement": "A spatial puzzle's movement rules and presentation must agree with its intended affordances. The agreement is relational: an action exists, is mechanically available, is perceptually recognizable, its prerequisites are understandable, its consequences are intelligible/observable, and the resulting possibility is discoverable. The Tide House had to make the water a volume rather than a floor, lock the latched cellar crate, draw the two-tile cellar door/conduit, turn the library collision into a visible partition, name the plates, teach the crate push, and then repair the first-player valve/stair cues and the kitchen note/crate priority after fresh investigations. Environmental readability is a rule-level, presentation-level and onboarding responsibility, not only an art task.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md",
       "evidence_refs": [
@@ -815,15 +815,16 @@
       "epistemic_status": "declared",
       "attributes": {
         "conditions": [
-          "The puzzle's intended solution depends on a spatial affordance or a state change.",
+          "The puzzle's intended solution depends on a spatial affordance or state change.",
           "A movement or interaction rule could produce an unintended alternative route.",
-          "The player must be able to recognize the affordance before or while acting.",
-          "The blocking surface, objective plate and interaction verb are visible and named; a partial first-player report is treated as onboarding evidence, not proof."
+          "The player must be able to recognize the affordance and its prerequisite before or while acting.",
+          "The consequence and the resulting possibility must be observable.",
+          "The blocking surface, objective plate and interaction verb are visible and named."
         ],
         "counterevidence": "A game may intentionally allow multiple routes through a spatial puzzle; the lesson is about agreement between intended and actual affordances, not about forcing one solution. A walkable water surface can be a legitimate mechanic if the puzzle is designed around it.",
         "scope": "Authored spatial, environmental or grid-based puzzle games.",
         "revisit_when": "A different spatial puzzle intentionally makes water walkable, or a human reports that an affordance was unreadable despite the rule.",
-        "claim_ceiling": "One game, one full agent playthrough and one partial experiential report; no human readability measurement. The rules and legibility fixes were found and corrected in construction; the lesson is bounded to this context."
+        "claim_ceiling": "One revised game, two partial fresh players and agent play; no human readability measurement. The rules and legibility fixes were found in construction; the lesson is bounded to this context."
       }
     },
     {
@@ -864,6 +865,110 @@
         "original_outcome": "The candidate is retained as a complete local cross-genre experiment; the named consequential fixes and the targeted first-player legibility fixes were implemented; human qualification and a full independent experiential review remain outstanding.",
         "revisit_when": "A human plays The Tide House, the unavailable experiential review is completed, or a later revision changes the game.",
         "claim_ceiling": "One game, two independent agent reviews plus one partial experiential review; no human evidence, no causal transfer and no production-scale claim."
+      }
+    },
+    {
+      "id": "observation:ep25-tide-house-finale-recomposition",
+      "kind": "observation",
+      "statement": "At The Tide House, Episode 25 code 4bfb18b and docs/tag 213304e9, the preserved Episode 24 candidate was revised so the finale reuses an earlier spatial preparation: the east stair becomes blocked and the library service hatch becomes a ladder when the engine turns. The final route is east stair -> kitchen floating crate -> high shelf -> service hatch -> library -> upper stair -> boat. The candidate also repairs first-player recognition: sea-valve location, stair alignment, PLATE labels, kitchen note position, unread/re-read note priority and specific one-way rail feedback. Twenty-four engine tests pass, including the full journey and finale route; a browser journey at 1280x800 reached the ending and cleared the save. A fresh baseline player was partial and stalled before the first plate; a second fresh player confirmed the valve/stair/plate cues helped but found a kitchen note/crate trap; a targeted return visit confirmed the pocket is escapable. The baseline remains at 541fa7cd/episode-24-candidate. The revision managed journey was not obtained because the desktop app exited.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-01-cross-game-methodological-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "The Tide House code 4bfb18b, docs/tag 213304e9; browser 127.0.0.1:8081; baseline tag episode-24-candidate 541fa7cd; agent evidence.",
+        "primary_evidence": "The Tide House docs/evidence/episode-25, browser journey/save logs, 24 engine tests and the Episode 25 pilot.",
+        "original_outcome": "A complete local revision that makes the kitchen crate/shelf relationship consequential at the finale and repairs the first-player recognition gaps found by a fresh baseline player.",
+        "revisit_when": "A human plays the revision, a third full unspoiled player investigates it, the managed revision is obtained, or the code changes.",
+        "claim_ceiling": "One revised game, two partial fresh players and a targeted return visit; no human comprehension or enjoyment evidence; no managed revision."
+      }
+    },
+    {
+      "id": "observation:ep25-managed-bridge-lifecycle",
+      "kind": "observation",
+      "statement": "A dedicated OhMyGame game_use bridge at 1280x800 completed a full baseline Tide House journey after a clean reopen (session f35a05d4; bridge startup 6f1ecb14). Later revision attempts failed after the desktop app exited; the custom bridge still reported ready but game_use could not start. The pattern distinguishes shared-session contention, bridge startup session IDs, app lifecycle and a missing health check in the local wrapper from a gameplay-rule defect. No product-code repair was warranted.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-01-cross-game-methodological-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Episode 25 local OhMyGame bridge experiments; dedicated baseline session f35a05d4; later revision attempt after app exit.",
+        "primary_evidence": "Episode 25 pilot managed-runtime section; baseline managed log and captures.",
+        "original_outcome": "A full baseline managed journey is possible with a dedicated session; later failures are consistent with app/bridge lifecycle and shared-session contention, not a game-rule defect.",
+        "revisit_when": "A clean app/bridge health check is added, a managed revision journey succeeds, or the failure reproduces with a single fresh session and healthy app.",
+        "claim_ceiling": "Episode 25 local harness evidence; not a controlled reliability study or a product-code diagnosis."
+      }
+    },
+    {
+      "id": "lesson:culmination-realizes-development-consequences",
+      "kind": "lesson",
+      "statement": "A culmination should realize the consequences of the development that preceded it, not merely confirm accumulated state. Realization can take at least three forms: a decision whose alternatives change the outcome (Atlas tactical culmination), an account that makes preparation legible (Lantern/Cinder fleet/convoy), or a transformation that requires the developed capability or understanding (The Tide House engine/flood/ascent). The earlier 'culmination needs a decision, not only a check' lesson remains valid as a narrower special case for choice-centered games; it should not be universalized. Path-dependence and attribution are conditions: the development must be able to vary, or the culmination must reflect a specific commitment, and the player must be able to connect the outcome to the development.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-01-cross-game-methodological-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The game has a developed capability, preparation or understanding that the culmination can realize.",
+          "The culmination can be decision-bearing, account-bearing or transformation-bearing; a new decision is not required.",
+          "The development can vary, or the culmination reflects a specific commitment/path.",
+          "The player can connect the outcome to the development."
+        ],
+        "counterevidence": "A fixed ending can be legitimate for a short puzzle; a ceremonial finale may intentionally release; a game may not need path-specific accounting; a decision-bearing finale is not universal. A fixed ending that ignores the path is weaker, but not automatically invalid.",
+        "scope": "Authored games with a developed capability, preparation or understanding and a culminating sequence.",
+        "revisit_when": "A fixed path-independent ending is experienced as satisfying, a choice-bearing finale fails to realize development, or a human reports that the finale feels disconnected.",
+        "claim_ceiling": "Three games, one Episode 25 revision and agent evidence; a mid-level principle, not a universal law; no human evidence."
+      }
+    },
+    {
+      "id": "lesson:decision-ecology-fit",
+      "kind": "lesson",
+      "statement": "A game's decision quality is not a property of a single mechanic or lesson; it is the fit among affordance, obligation, commitment, realization, reflection and development at the game's medium and scale. The same relational questions recur across temporal-tactical (Atlas), procedural-economic (Lantern/Cinder) and spatial-state (The Tide House) games, but the answers are medium-specific and must be re-derived. An affordance without an obligation is decoration; an obligation without an affordance is unfair; a commitment without realization is unaccountable; a realization without reflection is unlearnable; a development without a new possibility is decorative; a culmination without realization is a check.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-01-cross-game-methodological-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "Use as a diagnostic across materially different gameplay grammars.",
+          "Identify the medium of each layer rather than mapping vocabulary one-to-one.",
+          "Treat the layers as scale-relative and possibly nested."
+        ],
+        "counterevidence": "A game may intentionally obscure or delay recognition (horror, mystery); a simple game may not need all layers; strategic plurality is not universal; a fixed authored solution can be legitimate; a game can succeed while violating a layer intentionally.",
+        "scope": "Authored games with player decisions across tactical, economic or spatial media.",
+        "revisit_when": "A game fits all layers but still lacks decision quality, or a game violates a layer intentionally and succeeds.",
+        "claim_ceiling": "One independent analyst, three games and agent evidence; a diagnostic ecology, not an ontology or measured law."
+      }
+    },
+    {
+      "id": "lesson:understanding-progression-needs-application",
+      "kind": "lesson",
+      "statement": "Being told a relation, recognizing a clue, experimenting, understanding a relationship, anticipating a consequence and applying prior understanding are distinct. A game can be state-gated while intending understanding-driven progression; completion does not prove comprehension. The strongest evidence of understanding progression is application in a new but related context, not a repeated instruction or a successful state check. The Tide House's kitchen crate earned the Kitchen Plate and then became scenery; the Episode 25 finale requires the same crate/shelf relation in a transformed context, with the note demoted to a clue. A deterministic puzzle may still legitimately have one authored solution.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-01-cross-game-methodological-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The game claims or intends understanding-driven progression.",
+          "Notes/tutorials carry some relations, so completion can occur by instruction.",
+          "A later situation can require application of an earlier relation in a new context.",
+          "The game does not need to measure comprehension to make the application meaningful."
+        ],
+        "counterevidence": "A guided tutorial, narrative, horror or intentionally obscure game may not require application; a state-gated puzzle can be complete without measuring understanding; a second application can become a lock-and-key chain rather than insight.",
+        "scope": "Authored puzzle and adventure games whose intended progression is understanding.",
+        "revisit_when": "A human completes by following instructions, a second application produces tedium rather than insight, or a game intentionally uses instruction as its mode.",
+        "claim_ceiling": "One revised game, two partial fresh players and agent play; design intention and bounded evidence, not human comprehension."
       }
     }
   ],
@@ -1782,6 +1887,177 @@
       "object": "decision:ep24-cross-genre-autonomous-game-construction-v2",
       "evidence_refs": [
         "file:docs/pilots/2026-11-30-cross-genre-autonomous-game-construction-v2.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-finale-learned-from-baseline",
+      "subject": "observation:ep25-tide-house-finale-recomposition",
+      "predicate": "learned_from",
+      "object": "observation:ep24-tide-house-play",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-finale-references-readability",
+      "subject": "observation:ep25-tide-house-finale-recomposition",
+      "predicate": "references",
+      "object": "lesson:spatial-puzzle-needs-environmental-readability",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-finale-references-preparation",
+      "subject": "observation:ep25-tide-house-finale-recomposition",
+      "predicate": "references",
+      "object": "lesson:preparation-gates-need-explicit-consequences",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-finale-references-culmination",
+      "subject": "observation:ep25-tide-house-finale-recomposition",
+      "predicate": "references",
+      "object": "lesson:culmination-realizes-development-consequences",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-finale-references-understanding",
+      "subject": "observation:ep25-tide-house-finale-recomposition",
+      "predicate": "references",
+      "object": "lesson:understanding-progression-needs-application",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-culmination-learned-from-finale",
+      "subject": "lesson:culmination-realizes-development-consequences",
+      "predicate": "learned_from",
+      "object": "observation:ep25-tide-house-finale-recomposition",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-culmination-references-narrow",
+      "subject": "lesson:culmination-realizes-development-consequences",
+      "predicate": "references",
+      "object": "lesson:culmination-needs-a-decision-not-only-a-check",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-culmination-references-preparation",
+      "subject": "lesson:culmination-realizes-development-consequences",
+      "predicate": "references",
+      "object": "lesson:preparation-gates-need-explicit-consequences",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-culmination-references-fleet",
+      "subject": "lesson:culmination-realizes-development-consequences",
+      "predicate": "references",
+      "object": "observation:ep21-fleet-provision-reconsideration",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-ecology-references-systemic",
+      "subject": "lesson:decision-ecology-fit",
+      "predicate": "references",
+      "object": "lesson:systemic-quality-is-relational",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-ecology-references-capability",
+      "subject": "lesson:decision-ecology-fit",
+      "predicate": "references",
+      "object": "lesson:capability-value-is-context-relative",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-ecology-references-presentation",
+      "subject": "lesson:decision-ecology-fit",
+      "predicate": "references",
+      "object": "lesson:presentation-constraints-are-gameplay-constraints",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-ecology-references-readability",
+      "subject": "lesson:decision-ecology-fit",
+      "predicate": "references",
+      "object": "lesson:spatial-puzzle-needs-environmental-readability",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-ecology-references-transfer",
+      "subject": "lesson:decision-ecology-fit",
+      "predicate": "references",
+      "object": "lesson:cross-game-transfer-needs-mechanic-and-scale-revalidation",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-understanding-learned-from-finale",
+      "subject": "lesson:understanding-progression-needs-application",
+      "predicate": "learned_from",
+      "object": "observation:ep25-tide-house-finale-recomposition",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-understanding-references-readability",
+      "subject": "lesson:understanding-progression-needs-application",
+      "predicate": "references",
+      "object": "lesson:spatial-puzzle-needs-environmental-readability",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-understanding-references-culmination",
+      "subject": "lesson:understanding-progression-needs-application",
+      "predicate": "references",
+      "object": "lesson:culmination-realizes-development-consequences",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-bridge-constrained-by-revision",
+      "subject": "observation:ep25-managed-bridge-lifecycle",
+      "predicate": "constrained_by",
+      "object": "lesson:runtime-evidence-is-revision-bound",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep25-bridge-references-play",
+      "subject": "observation:ep25-managed-bridge-lifecycle",
+      "predicate": "references",
+      "object": "observation:ep24-tide-house-play",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
       ]
     }
   ]
