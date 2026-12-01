@@ -1,0 +1,163 @@
+artifact_id: semantic_query_receipt
+schema_version: 1
+session_ref: 2026-12-01-generative-creative-methodology-v1
+state: final
+created_at: "2026-12-01T03:35:00Z"
+updated_at: "2026-12-01T04:20:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+immutable: true
+modes:
+  - RECALL
+  - RECONCILE
+decision: >-
+  Retrieve and reconcile preparation, capability/opportunity, attribution,
+  readability and understanding-progression claims, then record what the
+  Episode 26 Atlas relay and fresh Tide House run actually support.
+cli_identity:
+  sensemaking_source_ref: sensemaking-skills 1.0.0rc5.dev0
+  invocation_prefix: >-
+    python -m sensemaking_skills.cli semantic workspace-query --operation search
+  version_output: python -m sensemaking_skills.cli, version 1.0.0rc5.dev0
+index:
+  indexed_ref: f698f9d2395fcd92d09f4d94e6a71bb8673a0f9e
+  current_head: f698f9d2395fcd92d09f4d94e6a71bb8673a0f9e
+  worktree_clean: false
+  uncommitted_changes_not_indexed: true
+  index_path: >-
+    C:/Users/Admin/AppData/Local/sensemaking-skills/index/a8c07ea665454562/f698f9d2395fcd92d09f4d94e6a71bb8673a0f9e.sqlite
+  repository: ThorStarlord/ohmygame
+  repository_identity_source: origin_remote
+queries:
+  - id: QY-1
+    operation: search
+    subject: null
+    terms: []
+    query_text: >-
+      preparation later consequence archive intel signature cast capability
+      opportunity attribution readability understanding progression repeatability
+    expect_kinds:
+      - lesson
+      - observation
+    target_ref: f698f9d2395fcd92d09f4d94e6a71bb8673a0f9e
+    result:
+      hit_count: 46
+      claim_ids:
+        - lesson:preparation-needs-a-reachable-later-commitment
+        - observation:ep26-archive-relay-consequence
+        - lesson:culmination-realizes-development-consequences
+        - lesson:preparation-gates-need-explicit-consequences
+        - lesson:cross-genre-transfer-is-relational-not-mechanical
+        - lesson:understanding-progression-needs-application
+        - observation:ep26-tide-house-fresh-player
+        - lesson:investigation-needs-temporal-opportunity
+        - lesson:build-capability-needs-opportunity-and-choice
+        - lesson:contextual-stewardship-needs-choice-consequences
+        - lesson:spatial-puzzle-needs-environmental-readability
+        - observation:ep18-isolated-progression-consequences
+        - decision:ep23-authored-journey-with-expressive-stewardship
+        - lesson:methodological-repeatability-needs-difference-and-construction
+        - lesson:presentation-constraints-are-gameplay-constraints
+        - lesson:light-continuity-needs-a-consequence-not-a-threshold
+        - lesson:cross-game-transfer-needs-mechanic-and-scale-revalidation
+        - lesson:reachability-and-capability-are-separate-variables
+        - observation:ep20-cross-saga-job-training
+        - observation:ep20-multi-saga-context-dormancy
+      not_assessed_kinds:
+        - causal-transfer
+        - human-experience
+        - player-discoverability
+      truncated: true
+    outcome: PARTIAL
+    decision_relevant: true
+source_checks:
+  - claim_id: observation:ep26-archive-relay-consequence
+    sources:
+      - docs/pilots/2026-12-01-generative-creative-methodology-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:preparation-needs-a-reachable-later-commitment
+    sources:
+      - docs/pilots/2026-12-01-generative-creative-methodology-v1.md
+    result: SUPPORTED
+  - claim_id: observation:ep26-tide-house-fresh-player
+    sources:
+      - docs/pilots/2026-12-01-generative-creative-methodology-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:methodological-repeatability-needs-difference-and-construction
+    sources:
+      - docs/pilots/2026-12-01-generative-creative-methodology-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:understanding-progression-needs-application
+    sources:
+      - docs/pilots/2026-12-01-generative-creative-methodology-v1.md
+      - docs/pilots/2026-12-01-generative-creative-methodology-v1.methodological-critic.md
+    result: CONTRADICTED
+misses:
+  - id: M-1
+    query_ref: QY-1
+    needed_for: >-
+      An unspoiled Atlas player noticing the station, selecting a target and
+      experiencing a differentiated consequence, plus a no-method design
+      comparison.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      Episode 26 used a prepared-state rendered harness with the target selected
+      by the harness. It records the limitation and recommends a pre-registered
+      out-of-sample application with an independent constructor and a
+      no-method control.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-2
+    query_ref: QY-1
+    needed_for: >-
+      Human qualification of the Tide House over-instruction, ladder precision,
+      readability and the Atlas relay's first-run value.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      No human participants were authorized or recruited. The Tide House
+      evidence is one unspoiled agent-player report; the Atlas evidence is a
+      prepared-state rendered run.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+reconcile:
+  - claim_id: observation:ep26-archive-relay-consequence
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:preparation-needs-a-reachable-later-commitment
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: observation:ep26-tide-house-fresh-player
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:methodological-repeatability-needs-difference-and-construction
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:understanding-progression-needs-application
+    disposition: REVISE
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:culmination-needs-a-decision-not-only-a-check
+    disposition: NO_MODEL_CHANGE
+    applied: false
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:build-capability-needs-opportunity-and-choice
+    disposition: NO_MODEL_CHANGE
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+claim_ceiling: >-
+  This receipt records a ranked lexical query, source checks and declared
+  applicability judgments. It does not establish semantic truth, causal
+  transfer, human readability, player discoverability or authority to act.
+action_authorized: false
+semantic_truth_established: false
