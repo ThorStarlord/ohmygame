@@ -1,0 +1,268 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-12-01-episode-27-consolidation-v1
+state: final
+created_at: "2026-12-01T17:10:00Z"
+updated_at: "2026-12-01T19:20:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+immutable: true
+source_identity:
+  start_ref: 2ebd213bc142ce52a0596bcb878bad1ddddf627d
+  end_ref: d7006015f2a44e487d95439217c84277ae6a9088
+  worktree_clean_at_end: true
+skill_identity:
+  load_mode: manual_explicit_load
+  sensemaking_source_ref: >-
+    sensemaking-skills 1.0.0rc5.dev0; using-sensemaking and
+    strategic-sensemaking-loop used
+  note: >-
+    Retrieval ran against committed revision 2ebd213b. The query is lexical
+    discovery, not semantic truth or applicability.
+goal:
+  statement: >-
+    Verify and correct the PartyCoverage readiness defect, determine the Archive
+    Relay purpose and disposition, build a bounded Atlas consolidation, and
+    preserve prior candidates without human or canonical-adoption claims.
+  source: owner_message
+  source_ref: null
+delegation:
+  granted:
+    - read
+    - local_write
+    - run_local_commands
+    - commit
+    - push
+    - open_pr
+    - merge
+    - knowledge_edit
+  withheld:
+    - release
+    - deploy
+    - external_publication
+continuity:
+  resumes: null
+  campaign_ref: docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+  resolves_questions:
+    - 2026-12-01-generative-creative-methodology-v1#Q-1
+    - 2026-12-01-generative-creative-methodology-v1#Q-2
+responsibilities:
+  - id: R-1
+    responsibility: Recover the Episode 27 repository boundary and knowledge
+    capability: repository inspection, git refs, knowledge inventory
+    status: completed
+    reason: >-
+      OhMyGame dev was 2ebd213b with no Episode 27 artifacts. Atlas origin/main
+      was 5aab42d, PR #96 was 4787d53, and the Episode 26 candidate was 94ad1bb.
+      The pack had 52 claims and 124 relations.
+    artifact_refs:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    validation:
+      - command: git refs, worktrees and knowledge inventory
+        result: PASS
+  - id: R-2
+    responsibility: Independently reproduce the PartyCoverage defect
+    capability: read-only Atlas harness, runtime state forcing
+    status: completed
+    reason: >-
+      The read-only investigator reproduced Cover Sigrid while the predicate was
+      false for downed, recharging, focus, range and AI-off, and showed zero
+      stamina was a predicate over-promise. Report preserved verbatim.
+    artifact_refs:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    validation:
+      - command: investigate_party_coverage_readiness.gd
+        result: PASS
+  - id: R-3
+    responsibility: Correct and verify the PartyCoverage line
+    capability: Godot runtime/HUD work, contracts, rendered capture
+    status: completed
+    reason: >-
+      Split cover into target-independent readiness plus range, added the cost
+      gate, refreshed the line on a cadence, and separated capability from
+      readiness. Contract and four rendered captures pass.
+    artifact_refs:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    validation:
+      - command: smoke_party_responsibility_coverage.gd
+        result: PASS
+      - command: play_party_coverage_states.gd
+        result: PASS
+  - id: R-4
+    responsibility: Determine the Archive Relay purpose, availability and value
+    capability: source inspection, design analysis, headless tactical matrix
+    status: completed
+    reason: >-
+      First-run availability is impossible; return visits lack a designed
+      motive; the station leaks into Chronos. In the default party the relay was
+      spent 0/19 times because Sigrid's Ranger cover answers first. No-cover
+      benefit is small insurance. See the pilot.
+    artifact_refs:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    validation:
+      - command: purpose analysis, tactical matrix and Chronos probe
+        result: PASS
+  - id: R-5
+    responsibility: Build the consolidation and preserve the historical candidate
+    capability: isolated worktree, clean branch from the PR #96 stack
+    status: completed
+    reason: >-
+      feat/episode-27-consolidation is based on 4787d53 and contains only the
+      PartyCoverage correction, evidence and analyses. The relay station is
+      excluded; 94ad1bb and canonical origin/main are preserved.
+    artifact_refs:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    validation:
+      - command: git diff 4787d53..7ac1a2b and preserved refs
+        result: PASS
+  - id: R-6
+    responsibility: Obtain engineering review and respond
+    capability: read-only review, claim narrowing, test correction
+    status: completed
+    reason: >-
+      The critic returned SOUND WITH CONDITIONS. The response removed Eira from
+      the answer line, added a live notice test, qualified the fallback, removed
+      a relay-origin HUD helper and narrowed the retarget claims. See the
+      response section in the preserved report.
+    artifact_refs:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.engineering-critic.md
+    validation:
+      - command: engineering critic report and response commit 8f6cbd8
+        result: PASS
+  - id: R-7
+    responsibility: Preserve knowledge, receipts and human boundaries
+    capability: semantic pack edit, proposal validation, receipt validation
+    status: completed
+    reason: >-
+      The pack is 53 claims and 127 relations. The Episode 26 scope metadata was
+      repaired to 2fb455c. The proposal check is valid and both receipts are
+      committed. Prior candidates are preserved; human and canonical adoption
+      remain unqualified.
+    artifact_refs:
+      - .sensemaking/knowledge/systemic-game-development.json
+      - .sensemaking/receipts/2026-12-01-episode-27-consolidation-v1.query.yaml
+      - .sensemaking/receipts/2026-12-01-episode-27-consolidation-v1.session.yaml
+    validation:
+      - command: semantic knowledge-proposal-check
+        result: PASS
+      - command: validate-receipt.py
+        result: PASS
+findings:
+  - id: F-1
+    statement: >-
+      The standing line at 94ad1bb printed Cover Sigrid while the runtime
+      predicate was false for downed, recharging, focus-elsewhere, out-of-range
+      and AI-disabled states, and did not refresh on readiness changes.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    disposition: resolved
+  - id: F-2
+    statement: >-
+      The corrected line separates capability from target-independent readiness,
+      uses the cost gate and refreshes on a cadence. Eira's Repulse is not an
+      AI/player-reachable answer. The fallback no longer promises Stability for
+      the opening interrupt-only Rupture.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    disposition: resolved
+  - id: F-3
+    statement: >-
+      Archive Intel needs the Silent Archive Hearth CONNECTED (5/5). The fifth
+      domain is the Herald milestone and the Cantor is a prerequisite, so both
+      relay targets are dead before the preparation is selectable.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    disposition: resolved
+  - id: F-4
+    statement: >-
+      In the default party the relay was spent 0/19 times; Sigrid's Ranger cover
+      interrupted every observed cast first. Without Sigrid it prevented one
+      28-damage Herald cast; the Cantor target was a no-op and the charge was
+      re-targetable. No meaningful commitment.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    disposition: resolved
+  - id: F-5
+    statement: >-
+      At 94ad1bb the relay station is visible, ready and target-selectable in a
+      Chronos historical context while the Archive Intel modifier is suppressed
+      to 1.0.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    disposition: resolved
+  - id: F-6
+    statement: >-
+      The current station is rejected from the consolidation and preserved. A
+      later-Saga retarget is a separate, untested construction responsibility.
+    epistemic_status: DERIVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    disposition: resolved
+  - id: F-7
+    statement: >-
+      Human readability, unspoiled relay recognition, target preference, balance
+      and canonical adoption remain unestablished.
+    epistemic_status: UNRESOLVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    disposition: handed_off
+open_questions:
+  - id: Q-1
+    question: >-
+      What forward or return development design would make a preparation create
+      a real decision where companion cover does not already answer?
+    source: repository_evidence
+    blocking: false
+    durable_ref: docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    options:
+      - option: Design a context that pressures party cover
+        consequence: Needs encounter/preparation design and its own evidence.
+      - option: Design a present-day return loop
+        consequence: Chronos suppresses present-day preparations; this needs a new structure.
+  - id: Q-2
+    question: >-
+      Does a human read the corrected PartyCoverage line as readiness, and does
+      the split improve comprehension?
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    options:
+      - option: Run a bounded human readability session
+        consequence: Produces human evidence the prepared states cannot.
+      - option: Leave it as a prototype surface
+        consequence: Keeps the correction but leaves comprehension unqualified.
+  - id: Q-3
+    question: >-
+      Would a later-Saga relay retarget be legible and non-trivializing where
+      companion cover does not answer the cast?
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    options:
+      - option: Build and test a retarget
+        consequence: New construction with its own prospective and tactical evidence.
+      - option: Do not retarget
+        consequence: Preserves the historical candidate without an unproven station.
+stop:
+  disposition: GOAL_SATISFIED
+  reason: >-
+    The bounded consolidation is complete: the PartyCoverage defect is corrected
+    and verified; the relay purpose, availability, tactics, lifecycle and
+    recognition are investigated; the current station is rejected and preserved;
+    human and canonical-adoption claims remain unqualified.
+next:
+  warranted_responsibility: >-
+    Select a forward or return development design that creates a real decision,
+    with its own prospective record and evidence; do not retarget this station
+    without that work.
+  blocked_on: []
+claim_ceiling: >-
+  A bounded agent-led consolidation, one independent PartyCoverage reproduction
+  and a headless tactical matrix. No human readability, balance, strategic
+  expression, successful retarget or canonical Atlas adoption.
+action_authorized_by_receipt: false

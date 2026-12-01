@@ -1,0 +1,133 @@
+artifact_id: semantic_query_receipt
+schema_version: 1
+session_ref: 2026-12-01-episode-27-consolidation-v1
+state: final
+created_at: "2026-12-01T18:05:00Z"
+updated_at: "2026-12-01T19:20:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+immutable: true
+modes:
+  - RECALL
+  - RECONCILE
+decision: >-
+  Retrieve preparation, capability-cue, coverage, opportunity and return/cross-
+  Saga claims; reconcile them with the Episode 27 PartyCoverage reproduction and
+  Archive Relay findings. Retrieval is discovery, not truth.
+cli_identity:
+  sensemaking_source_ref: sensemaking-skills 1.0.0rc5.dev0
+  invocation_prefix: >-
+    python -m sensemaking_skills.cli semantic workspace-query --operation search
+  version_output: python -m sensemaking_skills.cli, version 1.0.0rc5.dev0
+index:
+  indexed_ref: 2ebd213bc142ce52a0596bcb878bad1ddddf627d
+  current_head: 2ebd213bc142ce52a0596bcb878bad1ddddf627d
+  worktree_clean: false
+  uncommitted_changes_not_indexed: true
+  untracked_count: 1
+  index_path: >-
+    C:/Users/Admin/AppData/Local/sensemaking-skills/index/a8c07ea665454562/2ebd213bc142ce52a0596bcb878bad1ddddf627d.sqlite
+  repository: ThorStarlord/ohmygame
+  repository_identity_source: explicit
+  repository_label_verified: false
+queries:
+  - id: QY-1
+    operation: search
+    subject: null
+    terms: []
+    query_text: >-
+      preparation availability readiness party coverage capability cue return
+      visit cross saga consequence
+    expect_kinds:
+      - lesson
+      - observation
+    target_ref: 2ebd213bc142ce52a0596bcb878bad1ddddf627d
+    result:
+      hit_count: 36
+      claim_ids:
+        - lesson:preparation-needs-a-reachable-later-commitment
+        - lesson:capability-cues-must-match-capability
+        - observation:ep26-archive-relay-consequence
+        - lesson:culmination-realizes-development-consequences
+        - lesson:feedback-separates-execution-from-consequence
+        - lesson:build-capability-needs-opportunity-and-choice
+        - lesson:preparation-gates-need-explicit-consequences
+        - lesson:investigation-needs-temporal-opportunity
+        - lesson:cross-genre-transfer-is-relational-not-mechanical
+        - observation:ep18-distributed-party-coverage
+        - observation:ep20-cross-saga-job-training
+        - lesson:understanding-progression-needs-application
+      not_assessed_kinds:
+        - human-experience
+        - player-discoverability
+        - balance
+      truncated: true
+    outcome: PARTIAL
+    decision_relevant: true
+source_checks:
+  - claim_id: lesson:capability-cues-must-match-capability
+    sources:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:preparation-needs-a-reachable-later-commitment
+    sources:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    result: SUPPORTED
+  - claim_id: observation:ep26-archive-relay-consequence
+    sources:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    result: SUPPORTED
+  - claim_id: observation:ep27-atlas-consolidation
+    sources:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    result: SUPPORTED
+misses:
+  - id: M-1
+    query_ref: QY-1
+    needed_for: >-
+      Human readability of the corrected PartyCoverage line and unspoiled
+      recognition of the Archive Relay station.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      No human participants were recruited. The evidence is prepared-state
+      rendered captures and headless contracts.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-2
+    query_ref: QY-1
+    needed_for: >-
+      Whether a later-Saga relay retarget would be legible, non-trivializing and
+      differentiated from companion cover.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      Episode 27 did not build or test a retarget; it is a separate construction
+      responsibility.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+reconcile:
+  - claim_id: observation:ep27-atlas-consolidation
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: observation:ep26-archive-relay-consequence
+    disposition: REVISE
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:capability-cues-must-match-capability
+    disposition: REVISE
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:preparation-needs-a-reachable-later-commitment
+    disposition: REVISE
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+action_authorized: false
+semantic_truth_established: false
+explicit_limits:
+  - Lexical search returns discovery candidates, not verified applicability or semantic truth.
+  - The index is the committed revision 2ebd213b; the dirty knowledge proposal is not indexed.
+  - No relation, claim or receipt authorizes a merge, release, deployment or human claim.
