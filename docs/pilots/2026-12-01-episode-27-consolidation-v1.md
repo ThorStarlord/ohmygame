@@ -16,9 +16,8 @@ claimed.
 candidate `94ad1bbd116f65fe648a713cf4735adf210deba6` on
 `feat/archive-relay-consequence` (gameplay/test `2fb455c`, evidence content
 `a1a10df`), stacked on #96. Episode 27 consolidation
-`7ac1a2b` on `feat/episode-27-consolidation`, based on `4787d53`; code
-`ac67858`, docs/evidence `3e52415`, review response `8f6cbd8`, manifest
-`7ac1a2b`.
+`3acbd12` on `feat/episode-27-consolidation`, based on `4787d53`; code
+`ac67858`, docs/evidence `3e52415`, review response `8f6cbd8`, reconciliation correction `3acbd12`.
 **Investigation branches (local, not pushed):** `investigate/episode-27-tactics`
 at `d6dc553`; `investigate/episode-27-coverage` at `380fc3b`.
 **The Tide House:** gameplay `4bfb18b`; docs/tag `ad31296f` /
@@ -267,15 +266,15 @@ from the caster.
 | Natural Cantor, default | Cantor died 3.07-3.28 s; Null Chorus never fired |
 | No Sigrid, Herald, no relay | Absolute Stillness completed 1.88 s; 28 damage + party Hush; Player end 72; 17.12 s |
 | No Sigrid, Herald, relay→Herald | pre-empt at 0.40 s; 0 damage from that cast; Player end 76; 16.28-16.30 s; relay spent 3/3 |
-| No Sigrid, Cantor, relay→Cantor | pre-empt at 0.38-0.40 s; no Hush; no measured combat effect (Player 100); Cantor target is a no-op in natural play |
+| No Sigrid, Cantor, relay→Cantor | pre-empt at 0.38-0.40 s; no Hush; no measured combat effect (Player 100); Cantor target is a no-op in the observed matrix |
 | Retarget sequence | Cantor cleared unspent, re-target Herald, Herald pre-empted; charge retained and re-targetable |
 | Manual interrupt +0.2 s | legal, cast interrupted 0.22-0.28 s, charge preserved |
 | Manual interrupt +0.5 s | relay already fired at 0.40 s; charge spent |
 
 Category: **cosmetic/strictly dominated in the default party; low-value insurance
-in a no-cover party; no meaningful target commitment.** The intended early-vs-late
-trade-off does not materialise because the Cantor cast is a no-op in natural play
-and the unspent charge can be re-targeted. The manual-preserve mechanic is
+in a no-cover party; no observed meaningful target commitment.** The intended early-vs-late
+trade-off did not materialise in the observed matrix because the Cantor cast was
+a no-op there and the unspent charge could be re-targeted. The manual-preserve mechanic is
 mechanically real but dominated by Sigrid's automatic cover and has no in-game
 cue.
 
@@ -296,13 +295,17 @@ retarget as a future responsibility, not as Episode 27 construction.**
 The rejection is not based on insufficient investment or unproven strategic
 diversity alone. The current placement has no first-run purpose, no designed
 return motive, no cross-Saga hook, a Chronos lifecycle contradiction, and no
-meaningful target decision in actual play. Preserving the branch keeps the
-mechanism and evidence available; carrying an unresolved, redundant station into
-the consolidation would manufacture product surface without a purpose.
+observed meaningful target decision in the matrix. A return without a progression
+reward can still be experientially valid; the rejection rests on the observed
+choice not being meaningful (the Cantor target was a no-op in the matrix, the
+charge was re-targetable, and the default party's cover answered first), not on
+the absence of a reward. Preserving the branch keeps the mechanism and evidence
+available; carrying an unresolved, redundant station into the consolidation
+would manufacture product surface without a purpose.
 
 ## What was constructed
 
-The consolidation candidate `feat/episode-27-consolidation` at `7ac1a2b`, based
+The consolidation candidate `feat/episode-27-consolidation` at `3acbd12`, based
 on `4787d53`:
 
 - `game/scripts/runtime/companion_controller.gd` — readiness split and cost gate.
@@ -326,22 +329,27 @@ An independent engineering critique reviewed `4787d53..d50c4d4`, the changed
 code, the tests, the evidence manifest and the relay disposition. Its findings
 and the candidate response are recorded in
 `docs/pilots/2026-12-01-episode-27-consolidation-v1.engineering-critic.md`. The
-review was read-only; it did not edit or commit. The response is `8f6cbd8` with
-the repinned manifest at `7ac1a2b`. It removed Eira from the interrupt answer
-line, removed the unreachable out-of-range reason from the standing line, added
-a live forced-Rupture notice test for the cost gate, qualified the fallback
-line, removed the relay-origin HUD helper and priority change, and narrowed the
-relay traceability and retarget claims. Remaining acknowledged gaps: no human
-readability, no `no_resource`/`tactics_disabled` cases, no player-entry
+review was read-only; it did not edit or commit. The response `8f6cbd8` (with
+the repinned manifest at `7ac1a2b`) removed Eira from the interrupt answer line,
+removed the unreachable out-of-range reason from the standing line, added a live
+forced-Rupture notice test for the cost gate, qualified the fallback line,
+removed the relay-origin HUD helper and priority change, and narrowed the relay
+traceability and retarget claims. A separate reconciliation critique then found
+stale Eira references in the evidence log, the pre-response knowledge pin, the
+session receipt's `end_ref`, and residual probe/retarget claims. Correction
+`3acbd12` fixed the log and added the negative Eira assertion; the knowledge and
+receipt corrections are in the OhMyGame commits. Remaining acknowledged gaps: no
+human readability, no `no_resource`/`tactics_disabled` cases, no player-entry
 readiness predicate, and no live-cast assertion that the standing line and
-notice agree for every readiness dimension. The critic's verdict was SOUND WITH
-CONDITIONS; the conditions it identified were addressed in the response.
+notice agree for every readiness dimension. The engineering verdict was SOUND
+WITH CONDITIONS and the reconciliation verdict was RECONCILED WITH CORRECTIONS;
+the named corrections were applied.
 
 The archive-purpose analysis and the tactical matrix were independent
 investigations. They did not coordinate with each other or with the primary
 agent's selection. They agreed that the current station has no first-run purpose
 and no meaningful target decision, and that the default party's companion cover
-already answers the signature casts.
+already answered every observed signature cast.
 
 ## Methodological understanding
 
@@ -399,8 +407,10 @@ The systemic pack was updated from 52 claims / 124 relations:
   post-completion condition and the cross-Saga requirement are added from the
   Episode 27 finding; the lesson remains a necessary-condition synthesis, not a
   sufficient-condition law.
-- Relations connect the Episode 27 observation to the capability-cue,
-  preparation, opportunity/choice and recognition lessons.
+- Three relations connect the Episode 27 observation to the capability-cue and
+  preparation lessons, and the preparation lesson to the party-cover /
+  dominant-answer condition. There is no separate recognition lesson; the
+  capability-cue lesson carries that distinction.
 
 The supported semantic proposal check validates the changed pack. The proposal
 check validates schema, paths and endpoints; it does not establish semantic
@@ -411,20 +421,22 @@ not because an episode is expected to add claims.
 ## What this establishes
 
 - The standing PartyCoverage line falsely promised cover for downed, recharging,
-  focused, out-of-range, AI-disabled and cost-starved companions at `94ad1bb`.
-- The corrected line derives capability and current readiness from the same
-  companion authority as the in-encounter notice, includes the executor's cost
-  gate, and updates on ordinary readiness changes.
+  focused, out-of-range and cost-starved companions at `94ad1bb`; an AI-disabled
+  companion's line stayed stale until a party signal.
+- The corrected line derives capability and target-independent readiness from the
+  same readiness predicate as the in-encounter notice, evaluated without a
+  hostile; the notice evaluates it with the live cast. It includes the executor's
+  cost gate and updates on ordinary readiness changes.
 - The four rendered states show the corrected line in the ordinary Castellan HUD.
 - The Archive Relay is unavailable before both of its targets are dead; its only
   reachable context is a present-context replay; it has no cross-Saga station;
-  and it violates the Chronos preparation-suppression rule at `94ad1bb`.
-- In the actual default party, Sigrid's Ranger cover interrupts every observed
-  signature cast before the relay fires; the relay is cosmetic there and low-value
-  insurance without her.
+  and its station is not suppressed in Chronos while the modifier is.
+- In the runtime default party, Sigrid's Ranger cover interrupted every observed
+  signature cast before the relay fired; the relay was cosmetic there and
+  low-value insurance without her.
 - The current Silent Archive station is rejected from the consolidation; the
   Episode 26 branch and evidence are preserved.
-- Canonical Atlas `main`, PR #96, the Tide House, Lantern Keep, Cinder Coast and
+- Canonical Atlas `origin/main`, PR #96, the Tide House, Lantern Keep, Cinder Coast and
   Superhero candidates are preserved.
 
 ## What it does not establish
@@ -456,10 +468,10 @@ not because an episode is expected to add claims.
   cast occurrence is a knife-edge (6.717 s kill vs ~7.2 s scheduled cast), and the
   earlier Episode 26 rendered run observed it with a different walk-in.
 - The purpose analysis is source inspection; the Chronos condition was confirmed
-  at runtime separately.
-- The Infinite Hunger probe is a constructed forced-cast slice with Sigrid in
-  range; it establishes default-party redundancy in that context, not a full
-  later-Saga tactical study.
+  in a pilot-recorded runtime probe, and the probe harness/output is not
+  committed.
+- A later-Saga retarget was not built or tested. The tactical matrix is Silent
+  Archive only; no Infinite Hunger retarget evidence is part of this episode.
 - No unspoiled Atlas player investigation was possible without new interactive
   instrumentation; the mission did not authorize a generalized instrumentation
   campaign.
@@ -497,9 +509,9 @@ fabricated here.
 - **OhMyGame:** this pilot, the engineering-critic report, the updated systemic
   knowledge pack, the Episode 27 query and session receipts, and the proposal
   check result recorded in the session receipt.
-- **Atlas Midgard:** consolidation `feat/episode-27-consolidation` at `7ac1a2b`
+- **Atlas Midgard:** consolidation `feat/episode-27-consolidation` at `3acbd12`
   (code `ac67858`, docs/evidence `3e52415`, review response `8f6cbd8`, manifest
-  `7ac1a2b`), based on `4787d53`;
+  `7ac1a2b`, reconciliation correction `3acbd12`), based on `4787d53`;
   `docs/implementation/episode-27-consolidation.md`,
   `docs/assets/party-coverage/` (four captures, evidence log, independent
   reproduction, `SHA256SUMS`), `docs/analysis/2026-12-01-archive-relay-purpose.md`,
@@ -520,7 +532,7 @@ fabricated here.
 | Use a readiness split with the cost gate | Naive nearest-hostile predicate; capability-only relabel | No target outside a cast; predicate omits cost; need capability/readiness separation | Full local delegation | Readiness + range split; cost gate uses `JobRuntime.can_use` |
 | Investigate the relay before changing it | Keep it; change availability first | No first-run purpose known; Episode 26 left purpose unresolved | Full local delegation | Purpose, tactical and Chronos investigations |
 | Reject the current station | Retain with Chronos fix; retarget to Infinite Hunger | No first-run purpose; weak return motive; 0/19 default-party spend; no real commitment; the retarget is a separate untested construction | Full local delegation | Excluded from consolidation; branch preserved |
-| Build the consolidation from `4787d53` | Revert the relay from `94ad1bb` | Clean candidate without an unresolved feature; preserve historical branch | Full local delegation | `7ac1a2b` on `feat/episode-27-consolidation` |
+| Build the consolidation from `4787d53` | Revert the relay from `94ad1bb` | Clean candidate without an unresolved feature; preserve historical branch | Full local delegation | `3acbd12` on `feat/episode-27-consolidation` |
 | Keep canonical `origin/main` untouched | Merge the stack | #96 is an unmerged draft; mission forbids merging to `main` | Explicit constraint | `5aab42d` preserved |
 | No human claim | Inflate prepared-state evidence | No human run; rendered states are prepared/forced | Explicit constraint | Human qualification remains outstanding |
 
