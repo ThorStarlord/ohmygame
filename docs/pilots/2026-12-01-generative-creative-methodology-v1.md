@@ -18,8 +18,8 @@ docs/tag `ad31296f4a8cd759084c7aa55199a45d562fba8c` /
 `242958204c0ebb6d9829bbcb5c5a2699c370899d` on
 `docs/episode-26-fresh-player`.
 **Atlas Midgard:** canonical `main` `5aab42d`; draft PR #96 at `4787d53`;
-Episode 26 candidate `eac49ec28c961b918d66e32ac705e365d03a133e` on
-`feat/archive-relay-consequence`, stacked on #96.
+Episode 26 candidate `94ad1bbd116f65fe648a713cf4735adf210deba6` on
+`feat/archive-relay-consequence` (gameplay/test `2fb455c`), stacked on #96.
 **Lantern Keep:** `18cb573` / `episode-22-candidate`.
 **The Cinder Coast:** tag `episode-23-candidate` at `b4f0caa`; protocol
 correction `6a9cceb`; experimental, adoption deferred.
@@ -340,8 +340,41 @@ Sigrid (cover-capable); the run was not a no-cover composition.
 
 ### Engineering critic
 
-*Pending at the time this draft was written; the returned findings and the
-candidate's response are recorded in the final section before merge.*
+The engineering review read `4787d53..eac49ec`, ran the relay contract and
+selected existing tests, and found no runtime blocker. It required conditions
+before adoption:
+
+- The visible plinth was outside the 6×6 interaction area, and the harness
+  teleported to the area centre. **Fixed:** the shape is `10×3×5`, the plinth is
+  inside at `x=4`, the area's south edge only touches the Cantor trigger, and
+  the rendered harness walks to the plinth and asserts `has_player()`.
+- `SHA256SUMS` text entries were CRLF working-tree hashes, not committed-blob
+  hashes. **Fixed:** the manifest is generated from raw `git cat-file blob`
+  bytes and verified at the final commit with 0 mismatches.
+- The rendered harness overwrote committed evidence in `res://`. **Fixed:** it
+  writes to `user://archive-relay`; captures are copied deliberately.
+- The manual-interrupt, completion-reset, hidden-input and 0.2/0.6 s window
+  branches were untested, and the rendered party could auto-cover the cast.
+  **Fixed:** the contract exercises all four, and the rendered run uses a
+  controlled Vanguard + Eira no-cover composition.
+- "One-use" was per scene entry, not per preparation. **Documented:** the charge
+  is per expedition, returns on reload/retry, and is retained for the other
+  target if the chosen encounter completes without firing.
+
+The review's minor findings were also addressed: pre-empt timer cancellation on
+disarm and profile identity change, a resolved-cast guard, inert hidden input,
+available-target gating, the Herald's cast name/progress/completion, a
+preparation description that names the relay, committed reports in the manifest,
+and priority-2 HUD feedback that cover warnings can replace. Co-op is documented
+as single-player/local-only; Silent Archive is not in the co-op host view. The
+full report is at `atlas-ep26/docs/assets/archive-relay/engineering-review.md`.
+
+The review was performed on `eac49ec`; the fixes at `2fb455c` were verified by
+the hardened contract and a fresh rendered run, not by a second exhaustive
+engineering review. The reviewer's `smoke_package_12_second_scene` run exited 1
+on a pre-existing null-scene path; our run exited 0 with the same pre-existing
+warnings. The path is unchanged by the relay and the discrepancy is recorded,
+not hidden.
 
 ### Methodological critic
 
@@ -567,8 +600,10 @@ supersede them.
   no-method control.
 - The prospective record and implementation share `57b8c3e`; the sequence is
   asserted, not independently verifiable from git.
-- One independent prospective analyst and one methodological critic; the
-  engineering review status is recorded in its section. No controlled study.
+- One independent prospective analyst, one methodological critic and one
+  engineering review; the engineering review preceded the final fixes, which
+  were verified by the contract and rendered run rather than a second exhaustive
+  review. No controlled study.
 - The Cinder remains experimental; the original Lantern Keep remains default.
 
 ## Next frontier
@@ -610,8 +645,9 @@ not selected on this evidence.
   `episode-25-candidate`; fresh-player evidence commit `2429582` on
   `docs/episode-26-fresh-player`; 75 captures and the verbatim report.
 - **Atlas Midgard:** canonical `main` `5aab42d`; draft PR #96 `4787d53`; Episode
-  26 candidate `eac49ec` on `feat/archive-relay-consequence`; evidence log,
-  five captures, `SHA256SUMS`, the prospective-analyst report and the
+  26 candidate `94ad1bb` on `feat/archive-relay-consequence` (gameplay/test
+  `2fb455c`, evidence content `a1a10df`); evidence log, five captures,
+  `SHA256SUMS`, the prospective-analyst report, the engineering review and the
   reconciliation; no merge to canonical `main`.
 - **Preserved:** Lantern Keep `18cb573`; Cinder tag `b4f0caa` / protocol
   `6a9cceb`; Superhero #355/#363/#364.
