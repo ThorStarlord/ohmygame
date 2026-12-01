@@ -970,6 +970,91 @@
         "revisit_when": "A human completes by following instructions, a second application produces tedium rather than insight, or a game intentionally uses instruction as its mode.",
         "claim_ceiling": "One revised game, two partial fresh players and agent play; design intention and bounded evidence, not human comprehension."
       }
+    },
+    {
+      "id": "observation:ep26-archive-relay-consequence",
+      "kind": "observation",
+      "statement": "At Atlas source `eac49ec`, stacked on `4787d53` (draft PR #96), a scene-local Archive Relay created a one-use pre-commitment between two existing signature casts under the existing Archive Intel preparation. With Archive Intel active, the Silent Archive station allowed one target choice between the Cantor's Null Chorus and the Herald's Absolute Stillness. In a native prepared-state run, each chosen cast was pre-empted in a live encounter started by the ordinary trigger; the HUD and station attributed the consequence. The unchosen cast was not armed and resolved normally in the headless contract. Archive Intel's 1.15 Stability modifier remained. The choice reset on scene reload. The harness selected the target and injected the key; player discoverability, a player-selected choice and strategic value were not measured. Archive Intel was available only after the Silent Archive Hearth connected, so the investigated run was a return-visit/prepared state, not a first playthrough.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-01-generative-creative-methodology-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-generative-creative-methodology-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One stacked Atlas candidate at eac49ec on draft PR #96; one prepared-state native run per target; headless contract; no human.",
+        "primary_evidence": "Atlas docs/assets/archive-relay/evidence-log.md and five rendered captures; SHA256SUMS verified from committed blobs.",
+        "original_outcome": "The harness selected each target; both chosen casts were pre-empted in live trigger-started encounters; unchosen casts resolved normally; the 1.15 Stability modifier remained; the relay reset on scene reload.",
+        "revisit_when": "A first-run availability change, an unspoiled player target choice, a no-cover composition, or a balance comparison changes the observed consequence.",
+        "claim_ceiling": "Prepared post-completion profile, one party composition, one rendered run per target, target selected by the harness, no human, no discoverability or strategic-value measurement; stacked on an unmerged draft."
+      }
+    },
+    {
+      "id": "lesson:preparation-needs-a-reachable-later-commitment",
+      "kind": "lesson",
+      "statement": "A preparation can become decision-level only if it creates a reachable later opportunity to commit, exclude or spend something, not merely a passive modifier. The opportunity needs a meaningful alternative, a differentiated consequence, a player-selected choice, recognizability before the consequence, and attribution to the preparation rather than only to a generic rule. Availability timing is part of applicability: a preparation unlocked only after the relevant content is completed can change a return-visit decision but cannot change a first-run decision. A one-use pre-commitment can satisfy the structural conditions without a new ability or progression system, but availability, player recognition and non-domination remain separate empirical questions.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-01-generative-creative-methodology-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-generative-creative-methodology-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The preparation is owned and active in the intended playthrough.",
+          "A later encounter presents a concrete, reachable opportunity.",
+          "A meaningful alternative exists and the choice is player-selected.",
+          "The consequence is differentiated and attributable to the preparation, not only to a generic rule.",
+          "The player can recognize the opportunity before its consequence.",
+          "The preparation's availability aligns with the intended decision context."
+        ],
+        "counterevidence": "A preparation may be intentionally passive; a first-run game may not need preparation consequences; a one-use choice may be dominated; a cue may substitute for understanding; post-completion availability can make the decision irrelevant to the first journey.",
+        "scope": "Authored games with persistent preparations and later encounters.",
+        "revisit_when": "A natural player ignores the choice, one option dominates, or a first-run preparation becomes available and changes the decision.",
+        "claim_ceiling": "A necessary-condition synthesis from one stacked construction and one prepared-state investigation; no sufficient-condition, human, balance or non-domination evidence."
+      }
+    },
+    {
+      "id": "observation:ep26-tide-house-fresh-player",
+      "kind": "observation",
+      "statement": "A fresh agent player completed the preserved Episode 25 Tide House candidate (gameplay `4bfb18b`; tag `ad31296f`) in one unassisted run. The player completed the route and reported understanding of the tide states, the crate/shelf/high-tide preparation, the service hatch and the transformed-house finale; the ending matched the route. This player completed and described the crate/shelf/hatch relationship coherently; general readability is not established because the help and notes already named the relationship. Over-instruction was the run's primary limitation, alongside horizontal/vertical ambiguity in the 'way is shut' message, ladder precision friction, and unexplained library arch/HALF TIDE cabinet. One ECONNRESET and one selector mismatch were bridge friction, not game failures. This is agent-player evidence, not human.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-01-generative-creative-methodology-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-generative-creative-methodology-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One fresh agent player, one unassisted run of the preserved Episode 25 candidate at ad31296f; agent evidence, not human.",
+        "primary_evidence": "The Tide House docs/evidence/episode-26/fresh-player-report.md and 75 captures, commit 2429582.",
+        "original_outcome": "Completed and reported understanding in one run; over-instruction was primary; door ambiguity, ladder precision and unexplained library elements remained; general readability is not established.",
+        "revisit_when": "A human or a second agent plays the same candidate, or the over-instruction/door/ladder cues are revised.",
+        "claim_ceiling": "One agent run and self-report, one candidate, no general readability, human comprehension, enjoyment, accessibility, audio or failure-path coverage."
+      }
+    },
+    {
+      "id": "lesson:methodological-repeatability-needs-difference-and-construction",
+      "kind": "lesson",
+      "statement": "A second prospective methodological application strengthens the case for repeatability only when it selects an independently warranted problem in a materially different gameplay grammar, records a discriminating prediction before construction, constructs a real change, and reconciles the prediction with observed consequences. It does not establish causal transfer from a knowledge pack, statistical reliability or a general method. A second application that merely reuses the first game's problem or vocabulary is weaker evidence. The primary agent's retrospective association must be separated from prospective generation and anticipation.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-01-generative-creative-methodology-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-generative-creative-methodology-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The second application uses a materially different gameplay grammar.",
+          "The problem is independently warranted, not selected to repeat the first.",
+          "A discriminating prediction is recorded before construction.",
+          "The construction is real and the consequences are investigated.",
+          "The reconciliation preserves disconfirming results."
+        ],
+        "counterevidence": "A second application can be retrospective association, a familiar problem with new vocabulary, or a construction without creative value; a single analyst and two applications cannot establish causal transfer or reliability.",
+        "scope": "Bounded methodological applications across distinct games.",
+        "revisit_when": "A third application, a controlled knowledge-pack comparison, or a human-qualified outcome changes the claim.",
+        "claim_ceiling": "Two applications, one primary agent, limited independent challenge; no causal or statistical evidence."
+      }
     }
   ],
   "relations": [
@@ -2058,6 +2143,78 @@
       "object": "observation:ep24-tide-house-play",
       "evidence_refs": [
         "file:docs/pilots/2026-12-01-cross-game-methodological-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep26-relay-learned-from-observation",
+      "subject": "lesson:preparation-needs-a-reachable-later-commitment",
+      "predicate": "learned_from",
+      "object": "observation:ep26-archive-relay-consequence",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-generative-creative-methodology-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep26-relay-constrained-by-capability",
+      "subject": "observation:ep26-archive-relay-consequence",
+      "predicate": "constrained_by",
+      "object": "lesson:build-capability-needs-opportunity-and-choice",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-generative-creative-methodology-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep26-preparation-references-gates",
+      "subject": "lesson:preparation-needs-a-reachable-later-commitment",
+      "predicate": "references",
+      "object": "lesson:preparation-gates-need-explicit-consequences",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-generative-creative-methodology-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep26-tide-player-learned-from-finale",
+      "subject": "observation:ep26-tide-house-fresh-player",
+      "predicate": "learned_from",
+      "object": "observation:ep25-tide-house-finale-recomposition",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-generative-creative-methodology-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep26-tide-player-constrained-by-readability",
+      "subject": "observation:ep26-tide-house-fresh-player",
+      "predicate": "constrained_by",
+      "object": "lesson:spatial-puzzle-needs-environmental-readability",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-generative-creative-methodology-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep26-tide-player-constrained-by-understanding",
+      "subject": "observation:ep26-tide-house-fresh-player",
+      "predicate": "constrained_by",
+      "object": "lesson:understanding-progression-needs-application",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-generative-creative-methodology-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep26-repeatability-learned-from-relay",
+      "subject": "lesson:methodological-repeatability-needs-difference-and-construction",
+      "predicate": "learned_from",
+      "object": "observation:ep26-archive-relay-consequence",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-generative-creative-methodology-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep26-repeatability-references-ecology",
+      "subject": "lesson:methodological-repeatability-needs-difference-and-construction",
+      "predicate": "references",
+      "object": "lesson:decision-ecology-fit",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-01-generative-creative-methodology-v1.md"
       ]
     }
   ]
