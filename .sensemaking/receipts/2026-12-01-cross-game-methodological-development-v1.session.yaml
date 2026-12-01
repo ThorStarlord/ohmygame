@@ -1,0 +1,329 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-12-01-cross-game-methodological-development-v1
+state: final
+created_at: "2026-12-01T00:45:00Z"
+updated_at: "2026-12-01T02:00:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+immutable: true
+source_identity:
+  start_ref: 83c62b85156961fd7a0e6c3e0d6c82a15741ed46
+  end_ref: 38526d9ea23a4d19dd6ac6a714c96eaa8eb8f780
+  worktree_clean_at_end: true
+skill_identity:
+  load_mode: manual_explicit_load
+  sensemaking_source_ref: >-
+    sensemaking-skills 1.0.0rc5.dev0; using-sensemaking and
+    strategic-sensemaking-loop used
+  note: >-
+    Semantic retrieval ran from the local sensemaking-skills checkout. The
+    search is lexical discovery, not semantic truth or applicability.
+goal:
+  statement: >-
+    Develop cross-game methodological judgment by comparing Atlas,
+    Lantern/Cinder and The Tide House, then apply a composed understanding to a
+    bounded, reversible Tide House responsibility with retained evidence.
+  source: owner_message
+  source_ref: null
+delegation:
+  granted:
+    - read
+    - local_write
+    - run_local_commands
+    - commit
+    - push
+    - open_pr
+    - merge
+    - knowledge_edit
+  withheld:
+    - release
+    - deploy
+    - external_publication
+continuity:
+  resumes: null
+  campaign_ref: docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+  resolves_questions: []
+responsibilities:
+  - id: R-1
+    responsibility: Recover the Episode 25 boundary and cumulative knowledge
+    capability: repository inspection, continuity recovery, knowledge inventory
+    status: completed
+    reason: >-
+      OhMyGame dev was 83c62b85 with no Episode 25 artifacts. The pack had 43
+      claims/97 relations; Episode 24 receipts were valid. The Tide House
+      baseline was 52e4293 / 541fa7cd.
+    artifact_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    validation:
+      - command: git state, pilot and knowledge inspection
+        result: PASS
+  - id: R-2
+    responsibility: Obtain a fresh unspoiled baseline Tide House investigation
+    capability: dedicated player-facing bridge, unspoiled play, partial evidence
+    status: completed
+    reason: >-
+      A fresh player used a dedicated browser bridge, read only the player-facing
+      game, and stalled before the first plate: no sea valve, stair alignment
+      confusion, and uncertain plate markers. The report is partial, not human.
+    artifact_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    validation:
+      - command: dedicated browser bridge 8798; player-facing only
+        result: PASS
+  - id: R-3
+    responsibility: Investigate managed-bridge reliability without a reliability campaign
+    capability: dedicated OhMyGame game_use, app lifecycle observation, provenance
+    status: completed
+    reason: >-
+      A dedicated bridge completed a full baseline managed journey at 1280x800
+      (session f35a05d4). Later revision attempts failed after the app exited;
+      the bridge still reported ready. This is app/bridge lifecycle and
+      shared-session contention, not a gameplay-rule defect.
+    artifact_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    validation:
+      - command: baseline managed journey session f35a05d4
+        result: PASS
+      - command: later revision managed attempt after app exit
+        result: NOT_RUN
+  - id: R-4
+    responsibility: Develop the comparative methodological model
+    capability: cross-game analysis, transfer levels, counterexamples, composition
+    status: completed
+    reason: >-
+      The analyst produced the six-layer decision ecology, three media, transfer
+      dispositions, candidate-synthesis critique, broader culmination hypothesis,
+      readability chain and knowledge-progression forms.
+    artifact_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    validation:
+      - command: independent cross-game methodological analysis
+        result: PASS
+  - id: R-5
+    responsibility: Select a bounded authentic Tide House responsibility
+    capability: compositional diagnosis, creative judgment, scope control
+    status: completed
+    reason: >-
+      The composition preparation + state transition + culmination diagnosed the
+      kitchen crate/shelf as one-use and the finale as a traversal release. The
+      baseline gap added a first-player recognition repair. The change reuses
+      existing mechanics and preserves the baseline.
+    artifact_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    validation:
+      - command: prospective comparison and baseline preservation review
+        result: PASS
+  - id: R-6
+    responsibility: Construct the finale recomposition and first-player recognition repair
+    capability: engine rules, Canvas presentation, prompts, tests, save compatibility
+    status: completed
+    reason: >-
+      The finale breaks the east stair above the kitchen and opens the library
+      hatch; the route uses the kitchen crate/shelf. The first-player cues name
+      the valve, stair, plates and kitchen note priority. The baseline remains
+      preserved.
+    artifact_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    validation:
+      - command: node --test tests/engine.test.mjs (24 passing)
+        result: PASS
+      - command: final browser journey at 1280x800
+        result: PASS
+  - id: R-7
+    responsibility: Reconcile the second fresh investigation and kitchen trap
+    capability: finding-specific repair, regression tests, targeted verification
+    status: completed
+    reason: >-
+      The second player confirmed the valve/stair/plate cues helped, then found
+      the kitchen note/crate pocket trap. The note moved, note/crate priority and
+      rail feedback became explicit, and the pocket became escapable. A targeted
+      return visit confirmed the repair; one landing ambiguity remains.
+    artifact_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    validation:
+      - command: targeted kitchen pocket/note return visit
+        result: PASS
+  - id: R-8
+    responsibility: Reconcile independent engineering review
+    capability: static review, engine/browser checks, regression repair
+    status: completed
+    reason: >-
+      The critic found evidence pin drift, a legacy pre-rail finale softlock,
+      prompt precedence, cue/location wording, plaque overlap, ending visual
+      mismatch and save/test gaps. The final candidate fixes or narrows them and
+      adds regression tests.
+    artifact_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    validation:
+      - command: 24-test suite, final browser journey and targeted checks
+        result: PASS
+  - id: R-9
+    responsibility: Preserve evidence, knowledge and receipts
+    capability: evidence manifest, semantic pack, proposal check, receipts
+    status: completed
+    reason: >-
+      The final code is 4bfb18b; docs/tag are 213304e9 /
+      episode-25-candidate. The pack has 48 claims/116 relations and the
+      proposal check is valid. The query and session receipts are committed.
+    artifact_refs:
+      - .sensemaking/knowledge/systemic-game-development.json
+      - .sensemaking/receipts/2026-12-01-cross-game-methodological-development-v1.query.yaml
+      - .sensemaking/receipts/2026-12-01-cross-game-methodological-development-v1.session.yaml
+    validation:
+      - command: semantic knowledge-proposal-check
+        result: PASS
+      - command: validate-receipt.py query and session receipts
+        result: PASS
+  - id: R-10
+    responsibility: Preserve prior beneficiaries and human-qualification boundaries
+    capability: git refs, worktrees, protocol preservation, evidence honesty
+    status: completed
+    reason: >-
+      Atlas, Lantern Keep, The Cinder Coast and Superhero remain preserved.
+      Cinder is experimental; original Lantern Keep is default; no human
+      evidence is claimed. The Tide House baseline and revision are separately
+      tagged.
+    artifact_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    validation:
+      - command: preserved refs and tag inspection
+        result: PASS
+findings:
+  - id: F-1
+    statement: >-
+      The fresh baseline player understood the premise and notes but could not
+      find the sea valve, align with the east stair or reach a plate; the
+      first-player progression gap was real, not only harness friction.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    disposition: resolved
+  - id: F-2
+    statement: >-
+      A dedicated managed bridge completed a full baseline journey; later
+      failures followed app exit and shared-session/reopen conditions. No
+      product-code repair was warranted.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    disposition: resolved
+  - id: F-3
+    statement: >-
+      The comparative model is a six-layer decision ecology, not a universal
+      vocabulary; the same relational questions recur in temporal-tactical,
+      procedural-economic and spatial-state media, but answers must be
+      re-derived.
+    epistemic_status: DERIVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    disposition: resolved
+  - id: F-4
+    statement: >-
+      The preparation + state transition + culmination composition diagnosed a
+      one-use kitchen preparation and generated the bounded finale
+      recomposition; the broader culmination hypothesis preserves the narrow
+      decision lesson as one form.
+    epistemic_status: DERIVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    disposition: resolved
+  - id: F-5
+    statement: >-
+      The revision player confirmed the valve/stair/plate cues helped, then
+      found the kitchen note/crate pocket trap; the final candidate repairs it
+      and adds regression coverage.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    disposition: resolved
+  - id: F-6
+    statement: >-
+      The engineering review found a legacy pre-rail finale softlock, evidence
+      pin drift, prompt precedence, cue wording, label overlap, ending visual
+      mismatch and save/test gaps; the final candidate fixes or narrows them.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    disposition: resolved
+  - id: F-7
+    statement: >-
+      No human playtest, accessibility audit, screen-reader pass or audible
+      verification exists; the two fresh players were agent investigators and
+      did not reach the finale.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    disposition: open
+  - id: F-8
+    statement: >-
+      The revision managed journey was not obtained; the baseline managed
+      journey and revision browser journey are separate evidence surfaces.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    disposition: open
+  - id: F-9
+    statement: >-
+      The Tide House baseline remains at 541fa7cd/episode-24-candidate; the
+      revision is 4bfb18b/213304e9/episode-25-candidate. The Cinder remains
+      experimental and Lantern Keep remains default.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    disposition: resolved
+  - id: F-10
+    statement: >-
+      Human qualification is the next gate; after it, a prospective cross-game
+      method study is stronger than another construction or a production
+      program.
+    epistemic_status: DERIVED
+    evidence_refs:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    disposition: resolved
+open_questions:
+  - id: Q-1
+    question: >-
+      Do human players understand the valve/stair/plate cues, the kitchen crate
+      preparation and the finale's shelf/hatch ascent, and is the experience
+      satisfying?
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+  - id: Q-2
+    question: >-
+      Does a third full unspoiled player investigation confirm the repaired
+      kitchen pocket and the final finale route?
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+  - id: Q-3
+    question: >-
+      Did the knowledge pack causally improve the construction decision, or was
+      the comparative model retrospective vocabulary?
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+  - id: Q-4
+    question: >-
+      Can a clean app/bridge health check make the managed revision journey
+      reliably reproducible?
+    source: external_environment
+    blocking: false
+    durable_ref: docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+stop:
+  disposition: GOAL_SATISFIED
+  reason: >-
+    A bounded comparative model, a prospective composition, a retained Tide
+    House revision, two partial fresh investigations, a targeted finding
+    verification, independent engineering review, evidence and semantic
+    receipts are delivered. Human qualification remains outside this mission.
+next:
+  warranted_responsibility: >-
+    Run the non-leading human protocols for Lantern/Cinder and The Tide House,
+    then use that evidence for a prospective cross-game method study.
+  blocked_on: []
+claim_ceiling: >-
+  One analyst, three games, two partial fresh players and one revision. No
+  human evidence, causal transfer, repeatable method or release authority.
+action_authorized_by_receipt: false

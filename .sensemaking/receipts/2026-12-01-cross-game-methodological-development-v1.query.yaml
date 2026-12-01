@@ -1,0 +1,143 @@
+artifact_id: semantic_query_receipt
+schema_version: 1
+session_ref: 2026-12-01-cross-game-methodological-development-v1
+state: final
+created_at: "2026-12-01T01:30:00Z"
+updated_at: "2026-12-01T01:45:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+immutable: true
+modes:
+  - RECALL
+  - RECONCILE
+decision: >-
+  Retrieve and compose cross-game methodological understanding from Atlas,
+  Lantern/Cinder and The Tide House, test culmination, readability and transfer
+  claims, and use the composition to select a bounded Tide House responsibility.
+cli_identity:
+  sensemaking_source_ref: sensemaking-skills 1.0.0rc5.dev0
+  invocation_prefix: >-
+    python -m sensemaking_skills.cli semantic workspace-query --operation search
+  version_output: python -m sensemaking_skills.cli, version 1.0.0rc5.dev0
+index:
+  indexed_ref: 38526d9ea23a4d19dd6ac6a714c96eaa8eb8f780
+  current_head: 38526d9ea23a4d19dd6ac6a714c96eaa8eb8f780
+  worktree_clean: true
+  uncommitted_changes_not_indexed: false
+  index_path: >-
+    C:/Users/Admin/AppData/Local/sensemaking-skills/index/a8c07ea665454562/38526d9ea23a4d19dd6ac6a714c96eaa8eb8f780.sqlite
+  repository: ThorStarlord/ohmygame
+  repository_identity_source: origin_remote
+queries:
+  - id: QY-1
+    operation: search
+    subject: null
+    terms: []
+    query_text: >-
+      cross-game methodological composition culmination affordance recognition
+      preparation consequence understanding progression
+    expect_kinds:
+      - lesson
+      - observation
+    target_ref: 38526d9ea23a4d19dd6ac6a714c96eaa8eb8f780
+    result:
+      hit_count: 47
+      claim_ids:
+        - lesson:cross-genre-transfer-is-relational-not-mechanical
+        - lesson:culmination-realizes-development-consequences
+        - lesson:understanding-progression-needs-application
+        - lesson:decision-ecology-fit
+        - observation:ep25-tide-house-finale-recomposition
+        - lesson:presentation-constraints-are-gameplay-constraints
+        - decision:ep23-authored-journey-with-expressive-stewardship
+        - lesson:contextual-stewardship-needs-choice-consequences
+        - lesson:light-continuity-needs-a-consequence-not-a-threshold
+        - lesson:preparation-gates-need-explicit-consequences
+      not_assessed_kinds:
+        - causal-transfer
+        - human-experience
+      truncated: true
+    outcome: PARTIAL
+    decision_relevant: true
+source_checks:
+  - claim_id: lesson:culmination-realizes-development-consequences
+    sources:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:decision-ecology-fit
+    sources:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:understanding-progression-needs-application
+    sources:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:spatial-puzzle-needs-environmental-readability
+    sources:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    result: SUPPORTED
+  - claim_id: observation:ep25-tide-house-finale-recomposition
+    sources:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    result: SUPPORTED
+misses:
+  - id: M-1
+    query_ref: QY-1
+    needed_for: >-
+      A causal comparison of methodological transfer and a human test of the
+      revised Tide House experience.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      Episode 25 adds a bounded construction, two partial fresh-player
+      investigations and a targeted Kitchen verification. It does not add a
+      controlled comparison or human evidence; human qualification remains the
+      next gate.
+    follow_up: ADDED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+reconcile:
+  - claim_id: lesson:culmination-realizes-development-consequences
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:decision-ecology-fit
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:understanding-progression-needs-application
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:spatial-puzzle-needs-environmental-readability
+    disposition: REVISE
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:culmination-needs-a-decision-not-only-a-check
+    disposition: NO_MODEL_CHANGE
+    applied: false
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:cross-genre-transfer-is-relational-not-mechanical
+    disposition: CONFIRM
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: observation:ep25-tide-house-finale-recomposition
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: observation:ep25-managed-bridge-lifecycle
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+claim_ceiling: >-
+  This receipt records lexical retrieval, source checks and declared
+  applicability judgments. It does not establish semantic truth, causal
+  transfer, human readability or authority to act.
+action_authorized: false
+semantic_truth_established: false
