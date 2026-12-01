@@ -9,7 +9,7 @@ persistence: committed
 immutable: true
 source_identity:
   start_ref: 2ebd213bc142ce52a0596bcb878bad1ddddf627d
-  end_ref: c7d876d953c4fccac6ad7c891f969f64edb24e91
+  end_ref: d7006015f2a44e487d95439217c84277ae6a9088
   worktree_clean_at_end: true
 skill_identity:
   load_mode: manual_explicit_load
@@ -134,7 +134,7 @@ responsibilities:
     capability: semantic pack edit, proposal validation, receipt validation
     status: completed
     reason: >-
-      The pack is 53 claims and 128 relations. The Episode 26 scope metadata was
+      The pack is 53 claims and 127 relations. The Episode 26 scope metadata was
       repaired to 2fb455c. The proposal check is valid and both receipts are
       committed. Prior candidates are preserved; human and canonical adoption
       remain unqualified.
