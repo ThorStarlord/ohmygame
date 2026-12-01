@@ -870,7 +870,7 @@
     {
       "id": "observation:ep25-tide-house-finale-recomposition",
       "kind": "observation",
-      "statement": "At The Tide House, Episode 25 code 4bfb18b and docs/tag 213304e9, the preserved Episode 24 candidate was revised so the finale reuses an earlier spatial preparation: the east stair becomes blocked and the library service hatch becomes a ladder when the engine turns. The final route is east stair -> kitchen floating crate -> high shelf -> service hatch -> library -> upper stair -> boat. The candidate also repairs first-player recognition: sea-valve location, stair alignment, PLATE labels, kitchen note position, unread/re-read note priority and specific one-way rail feedback. Twenty-four engine tests pass, including the full journey and finale route; a browser journey at 1280x800 reached the ending and cleared the save. A fresh baseline player was partial and stalled before the first plate; a second fresh player confirmed the valve/stair/plate cues helped but found a kitchen note/crate trap; a targeted return visit confirmed the pocket is escapable. The baseline remains at 541fa7cd/episode-24-candidate. The revision managed journey was not obtained because the desktop app exited.",
+      "statement": "At The Tide House, Episode 25 code 4bfb18b and docs/tag ad31296f, the preserved Episode 24 candidate was revised so the finale reuses an earlier spatial preparation: the east stair becomes blocked and the library service hatch becomes a ladder when the engine turns. The final route is east stair -> kitchen floating crate -> high shelf -> service hatch -> library -> upper stair -> boat. The candidate also repairs first-player recognition: sea-valve location, stair alignment, PLATE labels, kitchen note position, unread/re-read note priority and specific one-way rail feedback. Twenty-four engine tests pass, including the full journey and finale route; a browser journey at 1280x800 reached the ending and cleared the save. A fresh baseline player was partial and stalled before the first plate; a second fresh player confirmed the valve/stair/plate cues helped but found a kitchen note/crate trap; a targeted return visit confirmed the pocket is escapable. The baseline remains at 541fa7cd/episode-24-candidate. The revision managed journey was not obtained because the desktop app exited.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-12-01-cross-game-methodological-development-v1.md",
       "evidence_refs": [
@@ -878,7 +878,7 @@
       ],
       "epistemic_status": "observed",
       "attributes": {
-        "scope": "The Tide House code 4bfb18b, docs/tag 213304e9; browser 127.0.0.1:8081; baseline tag episode-24-candidate 541fa7cd; agent evidence.",
+        "scope": "The Tide House code 4bfb18b, docs/tag ad31296f; browser 127.0.0.1:8081; baseline tag episode-24-candidate 541fa7cd; agent evidence.",
         "primary_evidence": "The Tide House docs/evidence/episode-25, browser journey/save logs, 24 engine tests and the Episode 25 pilot.",
         "original_outcome": "A complete local revision that makes the kitchen crate/shelf relationship consequential at the finale and repairs the first-player recognition gaps found by a fresh baseline player.",
         "revisit_when": "A human plays the revision, a third full unspoiled player investigates it, the managed revision is obtained, or the code changes.",

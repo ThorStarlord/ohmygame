@@ -10,7 +10,7 @@ no human qualification is claimed.
 **OhMyGame:** `ThorStarlord/ohmygame`, `dev` at
 `83c62b85156961fd7a0e6c3e0d6c82a15741ed46` at the start of the episode.
 **The Tide House:** baseline code `52e4293`, docs/tag `541fa7cd` /
-`episode-24-candidate`; Episode 25 code `4bfb18b`, docs/tag `213304e9` /
+`episode-24-candidate`; Episode 25 code `4bfb18b`, docs/tag `ad31296f` /
 `episode-25-candidate`.
 **Lantern Keep:** `18cb573` / `episode-22-candidate`.
 **The Cinder Coast:** tag `episode-23-candidate` at `b4f0caa`; protocol
@@ -387,7 +387,7 @@ blocker on the intended route, but identified:
 - weak finale-save invariants and test gaps.
 
 The final candidate fixes or narrows these: evidence is pinned to `4bfb18b` /
-`213304e9`; the loader sets phase/tide before repairing and settles the crate;
+`ad31296f`; the loader sets phase/tide before repairing and settles the crate;
 finale saves require high tide; prompts check notes/crates first and use
 floor-row stair wording; the cue says "broken above the kitchen"; the valve is
 "in the Tide Engine, across the basement"; the kitchen plaque is shifted clear
@@ -491,7 +491,7 @@ multi-beneficiary allocation on one game.
 - **OhMyGame:** this pilot, the knowledge pack, and Episode 25 query/session
   receipts; PR pending.
 - **The Tide House:** baseline `541fa7cd` / `episode-24-candidate`; Episode 25
-  code `4bfb18b`, docs/tag `213304e9` / `episode-25-candidate`;
+  code `4bfb18b`, docs/tag `ad31296f` / `episode-25-candidate`;
   `docs/evidence/episode-25/`.
 - **Preserved:** Atlas `5aab42d` / PR #96 `4787d53`; Lantern `18cb573`;
   Cinder `b4f0caa` / `episode-23-candidate` / protocol `6a9cceb`;
