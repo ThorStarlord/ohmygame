@@ -604,6 +604,8 @@ supersede them.
   engineering review; the engineering review preceded the final fixes, which
   were verified by the contract and rendered run rather than a second exhaustive
   review. No controlled study.
+- The session receipt is valid with the acknowledged 250-line soft-limit
+  warning.
 - The Cinder remains experimental; the original Lantern Keep remains default.
 
 ## Next frontier
@@ -640,7 +642,8 @@ not selected on this evidence.
 
 - **OhMyGame:** this pilot, the methodological-critic report, the knowledge pack
   (52 claims / 124 relations), the Episode 26 query/session receipts, and the
-  proposal-check receipt.
+  proposal-check result recorded in the session receipt. The session receipt is
+  valid with the acknowledged 250-line soft-limit warning.
 - **The Tide House:** candidate gameplay `4bfb18b`, docs/tag `ad31296f` /
   `episode-25-candidate`; fresh-player evidence commit `2429582` on
   `docs/episode-26-fresh-player`; 75 captures and the verbatim report.
