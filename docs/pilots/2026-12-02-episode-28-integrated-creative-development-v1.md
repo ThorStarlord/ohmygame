@@ -15,9 +15,9 @@ qualification or attachment claim.
 `6aa20c8ea0a5bade61e39f634573d78309898cfb` (PRs #97–#101 merged); PR #96 at
 `4787d53`; Episode 27 consolidation `3acbd12`; Episode 26 candidate `94ad1bb`
 (preserved, Archive Relay rejected).
-**Episode 28 candidate:** `feat/episode-28-living-continuity` at `7a4e5d6`
-(code tip; docs pin `124335f`; repair commits `11052a4`, `d37ac72`, `bc3b84f`,
-`7a4e5d6`), based on
+**Episode 28 candidate:** `feat/episode-28-living-continuity` at `ada60b2`
+(code tip; docs pin `49cb02d`; repair commits `11052a4`, `d37ac72`, `bc3b84f`,
+`7a4e5d6`, `ada60b2`), based on
 `6aa20c8e`; local, not pushed or merged. The evidence manifest is pinned by a
 docs commit after the code tip; the code tip is the verified commit.
 **Independent direction/foundation analyses:** read-only at `6aa20c8e`,
@@ -233,11 +233,12 @@ VERIFY_OK
 ```
 
 `scripts/verify.ps1` ran on Godot 4.7.2 at the committed candidate and ended
-`VERIFY_OK`, including the Episode 28 smoke. The final code tip is `7a4e5d6`, which
-differs from `bc3b84f` only by removal of temporary test debug output. The
-Episode 28 smoke passes at the tip; a full run at the tip passed every test but
-was flagged `VERIFY_OK_NONQUALIFYING_DIRTY_WORKTREE`, so it is not claimed as
-exact-head. The docs pin is `124335f`. The verifier's pre-existing
+`VERIFY_OK`, including the Episode 28 smoke. The final code tip is `ada60b2`, a presentation-only revision after `7a4e5d6`
+(crate seating, cart-crate visibility, Archive-label offset, nine regenerated
+captures). The Episode 28 smoke passes at the tip; the full suite was not rerun
+at `ada60b2`. A full run at `7a4e5d6` passed every test but was flagged
+`VERIFY_OK_NONQUALIFYING_DIRTY_WORKTREE`, so it is not claimed as exact-head. The
+docs pin is `49cb02d`. The verifier's pre-existing
 co-op/telemetry warnings and expected negative-codec errors did not change the
 terminal result. `bash -n scripts/verify.sh` could not run because this Windows
 environment has no WSL distribution; the `verify.sh` edit is a single
@@ -310,22 +311,30 @@ candidate response:
 
 A post-repair creative review returned **COHERENT WITH CONDITIONS**: the labels
 are readable, the second load is plainly visible, the fire has receded, and the
-panel text matches the shown actions. Its remaining conditions were the
-carry/loaded motion and source load, the Route Hand label tradeoff, and claim
-hygiene. The candidate then
+panel text matches the shown actions. A final still review then returned
+**COHERENT WITH CONDITIONS, nothing blocking**: the loaded branch was legible,
+the Archive source was gone, the labels read, and the remaining issues were that
+the overhead crate floated above the head and the Archive label was clipped by
+the cover. The candidate then
 
 - moves the cart and second worker by the same distance in the loaded branch;
-- keeps a bright overhead carried crate visible after the carry tween (the
-  earlier version freed it at the end, so the stills could not show it);
-- hides the source Archive load when it is carried;
+- seats the bright carried crate on the worker's shoulders with straps and keeps
+  it visible after the carry tween (the earlier version freed it at the end, so
+  the stills could not show it);
+- hides the source Archive load when it is carried, and removes the cart's crate
+  when the crossing crate is carried;
 - adds a committed loaded-branch capture;
 - removes the Route Hand label (it overlapped the Waykeeper nameplate) and
   names the actor "the second worker" in the result text instead;
-- lowers the Archive label to crate height, separating it from the Waykeeper;
+- raises and offsets the Archive label above the cover so it is not clipped;
 - leaves the static capsule crew as the remaining known prototype limit.
 
-The post-repair critic did not see the final carry changes; the next check is a
-final still review, not a claim already met.
+The final critic saw the earlier floating crate and clipped label, called the
+result COHERENT WITH CONDITIONS with nothing blocking, and said seating the crate
+and unclipping the label would make it coherent without qualification. The
+candidate made those two presentation fixes but the critic did not re-review the
+final stills; that final still check is not claimed. No human or ordinary-play
+claim follows from it.
 
 **Post-construction, engineering.** The independent engineering critic reviewed
 `1c48042` and returned **NOT SOUND** on bounded evidence/lifecycle issues, not a
@@ -366,9 +375,10 @@ failed concept. Its blocking and major findings and the candidate response:
   historical capture shows no moment.
 
 The full exact-head verifier passed at `bc3b84f` (`VERIFY_OK`). The final code
-tip `7a4e5d6` differs only by test-output cleanup; the Episode 28 smoke passes at
-the tip, and a full tip run passed every test but was nonqualifying because the
-worktree was dirty. The docs pin is `124335f`.
+tip `ada60b2` is a presentation-only revision; the Episode 28 smoke passes at the
+tip and the nine captures are regenerated. The full suite was not rerun at
+`ada60b2`; a full run at `7a4e5d6` passed every test but was nonqualifying because
+the worktree was dirty. The docs pin is `49cb02d`.
 The engineering critic did not perform a post-repair re-review; the creative
 critic did, and its remaining condition is the static capsule crew.
 
@@ -430,7 +440,7 @@ evidence uses native harnesses and local profile preparation.
 - The Chronos boundary is preserved for the return scene and the restoration
   moment.
 - The rendered evidence shows the actual player-facing presentation.
-- The full exact-head verifier ends `VERIFY_OK` at `bc3b84f`; the final code tip differs only by test-output cleanup and its smoke passes. The new scene does not break the existing canonical test suite.
+- The full exact-head verifier ends `VERIFY_OK` at `bc3b84f`; the final code tip `ada60b2` is a presentation-only revision whose smoke passes. The new scene does not break the existing canonical test suite; a full rerun at the visual tip is not claimed.
 
 ## What it does not establish
 
@@ -484,8 +494,8 @@ opportunity, not a gate for more ambitious creative construction.
 
 - **OhMyGame:** this pilot, the Episode 28 receipts, the updated systemic pack,
   and the PR to `dev`.
-- **Atlas:** `feat/episode-28-living-continuity` at `7a4e5d6` (code tip; docs
-  pin `124335f`), based on `6aa20c8e`; `docs/implementation/episode-28-return-visit.md`;
+- **Atlas:** `feat/episode-28-living-continuity` at `ada60b2` (code tip; docs
+  pin `49cb02d`), based on `6aa20c8e`; `docs/implementation/episode-28-return-visit.md`;
   `docs/analysis/2026-12-02-return-visit-creative-direction.md` and
   `...-foundation-analysis.md`; `docs/assets/ep28-return-visit/` (nine captures,
   evidence log, manifest); `docs/assets/ep28-fresh-player/` (agent session log
@@ -551,9 +561,9 @@ Ruined Causeway, is derived from existing authorities, writes no profile state,
 is covered by an expanded headless contract and nine rendered prepared-state
 captures, has been independently reviewed and revised, and is preserved as a
 local Atlas candidate on `feat/episode-28-living-continuity` at code tip
-`7a4e5d6` (docs pin `124335f`). The full exact-head verifier ended `VERIFY_OK`
-at `bc3b84f`; the tip's smoke passes and the full tip run was nonqualifying
-dirty. The fresh-player agent session is preserved, including its failure to
+`ada60b2` (docs pin `49cb02d`). The full exact-head verifier ended `VERIFY_OK`
+at `bc3b84f`; the visual tip's smoke passes, and a full run at `7a4e5d6` was
+nonqualifying dirty. A full rerun at `ada60b2` is not claimed. The fresh-player agent session is preserved, including its failure to
 choose and its inability to reconstruct the Saga. Human and ordinary-play
 claims remain outstanding; further construction would be a new responsibility,
 not a continuation of this one.
