@@ -3,7 +3,7 @@ schema_version: 1
 session_ref: 2026-12-02-episode-28-integrated-creative-development-v1
 state: final
 created_at: "2026-12-02T22:20:00Z"
-updated_at: "2026-12-02T22:35:00Z"
+updated_at: "2026-12-02T22:55:00Z"
 target_repository: ThorStarlord/ohmygame
 persistence: committed
 immutable: true
@@ -13,7 +13,8 @@ source_identity:
   worktree_clean_at_end: false
   note: >-
     Atlas is a separate repository; its code tip is
-    7a4e5d60bf3d436d94dbe8af2d729863934ed54f. The OhMyGame end_ref is the
+    ada60b26c3f549cb3e0c71005d8b55116a039b4b (docs pin
+    49cb02dce51c07c79b6f5ee8a87d407b5804ea16). The OhMyGame end_ref is the
     committed pilot; this receipt and the knowledge proposal follow.
 skill_identity:
   load_mode: manual_explicit_load
@@ -98,10 +99,10 @@ responsibilities:
     capability: headless contract, rendered prepared-state harness, exact-head verifier
     status: completed
     reason: >-
-      EP28_RETURN_VISIT_OK covers before/after, in-place coordination, source-load
+      EP28_RETURN_VISIT_OK covers before/after, in-place coordination, source
       removal, both answers, movement, strained Hearth, one-companion and
-      no-participation cases. Nine rendered captures. The full verifier ends
-      VERIFY_OK at bc3b84f and at 7a4e5d6.
+      no-participation. Nine captures. Full verifier VERIFY_OK at bc3b84f; final
+      visual tip smoke passes; full 7a4e5d6 run nonqualifying dirty.
     artifact_refs:
       - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
     validation:
