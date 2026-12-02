@@ -1,0 +1,142 @@
+artifact_id: semantic_query_receipt
+schema_version: 1
+session_ref: 2026-12-02-episode-28-integrated-creative-development-v1
+state: final
+created_at: "2026-12-02T22:20:00Z"
+updated_at: "2026-12-02T22:35:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+immutable: true
+modes:
+  - RECALL
+  - RECONCILE
+decision: >-
+  Retrieve preparation, culmination, return/continuity, capability-cue and
+  companion claims; reconcile them with the Episode 28 Causeway return-visit
+  construction and its evidence. Retrieval is discovery, not truth.
+cli_identity:
+  sensemaking_source_ref: sensemaking-skills 1.0.0rc5.dev0
+  invocation_prefix: >-
+    python -m sensemaking_skills.cli semantic workspace-query --operation search
+  version_output: python -m sensemaking_skills.cli, version 1.0.0rc5.dev0
+index:
+  indexed_ref: 75932ef8d1f36ad33035abd57404b7257e79590e
+  current_head: 75932ef8d1f36ad33035abd57404b7257e79590e
+  worktree_clean: false
+  uncommitted_changes_not_indexed: true
+  untracked_count: 0
+  modified_tracked_count: 1
+  index_path: >-
+    C:/Users/Admin/AppData/Local/sensemaking-skills/index/a8c07ea665454562/75932ef8d1f36ad33035abd57404b7257e79590e.sqlite
+  repository: ThorStarlord/ohmygame
+  repository_identity_source: origin_remote
+  repository_label_verified: false
+queries:
+  - id: QY-1
+    operation: search
+    subject: null
+    terms: []
+    query_text: >-
+      return visit world consequence homecoming living continuity companion
+      recognition ordinary practice
+    expect_kinds:
+      - lesson
+      - observation
+    target_ref: 75932ef8d1f36ad33035abd57404b7257e79590e
+    result:
+      hit_count: 28
+      claim_ids:
+        - lesson:preparation-needs-a-reachable-later-commitment
+        - observation:ep26-archive-relay-consequence
+        - observation:ep23-final-review
+        - observation:ep25-tide-house-finale-recomposition
+        - lesson:light-continuity-needs-a-consequence-not-a-threshold
+        - lesson:preparation-gates-need-explicit-consequences
+        - lesson:build-capability-needs-opportunity-and-choice
+        - lesson:investigation-needs-temporal-opportunity
+        - observation:ep27-atlas-consolidation
+        - lesson:contextual-stewardship-needs-choice-consequences
+        - lesson:culmination-realizes-development-consequences
+        - lesson:feedback-separates-execution-from-consequence
+      not_assessed_kinds:
+        - human-experience
+        - player-discoverability
+        - retention
+      truncated: false
+    outcome: PARTIAL
+    decision_relevant: true
+source_checks:
+  - claim_id: lesson:preparation-needs-a-reachable-later-commitment
+    sources:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:culmination-realizes-development-consequences
+    sources:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:contextual-stewardship-needs-choice-consequences
+    sources:
+      - docs/pilots/2026-11-30-autonomous-game-evolution-v1.md
+    result: SUPPORTED
+  - claim_id: observation:ep27-atlas-consolidation
+    sources:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    result: SUPPORTED
+  - claim_id: observation:ep28-causeway-return-visit
+    sources:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:remembered-change-needs-present-practice
+    sources:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    result: SUPPORTED
+misses:
+  - id: M-1
+    query_ref: QY-1
+    needed_for: Human readability and the felt reality of the crew question.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      No human participants. The evidence is a prepared-state rendered harness,
+      an expanded headless contract and one delegated fresh-player agent.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-2
+    query_ref: QY-1
+    needed_for: >-
+      Whether a player who actually played the Causeway connects the camp to the
+      Saga without a recap.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      The fresh player had a prepared save and connected only nominally; a
+      played-through fresh player was not obtained.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-3
+    query_ref: QY-1
+    needed_for: >-
+      Whether an ordinary returning player notices the second load and reads the
+      same-visit reset honestly.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      The prepared-state harness shows the second load; ordinary-play recognition
+      and persistence expectation were not measured.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+reconcile:
+  - claim_id: observation:ep28-causeway-return-visit
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:remembered-change-needs-present-practice
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+action_authorized: false
+semantic_truth_established: false
+explicit_limits:
+  - Lexical search returns discovery candidates, not verified applicability or semantic truth.
+  - The index is 75932ef8; the dirty knowledge proposal and its two new claims were not indexed during retrieval.
+  - No relation, claim or receipt authorizes a merge, release, deployment or human claim.
+  - The fresh-player session is agent evidence, not human evidence, and did not choose.

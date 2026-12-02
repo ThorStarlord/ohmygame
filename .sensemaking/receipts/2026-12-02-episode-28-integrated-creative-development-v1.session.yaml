@@ -1,0 +1,284 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-12-02-episode-28-integrated-creative-development-v1
+state: final
+created_at: "2026-12-02T22:20:00Z"
+updated_at: "2026-12-02T22:35:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+immutable: true
+source_identity:
+  start_ref: 86b94c9edf3660a3fdf4b49562de046cf887e28d
+  end_ref: 75932ef8d1f36ad33035abd57404b7257e79590e
+  worktree_clean_at_end: false
+  note: >-
+    Atlas is a separate repository; its code tip is
+    7a4e5d60bf3d436d94dbe8af2d729863934ed54f. The OhMyGame end_ref is the
+    committed pilot; this receipt and the knowledge proposal follow.
+skill_identity:
+  load_mode: manual_explicit_load
+  sensemaking_source_ref: >-
+    sensemaking-skills 1.0.0rc5.dev0; strategic-sensemaking-loop and
+    using-sensemaking
+  note: >-
+    The Episode 27 consolidation was the prior committed state. The new
+    canonical Atlas direction was read at 6aa20c8e; independent direction and
+    foundation analyses were obtained before construction.
+goal:
+  statement: >-
+    Construct one coherent playable Atlas Causeway return visit; verify it;
+    obtain independent criticism and a fresh-player session; preserve the
+    evidence; claim no human or canonical adoption.
+  source: owner_message
+  source_ref: null
+delegation:
+  granted:
+    - read
+    - local_write
+    - run_local_commands
+    - commit
+    - push
+    - open_pr
+    - merge
+    - knowledge_edit
+  withheld:
+    - release
+    - deploy
+    - external_publication
+continuity:
+  resumes: null
+  campaign_ref: docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+  resolves_questions:
+    - 2026-12-01-episode-27-consolidation-v1#Q-1
+responsibilities:
+  - id: R-1
+    responsibility: Recover the Episode 28 boundary and the newer canonical direction
+    capability: repository inspection, git refs, canonical docs reading
+    status: completed
+    reason: >-
+      OhMyGame dev was 86b94c9e with no Episode 28 artifacts. Atlas origin/main
+      had advanced to 6aa20c8e through PRs #97-#101; PR #96 was 4787d53; the
+      Episode 27 consolidation was 3acbd12 and the Episode 26 candidate 94ad1bb.
+      The pack had 53 claims and 127 relations.
+    artifact_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    validation:
+      - command: git refs and knowledge inventory
+        result: PASS
+  - id: R-2
+    responsibility: Select the experience from actual foundations
+    capability: source inspection, independent direction/foundation analysis
+    status: completed
+    reason: >-
+      The foundation analyst recommended Larkspur; the creative director
+      recommended the Causeway. The candidate chose the Causeway and answered
+      the foundation concerns with lane placement, Chronos checks and a
+      restoration-moment repair. Both reports are preserved.
+    artifact_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    validation:
+      - command: independent direction and foundation reports
+        result: PASS
+  - id: R-3
+    responsibility: Construct the Causeway return visit
+    capability: Godot scene/script construction, procedural props, existing authorities
+    status: completed
+    reason: >-
+      One scene node and six supporting scripts add an inhabited lane, a
+      Waykeeper question with two answers, truthful companion lines, a second
+      Archive load and a campfire/banner/shelter/ledger composition. No new
+      profile field, service, reward or persistence.
+    artifact_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    validation:
+      - command: godot --headless --path . --script res://tests/smoke_ep28_return_visit.gd
+        result: PASS
+  - id: R-4
+    responsibility: Verify states, choice, Chronos, companions and freedom
+    capability: headless contract, rendered prepared-state harness, exact-head verifier
+    status: completed
+    reason: >-
+      EP28_RETURN_VISIT_OK covers before/after, in-place coordination, source-load
+      removal, both answers, movement, strained Hearth, one-companion and
+      no-participation cases. Nine rendered captures. The full verifier ends
+      VERIFY_OK at bc3b84f and at 7a4e5d6.
+    artifact_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    validation:
+      - command: scripts/verify.ps1
+        result: PASS
+  - id: R-5
+    responsibility: Obtain independent criticism and a fresh-player investigation
+    capability: read-only creative/engineering critique, localhost player bridge
+    status: completed
+    reason: >-
+      The creative critic returned COHERENT WITH CONDITIONS. The engineering
+      critic returned NOT SOUND at 1c48042 on evidence/lifecycle issues; those
+      were repaired. The fresh-player agent read the question and wanted to
+      return but died before choosing.
+    artifact_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    validation:
+      - command: independent critic reports and fresh-player session
+        result: PASS
+  - id: R-6
+    responsibility: Repair warranted failures and preserve the evidence
+    capability: state reset, source-load removal, motion/label fixes, harness correction
+    status: completed
+    reason: >-
+      In-place coordination now resets, the source Archive load is hidden, the
+      strained branch agrees, the carried crate remains visible, the labels are
+      readable, the harness emits nine clean captures, the evidence and
+      rest-volume claims are corrected, and the manifest is verified from
+      committed blobs.
+    artifact_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    validation:
+      - command: expanded smoke and rendered harness
+        result: PASS
+  - id: R-7
+    responsibility: Preserve knowledge, receipts and human boundaries
+    capability: semantic pack edit, proposal validation, receipt validation
+    status: completed
+    reason: >-
+      The pack is 55 claims and 129 relations. The proposal check is valid. The
+      prior candidates and canonical Atlas main are preserved. Human, ordinary-
+      play, audio and canonical-adoption claims remain unqualified.
+    artifact_refs:
+      - .sensemaking/knowledge/systemic-game-development.json
+      - .sensemaking/receipts/2026-12-02-episode-28-integrated-creative-development-v1.query.yaml
+      - .sensemaking/receipts/2026-12-02-episode-28-integrated-creative-development-v1.session.yaml
+    validation:
+      - command: semantic knowledge-proposal-check
+        result: PASS
+findings:
+  - id: F-1
+    statement: >-
+      The Causeway camp is empty before the Causeway and inhabited after it;
+      the crew, provision frame, banner, fire, ledger and shelter marks are
+      derived from CAUSEWAY_ROAD_RELIT and hidden in Chronos.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    disposition: resolved
+  - id: F-2
+    statement: >-
+      The crew asks a same-visit loaded-frame/carry question with two good
+      answers; either answer moves the crew and the other load is deferred; the
+      interaction writes no profile state.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    disposition: resolved
+  - id: F-3
+    statement: >-
+      A second blue-covered Archive load appears only with SHARED_COORDINATION;
+      the coordination question and source-load removal are available in-place
+      and after a reload.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    disposition: resolved
+  - id: F-4
+    statement: >-
+      Sigrid and Eira lines require their individual shared Causeway History; a
+      no-participation profile gets no companion memory claim and a Sigrid-only
+      profile gets no Eira line.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    disposition: resolved
+  - id: F-5
+    statement: >-
+      Chronos hides the return scene and the present-day restoration moment; the
+      scene sits at the south edge of the camp inside the existing Hearth rest
+      volume, and rest is unchanged and silent.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    disposition: resolved
+  - id: F-6
+    statement: >-
+      The first rendered evidence mislabeled the coordination question/result
+      because the harness did not reload; the first scene build was too dark and
+      edge-placed; the first carry crate was freed at tween end. These were
+      repaired and the final evidence is nine clean captures.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    disposition: resolved
+  - id: F-7
+    statement: >-
+      The fresh-player agent read the question and both companion lines,
+      understood the loaded/carry stakes, leaned to carry and intended to
+      return, but died before choosing; it connected the camp only nominally to
+      the Ruined Causeway because there was no recap.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    disposition: handed_off
+  - id: F-8
+    statement: >-
+      Human readability, attachment, enjoyment, accessibility, ordinary-play
+      discoverability and canonical adoption remain unestablished.
+    epistemic_status: UNRESOLVED
+    evidence_refs:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    disposition: handed_off
+open_questions:
+  - id: Q-1
+    question: >-
+      Does a human read the camp as a crew staging a load, and the question as a
+      real decision rather than a dialogue prompt?
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    options:
+      - option: Run a bounded human readability/experience session
+        consequence: Produces human evidence the prepared states cannot.
+      - option: Leave it as a prototype surface
+        consequence: Keeps the experience but leaves comprehension unqualified.
+  - id: Q-2
+    question: >-
+      Does the scene self-evidently connect to the Causeway for a player who
+      actually played the Saga, without a recap?
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    options:
+      - option: Test with a fresh player who plays the Causeway first
+        consequence: Separates prepared-save recall from ordinary continuity.
+      - option: Add a diegetic reference or recap
+        consequence: Risks exposition and must be tested for coercion.
+  - id: Q-3
+    question: >-
+      Would an ordinary returning player notice the second load and the
+      same-visit reset without the panel?
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    options:
+      - option: Run an unspoiled return visit
+        consequence: Tests recognition and the reset's honesty.
+      - option: Keep the prepared-state claim
+        consequence: Leaves recognition and persistence expectation unqualified.
+stop:
+  disposition: GOAL_SATISFIED
+  reason: >-
+    One coherent bounded experience is constructed, verified, independently
+    criticized, repaired and preserved. The choice and second state work
+    mechanically; the fresh player found the question but did not choose; human
+    and canonical claims remain unqualified.
+next:
+  warranted_responsibility: >-
+    Choose the next frontier from actual outcomes: long-horizon autonomous game
+    development for Atlas's evolving identity, another integrated Atlas
+    experience, or human qualification where available. Do not run a
+    methodological study as a substitute for creative responsibility.
+  blocked_on: []
+claim_ceiling: >-
+  One Atlas place, one local candidate, nine prepared-state captures, one
+  expanded contract, full verifier, two independent critics and one delegated
+  fresh-player agent that did not choose. No human, audio, production animation,
+  ordinary-play, canonical adoption or long-horizon capability.
+action_authorized_by_receipt: false
