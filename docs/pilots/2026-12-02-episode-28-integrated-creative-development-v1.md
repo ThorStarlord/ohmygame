@@ -16,7 +16,8 @@ qualification or attachment claim.
 `4787d53`; Episode 27 consolidation `3acbd12`; Episode 26 candidate `94ad1bb`
 (preserved, Archive Relay rejected).
 **Episode 28 candidate:** `feat/episode-28-living-continuity` at `7a4e5d6`
-(code tip; repair commits `11052a4`, `d37ac72`, `bc3b84f`, `7a4e5d6`), based on
+(code tip; docs pin `124335f`; repair commits `11052a4`, `d37ac72`, `bc3b84f`,
+`7a4e5d6`), based on
 `6aa20c8e`; local, not pushed or merged. The evidence manifest is pinned by a
 docs commit after the code tip; the code tip is the verified commit.
 **Independent direction/foundation analyses:** read-only at `6aa20c8e`,
@@ -226,13 +227,17 @@ profile and restores the live in-memory profile; the live save is not modified.
 **Full exact-head verification.**
 
 ```text
-CANDIDATE_SHA=7a4e5d60bf3d436d94dbe8af2d729863934ed54f
+CANDIDATE_SHA=bc3b84feac4171a0310212a72bba10deca71912a
 WORKTREE_DIRTY=false
 VERIFY_OK
 ```
 
 `scripts/verify.ps1` ran on Godot 4.7.2 at the committed candidate and ended
-`VERIFY_OK`, including the Episode 28 smoke. The verifier's pre-existing
+`VERIFY_OK`, including the Episode 28 smoke. The final code tip is `7a4e5d6`, which
+differs from `bc3b84f` only by removal of temporary test debug output. The
+Episode 28 smoke passes at the tip; a full run at the tip passed every test but
+was flagged `VERIFY_OK_NONQUALIFYING_DIRTY_WORKTREE`, so it is not claimed as
+exact-head. The docs pin is `124335f`. The verifier's pre-existing
 co-op/telemetry warnings and expected negative-codec errors did not change the
 terminal result. `bash -n scripts/verify.sh` could not run because this Windows
 environment has no WSL distribution; the `verify.sh` edit is a single
@@ -360,8 +365,10 @@ failed concept. Its blocking and major findings and the candidate response:
   cannot show the moment, so the guard is code-inspected and the rendered
   historical capture shows no moment.
 
-The full exact-head verifier passed at `bc3b84f` (`VERIFY_OK`) and again at the
-code tip `7a4e5d6` (`VERIFY_OK`).
+The full exact-head verifier passed at `bc3b84f` (`VERIFY_OK`). The final code
+tip `7a4e5d6` differs only by test-output cleanup; the Episode 28 smoke passes at
+the tip, and a full tip run passed every test but was nonqualifying because the
+worktree was dirty. The docs pin is `124335f`.
 The engineering critic did not perform a post-repair re-review; the creative
 critic did, and its remaining condition is the static capsule crew.
 
@@ -423,7 +430,7 @@ evidence uses native harnesses and local profile preparation.
 - The Chronos boundary is preserved for the return scene and the restoration
   moment.
 - The rendered evidence shows the actual player-facing presentation.
-- The full exact-head verifier ends `VERIFY_OK` at the candidate, so the new scene does not break the existing canonical test suite.
+- The full exact-head verifier ends `VERIFY_OK` at `bc3b84f`; the final code tip differs only by test-output cleanup and its smoke passes. The new scene does not break the existing canonical test suite.
 
 ## What it does not establish
 
@@ -478,7 +485,7 @@ opportunity, not a gate for more ambitious creative construction.
 - **OhMyGame:** this pilot, the Episode 28 receipts, the updated systemic pack,
   and the PR to `dev`.
 - **Atlas:** `feat/episode-28-living-continuity` at `7a4e5d6` (code tip; docs
-  pin follows), based on `6aa20c8e`; `docs/implementation/episode-28-return-visit.md`;
+  pin `124335f`), based on `6aa20c8e`; `docs/implementation/episode-28-return-visit.md`;
   `docs/analysis/2026-12-02-return-visit-creative-direction.md` and
   `...-foundation-analysis.md`; `docs/assets/ep28-return-visit/` (nine captures,
   evidence log, manifest); `docs/assets/ep28-fresh-player/` (agent session log
@@ -544,8 +551,9 @@ Ruined Causeway, is derived from existing authorities, writes no profile state,
 is covered by an expanded headless contract and nine rendered prepared-state
 captures, has been independently reviewed and revised, and is preserved as a
 local Atlas candidate on `feat/episode-28-living-continuity` at code tip
-`7a4e5d6`. The full exact-head verifier ended `VERIFY_OK` at `bc3b84f` and at
-`7a4e5d6`. The fresh-player agent session is preserved, including its failure to
+`7a4e5d6` (docs pin `124335f`). The full exact-head verifier ended `VERIFY_OK`
+at `bc3b84f`; the tip's smoke passes and the full tip run was nonqualifying
+dirty. The fresh-player agent session is preserved, including its failure to
 choose and its inability to reconstruct the Saga. Human and ordinary-play
 claims remain outstanding; further construction would be a new responsibility,
 not a continuation of this one.
