@@ -1076,6 +1076,49 @@
         "revisit_when": "A human reads the corrected line; a later-Saga context genuinely pressures party cover; a return-visit loop with a motive is designed; the relay is retargeted and tested; or the companion role/ability mapping changes.",
         "claim_ceiling": "One Atlas candidate, one scene family and one party; headless tactical matrix of 70 runs plus follow-ups with forced-cast and no-cover constructed cells, idle player and fixed placement; the Cantor's natural cast is a knife-edge (6.717 s kill vs ~7.2 s scheduled cast); 'no-op' and 'no commitment' are observed-matrix statements, not universal play claims; four rendered prepared-state captures with forced readiness states; the Chronos condition is a pilot-recorded runtime probe without a committed harness; no human, no unspoiled player, no full replay, no balance study and no canonical adoption."
       }
+    },
+    {
+      "id": "observation:ep28-causeway-return-visit",
+      "kind": "observation",
+      "statement": "At Atlas canonical main 6aa20c8e and Episode 28 candidate code tip 7a4e5d60bf3d436d94dbe8af2d729863934ed54f, a present-day Causeway return visit was constructed from existing authorities. After the five Causeway packs, a Waykeeper crew, provision frame, campfire, route banner, route ledger and shelter marks appear on the reopened lane; a second blue-covered Archive-copy load appears when the Silent Archive is also remembered. The crew asks a same-visit loaded-frame/carry question; either answer moves the cart and second worker or the second worker with an overhead carried crate, hides the carried source load for the Archive, and writes no profile state. Sigrid and Eira lines require their individual shared Causeway History. A Chronos historical context hides the return scene and the present-day restoration moment. The expanded headless contract EP28_RETURN_VISIT_OK covers before/after, in-place coordination, source-load removal, both answers, movement, strained Hearth, one-companion, no-participation and no-profile-write cases; nine rendered prepared-state captures; full exact-head verifier VERIFY_OK at bc3b84f and at code tip 7a4e5d6. A delegated fresh-player agent at the earlier candidate 1c48042 found the crew question and both companion lines, understood the loaded/carry stakes, leaned to carry, and intended to return, but died before choosing; it connected the camp to the Ruined Causeway only nominally because the game gave no recap. No human evidence.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Atlas canonical main 6aa20c8e; Episode 28 local candidate feat/episode-28-living-continuity at code tip 7a4e5d6, with repair commits 11052a4, d37ac72 and bc3b84f; Causeway present-day and Chronos historical states; prepared disposable profiles; nine rendered prepared-state captures; one delegated fresh-player agent session at 1c48042.",
+        "primary_evidence": "Atlas docs/assets/ep28-return-visit/ (nine captures, evidence log, SHA256SUMS), docs/assets/ep28-fresh-player/ (session log and captures), docs/implementation/episode-28-return-visit.md, tests/smoke_ep28_return_visit.gd, tests/play_ep28_return_visit.gd, scripts/verify.ps1.",
+        "original_outcome": "The Causeway restoration is followed by an inhabited, optional return visit whose crew question changes the same-visit staging; the second load appears only with both Sagas; companion memory is participation-gated; Chronos hides the scene and restoration moment; the interaction writes no profile state.",
+        "revisit_when": "A human plays the scene, an unspoiled player enters after the Causeway, the crew animation or audio changes, the Saga connection is made legible without a recap, or the second-state staging is revised.",
+        "claim_ceiling": "One Atlas place, one local candidate, nine prepared-state captures, one expanded headless contract, one full verifier, two independent critics (the engineering critic reviewed 1c48042 before repairs; the creative critic reviewed d37ac72 before the final carry changes) and one delegated fresh-player agent that did not choose. No human readability, attachment, enjoyment, accessibility, ordinary-play discoverability, audio or production-animation evidence."
+      }
+    },
+    {
+      "id": "lesson:remembered-change-needs-present-practice",
+      "kind": "lesson",
+      "statement": "A History-derived world consequence becomes a lived homecoming rather than a label only when present-day people or institutions visibly use the restored place, their practice is specific to what changed, the player's earlier contribution is recognizable without praise, and the player can join, defer or leave. The Causeway return visit is a bounded example: the crew stages the first ordinary load on the reopened lane, asks a loaded-frame/carry question with two good answers, and a second load appears only when both Sagas are remembered. The fresh-player agent read the question but could not reconstruct the specific Saga without a recap; state truth and companion participation were gated by existing records. A label alone is recollection; continuity needs a present practice. This refines, rather than replaces, the culmination lesson: the culmination realizes the development at the ending; this lesson concerns what a place does with that development afterwards.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The relevant world History is real and derived from play, not from elapsed time.",
+          "Present-day people or institutions visibly act on the restored place, rather than only a label or a billboard.",
+          "The practice is specific to what changed, not generic gratitude or atmosphere.",
+          "The player's earlier contribution is recognizable without praise, and the world retains its own agency.",
+          "Participation is optional; the player can join, defer, or leave without a reward, penalty, quest, or attendance obligation.",
+          "The presentation reads actual state and does not fabricate participation, service, or time-since-login."
+        ],
+        "counterevidence": "A contemplative game may legitimately use a quiet visual restoration or a text label as its whole expression; not every return needs an interaction or a question. A return visit can be intentionally atmospheric. The Causeway crew are static capsules, the scene is panel-assisted, and the fresh-player session did not choose, so the claim is a necessary-condition synthesis, not a sufficient recipe.",
+        "scope": "Authored games with persistent world consequences and a return visit to a restored place; Atlas Causeway evidence.",
+        "revisit_when": "A human reports the scene as scenery or the choice as fake, a different return-visit expression is tested, the crew gain animation/audio, the Saga recap changes, or the Atlas candidate is revised.",
+        "claim_ceiling": "One Atlas candidate, one place, nine prepared-state captures, one expanded contract, independent criticism and one delegated fresh-player agent session (no human). The fresh player did not choose; the carry/loaded staging is prototype tweening, not production animation."
+      }
     }
   ],
   "relations": [
@@ -2266,6 +2309,27 @@
       ],
       "attributes": {
         "conceptual_relation": "refines: the relay's default-party redundancy is an instance of the dominant-answer condition; a preparation consequence is not a decision when companion cover already answers the cast."
+      }
+    },
+    {
+      "id": "rel:return-practice-learned-from-ep28",
+      "subject": "lesson:remembered-change-needs-present-practice",
+      "predicate": "learned_from",
+      "object": "observation:ep28-causeway-return-visit",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:return-practice-refines-culmination",
+      "subject": "lesson:remembered-change-needs-present-practice",
+      "predicate": "references",
+      "object": "lesson:culmination-realizes-development-consequences",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "refines: the culmination lesson concerns the developed ending; this lesson concerns a post-culmination return where present-day practice makes the remembered change livable"
       }
     }
   ]
