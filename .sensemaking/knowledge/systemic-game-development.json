@@ -1207,6 +1207,71 @@
         "revisit_when": "A human encounters the final Hearth/Renewal; another station receives material work; the counter/prompt framing changes; Mossbell is developed.",
         "claim_ceiling": "One hub plus one workshop, prepared-state/input evidence and two fresh-player agent sessions; no human, audio or canonical-adoption evidence."
       }
+    },
+    {
+      "id": "observation:ep31-mossbell-enough",
+      "kind": "observation",
+      "statement": "At Atlas canonical main 6aa20c8e, Episode 31 candidate code cdbda31/docs f943079, branched from Episode 30 docs e71ec5c, ordinary Mossbell's Brambleback care became one measured feeding practice carried across three states. The ordinary scene now has earth paths, a well, six working signs inside 9x9 station areas, a shared care board, four mixed garden beds, a fenced yard with trough/measure/scoop/rest mat/harness rack/ledger, and a feed beat: the Brambleback eats, lies down, and refuses a second measure. Actual-input day and post harnesses reached 6/6; the post-Hunger state, selected by history.saga.infinite_hunger, shows measured beds with Enough/Recovery/Yield stakes, a retained luminous scar bed, a Greenward feeding bell, and changed station/companion text. Infinite Hunger gains an environmental expression only: overfull Garden Edge beds and well, a feeding yard with discarded measure/trampled mat, a same-silhouette Brambleback that eats and keeps seeking, an Orchard, and a full banquet; combat is untouched. The practice is session-local and writes no profile. Full verifier VERIFY_OK at cdbda31.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {}
+    },
+    {
+      "id": "lesson:enough-needs-refusal",
+      "kind": "lesson",
+      "statement": "A sufficiency practice becomes learnable when the player can attempt excess and see the creature's refusal, not only when a slate says enough. In Mossbell the first measured feed settles the Brambleback; a second L offers another measure and the animal turns away, changing the state label to ENOUGH and the station result to a decision rather than a quantity. The refusal is session-local and costs no new system, but it gives enough a verb. Without it the mechanic is a text assertion about a number the player never tests.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The first feed is legible enough that the player sees the settled state",
+          "The second action is available at the same station"
+        ]
+      }
+    },
+    {
+      "id": "lesson:practice-legibility-under-camera",
+      "kind": "lesson",
+      "statement": "A small embodied practice can disappear under the shipped fixed camera and full-width HUD even when its state is correct. Mossbell's feed moves a box creature a few metres and lowers it by 0.28 m; the fresh player could not see the settle. A RESTING state label, a FEED/WATCH to ONE MEASURE/RECOVERY world state, a narrower HUD card, a completion marker, and larger signs made the beat more legible, but the fixed camera and label density remain a ceiling. Correct state transitions are not experience evidence.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {}
+    },
+    {
+      "id": "lesson:hunger-recognition-needs-shared-vocabulary",
+      "kind": "lesson",
+      "statement": "Infinite Hunger reads as the same practice transformed when it reuses the ordinary garden bed, feed measure, trough, harvest slate, Brambleback silhouette and well, while removing satisfaction: the beds are overfull, the enough line is gone, the well water is overfull, and the forager eats and moves without lying down. Reusing only a caption or a color is not recognition. The existing Hunger arena remains separate floating plates, so the result is vocabulary/silhouette recognition, not full place recognition; a shared footprint would be needed for the stronger claim.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {}
+    },
+    {
+      "id": "lesson:restoration-changes-record-and-scar",
+      "kind": "lesson",
+      "statement": "Living restoration expresses development rather than reset when it changes the record and keeps damage legible: Mossbell's post-Hunger garden stakes Enough/Recovery/Yield, the scar bed stays in rotation as a teaching plot, the feeding bell adds a wait, and the yard records recovery rather than volume. Adding props alone is additive, not restorative. The feed action remains the same, so the difference is carried by the bell, record and scar rather than a new mechanic.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {}
     }
   ],
   "relations": [
@@ -2485,6 +2550,51 @@
       "attributes": {
         "conceptual_relation": "extends: the earlier lesson concerns one place's present practice; this lesson adds visible work, sign/trigger alignment and voluntary framing at settlement scale"
       }
+    },
+    {
+      "id": "rel:ep31-observation-learned-from-ep30",
+      "subject": "observation:ep31-mossbell-enough",
+      "predicate": "learned_from",
+      "object": "observation:ep30-larkspur-civic",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep31-enough-refusal-extends-lived-place",
+      "subject": "lesson:enough-needs-refusal",
+      "predicate": "extends",
+      "object": "lesson:lived-place-needs-visible-work",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep31-practice-legibility-references-lived-place",
+      "subject": "lesson:practice-legibility-under-camera",
+      "predicate": "references",
+      "object": "lesson:lived-place-needs-visible-work",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep31-hunger-vocabulary-references-ep30",
+      "subject": "lesson:hunger-recognition-needs-shared-vocabulary",
+      "predicate": "references",
+      "object": "observation:ep30-larkspur-civic",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep31-restoration-changes-record-extends-remembered",
+      "subject": "lesson:restoration-changes-record-and-scar",
+      "predicate": "extends",
+      "object": "lesson:remembered-change-needs-present-practice",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md"
+      ]
     }
   ]
 }
