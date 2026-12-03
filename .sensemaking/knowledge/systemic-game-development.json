@@ -1119,6 +1119,50 @@
         "revisit_when": "A human reports the scene as scenery or the choice as fake, a different return-visit expression is tested, the crew gain animation/audio, the Saga recap changes, or the Atlas candidate is revised.",
         "claim_ceiling": "One Atlas candidate, one place, nine prepared-state captures, one expanded contract, independent criticism and one delegated fresh-player agent session (no human). The fresh player did not choose; the carry/loaded staging is prototype tweening, not production animation."
       }
+    },
+    {
+      "id": "observation:ep29-living-journey",
+      "kind": "observation",
+      "statement": "At Atlas canonical main 6aa20c8e and Episode 29 candidate code tip 71e03bb (docs pin 0b6a66b), based on Episode 28 ada60b2/49cb02d, two connected First Journey developments were constructed. First, after the Silent Archive's History, a reading room appears in the Archive hub: two readers compare a fair copy with a damaged original; a public account says the Archive survived because its readers kept making copies; with both Sagas a margin note names four fair copies for the crossing; companion lines require shared Archive History; a strained Hearth rations lamps; Chronos hides the room. Second, with both Sagas, a copyist brings the four copies to a delivery desk at the Causeway's lane edge; the blue-covered Archive load waits in the camp, disappears when the Waykeeper sends the archive copies first, and stays when the crossing load goes first; the copyist note reflects the choice; companion lines require shared Archive History; a strained Archive Hearth notes the last dry set; Chronos hides the copyist. Shared travel areas gained visible V destination signs that hide when travel is unavailable; the restored Archive hub's objective/condition line is completion-aware while preserving Hush/combat controls. Smokes EP29_ARCHIVE_READING_OK and EP29_CAUSEWAY_COPIES_OK; seven plus six prepared-state captures; full exact-head verifier VERIFY_OK at 71e03bb; independent creative and engineering criticism closed the blocking conditions (overlap, global HUD replacement, signs, panel clipping, copy count, load visibility). A first fresh-player session read the account and four-copies note but found the hub inert and travel hard to find; a second saw the copyist and chose archive-first but could not read the delivery note because bridge L stopped responding. No human evidence.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Atlas canonical main 6aa20c8e; Episode 29 local candidate feat/episode-29-living-journey at code tip 71e03bb, docs pin 0b6a66b, based on Episode 28 ada60b2/49cb02d; Archive and Causeway present-day states; seven plus six prepared-state captures; two delegated fresh-player sessions (first at da9db62, second at e2cdbbf); independent creative/engineering criticism.",
+        "primary_evidence": "Atlas docs/implementation/episode-29-archive-reading.md, episode-29-causeway-copies.md, episode-29-living-journey-foundation.md; docs/assets/ep29-archive-reading/ (7 captures, evidence log, manifest); docs/assets/ep29-causeway-copies/ (6 captures, evidence log, manifest); docs/assets/ep29-fresh-player/ and ep29-fresh-player-causeway/ (session logs, captures); tests/smoke_ep29_archive_reading.gd; tests/smoke_ep29_causeway_copies.gd; scripts/verify.ps1.",
+        "original_outcome": "The Archive's restoration gained a present-day reading/copying practice; the Causeway's blue load gained a source and a visible delivery destination; the copyist reflects the camp's session-local load priority and the load disappears/persists accordingly; travel signs and completion-aware instructions address a fresh player's concrete navigation/comprehension obstructions.",
+        "revisit_when": "A human or unspoiled player experiences the two increments; the copyist/panel is re-staged; the Archive HUD overlap/controls change; the travel-sign system changes; a third regional place (Mossbell/Larkspur) is developed.",
+        "claim_ceiling": "One Atlas candidate, two increments, prepared-state evidence, one full exact-head verifier, independent criticism and two delegated fresh-player agent sessions (the second did not read the delivery note because of bridge input friction). No human readability, attachment, enjoyment, accessibility, ordinary-play recognition, audio, production animation or canonical adoption."
+      }
+    },
+    {
+      "id": "lesson:regional-continuity-needs-circulation",
+      "kind": "lesson",
+      "statement": "Regional continuity is composed when one restored place produces something another restored place can use, a legitimate route or affordance lets it travel, and the player can encounter the arrival; two completed Saga flags alone do not make a region. The Causeway–Archive fair copies are a bounded example: the Archive's readers produce four copies, the reading room names their destination, the restored route is marked by visible travel signs, and the Causeway copyist makes the arrival visible and reflects the Waykeeper's same-visit priority. The first fresh-player session showed that the reading room alone was not enough: it understood the copies but could not find travel and saw a stale objective, so the second increment added navigation/comprehension repairs. A second fresh player saw the copyist but bridge input friction prevented reading the note. The relationship is interpretive and ordinary, not a new economy, and it requires actual player-facing encounter rather than simultaneous flags.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The relevant History is real and independently derived in both places.",
+          "One place produces something another can use: a practice, object, knowledge or service.",
+          "A legitimate route or affordance makes the movement possible, and the player can find it.",
+          "The destination is visible and the arrival is experienced, not only represented by flags.",
+          "The receiving place has its own ordinary practice/agency rather than generic gratitude.",
+          "Participation is optional; no reward, attendance or maintenance obligation is created.",
+          "The presentation reads actual state and does not fabricate participation or service."
+        ],
+        "counterevidence": "A single place can be enough for a contemplative game; not every pair of restored places needs an exchange; a state flag or label can be meaningful; a regional relationship can be implied without a new object. The Episode 29 second increment is optional and panel-assisted, the copyist is a static capsule, and the fresh-player evidence is agent-only and incomplete.",
+        "scope": "Authored games with persistent restored places and a region; Atlas First Journey Causeway/Archive evidence.",
+        "revisit_when": "A human or unspoiled player experiences the copies' arrival, a third place is developed, the travel affordance or copyist staging changes, or the copyist's read-only status is revised.",
+        "claim_ceiling": "Two connected increments, prepared-state captures, one full exact-head verifier, independent criticism and two delegated fresh-player sessions (the second could not open the delivery note through the bridge). No human, ordinary-play, audio or canonical-adoption evidence."
+      }
     }
   ],
   "relations": [
@@ -2330,6 +2374,39 @@
       ],
       "attributes": {
         "conceptual_relation": "refines: the culmination lesson concerns the developed ending; this lesson concerns a post-culmination return where present-day practice makes the remembered change livable"
+      }
+    },
+    {
+      "id": "rel:regional-continuity-learned-from-ep29",
+      "subject": "lesson:regional-continuity-needs-circulation",
+      "predicate": "learned_from",
+      "object": "observation:ep29-living-journey",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md"
+      ]
+    },
+    {
+      "id": "rel:regional-continuity-refines-culmination",
+      "subject": "lesson:regional-continuity-needs-circulation",
+      "predicate": "references",
+      "object": "lesson:culmination-realizes-development-consequences",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "refines: the culmination lesson concerns the developed ending; this lesson concerns a region where restored places continue to circulate ordinary goods and knowledge"
+      }
+    },
+    {
+      "id": "rel:regional-continuity-extends-remembered-practice",
+      "subject": "lesson:regional-continuity-needs-circulation",
+      "predicate": "references",
+      "object": "lesson:remembered-change-needs-present-practice",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "extends: the earlier lesson concerns one restored place's present practice; this lesson adds a legitimate route and a receiving place"
       }
     }
   ]

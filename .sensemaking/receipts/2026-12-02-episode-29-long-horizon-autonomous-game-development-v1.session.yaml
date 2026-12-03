@@ -1,0 +1,252 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-12-02-episode-29-long-horizon-autonomous-game-development-v1
+state: final
+created_at: "2026-12-02T22:30:00Z"
+updated_at: "2026-12-02T22:50:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+immutable: true
+source_identity:
+  start_ref: a6fb72597ad7d25ea2088e6138e24cbb2e4acdb6
+  end_ref: 1e43aec7556e9721ec5586f1a13e6aaa10d11c09
+  worktree_clean_at_end: false
+  note: >-
+    Atlas is separate. Code tip 71e03bb, docs pin 0b6a66b,
+    based on Episode 28 ada60b2/49cb02d and canonical main 6aa20c8e.
+skill_identity:
+  load_mode: manual_explicit_load
+  sensemaking_source_ref: >-
+    sensemaking-skills 1.0.0rc5.dev0; strategic-sensemaking-loop and
+    using-sensemaking
+  note: >-
+    Episode 28 was the prior committed state. The newer First Journey direction
+    was read at 6aa20c8e; independent creative/engineering reviews followed
+    the two increments.
+goal:
+  statement: >-
+    Establish one coherent Atlas foundation, select a First Journey trajectory,
+    construct two connected increments, exercise them, obtain criticism and
+    fresh-player evidence, and preserve the candidate without human claims.
+  source: owner_message
+  source_ref: null
+delegation:
+  granted:
+    - read
+    - local_write
+    - run_local_commands
+    - commit
+    - push
+    - open_pr
+    - merge
+    - knowledge_edit
+  withheld:
+    - release
+    - deploy
+    - external_publication
+continuity:
+  resumes: null
+  campaign_ref: docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+  resolves_questions:
+    - 2026-12-02-episode-28-integrated-creative-development-v1#Q-2
+responsibilities:
+  - id: R-1
+    responsibility: Recover the Episode 29 boundary and choose one working foundation
+    capability: git refs, candidate archaeology, canonical docs reading
+    status: completed
+    reason: >-
+      OhMyGame dev was a6fb7259. Episode 28 was at ada60b2/49cb02d on canonical
+      6aa20c8e. The older draft stack, the integration branch and the remembered
+      road were preserved rather than merged; Episode 28 became the foundation.
+    artifact_refs:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    validation:
+      - command: git refs and candidate inventory
+        result: PASS
+  - id: R-2
+    responsibility: Build the first increment, the Archive reading room
+    capability: Godot scene/script construction, existing History/Hearth/companion authorities
+    status: completed
+    reason: >-
+      A reading room, public account, readers and four fair copies appear after
+      the Archive's History; companion lines require shared Archive History;
+      Hearth strain rations lamps; Chronos hides the room. EP29_ARCHIVE_READING_OK
+      and seven prepared-state captures.
+    artifact_refs:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    validation:
+      - command: smoke_ep29_archive_reading.gd
+        result: PASS
+  - id: R-3
+    responsibility: Exercise the first increment with a fresh player
+    capability: localhost player bridge, prepared save, packaged captures
+    status: completed
+    reason: >-
+      The fresh player found and read the room and four-copies note, called it
+      the only voice in the hub, could not easily find travel, saw stale
+      instructions, and would return to Larkspur rather than the Archive. Agent
+      evidence only.
+    artifact_refs:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    validation:
+      - command: fresh-player session and captures
+        result: PASS
+  - id: R-4
+    responsibility: Let the first increment select the second
+    capability: evidence-led responsibility selection
+    status: completed
+    reason: >-
+      The session's open question was where the four copies go, and its concrete
+      obstructions were invisible travel and stale Archive instructions. The
+      second increment became the Causeway copy arrival plus travel signs and
+      completion-aware instructions.
+    artifact_refs:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    validation:
+      - command: pilot decision trace
+        result: PASS
+  - id: R-5
+    responsibility: Build and verify the second increment
+    capability: Causeway scene/script construction, shared travel signs, tests
+    status: completed
+    reason: >-
+      With both Sagas a copyist brings four copies to the lane edge; the note
+      reflects the Waykeeper's session-local priority; the blue load disappears
+      when the archive copies go first; Chronos hides the copyist. EP29_CAUSEWAY_COPIES_OK,
+      six captures, both choice branches tested.
+    artifact_refs:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    validation:
+      - command: smoke_ep29_causeway_copies.gd
+        result: PASS
+  - id: R-6
+    responsibility: Obtain independent criticism and repair the defects
+    capability: read-only creative/engineering critique, targeted verification
+    status: completed
+    reason: >-
+      Creative and engineering critics found overlap, global HUD replacement,
+      travel signs in Chronos, panel clipping, three-vs-four copies, and the
+      load remaining after archive-first. All were repaired; the final rechecks
+      closed the overlap, load/label, staging and panel conditions.
+    artifact_refs:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    validation:
+      - command: independent critic rechecks and targeted smoke
+        result: PASS
+  - id: R-7
+    responsibility: Verify and preserve the final candidate
+    capability: exact-head verifier, manifests, pilot, knowledge and receipts
+    status: completed
+    reason: >-
+      Final code tip 71e03bb passed the full exact-head verifier VERIFY_OK with a
+      clean worktree. Four evidence manifests verify against committed blobs.
+      Pilot and corpus claims are preserved, with human limits explicit.
+    artifact_refs:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    validation:
+      - command: scripts/verify.ps1
+        result: PASS
+findings:
+  - id: F-1
+    statement: >-
+      The Archive reading room gives the restored Archive a present-day reading
+      and copying practice, with optional public account and participation-gated
+      companion lines.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    disposition: resolved
+  - id: F-2
+    statement: >-
+      The Causeway copyist gives the blue-covered Archive load a visible source
+      and destination; the note reflects the Waykeeper's same-visit priority,
+      and the load disappears when the archive copies go first.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    disposition: resolved
+  - id: F-3
+    statement: >-
+      The first fresh player understood the four copies and left for Larkspur;
+      this selected the second increment and the travel/HUD repairs. The second
+      fresh player saw the copyist and chose archive-first but could not read
+      the delivery note because bridge L stopped responding.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    disposition: handed_off
+  - id: F-4
+    statement: >-
+      Independent criticism found and the candidate repaired interaction
+      overlap, global HUD replacement, signs during Chronos/locked travel, panel
+      clipping, three-vs-four copies, and load visibility. Final rechecks closed
+      the blocking conditions.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    disposition: resolved
+  - id: F-5
+    statement: >-
+      Human readability, attachment, enjoyment, accessibility, ordinary-play
+      recognition and canonical adoption remain unestablished.
+    epistemic_status: UNRESOLVED
+    evidence_refs:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    disposition: handed_off
+open_questions:
+  - id: Q-1
+    question: >-
+      Would an unspoiled player who plays the story, not a prepared save,
+      connect the reading room and the Causeway copies as one route?
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    options:
+      - option: Run an unspoiled ordinary-play session
+        consequence: Tests natural acquisition and recognition.
+      - option: Leave the prepared-state claim
+        consequence: Keeps the prototype but leaves recognition unqualified.
+  - id: Q-2
+    question: >-
+      Does Larkspur's Morning Circuit become a meaningful civic space when
+      actualized, or is its current inert 0/6 an instrumentation problem?
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    options:
+      - option: Actualize the circuit next
+        consequence: Connects the region hub to the restored places.
+      - option: Go to Mossbell provision first
+        consequence: Completes the three-Saga circulation but leaves Larkspur inert.
+  - id: Q-3
+    question: >-
+      Would a human read the copyist note and feel the camp choice as a material
+      consequence, rather than a text callback?
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    options:
+      - option: Run a human readability/experience session
+        consequence: Produces the missing experiential evidence.
+      - option: Keep the agent-only claim
+        consequence: Preserves the candidate but not human value.
+stop:
+  disposition: GOAL_SATISFIED
+  reason: >-
+    One coherent foundation, two connected increments, a fresh-player-informed
+    second responsibility, two critic-driven repair cycles, a final exact-head
+    verifier and a reproducible local candidate are complete. Human and
+    ordinary-play claims remain unestablished.
+next:
+  warranted_responsibility: >-
+    Actualize Larkspur's Morning Circuit as the region hub where Causeway and
+    Archive practices meet; then develop Mossbell's ordinary provision to close
+    the circulation. Human qualification remains separate.
+  blocked_on: []
+claim_ceiling: >-
+  Two increments on one local Atlas candidate, 7+6 prepared-state captures, two
+  headless contracts, a full exact-head verifier at 71e03bb, two critic cycles and
+  two delegated fresh players (the second could not read the delivery note). No
+  human, audio or canonical adoption.
+
+action_authorized_by_receipt: false

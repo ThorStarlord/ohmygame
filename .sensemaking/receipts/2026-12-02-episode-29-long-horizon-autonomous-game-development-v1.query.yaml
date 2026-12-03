@@ -1,0 +1,142 @@
+artifact_id: semantic_query_receipt
+schema_version: 1
+session_ref: 2026-12-02-episode-29-long-horizon-autonomous-game-development-v1
+state: final
+created_at: "2026-12-02T22:30:00Z"
+updated_at: "2026-12-02T22:50:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+immutable: true
+modes:
+  - RECALL
+  - RECONCILE
+decision: >-
+  Retrieve the Episode 28 return-practice lesson, preparation/opportunity,
+  culmination, companion and continuity claims; reconcile them with the Episode
+  29 Archive reading room and Causeway copy-arrival increments. Retrieval is
+  discovery, not truth.
+cli_identity:
+  sensemaking_source_ref: sensemaking-skills 1.0.0rc5.dev0
+  invocation_prefix: >-
+    python -m sensemaking_skills.cli semantic workspace-query --operation search
+  version_output: python -m sensemaking_skills.cli, version 1.0.0rc5.dev0
+index:
+  indexed_ref: 1e43aec7556e9721ec5586f1a13e6aaa10d11c09
+  current_head: 1e43aec7556e9721ec5586f1a13e6aaa10d11c09
+  worktree_clean: false
+  uncommitted_changes_not_indexed: true
+  untracked_count: 0
+  modified_tracked_count: 1
+  index_path: >-
+    C:/Users/Admin/AppData/Local/sensemaking-skills/index/a8c07ea665454562/1e43aec7556e9721ec5586f1a13e6aaa10d11c09.sqlite
+  repository: ThorStarlord/ohmygame
+  repository_identity_source: origin_remote
+  repository_label_verified: false
+queries:
+  - id: QY-1
+    operation: search
+    subject: null
+    terms: []
+    query_text: >-
+      regional continuity circulation restored places ordinary practice travel
+      route copies companion recognition
+    expect_kinds:
+      - lesson
+      - observation
+    target_ref: 1e43aec7556e9721ec5586f1a13e6aaa10d11c09
+    result:
+      hit_count: 27
+      claim_ids:
+        - lesson:remembered-change-needs-present-practice
+        - observation:ep25-tide-house-finale-recomposition
+        - lesson:preparation-gates-need-explicit-consequences
+        - lesson:investigation-needs-temporal-opportunity
+        - observation:ep28-causeway-return-visit
+        - lesson:preparation-needs-a-reachable-later-commitment
+        - lesson:light-continuity-needs-a-consequence-not-a-threshold
+        - observation:ep22-fresh-beneficiary
+        - observation:ep23-final-review
+        - lesson:assistance-preserves-the-decision
+        - lesson:build-capability-needs-opportunity-and-choice
+        - observation:ep14-companion-covered-opening
+        - observation:ep27-atlas-consolidation
+        - observation:ep19-guardian-expression-consequences
+      not_assessed_kinds:
+        - human-experience
+        - player-discoverability
+        - retention
+      truncated: false
+    outcome: PARTIAL
+    decision_relevant: true
+source_checks:
+  - claim_id: lesson:remembered-change-needs-present-practice
+    sources:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    result: SUPPORTED
+  - claim_id: observation:ep28-causeway-return-visit
+    sources:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:preparation-needs-a-reachable-later-commitment
+    sources:
+      - docs/pilots/2026-12-01-episode-27-consolidation-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:culmination-realizes-development-consequences
+    sources:
+      - docs/pilots/2026-12-01-cross-game-methodological-development-v1.md
+    result: SUPPORTED
+  - claim_id: observation:ep29-living-journey
+    sources:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:regional-continuity-needs-circulation
+    sources:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    result: SUPPORTED
+misses:
+  - id: M-1
+    query_ref: QY-1
+    needed_for: Whether an unspoiled player connects the reading room and copies as one route.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      Two prepared-save agent sessions. The first understood the four copies but
+      did not reach the second increment; the second saw the copyist but bridge L
+      stopped before the delivery note.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-2
+    query_ref: QY-1
+    needed_for: Whether the camp choice's material consequence (load disappearing) is perceived.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      Prepared-state captures and smoke show the load hidden after archive-first;
+      no human or unspoiled player saw it.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-3
+    query_ref: QY-1
+    needed_for: Whether Larkspur's Morning Circuit is a real development opportunity or an instrument problem.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      The fresh players found the circuit promising but 0/6 and unresponsive to L;
+      no source/runtime repair investigation was performed.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+reconcile:
+  - claim_id: observation:ep29-living-journey
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:regional-continuity-needs-circulation
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+action_authorized: false
+semantic_truth_established: false
+explicit_limits:
+  - Lexical search returns discovery candidates, not verified applicability or semantic truth.
+  - The index is 1e43aec7; the dirty knowledge proposal and its two new claims were not indexed during retrieval.
+  - No relation, claim or receipt authorizes a merge, release, deployment or human claim.
+  - The fresh-player sessions are agent evidence, not human evidence.
