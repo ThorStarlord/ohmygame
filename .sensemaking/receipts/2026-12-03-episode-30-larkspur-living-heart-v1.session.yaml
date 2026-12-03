@@ -1,0 +1,256 @@
+artifact_id: sensemaking_session_receipt
+schema_version: 1
+session_ref: 2026-12-03-episode-30-larkspur-living-heart-v1
+state: final
+created_at: "2026-12-03T04:30:00Z"
+updated_at: "2026-12-03T04:55:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+immutable: true
+source_identity:
+  start_ref: 74f4e183de352ad2b4de5b06b600c0eba5f3e9f4
+  end_ref: ba192e09f69c2ee97e2040ce0bfb865adbabc9b4
+  worktree_clean_at_end: false
+  note: >-
+    Atlas is separate. Episode 30 code tip 20ebefa, docs pin e71ec5c, based on
+    Episode 29 0b6a66b/71e03bb and canonical main 6aa20c8e.
+skill_identity:
+  load_mode: manual_explicit_load
+  sensemaking_source_ref: >-
+    sensemaking-skills 1.0.0rc5.dev0; strategic-sensemaking-loop and
+    using-sensemaking
+  note: >-
+    Episode 29 was the prior committed state. The new Larkspur work was read at
+    the Episode 29 pin; independent creative/engineering criticism followed the
+    construction and the two fresh-player sessions.
+goal:
+  statement: >-
+    Recover Episode 29, separate the Morning Circuit game failure from the
+    managed instrument, actualize Larkspur with one civic development, exercise
+    it with actual input and fresh players, reconcile criticism, and preserve a
+    reproducible local candidate.
+  source: owner_message
+  source_ref: null
+delegation:
+  granted:
+    - read
+    - local_write
+    - run_local_commands
+    - commit
+    - push
+    - open_pr
+    - merge
+    - knowledge_edit
+  withheld:
+    - release
+    - deploy
+    - external_publication
+continuity:
+  resumes: null
+  campaign_ref: docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+  resolves_questions:
+    - 2026-12-02-episode-29-long-horizon-autonomous-game-development-v1#Q-2
+responsibilities:
+  - id: R-1
+    responsibility: Recover the Episode 29 foundation and preserve historical work
+    capability: git refs, candidate archaeology, canonical docs reading
+    status: completed
+    reason: >-
+      OhMyGame dev was 74f4e183; Episode 30 branched from Episode 29 docs
+      0b6a66b/code 71e03bb. The older Larkspur worktree, draft stack, integration
+      branch, remembered road, Episodes 26/27/28 and PR #93-#96 were preserved.
+    artifact_refs:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    validation:
+      - command: git refs and candidate inventory
+        result: PASS
+  - id: R-2
+    responsibility: Diagnose the Morning Circuit L/K interaction failure
+    capability: native input probe, rendered traversal, old/fixed bridge comparison
+    status: completed
+    reason: >-
+      The game's stations work through actual input. The old bridge's key sent a
+      press without release, removing later just_pressed edges. The probe
+      reproduces OLD_HEARTH 1 / OLD_RENEWAL 1 / release+tap 2. The fixed bridge
+      taps and releases; presentation/trigger defects were repaired.
+    artifact_refs:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    validation:
+      - command: probe_ep30_stuck_key and smoke_ep30_larkspur_civic
+        result: PASS
+  - id: R-3
+    responsibility: Exercise the existing six-station circuit through actual input
+    capability: rendered WASD/L/K traversal, headless actual-input smoke, travel
+    status: completed
+    reason: >-
+      A prepared rendered harness traversed all six spaces with WASD and L/K,
+      completed 6/6, reversed the Renewal choice, and returned. The headless
+      smoke uses actual key events at station proximity, not interact_station().
+      Legitimate V travel Causeway -> Larkspur -> Causeway is evidenced.
+    artifact_refs:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    validation:
+      - command: smoke_ep30_larkspur_civic, play_ep30_larkspur_circuit, play_ep30_larkspur_travel
+        result: PASS
+  - id: R-4
+    responsibility: Understand the existing civic experience with fresh players
+    capability: localhost player bridge, prepared save, packaged captures
+    status: completed
+    reason: >-
+      First fresh agent reached 4/6 (Hearth, Creature, Wayhouse, Teaching) and
+      found specific lived writing; second reached 5/6 (adding Renewal) and
+      exposed the Overlook sign/trigger mismatch and stale card. Both L-paths
+      worked after the bridge fix. Agent evidence only.
+    artifact_refs:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    validation:
+      - command: two fresh-player sessions and captures
+        result: PASS
+  - id: R-5
+    responsibility: Select and construct one coherent civic development
+    capability: environmental construction, state reads, HUD/wayfinding
+    status: completed
+    reason: >-
+      The Hearth Commons working morning table, the Renewal Yard front
+      bench/queue, paths/signs/directory, and voluntary Hearth-only counter were
+      built. They read existing History/world consequences and the session-local
+      renewal choice; no new persistence or shipment history was created.
+    artifact_refs:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    validation:
+      - command: smoke_ep30_larkspur_civic, Package 16
+        result: PASS
+  - id: R-6
+    responsibility: Reconcile independent creative/engineering criticism
+    capability: read-only criticism, targeted repairs, rechecks
+    status: completed
+    reason: >-
+      Creative criticism found stale companions and an overclaimed road account;
+      engineering found the Package 16 regression, neutral Renewal state,
+      fire/child/porter and bridge gaps. All were fixed; the second fresh player
+      found the sign-trigger/stale-card defects, also fixed.
+    artifact_refs:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    validation:
+      - command: independent critic rechecks and targeted tests
+        result: PASS
+  - id: R-7
+    responsibility: Verify and preserve the final candidate
+    capability: exact-head verifier, manifests, pilot, knowledge and receipts
+    status: completed
+    reason: >-
+      Final code 20ebefa passed VERIFY_OK with a clean worktree, including
+      Package 16 and the Episode 30 civic input smoke. Four evidence manifests
+      verify against committed blobs. Pilot and corpus claims preserve the
+      human/experiential limits.
+    artifact_refs:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    validation:
+      - command: scripts/verify.ps1
+        result: PASS
+findings:
+  - id: F-1
+    statement: >-
+      The Morning Circuit game path was not broken; the Episode 29 managed
+      bridge's press-only key made L appear stuck. Native/rendered/headless
+      actual-input paths work; the fixed bridge taps and releases.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    disposition: resolved
+  - id: F-2
+    statement: >-
+      Larkspur now has a working Hearth Commons morning hub, a visible Renewal
+      axle/awning front bench, paths/signs/directory, and a Hearth-only counter.
+      The Causeway route slip and Archive request are conditional; the crossing
+      copies remain at the Causeway and no shipment history is fabricated.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    disposition: resolved
+  - id: F-3
+    statement: >-
+      The second fresh player exposed a real outer-sign trigger mismatch and a
+      stale card after leaving a station; the final 9x9 station triggers and card
+      reset fix them, with the side effect that the spawn opens on the Hearth.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    disposition: resolved
+  - id: F-4
+    statement: >-
+      The creative critic judged the result PARTLY LIVED: Hearth and Renewal are
+      authored/stateful; the other four stations remain mats/panels and the HUD
+      remains large. The engineering critic's final pre-fix verdict was SOUND
+      WITH CONDITIONS; the final code passes the full verifier.
+    epistemic_status: OBSERVED
+    evidence_refs:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    disposition: resolved
+  - id: F-5
+    statement: >-
+      Human readability, attachment, enjoyment, accessibility, ordinary-play
+      recognition and canonical adoption remain unestablished; the fresh
+      sessions are prepared-state agent evidence and predate the final sign/card
+      revision.
+    epistemic_status: UNRESOLVED
+    evidence_refs:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    disposition: handed_off
+open_questions:
+  - id: Q-1
+    question: >-
+      Would a human, unspoiled player find the outer signs enterable and read the
+      Hearth/Renewal as lived practice on the final revision?
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    options:
+      - option: Run an unspoiled human or native ordinary-play session
+        consequence: Produces the missing experiential evidence.
+      - option: Keep the agent-only evidence
+        consequence: Preserves the candidate but not human qualification.
+  - id: Q-2
+    question: >-
+      Which station should receive the next material work after Mossbell:
+      Teaching's copying table, Creature Yard's caravan/footing, Wayhouse's route
+      board/rails, or the Overlook's vista?
+    source: repository_evidence
+    blocking: false
+    durable_ref: docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    options:
+      - option: Develop Mossbell first
+        consequence: Completes the regional provision relationship.
+      - option: Deepen one Larkspur station
+        consequence: Makes the settlement more fully lived before leaving it.
+  - id: Q-3
+    question: >-
+      Does the Hearth-only counter preserve voluntary exploration without hiding
+      orientation too much on a first visit?
+    source: empirical
+    blocking: false
+    durable_ref: docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    options:
+      - option: Keep Hearth-only and Hearth table text
+        consequence: Preserves the invitation framing.
+      - option: Add a brief first-visit orientation
+        consequence: Improves wayfinding but risks checklist framing.
+stop:
+  disposition: GOAL_SATISFIED
+  reason: >-
+    Episode 29 was preserved; instrument and game defects were separated; the six
+    stations were exercised through actual input; one coherent civic development
+    was constructed and revised from two fresh sessions and criticism; the final
+    code passed the exact-head verifier; human limits are explicit.
+next:
+  warranted_responsibility: >-
+    Recover Mossbell's ordinary-life and Infinite Hunger authorities and develop
+    sustenance, stewardship and ecological interdependence in relation to the
+    now-developed Causeway, Archive and Larkspur. Human qualification and
+    canonical adoption remain separate.
+  blocked_on: []
+claim_ceiling: >-
+  One local Atlas candidate, one civic-development set, 11 civic + 3 travel + two
+  8-capture fresh sessions, actual-input/headless contracts and VERIFY_OK at
+  20ebefa. No human, audio, canonical adoption or production-animation claim.
+action_authorized_by_receipt: false

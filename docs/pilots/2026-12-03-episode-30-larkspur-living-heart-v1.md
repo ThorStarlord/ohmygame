@@ -191,6 +191,26 @@ For the six-station contract:
 The captures are under `docs/assets/ep30-larkspur-civic/`,
 `ep30-larkspur-travel/`, `ep30-fresh-player/` and `ep30-fresh-player-2/`.
 
+## Provenance
+
+| Artifact | Revision |
+| --- | --- |
+| OhMyGame start | `74f4e183` (Episode 29 merged) |
+| Atlas Episode 29 | code `71e03bb`, docs `0b6a66b` |
+| Atlas Episode 30 code | `20ebefa` (`feat/episode-30-larkspur-civic`) |
+| Atlas Episode 30 docs | `e71ec5c` |
+| Episode 30 pilot | `ba192e09` (this branch before knowledge/receipts) |
+| Final verification | `VERIFY_OK` at `20ebefa`, clean worktree |
+| Civic captures | `atlas-ep30/docs/assets/ep30-larkspur-civic/` (11) |
+| Travel captures | `atlas-ep30/docs/assets/ep30-larkspur-travel/` (3) |
+| Fresh sessions | `atlas-ep30/docs/assets/ep30-fresh-player/` (8) and `ep30-fresh-player-2/` (8) |
+| Headless contracts | `smoke_ep30_larkspur_civic.gd`; Package 16 |
+| Input/travel harnesses | `play_ep30_larkspur_circuit.gd`; `play_ep30_larkspur_travel.gd` |
+| Instrument diagnosis | `probe_ep30_stuck_key.gd`; `ep30_player_bridge.gd` |
+
+The Atlas branch is local and unpushed. OhMyGame `dev` receives this pilot,
+the two new knowledge claims/relations and the two receipts through PR #58.
+
 ## Decision trace
 
 | Decision | Alternatives | Warrant | Outcome |

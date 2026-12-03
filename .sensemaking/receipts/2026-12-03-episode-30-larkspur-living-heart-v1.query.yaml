@@ -1,0 +1,142 @@
+artifact_id: semantic_query_receipt
+schema_version: 1
+session_ref: 2026-12-03-episode-30-larkspur-living-heart-v1
+state: final
+created_at: "2026-12-03T04:30:00Z"
+updated_at: "2026-12-03T04:55:00Z"
+target_repository: ThorStarlord/ohmygame
+persistence: committed
+immutable: true
+modes:
+  - RECALL
+  - RECONCILE
+decision: >-
+  Retrieve the Episode 29 regional-continuity and remembered-practice lessons,
+  the Episode 28 return-visit observation, and the preparation/culmination
+  claims; reconcile them with Episode 30's Larkspur civic development and its
+  actual-input/fresh-player evidence. Retrieval is discovery, not truth.
+cli_identity:
+  sensemaking_source_ref: sensemaking-skills 1.0.0rc5.dev0
+  invocation_prefix: >-
+    python -m sensemaking_skills.cli semantic workspace-query --operation search
+  version_output: python -m sensemaking_skills.cli, version 1.0.0rc5.dev0
+index:
+  indexed_ref: ba192e09f69c2ee97e2040ce0bfb865adbabc9b4
+  current_head: ba192e09f69c2ee97e2040ce0bfb865adbabc9b4
+  worktree_clean: false
+  uncommitted_changes_not_indexed: true
+  untracked_count: 0
+  modified_tracked_count: 1
+  index_path: >-
+    C:/Users/Admin/AppData/Local/sensemaking-skills/index/a8c07ea665454562/ba192e09f69c2ee97e2040ce0bfb865adbabc9b4.sqlite
+  repository: ThorStarlord/ohmygame
+  repository_identity_source: origin_remote
+  repository_label_verified: false
+queries:
+  - id: QY-1
+    operation: search
+    subject: null
+    terms: []
+    query_text: >-
+      lived civic place visible work station interaction signs trigger ordinary
+      practice renewal choice
+    expect_kinds:
+      - lesson
+      - observation
+    target_ref: ba192e09f69c2ee97e2040ce0bfb865adbabc9b4
+    result:
+      hit_count: 30
+      claim_ids:
+        - observation:ep26-archive-relay-consequence
+        - lesson:remembered-change-needs-present-practice
+        - lesson:regional-continuity-needs-circulation
+        - observation:ep29-living-journey
+        - lesson:cross-game-transfer-needs-mechanic-and-scale-revalidation
+        - lesson:investigation-needs-temporal-opportunity
+        - observation:ep27-atlas-consolidation
+        - observation:ep24-tide-house-construction
+        - lesson:culmination-needs-a-decision-not-only-a-check
+        - observation:ep21-fleet-provision-reconsideration
+        - observation:ep23-final-review
+        - observation:ep28-causeway-return-visit
+      not_assessed_kinds:
+        - human-experience
+        - player-discoverability
+        - retention
+      truncated: false
+    outcome: PARTIAL
+    decision_relevant: true
+source_checks:
+  - claim_id: lesson:regional-continuity-needs-circulation
+    sources:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    result: SUPPORTED
+  - claim_id: observation:ep29-living-journey
+    sources:
+      - docs/pilots/2026-12-02-episode-29-long-horizon-autonomous-game-development-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:remembered-change-needs-present-practice
+    sources:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    result: SUPPORTED
+  - claim_id: observation:ep28-causeway-return-visit
+    sources:
+      - docs/pilots/2026-12-02-episode-28-integrated-creative-development-v1.md
+    result: SUPPORTED
+  - claim_id: observation:ep30-larkspur-civic
+    sources:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    result: SUPPORTED
+  - claim_id: lesson:lived-place-needs-visible-work
+    sources:
+      - docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md
+    result: SUPPORTED
+misses:
+  - id: M-1
+    query_ref: QY-1
+    needed_for: Whether a human player experiences the final sign/card revision as a lived place.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      Two prepared-state agent sessions. The first reached 4/6; the second 5/6
+      and exposed the outer-sign trigger and stale card, both fixed after the
+      sessions. No human.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-2
+    query_ref: QY-1
+    needed_for: Whether the Hearth-only counter gives enough orientation without checklist framing.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      The counter is hidden outside the Hearth and the Hearth dialogue is the
+      orientation; the two fresh sessions used status and station text. No
+      human comparison.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+  - id: M-3
+    query_ref: QY-1
+    needed_for: Whether the other four station mats need material work next.
+    kind: NOT_ASSESSED
+    resolved_by: >-
+      Creative criticism judged the other four stations still panel/mat-based and
+      accepted them as Episode 30 scope limits; the next regional responsibility
+      is Mossbell.
+    follow_up: DEFERRED
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+reconcile:
+  - claim_id: observation:ep30-larkspur-civic
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+  - claim_id: lesson:lived-place-needs-visible-work
+    disposition: ADD
+    applied: true
+    proposal_ref: .sensemaking/knowledge/systemic-game-development.json
+    proposal_check: SEMANTIC_KNOWLEDGE_PROPOSAL_VALID
+action_authorized: false
+semantic_truth_established: false
+explicit_limits:
+  - Lexical search returns discovery candidates, not verified applicability or semantic truth.
+  - The index is ba192e09; the dirty knowledge proposal and its two new claims were not indexed during retrieval.
+  - No relation, claim or receipt authorizes a merge, release, deployment or human claim.
+  - The fresh-player sessions are agent evidence, not human evidence, and predate the final sign/card revision.

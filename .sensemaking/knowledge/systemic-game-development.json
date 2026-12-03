@@ -1163,6 +1163,50 @@
         "revisit_when": "A human or unspoiled player experiences the copies' arrival, a third place is developed, the travel affordance or copyist staging changes, or the copyist's read-only status is revised.",
         "claim_ceiling": "Two connected increments, prepared-state captures, one full exact-head verifier, independent criticism and two delegated fresh-player sessions (the second could not open the delivery note through the bridge). No human, ordinary-play, audio or canonical-adoption evidence."
       }
+    },
+    {
+      "id": "observation:ep30-larkspur-civic",
+      "kind": "observation",
+      "statement": "At Atlas canonical main 6aa20c8e, Episode 30 candidate code tip 20ebefa/docs e71ec5c, based on Episode 29 0b6a66b/71e03bb, Larkspur's existing six-station Morning Circuit was actualized and one civic-development set was built. The game's station path works: a prepared-state rendered harness traversed Hearth Commons, Renewal Yard, Teaching Terrace, Creature Yard, Wayhouse Gate and Vale Overlook with WASD and L/K, completed 6/6, reversed the Renewal axle/awning choice, and returned; a headless actual-input smoke asserts the same six stations without calling interact_station(). The apparent Episode 29 failure was the managed bridge's key command pressing without releasing, so the first L worked and later L/P/F1 had no just_pressed edge; a preserved probe reproduces OLD_HEARTH count=1, OLD_RENEWAL count=1, release+tap count=2. The new construction: a Hearth Commons working table with bread, fire/pot, cook, child, elder, porter, steward/board, cart, conditional Causeway route slip and Archive request, and repair tags; a Renewal Yard front bench/back queue with axle, awning, mender, apprentice, work lamp and neutral OPEN state; stone paths, six readable station signs, a central directory, lamps and stalls; a Hearth-only counter, 'places noticed' wording and 'noticed' title suffix. A second fresh player found the Vale Overlook outer sign outside the 8x7 trigger and a stale title after leaving a station; the final code uses 9x9 triggers including the signs and resets the card, with the side effect that the spawn opens on the Hearth card. Package 16 passes; full exact-head verifier VERIFY_OK at 20ebefa. Fresh players were agents (four of six; five of six) and no human evidence.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Atlas canonical main 6aa20c8e; Episode 30 local candidate feat/episode-30-larkspur-civic at code tip 20ebefa, docs e71ec5c, based on Episode 29 0b6a66b/71e03bb; prepared-state rendered/input/travel evidence; two fresh-player agent sessions (first 4/6 pre-final HUD, second 5/6 pre-final sign-area/card); independent creative/engineering criticism.",
+        "primary_evidence": "Atlas docs/implementation/episode-30-larkspur-civic-development.md; docs/assets/ep30-larkspur-civic/ (11 captures/evidence log/manifest); docs/assets/ep30-larkspur-travel/ (3 captures); docs/assets/ep30-fresh-player/ (8 captures/session log); docs/assets/ep30-fresh-player-2/ (8 captures/session log); tests/smoke_ep30_larkspur_civic.gd; tests/play_ep30_larkspur_circuit.gd; tests/play_ep30_larkspur_travel.gd; tests/probe_ep30_stuck_key.gd; scripts/verify.ps1.",
+        "original_outcome": "The Morning Circuit became actually exercisable through L/K; the Hearth became a working civic hub; the Renewal choice became visible work; station signs/paths/directory and a Hearth-only counter made the settlement navigable without a checklist; Causeway/Archive references are conditional and do not invent a Larkspur shipment. The second fresh session exposed and led to fixing the outer-sign trigger and stale card.",
+        "revisit_when": "A human or unspoiled player experiences the final sign/card revision; the Hearth/Renewal staging or the other four station panels change; a third settlement (Mossbell) is developed; the bridge/input harness is reused.",
+        "claim_ceiling": "One Atlas candidate, one civic-development set, prepared-state/input evidence and two delegated fresh-player agent sessions; no human readability, attachment, enjoyment, accessibility, ordinary-play recognition, audio, production animation or canonical adoption."
+      }
+    },
+    {
+      "id": "lesson:lived-place-needs-visible-work",
+      "kind": "lesson",
+      "statement": "A settlement becomes a lived place when visible work predates the Guardian and an existing choice has a material consequence, not when six named spaces each expose a panel. In Larkspur, the Hearth table/fire/board/cart/people and the Renewal front bench turned the existing dialogue into practice; paths, readable signs and a central directory made the spaces discoverable; a Hearth-only counter kept the walk voluntary. Two conditions are separate: the station input must actually work (the Episode 29 bridge's press-only key made L look stuck), and a sign must be inside the trigger that owns the interaction (the second fresh player read the Vale Overlook sign without entering). The other four stations remained panels over mats, so the result is a lived hub, not yet a fully lived settlement.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "conditions": [
+          "The work is visible before the player interacts: people, tools, food, materials or a current task already in progress.",
+          "The people have specific roles and competence, not generic gratitude or lore.",
+          "An existing choice or state has a visible material consequence in the world.",
+          "The player can discover the space through readable signs/paths and the sign is inside the interaction trigger.",
+          "The interaction works through the actual input path, not only a direct controller call.",
+          "Participation is optional; the counter/feedback does not turn the space into a checklist.",
+          "State is read from existing authorities; no new persistence is fabricated for the scene."
+        ],
+        "counterevidence": "A single strong hub can coexist with several panel-based stations; a panel can be the right medium for institutional memory; the Larkspur Hearth is still capsule/procedural and the other four stations are mats. The fresh sessions are agent evidence and the final sign/card revision was not re-run by them.",
+        "scope": "Authored games with a settlement hub and ordinary-life stations; Atlas Larkspur Episode 30 evidence.",
+        "revisit_when": "A human encounters the final Hearth/Renewal; another station receives material work; the counter/prompt framing changes; Mossbell is developed.",
+        "claim_ceiling": "One hub plus one workshop, prepared-state/input evidence and two fresh-player agent sessions; no human, audio or canonical-adoption evidence."
+      }
     }
   ],
   "relations": [
@@ -2407,6 +2451,39 @@
       ],
       "attributes": {
         "conceptual_relation": "extends: the earlier lesson concerns one restored place's present practice; this lesson adds a legitimate route and a receiving place"
+      }
+    },
+    {
+      "id": "rel:lived-place-learned-from-ep30",
+      "subject": "lesson:lived-place-needs-visible-work",
+      "predicate": "learned_from",
+      "object": "observation:ep30-larkspur-civic",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md"
+      ]
+    },
+    {
+      "id": "rel:lived-place-refines-regional-circulation",
+      "subject": "lesson:lived-place-needs-visible-work",
+      "predicate": "references",
+      "object": "lesson:regional-continuity-needs-circulation",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "refines: Episode 29 connected restored places; this lesson concerns whether the receiving settlement itself feels inhabited"
+      }
+    },
+    {
+      "id": "rel:lived-place-extends-remembered-practice",
+      "subject": "lesson:lived-place-needs-visible-work",
+      "predicate": "references",
+      "object": "lesson:remembered-change-needs-present-practice",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-30-larkspur-living-heart-v1.md"
+      ],
+      "attributes": {
+        "conceptual_relation": "extends: the earlier lesson concerns one place's present practice; this lesson adds visible work, sign/trigger alignment and voluntary framing at settlement scale"
       }
     }
   ]
