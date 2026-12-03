@@ -1272,6 +1272,66 @@
       ],
       "epistemic_status": "declared",
       "attributes": {}
+    },
+    {
+      "id": "observation:ep32-lantern-vale-homecoming",
+      "kind": "observation",
+      "statement": "At Atlas canonical main 6aa20c8e, Episode 32 candidate code 6d5e50d/docs d3cff75, branched from Episode 31 code cdbda31/docs f943079, the existing First Journey was integrated through an optional post-completion homecoming. The actual title-to-ending route still bypassed Larkspur's civic circuit and Mossbell's ordinary work; a natural rendered bot completed all three Sagas with 0 defeats, pressed the real ending button, walked into Larkspur's Hearth, steadied a cart loaded with a Causeway route slip, an Archive request and a Mossbell measure, refused a second measure, traveled to Mossbell with V, and reached the post-Hunger Garden Terraces. The ending's companion attribution now requires shared History in all three Sagas; solo falls back to Guardian and the people. The existing PrototypeJourneyStatus completion remains untouched; no new flag or reward. Full verifier VERIFY_OK at 6d5e50d with a clean worktree start.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {}
+    },
+    {
+      "id": "lesson:homecoming-loads-competencies-as-practice",
+      "kind": "lesson",
+      "statement": "A journey-wide culmination becomes an experience rather than a summary when several civilizational accomplishments constrain one ordinary practice. Larkspur's existing morning cart carries a Causeway route slip, an Archive request (not the crossing copies) and a Mossbell measure; the player steadies the load, then attempts a second measure and the porter sets it back. The four competencies appear as objects and a decision, not as four paragraphs. The practice is session-local and reads existing WorldConsequenceCatalog state; no shipment inventory or new persistence is created.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {}
+    },
+    {
+      "id": "lesson:optional-culmination-needs-visible-practice",
+      "kind": "lesson",
+      "statement": "An optional homecoming still has to be legible at the shipped camera. In Episode 32 the cart initially sat at the card edge under five overlapping Labels, and the road was an untextured slab running past the world; both a fresh player and an independent creative critic missed or rejected the culmination claim. Moving the cart clear of the card, reducing the labels to one state label, staging the second-measure refusal, making the path a narrow marked route inside the ground, adding world bounds, and sizing the board/companion card made the practice visible. Optional does not mean unqualified.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {}
+    },
+    {
+      "id": "lesson:completion-attribution-requires-all-shared-sagas",
+      "kind": "lesson",
+      "statement": "An ending may recognize authentic Saga mastery without reconstructing every optional player action, but naming a companion as having helped three communities requires shared History in all three Sagas, not merely final-Saga participation or scene presence. Episode 32's ending and Hearth comments use the three shared milestones; a solo profile falls back to Guardian and the people, and a companion who shared only the final recovery is not credited with three. This preserves the distinction between current presence, expedition participation, shared History and player-witnessed optional detail.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {}
+    },
+    {
+      "id": "lesson:travel-affordance-not-gate",
+      "kind": "lesson",
+      "statement": "The Episode 31 observation that Larkspur-to-Mossbell travel failed was not reproduced as an authorization defect. With a legitimate service.regional_travel profile, standing at the marker produced the prompt and an actual V transition; the likely failure was approach/affordance/instrument position at a far-edge 4x4 trigger. Episode 32 widened the marker, added a narrow path and sign, and added world bounds without touching _travel_available. Actual travel was then exercised in both directions. A blocked-looking affordance should be diagnosed before the gate is rewritten.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {}
     }
   ],
   "relations": [
@@ -2594,6 +2654,51 @@
       "object": "lesson:remembered-change-needs-present-practice",
       "evidence_refs": [
         "file:docs/pilots/2026-12-03-episode-31-mossbell-enough-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep32-observation-learned-from-ep31",
+      "subject": "observation:ep32-lantern-vale-homecoming",
+      "predicate": "learned_from",
+      "object": "observation:ep31-mossbell-enough",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep32-homecoming-extends-enough",
+      "subject": "lesson:homecoming-loads-competencies-as-practice",
+      "predicate": "extends",
+      "object": "lesson:enough-needs-refusal",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep32-visible-practice-references-lived-place",
+      "subject": "lesson:optional-culmination-needs-visible-practice",
+      "predicate": "references",
+      "object": "lesson:lived-place-needs-visible-work",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep32-attribution-references-ep31",
+      "subject": "lesson:completion-attribution-requires-all-shared-sagas",
+      "predicate": "references",
+      "object": "observation:ep31-mossbell-enough",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep32-travel-references-circulation",
+      "subject": "lesson:travel-affordance-not-gate",
+      "predicate": "references",
+      "object": "lesson:regional-continuity-needs-circulation",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md"
       ]
     }
   ]
