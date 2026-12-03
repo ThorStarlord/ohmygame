@@ -1332,6 +1332,102 @@
       ],
       "epistemic_status": "declared",
       "attributes": {}
+    },
+    {
+      "id": "observation:ep33-hearth-baseline-card-led",
+      "kind": "observation",
+      "statement": "At Episode 32's Larkspur Hearth (Atlas code 6d5e50d), the 1280x720 station card occupied the full width and roughly 28-30% of the frame, the Hearth had no audio, the fixed camera kept working bodies and the cart small, and the porter's lift existed only in narration.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-33-larkspur-hearth-production-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep33-before/00-hearth-baseline.png",
+        "file:docs/pilots/2026-12-03-episode-33-larkspur-hearth-production-v1.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One Episode 32 Larkspur homecoming capture at 1280x720, byte-identical to the Episode 32 evidence.",
+        "primary_evidence": "docs/assets/ep33-before/00-hearth-baseline.png",
+        "original_outcome": "The card dominated the lower frame, the cart was partly behind it, and no audio or working porter action was present.",
+        "revisit_when": "A human compares the Episode 32 and Episode 33 builds at the same state and display.",
+        "claim_ceiling": "One static capture and no human judgment; the card and absence of audio are observed, the 'small' reading is an agent judgment."
+      }
+    },
+    {
+      "id": "observation:ep33-fresh-cart-recognition",
+      "kind": "observation",
+      "statement": "A fresh screenshot-only agent at Episode 33 (Atlas 5830cd4) identified the wheeled cart, its spoked wheels and mixed load after the 1.18 cart scale and left reading column, but still read the porter's lift as a held pose at normal distance; in one camera position the panel edge partially covered the V|MOSSBELL marker.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-33-larkspur-hearth-production-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep33-fresh-player/00-start.png",
+        "file:docs/assets/ep33-fresh-player/03-cart-approach.png",
+        "file:docs/assets/ep33-fresh-player/04-l-once.png",
+        "file:docs/assets/ep33-fresh-player/05-k-board.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "One fresh agent session, 1280x720 stills only, completed profile, no source or docs read.",
+        "primary_evidence": "docs/assets/ep33-fresh-player/03-cart-approach.png",
+        "original_outcome": "The cart became identifiable; the action remained ambiguous; the panel partially covered one world travel marker.",
+        "revisit_when": "A human plays the same build and the porter lift is observed in motion; a fresh agent sees the final lift.",
+        "claim_ceiling": "Agent visual recognition only; no human readability, audio or motion-continuity evidence."
+      }
+    },
+    {
+      "id": "lesson:interface-column-preserves-work",
+      "kind": "lesson",
+      "statement": "Moving a persistent station card from full width into a left reading column of about 14% can keep the player, table and cart visible while preserving separate title, companion and prompt bands; a left column can still cover edge world markers at some camera positions.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-33-larkspur-hearth-production-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep33-before/00-hearth-baseline.png",
+        "file:docs/assets/ep33-after/01-hearth.png",
+        "file:docs/assets/ep33-fresh-player/03-cart-approach.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Larkspur's Hearth at 1280x720 with a fixed isometric camera.",
+        "original_outcome": "The Episode 32 full-width card obscured the near world; the Episode 33 left column left the player, table and cart visible.",
+        "revisit_when": "A different resolution, aspect ratio, font scale or camera distance changes the occlusion geometry.",
+        "claim_ceiling": "One location and display; marker occlusion remains; no human readability measure."
+      }
+    },
+    {
+      "id": "lesson:action-must-be-scaled-to-camera",
+      "kind": "lesson",
+      "statement": "A 1.18 cart scale and a 1.5 s porter lean with a 0.15 m basket lift improved cart recognition at the shipped camera, but the porter action still reads as a held pose in stills; production action must be authored and judged at actual camera distance, not only at asset scale.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-33-larkspur-hearth-production-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep33-after/02-steady.png",
+        "file:docs/assets/ep33-after/steady-motion.gif",
+        "file:docs/assets/ep33-fresh-player/03-cart-approach.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Larkspur Hearth, 1280x720, fixed isometric camera, low-poly capsule citizens.",
+        "original_outcome": "The cart was identifiable; the staged lean/lift remained subtle and was not independently observed after the final change.",
+        "revisit_when": "A fresh or human observer watches the action in motion, or the camera/scale changes.",
+        "claim_ceiling": "Agent still/GIF judgment; no human action-recognition measure."
+      }
+    },
+    {
+      "id": "lesson:audio-playback-is-not-audibility",
+      "kind": "lesson",
+      "statement": "AudioStreamPlayer.playing, advancing playback positions, source distances and a mute toggle establish a playback and state path, not audibility, mix quality, spatial comfort or emotional effect; those require a listener.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-03-episode-33-larkspur-hearth-production-v1.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-03-episode-33-larkspur-hearth-production-v1.md",
+        "file:docs/implementation/episode-33-larkspur-hearth-production.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Episode 33's original Hearth soundscape at 1280x720.",
+        "original_outcome": "All players reported playing and M toggled the bus; no human listened.",
+        "revisit_when": "A listener hears the build and reports mix, comfort and meaning.",
+        "claim_ceiling": "Playback-state evidence only; no human auditory evidence."
+      }
     }
   ],
   "relations": [
@@ -2699,6 +2795,42 @@
       "object": "lesson:regional-continuity-needs-circulation",
       "evidence_refs": [
         "file:docs/pilots/2026-12-03-episode-32-lantern-vale-endures-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep33-column-learned-from-baseline",
+      "subject": "lesson:interface-column-preserves-work",
+      "predicate": "learned_from",
+      "object": "observation:ep33-hearth-baseline-card-led",
+      "evidence_refs": [
+        "file:docs/assets/ep33-before/00-hearth-baseline.png"
+      ]
+    },
+    {
+      "id": "rel:ep33-action-learned-from-fresh",
+      "subject": "lesson:action-must-be-scaled-to-camera",
+      "predicate": "learned_from",
+      "object": "observation:ep33-fresh-cart-recognition",
+      "evidence_refs": [
+        "file:docs/assets/ep33-fresh-player/03-cart-approach.png"
+      ]
+    },
+    {
+      "id": "rel:ep33-column-references-fresh",
+      "subject": "lesson:interface-column-preserves-work",
+      "predicate": "references",
+      "object": "observation:ep33-fresh-cart-recognition",
+      "evidence_refs": [
+        "file:docs/assets/ep33-fresh-player/03-cart-approach.png"
+      ]
+    },
+    {
+      "id": "rel:ep33-audibility-learned-from-baseline",
+      "subject": "lesson:audio-playback-is-not-audibility",
+      "predicate": "learned_from",
+      "object": "observation:ep33-hearth-baseline-card-led",
+      "evidence_refs": [
+        "file:docs/assets/ep33-before/00-hearth-baseline.png"
       ]
     }
   ]
