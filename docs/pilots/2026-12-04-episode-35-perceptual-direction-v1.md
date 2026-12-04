@@ -1,7 +1,7 @@
 # Episode 35 Pilot — Perceptual Direction and Integrated Audiovisual Identity
 
 **Code:** `feat/episode-35-perceptual-direction`, branched from Episode 34 documentation pin `303c274`. Episode 35 code `0871e8f`; documentation/evidence final HEAD.
-**Status:** local candidate; not canonical, not pushed. Full verifier recorded after the final clean run.
+**Status:** local candidate; not canonical, not pushed. Full verifier `VERIFY_OK` at `a94a7cf`, `WORKTREE_DIRTY=false`.
 
 ## Mission
 
@@ -94,6 +94,6 @@ Larkspur post-completion: `tests/ep32_larkspur_bridge.gd` or the normal complete
 
 - Branch `feat/episode-35-perceptual-direction`; worktree `H:\GithubRepositories\atlas-ep35`
 - Code `0871e8f`; parent Episode 34 docs `303c274`
-- Full verifier: recorded after the final clean run
+- Full verifier: `VERIFY_OK` at `a94a7cf`, `WORKTREE_DIRTY=false`
 - Atlas local main `19a7c5a`, origin main `6aa20c8`; both preserved
 - OhMyGame PR: Episode 35 documentation PR after final evidence
