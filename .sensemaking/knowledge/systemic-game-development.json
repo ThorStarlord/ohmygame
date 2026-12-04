@@ -1428,6 +1428,102 @@
         "revisit_when": "A listener hears the build and reports mix, comfort and meaning.",
         "claim_ceiling": "Playback-state evidence only; no human auditory evidence."
       }
+    },
+    {
+      "id": "observation:ep34-brambleback-box-baseline",
+      "kind": "observation",
+      "statement": "At the Episode 31/33 Mossbell baseline, the Brambleback was a single 2.4x1.4x1.5 box with a name label; ordinary feeding moved the whole box, Infinite Hunger used a separate box, restoration added beds/bell/notes but not creature expression, and there was no Mossbell audio.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-34-mossbell-living-body-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep34-before/00-ordinary-baseline.png",
+        "file:docs/assets/ep34-before/01-hunger-baseline.png",
+        "file:docs/assets/ep34-before/02-restored-baseline.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Prepared Episode 31/33 Mossbell states at 1280x720.",
+        "primary_evidence": "docs/assets/ep34-before/00-ordinary-baseline.png",
+        "original_outcome": "A box silhouette and label, not an articulated creature; no audio.",
+        "revisit_when": "A human compares the Episode 34 build with these prepared baselines.",
+        "claim_ceiling": "Static prepared captures and agent reading; no natural progression or human judgment."
+      }
+    },
+    {
+      "id": "observation:ep34-six-legs-not-legible",
+      "kind": "observation",
+      "statement": "Three fresh agents (34b/34c/34d/34e) consistently recognized a heavy harnessed animal in day/restored, but none could positively count six legs at native 1280x720; the final observer described the harness as straps/pad rather than a functional rig, saw rest strongly, feeding and refusal weakly, seeking not at all, and Hunger as recognizable mainly through shared yard/trough/harness.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-34-mossbell-living-body-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep34-fresh-player/00-day-standing.png",
+        "file:docs/assets/ep34-fresh-player/03-hunger-animal.png",
+        "file:docs/assets/ep34-fresh-player/06-restored-final.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Four agent-only screenshot sessions at 1280x720 with prepared states.",
+        "primary_evidence": "docs/assets/ep34-fresh-player/00-day-standing.png",
+        "original_outcome": "Animal identity and rest were readable; six-leg count, feeding nuance, refusal and recovery were not consistently visible.",
+        "revisit_when": "A fresh or human observer watches motion at the shipped camera, or the camera/creature scale changes.",
+        "claim_ceiling": "Agent visual recognition only; no human readability, motion-continuity or audio evidence."
+      }
+    },
+    {
+      "id": "lesson:creature-legibility-is-camera-bound",
+      "kind": "lesson",
+      "statement": "Articulating a creature is not sufficient when its diagnostic anatomy is smaller than the gameplay camera can resolve; six legs, feet and harness must be authored and judged at the actual camera distance, with clean staging away from props and shadows, before claiming species legibility.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-34-mossbell-living-body-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep34-after/00-ordinary-yard.png",
+        "file:docs/assets/ep34-after/02-ordinary-resting.png",
+        "file:docs/assets/ep34-fresh-player/00-day-standing.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Mossbell Brambleback Yard at 1280x720, fixed isometric camera, 100-140 px animal.",
+        "original_outcome": "The box was replaced by a real articulated animal, but six legs remained below confident native-resolution reading.",
+        "revisit_when": "Camera distance, animal scale or staging changes.",
+        "claim_ceiling": "One location and camera; no universal creature-legibility threshold."
+      }
+    },
+    {
+      "id": "lesson:transformation-needs-shared-silhouette-and-material",
+      "kind": "lesson",
+      "statement": "Infinite Hunger is more recognizably the same creature when the ordinary brown body and harness silhouette are retained and only the growth, eyes and behavior become luminous and unresolved; changing the base body to green makes the transformed animal read as a different species or a broken prop.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-34-mossbell-living-body-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep34-after/00-ordinary-yard.png",
+        "file:docs/assets/ep34-after/10-hunger-yard.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Episode 34 Brambleback ordinary vs Hunger at 1280x720.",
+        "original_outcome": "A green Hunger body weakened same-species recognition; the final brown body with glowing growth preserved more identity.",
+        "revisit_when": "A fresh or human observer compares the final two states.",
+        "claim_ceiling": "Agent visual judgment; no measured recognition rate."
+      }
+    },
+    {
+      "id": "lesson:captured-audio-is-not-listening",
+      "kind": "lesson",
+      "statement": "A non-silent Master-bus recording establishes captured output and can confirm a bell or settle correlation, but not feed/eating/refusal/seek audibility, mix quality, spatial comfort or emotional effect; those require a listener, and playback state alone is weaker still.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-34-mossbell-living-body-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep34-audio/00-ordinary-feed-capture.wav",
+        "file:docs/assets/ep34-audio/02-restored-bell-capture.wav",
+        "file:docs/assets/ep34-audio/00-ordinary-feed-waveform.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Episode 34 original Mossbell soundscape and Master-bus captures.",
+        "original_outcome": "Three non-silent captures exist; bell correlation is present; feed/eating/refusal/seek are not demonstrated and no one listened.",
+        "revisit_when": "A listener hears the build and reports mix, comfort and meaning.",
+        "claim_ceiling": "Captured-signal evidence only; no human auditory evidence."
+      }
     }
   ],
   "relations": [
@@ -2831,6 +2927,42 @@
       "object": "observation:ep33-hearth-baseline-card-led",
       "evidence_refs": [
         "file:docs/assets/ep33-before/00-hearth-baseline.png"
+      ]
+    },
+    {
+      "id": "rel:ep34-legibility-learned-from-fresh",
+      "subject": "lesson:creature-legibility-is-camera-bound",
+      "predicate": "learned_from",
+      "object": "observation:ep34-six-legs-not-legible",
+      "evidence_refs": [
+        "file:docs/assets/ep34-fresh-player/00-day-standing.png"
+      ]
+    },
+    {
+      "id": "rel:ep34-legibility-learned-from-baseline",
+      "subject": "lesson:creature-legibility-is-camera-bound",
+      "predicate": "learned_from",
+      "object": "observation:ep34-brambleback-box-baseline",
+      "evidence_refs": [
+        "file:docs/assets/ep34-before/00-ordinary-baseline.png"
+      ]
+    },
+    {
+      "id": "rel:ep34-transformation-learned-from-fresh",
+      "subject": "lesson:transformation-needs-shared-silhouette-and-material",
+      "predicate": "learned_from",
+      "object": "observation:ep34-six-legs-not-legible",
+      "evidence_refs": [
+        "file:docs/assets/ep34-fresh-player/03-hunger-animal.png"
+      ]
+    },
+    {
+      "id": "rel:ep34-audio-references-fresh",
+      "subject": "lesson:captured-audio-is-not-listening",
+      "predicate": "references",
+      "object": "observation:ep34-six-legs-not-legible",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-04-episode-34-mossbell-living-body-v1.md"
       ]
     }
   ]
