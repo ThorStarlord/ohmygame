@@ -1788,6 +1788,99 @@
         "revisit_when": "The overlay is simplified or merged.",
         "claim_ceiling": "One scene/machine; draw calls are not frame time."
       }
+    },
+    {
+      "id": "observation:ep38-double-offset-root-cause",
+      "kind": "observation",
+      "statement": "Episode 37's floating personal heads reproduced at f229b60. _attach_group set the BoneAttachment3D global transform to the group's model-root origin and then reparented with global preservation, so the face landed at head_bone + 1.65 rather than head_bone + 0.4. Old simulated offset 1.515/1.491; fixed 0.377/0.349.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-38-character-foundation-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep38-before/01-separation-crop.png",
+        "file:docs/assets/ep38-after/05-coherent-crop.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Larkspur Hearth, Episode 37 delivered build.",
+        "primary_evidence": "docs/assets/ep38-before/01-separation-crop.png",
+        "original_outcome": "Detached heads; root cause identified and repaired.",
+        "revisit_when": "A future rig/attachment change.",
+        "claim_ceiling": "One rig; transforms measured directly."
+      }
+    },
+    {
+      "id": "observation:ep38-offsets-constant",
+      "kind": "observation",
+      "statement": "An independent engineering recheck measured constant bone-local offsets across Idle, Running_A, 1H_Melee_Attack_Chop, Spellcast_Raise and Walking_A (Sigrid face 0.377, Eira 0.349, chest 0.356, hips 0.404) and confirmed the before/after stills are genuine. It also found a new gesture-pivot defect and head-only assertion scope, which were then repaired.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-38-character-foundation-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep38-after/04-combat-coherent.png",
+        "file:docs/assets/ep38-after/00-hearth-coherent.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Companion personal layers, Larkspur.",
+        "primary_evidence": "docs/assets/ep38-after/04-combat-coherent.png",
+        "original_outcome": "Idle/run/attack alignment stable; pivot repaired after recheck.",
+        "revisit_when": "A second independent recheck of the pivot.",
+        "claim_ceiling": "No second recheck of the pivot/label repairs."
+      }
+    },
+    {
+      "id": "observation:ep38-fresh-body-coherence",
+      "kind": "observation",
+      "statement": "Fresh 38a saw coherent bodies: heads sat in collars, white bun/straw hat/coat/ledger conformed, no detached heads or floating clothing. It could not attach SIGRID/EIRA labels to bodies (fixed marks over empty ground) and saw no mutual turn over 8–10 s. Labels were then anchored/lowered to the actors; no fresh re-observation.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-38-character-foundation-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep38-fresh-player/01-fresh38-labels.png",
+        "file:docs/assets/ep38-after/06-anchored-labels.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Prepared Larkspur Hearth.",
+        "primary_evidence": "docs/assets/ep38-fresh-player/01-fresh38-labels.png",
+        "original_outcome": "Physical coherence confirmed; attribution/mutual attention weak.",
+        "revisit_when": "A final fresh observer sees anchored labels and the mutual turn.",
+        "claim_ceiling": "Agent visual evidence only."
+      }
+    },
+    {
+      "id": "observation:ep38-simplified-cost",
+      "kind": "observation",
+      "statement": "Simplifying the personal layer (removed boot cuffs, buckle, caps, ink finger, spectacle lenses, separate braid links) reduced Hearth draw calls from 1337 to 1286 visible against 1175 hidden: +162 to +111, nodes 776 to 765, with identity preserved.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-38-character-foundation-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep38-after/00-hearth-coherent.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Larkspur Hearth, rendered.",
+        "primary_evidence": "docs/assets/ep38-after/00-hearth-coherent.png",
+        "original_outcome": "Cost reduced but still material.",
+        "revisit_when": "Further mesh/material consolidation.",
+        "claim_ceiling": "One scene/machine, draw calls only."
+      }
+    },
+    {
+      "id": "lesson:bone-attach-must-preserve-both-offset-and-pivot",
+      "kind": "lesson",
+      "statement": "Bone attachment requires both a correct rest offset and a joint-centered pivot. Overwriting the BoneAttachment global transform double-offsets the parts; moving the group origin to the model root fixes the offset but makes gesture rotations pivot at the feet. The correct construction is to keep the attachment at the bone, shift child geometry into bone-local space, and pivot at the bone. A distance-only assertion can pass while the pivot is wrong.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-38-character-foundation-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep38-after/00-hearth-coherent.png",
+        "file:docs/assets/ep38-after/06-anchored-labels.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "KayKit companion personal layers.",
+        "original_outcome": "Offset fixed, pivot fixed after independent recheck.",
+        "revisit_when": "Another rig/attachment.",
+        "claim_ceiling": "One rig; no general framework."
+      }
     }
   ],
   "relations": [
@@ -3335,6 +3428,42 @@
       "object": "observation:ep37-bone-integration",
       "evidence_refs": [
         "file:docs/assets/ep37-after/01-hearth-mutual.png"
+      ]
+    },
+    {
+      "id": "rel:ep38-offsets-learned-from-root",
+      "subject": "observation:ep38-offsets-constant",
+      "predicate": "learned_from",
+      "object": "observation:ep38-double-offset-root-cause",
+      "evidence_refs": [
+        "file:docs/assets/ep38-after/05-coherent-crop.png"
+      ]
+    },
+    {
+      "id": "rel:ep38-pivot-learned-from-recheck",
+      "subject": "lesson:bone-attach-must-preserve-both-offset-and-pivot",
+      "predicate": "learned_from",
+      "object": "observation:ep38-offsets-constant",
+      "evidence_refs": [
+        "file:docs/assets/ep38-after/00-hearth-coherent.png"
+      ]
+    },
+    {
+      "id": "rel:ep38-fresh-references-coherence",
+      "subject": "observation:ep38-fresh-body-coherence",
+      "predicate": "references",
+      "object": "observation:ep38-offsets-constant",
+      "evidence_refs": [
+        "file:docs/assets/ep38-fresh-player/01-fresh38-labels.png"
+      ]
+    },
+    {
+      "id": "rel:ep38-cost-references-coherence",
+      "subject": "observation:ep38-simplified-cost",
+      "predicate": "references",
+      "object": "observation:ep38-offsets-constant",
+      "evidence_refs": [
+        "file:docs/assets/ep38-after/00-hearth-coherent.png"
       ]
     }
   ]
