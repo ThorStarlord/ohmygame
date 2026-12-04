@@ -11,7 +11,7 @@ Can an autonomous creative developer make a familiar living creature express a C
 
 - OhMyGame `dev` was at `32f19f8` (PR #61 merged), clean, 74 systemic claims / 149 relations, 94 / 170 overall.
 - Atlas Episode 33 worktree was at `2712ed5`, clean. `git diff 5830cd4..2712ed5` is exactly eight documentation/evidence files: no gameplay or asset code. The claimed code / verifier / documentation separation holds.
-- Atlas `main` and `origin/main` are both `6aa20c8` (PR #101). The reported local-main `19a7c5a` is actually the checked-out **`studio-skills-test`** branch, a divergent KayKit visual branch; it was preserved and not reset. PR #96 and older candidates were not touched.
+- Atlas local `main` is `19a7c5a` (PR #81, a divergent KayKit visual branch); `origin/main` is `6aa20c8` (PR #101). The local-vs-remote discrepancy is real. Neither branch was reset or overwritten; the Episode 34 candidate starts from the Episode 33 documentation pin `2712ed5`, not from either main. PR #96 and older candidates were not touched.
 - No earlier Episode 34 existed. Work began from `2712ed5`.
 
 ## Actual three-state baseline

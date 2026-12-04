@@ -6,7 +6,7 @@
 
 - OhMyGame `dev`: `32f19f8`, clean; PR #61 merged; 74 systemic / 149 relations, 94 / 170 overall.
 - Episode 33: code `5830cd4`, verifier `22d4d15`, docs `2712ed5`. `git diff 5830cd4..2712ed5` is eight documentation/evidence files only.
-- Atlas `main` and `origin/main`: `6aa20c8`. `19a7c5a` is the checked-out `studio-skills-test` KayKit visual branch, not `main`; it is preserved, not reset. PR #96 and older candidates untouched.
+- Atlas local `main`: `19a7c5a` (PR #81, divergent KayKit visual branch); `origin/main`: `6aa20c8` (PR #101). The discrepancy is real and preserved; neither was reset. Episode 34 starts from `2712ed5`, not from either main. PR #96 and older candidates untouched.
 
 ## Files
 
