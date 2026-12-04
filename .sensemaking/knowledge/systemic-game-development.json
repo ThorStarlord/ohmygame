@@ -1696,6 +1696,98 @@
         "revisit_when": "The next character-production increment.",
         "claim_ceiling": "Known engineering limitation; not fixed in this episode."
       }
+    },
+    {
+      "id": "observation:ep37-bone-integration",
+      "kind": "observation",
+      "statement": "Episode 37 rebuilt the companion personal layer into HeadIdentity/ChestIdentity/HipsIdentity groups and attached them to the KayKit skeleton's head/chest/hips bones with BoneAttachment3D and reparent-preserving-global. The extended smoke test asserts bone parents, Sigrid face width >=0.4, and face displacement under Running_A; the full verifier passes at the resulting head.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-37-character-embodiment-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep37-after/00-hearth-working.png",
+        "file:docs/assets/ep37-after/01-hearth-mutual.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Larkspur Hearth, KayKit rig, 1280x720.",
+        "primary_evidence": "docs/assets/ep37-after/00-hearth-working.png",
+        "original_outcome": "Head/chest/hips now follow the skeleton; Sigrid head coherent.",
+        "revisit_when": "A human or independent engineer verifies motion.",
+        "claim_ceiling": "Mechanical/static evidence; no independent engineering recheck returned."
+      }
+    },
+    {
+      "id": "observation:ep37-fresh-no-mutual-turn",
+      "kind": "observation",
+      "statement": "Fresh 37b identified Sigrid as a coherent brown-haired green-clad figure, but Eira remained only an unreadable cream-hooded back at the side table. Across a ~4s still pair and the 9.5s end frame neither changed head orientation, gesture or stance toward the other; nameplates floated well above the speakers. The intended mutual turn was not independently observed.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-37-character-embodiment-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep37-after/01-hearth-mutual.png",
+        "file:docs/assets/ep37-after/04-mutual-crop.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Prepared Larkspur Hearth.",
+        "primary_evidence": "docs/assets/ep37-after/01-hearth-mutual.png",
+        "original_outcome": "No mutual response visible; Eira face/hair hidden by camera orientation.",
+        "revisit_when": "A stronger Eira-facing/turn staging is built.",
+        "claim_ceiling": "Agent visual evidence; negative result must be preserved."
+      }
+    },
+    {
+      "id": "observation:ep37-combat-identity-survives",
+      "kind": "observation",
+      "statement": "A spawned-reaver probe near the Hearth captured both personal companions during real AI combat at 1280x720. Heads, clothing and held tools stayed attached; Eira's staff was visible outside the ordinary moment. This is visual survival under combat, not an encounter-authority route.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-37-character-embodiment-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep37-after/03-combat.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Spawned hostiles in Larkspur Hearth.",
+        "primary_evidence": "docs/assets/ep37-after/03-combat.png",
+        "original_outcome": "Personal identity survived attack/idle motion.",
+        "revisit_when": "A full encounter test is run.",
+        "claim_ceiling": "One captured frame; no combat-balance or full encounter claim."
+      }
+    },
+    {
+      "id": "lesson:bone-attachment-is-not-conduct",
+      "kind": "lesson",
+      "statement": "Bone-attaching personal geometry is necessary for physical coherence, but it does not create expressive conduct: Eira's body can remain a back, both companions can fail to turn toward each other, and nameplates can still carry identity. Character embodiment requires facing, gaze, gesture, tool contact and mutual timing in addition to rig integration.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-37-character-embodiment-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep37-after/01-hearth-mutual.png",
+        "file:docs/assets/ep37-after/04-mutual-crop.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Episode 37 Hearth exchange.",
+        "original_outcome": "Technical integration verified; mutual conduct not observed.",
+        "revisit_when": "The next character-composition pass.",
+        "claim_ceiling": "One scene and one fresh observer."
+      }
+    },
+    {
+      "id": "lesson:personal-geometry-has-real-draw-call-cost",
+      "kind": "lesson",
+      "statement": "The two companion personal layers add about 162 draw calls at the Hearth (1337 visible vs 1175 hidden) for roughly 30 meshes. The identity is perceptible, but character production must budget mesh/material count rather than assuming low-poly detail is free.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-37-character-embodiment-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep37-after/00-hearth-working.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Larkspur Hearth, rendered.",
+        "primary_evidence": "docs/assets/ep37-after/00-hearth-working.png",
+        "original_outcome": "Measured +162 draw calls.",
+        "revisit_when": "The overlay is simplified or merged.",
+        "claim_ceiling": "One scene/machine; draw calls are not frame time."
+      }
     }
   ],
   "relations": [
@@ -3207,6 +3299,42 @@
       "object": "observation:ep36-tags-tools-recognized",
       "evidence_refs": [
         "file:docs/assets/ep36-after/04-sigrid-eira-names.png"
+      ]
+    },
+    {
+      "id": "rel:ep37-bone-learned-from-fresh",
+      "subject": "lesson:bone-attachment-is-not-conduct",
+      "predicate": "learned_from",
+      "object": "observation:ep37-fresh-no-mutual-turn",
+      "evidence_refs": [
+        "file:docs/assets/ep37-after/01-hearth-mutual.png"
+      ]
+    },
+    {
+      "id": "rel:ep37-cost-learned-from-integration",
+      "subject": "lesson:personal-geometry-has-real-draw-call-cost",
+      "predicate": "learned_from",
+      "object": "observation:ep37-bone-integration",
+      "evidence_refs": [
+        "file:docs/assets/ep37-after/00-hearth-working.png"
+      ]
+    },
+    {
+      "id": "rel:ep37-combat-references-integration",
+      "subject": "observation:ep37-combat-identity-survives",
+      "predicate": "references",
+      "object": "observation:ep37-bone-integration",
+      "evidence_refs": [
+        "file:docs/assets/ep37-after/03-combat.png"
+      ]
+    },
+    {
+      "id": "rel:ep37-fresh-references-integration",
+      "subject": "observation:ep37-fresh-no-mutual-turn",
+      "predicate": "references",
+      "object": "observation:ep37-bone-integration",
+      "evidence_refs": [
+        "file:docs/assets/ep37-after/01-hearth-mutual.png"
       ]
     }
   ]
