@@ -1524,6 +1524,85 @@
         "revisit_when": "A listener hears the build and reports mix, comfort and meaning.",
         "claim_ceiling": "Captured-signal evidence only; no human auditory evidence."
       }
+    },
+    {
+      "id": "observation:ep35-composition-masked-creature",
+      "kind": "observation",
+      "statement": "At the Episode 34 Mossbell baseline the Brambleback was encoded and animated but its diagnostic head/legs were reduced by a foreground fence rail, the trough/handler line, a large merging shadow, competing labels and camera distance; fresh observers recognized a heavy animal and rest but could not count six legs. Episode 35's recomposition (front rail removed, side-on animal, trough east, handler behind, subject pad, shadowless fill, 7.0/FOV58 camera, 480px HUD, one state label) made standing, resting and turning away more recognizable while the head/legs still merged at native resolution.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-35-perceptual-direction-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep35-before/00-brambleback-yard.png",
+        "file:docs/assets/ep35-after/00-brambleback-yard.png",
+        "file:docs/assets/ep35-after/02-brambleback-resting.png",
+        "file:docs/assets/ep35-fresh-player/01-mossbell-resting.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Brambleback Yard at 1280x720, fixed camera, prepared states.",
+        "primary_evidence": "docs/assets/ep35-after/00-brambleback-yard.png",
+        "original_outcome": "Behavior more legible after staging; fine anatomy still soft.",
+        "revisit_when": "A fresh or human observer watches the final composition in motion.",
+        "claim_ceiling": "Agent visual evidence; final HUD/porter not independently observed."
+      }
+    },
+    {
+      "id": "lesson:perception-is-composition-not-detail",
+      "kind": "lesson",
+      "statement": "When existing artistic expression is technically present but weakly perceived, the leverage is usually staging and attention rather than more geometry: remove foreground occluders, orient the subject to the camera, separate contact points from shadow, reduce competing labels, and place the interface so the subject remains visible. A closer camera alone can enlarge a mass without revealing its meaning.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-35-perceptual-direction-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep35-before/00-brambleback-yard.png",
+        "file:docs/assets/ep35-after/00-brambleback-yard.png",
+        "file:docs/assets/ep35-after/03-brambleback-refusal.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Episode 34→35 Mossbell Brambleback Yard.",
+        "original_outcome": "Removing the foreground rail and turning the animal side-on revealed rest/refusal more than zoom alone.",
+        "revisit_when": "Another subject fails recognizability despite detailed assets.",
+        "claim_ceiling": "One location; no universal staging rule."
+      }
+    },
+    {
+      "id": "lesson:transfer-requires-facing-and-contact",
+      "kind": "lesson",
+      "statement": "A creature framing transfers to civic human action only as judgment, not settings: the porter needed to face toward the camera/cart with hands/load visible, but the Larkspur table, card and warm working light had to remain. The pre-change porter was back-to-camera and ~45 px; the cart lift was carried by a label.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-35-perceptual-direction-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep35-before/04-hearth-porter.png",
+        "file:docs/assets/ep35-after/06-hearth-porter.png",
+        "file:docs/assets/ep35-fresh-player/05-hearth-pre.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Larkspur Hearth Commons post-completion.",
+        "primary_evidence": "docs/assets/ep35-fresh-player/05-hearth-pre.png",
+        "original_outcome": "Back-to-camera porter with invisible hands; final reorientation not independently observed.",
+        "revisit_when": "A fresh or human observer watches the final porter.",
+        "claim_ceiling": "Static evidence; no final porter observation."
+      }
+    },
+    {
+      "id": "lesson:subtraction-improves-hierarchy",
+      "kind": "lesson",
+      "statement": "Removing the static BRAMBLEBACK name and the duplicated ONE MEASURE world label, narrowing the HUD and keeping one state label made the animal's posture change easier to read; the front fence rail and handler were more harmful than any missing detail. Subtraction can be the strongest perceptual production move.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-35-perceptual-direction-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep35-before/00-brambleback-yard.png",
+        "file:docs/assets/ep35-after/00-brambleback-yard.png",
+        "file:docs/assets/ep35-fresh-player/00-mossbell-standing.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Mossbell Brambleback Yard HUD/labels.",
+        "original_outcome": "Fewer labels and a narrower panel let the animal/state read; the panel still covers some lower-left ground.",
+        "revisit_when": "Another scene competes with labels or interface.",
+        "claim_ceiling": "One scene and UI."
+      }
     }
   ],
   "relations": [
@@ -2963,6 +3042,42 @@
       "object": "observation:ep34-six-legs-not-legible",
       "evidence_refs": [
         "file:docs/pilots/2026-12-04-episode-34-mossbell-living-body-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep35-composition-learned-from-baseline",
+      "subject": "lesson:perception-is-composition-not-detail",
+      "predicate": "learned_from",
+      "object": "observation:ep35-composition-masked-creature",
+      "evidence_refs": [
+        "file:docs/assets/ep35-before/00-brambleback-yard.png"
+      ]
+    },
+    {
+      "id": "rel:ep35-transfer-learned-from-baseline",
+      "subject": "lesson:transfer-requires-facing-and-contact",
+      "predicate": "learned_from",
+      "object": "observation:ep35-composition-masked-creature",
+      "evidence_refs": [
+        "file:docs/assets/ep35-fresh-player/05-hearth-pre.png"
+      ]
+    },
+    {
+      "id": "rel:ep35-subtraction-learned-from-baseline",
+      "subject": "lesson:subtraction-improves-hierarchy",
+      "predicate": "learned_from",
+      "object": "observation:ep35-composition-masked-creature",
+      "evidence_refs": [
+        "file:docs/assets/ep35-after/00-brambleback-yard.png"
+      ]
+    },
+    {
+      "id": "rel:ep35-transfer-references-pilot",
+      "subject": "lesson:transfer-requires-facing-and-contact",
+      "predicate": "references",
+      "object": "lesson:perception-is-composition-not-detail",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-04-episode-35-perceptual-direction-v1.md"
       ]
     }
   ]
