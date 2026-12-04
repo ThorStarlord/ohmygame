@@ -1,7 +1,7 @@
 # Episode 35 Pilot — Perceptual Direction and Integrated Audiovisual Identity
 
-**Code:** `feat/episode-35-perceptual-direction`, branched from Episode 34 documentation pin `303c274`. Episode 35 code `700e6e0`; documentation/evidence `bc458c9`.
-**Status:** local candidate; not canonical, not pushed. Full verifier `VERIFY_OK` at `bc458c9`, `WORKTREE_DIRTY=false`.
+**Code:** `feat/episode-35-perceptual-direction`, branched from Episode 34 documentation pin `303c274`. Episode 35 code `0871e8f`; documentation/evidence final HEAD.
+**Status:** local candidate; not canonical, not pushed. Full verifier recorded after the final clean run.
 
 ## Mission
 
@@ -33,14 +33,17 @@ One primary subject: the existing **Brambleback Yard**. One bounded transfer: th
 - Moved the rest mat west `(11.4, 2.4)` and kept the straw read.
 - Added a light earth **subject pad** under the animal and a warm, shadowless **Omni fill** at `(13.2, 2.4, 3.9)`.
 - Camera focus moved from 7.6/9.4/FOV62 to **7.0/8.7/FOV58** — closer, but the gain comes from staging, not zoom alone.
-- The HUD narrowed from 520 to **480 px**, keeping the animal and the player to its right.
-- Removed the static `BRAMBLEBACK` and `ONE MEASURE · WAIT · RECOVERY` world labels; kept one state label (`FEED · WATCH` / `RESTING` / `ENOUGH · TURNS AWAY`) and the HUD title.
+- The HUD panel narrowed to **480 px** with its text/companion/prompt to **464 px**, keeping the animal and the player to its right.
+- Removed the static `BRAMBLEBACK` and `ONE MEASURE · WAIT · RECOVERY` world labels. The rest label is hidden; one `_state_label` (`FEED · WATCH` / `ONE MEASURE · RESTING · RECOVERY` / `ENOUGH · TURNS AWAY`) remains.
+- Rest now keeps the PI/2 side-on staging instead of snapping to `rotation = 0`; the foreground posts are removed.
+- The animal starts west at `(11.8,3.6)` and walks ~1.1 units to the trough, so the approach is visible again; refusal turns away from the trough (`-1.25`) rather than toward the second measure.
+- The restored Greenward bell moved west to `(10.8,4.9)`, clear of the animal/trough, so its posts and label remain visible.
 - Preserved the feeding approach, head dip, rest, guarded refusal and all state authority.
 
 ### Larkspur transfer
 
-- Hearth focus moved from 8.0/10.0/FOV60 to **7.2/9.2/FOV56**.
-- Porter moved from `(5.0, 9.25)` to `(6.1, 8.5)`, beside the cart, and rotated to a three-quarter orientation toward the camera/cart rather than standing with his back to the camera.
+- Hearth focus moved from 8.0/10.0/FOV60 to **7.6/9.6/FOV58**.
+- Porter moved from `(5.0, 9.25)` to `(5.5, 12.2)`, north of the cart, facing south toward both the cart and the camera; the carried sack moved in front of the torso. This replaces a first attempt that was a rotation no-op and left the porter back-to-camera.
 - No mechanical copy of the creature framing; the Hearth keeps its civic table, card and warm working light.
 
 ## Evidence
@@ -49,13 +52,15 @@ One primary subject: the existing **Brambleback Yard**. One bounded transfer: th
 - After: `docs/assets/ep35-after/` (current Brambleback yard/eating/resting/refusal/Hunger/restored and the closer Hearth porter).
 - Fresh: `docs/assets/ep35-fresh-player/` (35a Mossbell, 35b Hearth).
 
-The after stills show the animal substantially larger and side-on; the trough and handler are no longer directly between camera and body; the background rail is behind; the subject pad and fill separate the body from grass and shadow; the panel is narrower.
+The after stills show the animal substantially larger and side-on while standing and resting; the trough and handler are no longer directly between camera and body; the background rail is behind; the subject pad and fill separate the body from grass and shadow; the panel is narrower.
 
 ## What fresh observers recognized
 
 - **fresh-player-35a (Mossbell, current-ish):** found the animal after exploring; read “heavy barrel-bodied draft animal … clearly a working beast,” head lowered into the trough, then **lying on the straw mat** after L1, then **turned away** after L2. World labels `RESTING — MEASURE, REST, AND RECOVERY` / `ENOUGH — TURNS AWAY` made the state legible. Hunger was “recognizably the same kind of beast” — same barrel torso, low posture, trough, stubby legs, gold back growth. Weakest: head/legs/harness merge into brown-green shapes at native resolution; the panel covers the lower-left player/straw; the yard is hard to find.
 - **fresh-player-35b (Larkspur, before the porter reorientation):** saw the porter at the cart's far edge, back to camera, hands invisible, ~45 px; L1 lifted the cart ≈17 px and settled; the world label changed `ROUTE · REQUEST · MEASURE` → `LOADED BY MEASURE`; L2 only changed the label to `ENOUGH · ONE MEASURE`. The action was panel/world-label carried rather than visible acting.
-- **Not yet independently observed:** the final porter reorientation, the final 480 px Mossbell HUD, and the current side-on composition at its final camera values. This is a real evidence boundary.
+- **Not yet independently observed:** the final porter position/facing, the final 480/464 px Mossbell HUD, and the final rest-preserving staging. Fresh 35a/35b predate these repairs; the stills are current. This is a real evidence boundary.
+- **Creative critic (PARTLY):** found the rest pose snapped back to `rotation = 0`, both rest and state labels visible, the HUD text extending to 504 under a 480 panel, and the first Larkspur reorientation a no-op. All four were repaired; the critic also noted the animal's head/legs still merge at native resolution.
+- **Engineering critic (SOUND WITH CONDITIONS):** nine targeted tests and rendered probes passed, no new collision/state/input; it additionally found the restored bell behind the animal, the approach shortened to 0.10 units, a 1.92-unit settle, a refusal pointing at the second measure, and the HUD prompt edge. The bell, approach, refusal and HUD were repaired; the settle now moves to the mat rather than sliding in place.
 
 ## Criticism and remaining limits
 
@@ -63,7 +68,7 @@ The after stills show the animal substantially larger and side-on; the trough an
 - Hunger retains the same barrel/trough/low posture and reads as the same kind of animal under gold growth; it is not a fully resolved same-individual recognition.
 - Feeding contact/chewing remains subtle; recovery remains partly text/pose.
 - The HUD still covers lower-left ground at close angles.
-- The Larkspur porter transfer is a plausible correction (side/three-quarter body, hands/load clear of the chair) but was not re-observed after the change.
+- The Larkspur porter transfer is now a concrete correction (north of the cart, facing south/camera, visible carried sack), but it was not re-observed after the change.
 - No audio was changed. Episode 34's captured non-silent audio remains technical evidence, not listening qualification.
 - No human qualification.
 
@@ -88,7 +93,7 @@ Larkspur post-completion: `tests/ep32_larkspur_bridge.gd` or the normal complete
 ## Receipt
 
 - Branch `feat/episode-35-perceptual-direction`; worktree `H:\GithubRepositories\atlas-ep35`
-- Code `700e6e0`; parent Episode 34 docs `303c274`
-- Full verifier: `VERIFY_OK` at `bc458c9`, `WORKTREE_DIRTY=false`.
+- Code `0871e8f`; parent Episode 34 docs `303c274`
+- Full verifier: recorded after the final clean run
 - Atlas local main `19a7c5a`, origin main `6aa20c8`; both preserved
-- OhMyGame PR pending
+- OhMyGame PR: Episode 35 documentation PR after final evidence
