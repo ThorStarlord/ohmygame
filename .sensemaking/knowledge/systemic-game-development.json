@@ -1603,6 +1603,99 @@
         "revisit_when": "Another scene competes with labels or interface.",
         "claim_ceiling": "One scene and UI."
       }
+    },
+    {
+      "id": "observation:ep36-companion-baseline-shared-class",
+      "kind": "observation",
+      "statement": "Before Episode 36, Sigrid and Eira were shared KayKit Barbarian/Mage bodies at 0.75 scale with class hats and no personal ordinary presence; the HUD named them, but at native 1280x720 they read as generic class figures.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-36-companion-identity-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep36-before/00-hearth-before.png",
+        "file:docs/assets/ep36-before/01-table-before.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Larkspur Hearth at 1280x720.",
+        "primary_evidence": "docs/assets/ep36-before/00-hearth-before.png",
+        "original_outcome": "Class silhouettes, not recognizable people.",
+        "revisit_when": "A human compares the final build with this baseline.",
+        "claim_ceiling": "Prepared completed profile; agent visual evidence."
+      }
+    },
+    {
+      "id": "observation:ep36-tags-tools-recognized",
+      "kind": "observation",
+      "statement": "Fresh 36c matched the SIGRID and EIRA tags to distinct bodies and read a route-slip judgment and a report-pattern judgment, but identity was carried significantly by nameplates, tools and HUD text; Eira looked child-sized and her staff was misread as a dipper before it was stowed.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-36-companion-identity-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep36-after/00-hearth-moment-a.png",
+        "file:docs/assets/ep36-after/05-table-crop.png",
+        "file:docs/assets/ep36-fresh-player/00-36a-baseline.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Prepared Larkspur Hearth, final-ish build.",
+        "primary_evidence": "docs/assets/ep36-after/00-hearth-moment-a.png",
+        "original_outcome": "Tags/tools communicated roles; bodies remained small and mostly still.",
+        "revisit_when": "A fresh or human observer sees the final table-anchored moment.",
+        "claim_ceiling": "Agent visual recognition; no human, combat or attachment evidence."
+      }
+    },
+    {
+      "id": "lesson:character-identity-needs-conduct",
+      "kind": "lesson",
+      "statement": "Personal clothing and held tools can distinguish two companions, but profession and temperament become recognizable only when each person makes a distinct judgment in a shared situation and the staging lets their attention, contact and resulting action be seen. Costume plus floating lines remains a dossier, not conduct.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-36-companion-identity-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep36-after/00-hearth-moment-a.png",
+        "file:docs/assets/ep36-after/05-table-crop.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Larkspur Hearth companion moment.",
+        "original_outcome": "Layered tools and lines distinguished roles; bodies remained hard to read at native distance.",
+        "revisit_when": "A stronger character staging or combat presentation is attempted.",
+        "claim_ceiling": "One scene; no human significance or attachment claim."
+      }
+    },
+    {
+      "id": "lesson:stage-at-real-anchor-and-preserve-authority",
+      "kind": "lesson",
+      "statement": "Authored character staging must be anchored to the actual table/prop transforms and ground height, not to an interaction-aisle approximation, and it must refuse to run when a companion has HOLD/FOCUS/PROTECT intent or is human-controlled; presentation cannot silently relocate or erase tactical orders.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-36-companion-identity-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep36-after/00-hearth-moment-a.png",
+        "file:docs/assets/ep36-after/01-hearth-moment-b.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Episode 36 Hearth moment and companion authority.",
+        "original_outcome": "The first staging was 1.85m off the table and moved HOLD companions; both were repaired.",
+        "revisit_when": "Another authored companion presentation is built.",
+        "claim_ceiling": "One presentation; not a general scheduler."
+      }
+    },
+    {
+      "id": "lesson:personal-layer-must-follow-skeleton",
+      "kind": "lesson",
+      "statement": "A procedural personal layer over a shared animated character must be bone-attached or skinned, not fixed to the model root, and its head/hair must match the hidden model's scale; otherwise the face and clothing detach during locomotion and the identity reads as a mask pasted on a class body.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-36-companion-identity-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep36-after/04-sigrid-eira-names.png",
+        "file:docs/assets/ep36-after/05-table-crop.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Episode 36 companion overlays.",
+        "original_outcome": "The overlay is static and Sigrid's head is scale-mismatched; this remains unresolved.",
+        "revisit_when": "The next character-production increment.",
+        "claim_ceiling": "Known engineering limitation; not fixed in this episode."
+      }
     }
   ],
   "relations": [
@@ -3078,6 +3171,42 @@
       "object": "lesson:perception-is-composition-not-detail",
       "evidence_refs": [
         "file:docs/pilots/2026-12-04-episode-35-perceptual-direction-v1.md"
+      ]
+    },
+    {
+      "id": "rel:ep36-conduct-learned-from-baseline",
+      "subject": "lesson:character-identity-needs-conduct",
+      "predicate": "learned_from",
+      "object": "observation:ep36-companion-baseline-shared-class",
+      "evidence_refs": [
+        "file:docs/assets/ep36-before/00-hearth-before.png"
+      ]
+    },
+    {
+      "id": "rel:ep36-conduct-references-final",
+      "subject": "lesson:character-identity-needs-conduct",
+      "predicate": "references",
+      "object": "observation:ep36-tags-tools-recognized",
+      "evidence_refs": [
+        "file:docs/assets/ep36-after/00-hearth-moment-a.png"
+      ]
+    },
+    {
+      "id": "rel:ep36-anchor-learned-from-final",
+      "subject": "lesson:stage-at-real-anchor-and-preserve-authority",
+      "predicate": "learned_from",
+      "object": "observation:ep36-tags-tools-recognized",
+      "evidence_refs": [
+        "file:docs/assets/ep36-after/01-hearth-moment-b.png"
+      ]
+    },
+    {
+      "id": "rel:ep36-overlay-learned-from-final",
+      "subject": "lesson:personal-layer-must-follow-skeleton",
+      "predicate": "learned_from",
+      "object": "observation:ep36-tags-tools-recognized",
+      "evidence_refs": [
+        "file:docs/assets/ep36-after/04-sigrid-eira-names.png"
       ]
     }
   ]
