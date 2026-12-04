@@ -42,7 +42,7 @@ Larkspur: focus 7.6/9.6/7.6 FOV58; porter (5.5,12.2) north of the cart with rota
 ## Verification
 
 - `smoke_ep33_production`, `smoke_ep34_brambleback`, `smoke_ep31_mossbell_civic`, `smoke_ep32_homecoming` pass locally.
-- Full verifier: recorded after the final clean run.
+- Full verifier: `VERIFY_OK` at `a94a7cf`, `WORKTREE_DIRTY=false`.
 - No new performance measurement; the composition removes foreground rails/posts and does not add costly geometry; the Omni fill is shadowless.
 
 ## Limits
@@ -51,6 +51,6 @@ The animal's head/legs/harness still merge at 1280×720; six-leg count remains w
 
 ## Receipt
 
-- Code `0871e8f`; docs/evidence final; parent `303c274`; worktree clean after final verification.
+- Code `0871e8f`; docs/evidence `a94a7cf` (receipt commit follows); parent `303c274`; worktree clean; `VERIFY_OK`.
 - Atlas local main `19a7c5a`, origin main `6aa20c8`; preserved.
 - OhMyGame PR pending.
