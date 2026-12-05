@@ -2515,6 +2515,96 @@
         "revisit_when": "Authored Environmental Production v2.",
         "claim_ceiling": "One asset family."
       }
+    },
+    {
+      "id": "observation:ep45-banks",
+      "kind": "observation",
+      "statement": "Episode 45 replaced the 40 freestanding authored cliff instances with four coordinated ravine-bank GLBs (subdivided/displaced low strips, moss tops) and an open-front refuge; landscape nodes dropped 353→317, no collision/authority change, and the environment smoke now checks ≥4 bank instances and refuge height.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-45-crossing-legible-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep45-after/00-approach.png",
+        "file:docs/assets/ep45-after/01-bridge.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Approach/Bridge.",
+        "primary_evidence": "docs/assets/ep45-after/01-bridge.png",
+        "original_outcome": "Asset family simplified; bridge still weakly legible.",
+        "revisit_when": "Transfer to another subject.",
+        "claim_ceiling": "Agent stills."
+      }
+    },
+    {
+      "id": "observation:ep45-refuge-open",
+      "kind": "observation",
+      "statement": "The refuge was re-authored with an open +Z front, overhanging roof, four posts and front-facing shelf/crates/board/lantern. It now reads as a small open shelter rather than a fully closed box, though still boxy and without strong regional detail.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-45-crossing-legible-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep45-after/00-approach.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Approach.",
+        "primary_evidence": "docs/assets/ep45-after/00-approach.png",
+        "original_outcome": "Shelter function more legible.",
+        "revisit_when": "Next architecture.",
+        "claim_ceiling": "One view."
+      }
+    },
+    {
+      "id": "observation:ep45-bridge-not-legible",
+      "kind": "observation",
+      "statement": "From the normal Bridge camera the far bank/ravine still reads weakly: the right bank appears as a green/pale shelf, the drop is mostly shadow, and the slab edge/no-horizon remain. Reducing 40 cliffs to 4 banks removed the dominant pale wall but did not make the crossing convincingly legible.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-45-crossing-legible-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep45-after/01-bridge.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Bridge, stills.",
+        "primary_evidence": "docs/assets/ep45-after/01-bridge.png",
+        "original_outcome": "Composition still partial.",
+        "revisit_when": "Stop Causeway iteration/transfer.",
+        "claim_ceiling": "No fresh observer."
+      }
+    },
+    {
+      "id": "observation:ep45-verifier",
+      "kind": "observation",
+      "statement": "Full verifier VERIFY_OK at 73c788a with WORKTREE_DIRTY=false; full First Journey 3/3, 0 defeats. No independent recheck of the Episode 45 banks/refuge returned.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-45-crossing-legible-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep45-after/00-approach.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Verification.",
+        "primary_evidence": "docs/assets/ep45-after/00-approach.png",
+        "original_outcome": "Technical closure.",
+        "revisit_when": "Next candidate.",
+        "claim_ceiling": "One run."
+      }
+    },
+    {
+      "id": "lesson:stop-iterating-causeway",
+      "kind": "lesson",
+      "statement": "Replacing forty authored cliff modules with four coherent banks and opening the refuge was a real asset/composition improvement, but it did not make the crossing convincingly legible. After four episodes of Causeway landscape work, further local iteration has diminishing artistic return; the authored capability should be transferred to a different subject rather than continuing to add/modify Causeway assets.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-45-crossing-legible-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep45-after/01-bridge.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Causeway.",
+        "original_outcome": "Partial; stop and transfer.",
+        "revisit_when": "Regional transfer or transformation.",
+        "claim_ceiling": "One corridor; no human."
+      }
     }
   ],
   "relations": [
@@ -4350,6 +4440,42 @@
       "object": "observation:ep44-fresh-negative",
       "evidence_refs": [
         "file:docs/assets/ep44-after/01-bridge.png"
+      ]
+    },
+    {
+      "id": "rel:ep45-refuge-learned-from-banks",
+      "subject": "observation:ep45-refuge-open",
+      "predicate": "learned_from",
+      "object": "observation:ep45-banks",
+      "evidence_refs": [
+        "file:docs/assets/ep45-after/00-approach.png"
+      ]
+    },
+    {
+      "id": "rel:ep45-bridge-references-banks",
+      "subject": "observation:ep45-bridge-not-legible",
+      "predicate": "references",
+      "object": "observation:ep45-banks",
+      "evidence_refs": [
+        "file:docs/assets/ep45-after/01-bridge.png"
+      ]
+    },
+    {
+      "id": "rel:ep45-verifier-references-banks",
+      "subject": "observation:ep45-verifier",
+      "predicate": "references",
+      "object": "observation:ep45-banks",
+      "evidence_refs": [
+        "file:docs/assets/ep45-after/00-approach.png"
+      ]
+    },
+    {
+      "id": "rel:ep45-lesson-learned-from-bridge",
+      "subject": "lesson:stop-iterating-causeway",
+      "predicate": "learned_from",
+      "object": "observation:ep45-bridge-not-legible",
+      "evidence_refs": [
+        "file:docs/assets/ep45-after/01-bridge.png"
       ]
     }
   ]
