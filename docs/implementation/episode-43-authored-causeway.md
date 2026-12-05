@@ -4,7 +4,7 @@
 
 ## Files
 
-- `game/scripts/world/causeway_landscape.gd` — camera-visible art pass: terrain UVs and subtle noise albedo, three tree forms with colour variation, box ravine cliff walls/talus, Waykeeper refuge, stone kept flat.
+- `game/scripts/world/causeway_landscape.gd` — camera-visible art pass: terrain UVs and subtle noise albedo, three tree forms with colour variation, box ravine cliff walls, Waykeeper refuge, stone kept flat.
 - `game/ruined_causeway.tscn` — isometric camera offset `(8,10,8)` → `(8,8,8)`; no ownership/input change.
 - `docs/assets/ep43-before/`, `ep43-after/`.
 
@@ -18,7 +18,7 @@ Production is hybrid authored/recomposed: local Blender was unavailable, so form
 
 - Camera lowered by 2 m (y offset 10→8); same offset x/z, same target and screen-relative aiming.
 - Terrain: UVs at 0.06 scale; generated FastNoiseLite albedo (512, seed 4301) ramped 0.72–1.0; vertex colours retained.
-- Trees: 120 instances now choose conifer cone, broadleaf sphere or two-tier conifer; per-tree crown colour/height variation; ridge clustering.
+- Trees: 88 placed instances now choose conifer cone, broadleaf sphere or two-tier conifer; per-tree crown colour/height variation; ridge clustering.
 - Ravine: cliff walls 9 m tall at z=−8/−16 outside the bridge span, plus talus; no collision.
 - Waykeeper refuge at x=−8.6, z=5: stone/timber shelter, supply shelf/crates, route board, warm lamp; outside playable footprint.
 - Stone materials kept flat after a speckled full-noise test was rejected.
@@ -38,6 +38,15 @@ Landscape nodes 402 (from 313); terrain texture generated at runtime; draw-call/
 ## Fresh
 
 Fresh 43a still reads a well-lit model of a courtyard: no horizon/sky, flat plane beyond, hard terrace seam, vacant centre, generic/repeated architecture, enemies not readable without labels, and the bridge far side unresolved.
+
+## Engineering conditions repaired
+
+- Refuge relocated outside the gatehouse tower/lintel and seated on terrain.
+- Buried talus removed.
+- Cliff boxes moved outside bridge footprint.
+- Terrain normals derived from heightfield slopes.
+- Noise texture cached statically; tree crown materials shared; boss-east conifers pruned.
+- Smoke normal check accepts true up-facing slope normals.
 
 ## Limits
 
