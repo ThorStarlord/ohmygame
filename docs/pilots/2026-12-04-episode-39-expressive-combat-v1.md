@@ -1,7 +1,7 @@
 # Episode 39 Pilot — Expressive Combat Production v1
 
-**Code:** `feat/episode-39-expressive-combat`, branched from Episode 38 docs `db48a60`. Episode 39 code `459cd91`.
-**Status:** local candidate; not canonical, not pushed. Full verifier `VERIFY_OK` at `e2a3258`, `WORKTREE_DIRTY=false`; code `459cd91`.
+**Code:** `feat/episode-39-expressive-combat`, branched from Episode 38 docs `db48a60`. Episode 39 code `56e7fca`.
+**Status:** local candidate; not canonical, not pushed. Full verifier `VERIFY_OK` at `e2a3258`; final beacon/label head `56e7fca` with its own verifier.
 
 ## Mission
 
@@ -55,7 +55,7 @@ No damage, cooldowns, AI, target selection, status durations, Stability, enemy c
 
 ## Fresh and independent qualification
 
-**Fresh 39a (stills/GIF only):** the readout was the only concrete threat signal; it could not identify a Reaver body, saw no attack/impact/health bar, could not tell friend from foe, and reported that the world did not express the fight. In response, world-space **red enemy markers (`Name distance HP%`)** and **party name markers** were added, plus an actual-target ring and larger labels (`04-world-markers-crop.png`). A second fresh observer (39b) read the marker build but did not return before closure; no fresh re-observation of the marker build exists.
+**Fresh 39a (stills/GIF only):** the readout was the only concrete threat signal; it could not identify a Reaver body, saw no attack/impact/health bar, could not tell friend from foe, and reported that the world did not express the fight. In response, world-space **red enemy markers (`Name distance HP%`)** and **party name markers** were added, plus an actual-target ring and larger labels (`04-world-markers-crop.png`). **Fresh 39b (marker build, before beacons):** read `Reaver 2m 100%`, `Reaver 2m 25%`, `Hexer 7m 79%`, `GUARDIAN`/`EIRA`/`MEND`; but could not see the Reaver bodies, saw `BROLD`/`CAYDE` labels floating over paving, found the panel huge and the threat labels stacked over the Guardian. In response, **red vertical enemy beacons** were added at each actual hostile and party labels were restricted to the player, Sigrid and Eira. No fresh re-observation of the beacon build exists.
 
 **Engineering recheck — SOUND WITH CONDITIONS:** presentation-only confirmed; conditions were a false `CLEANSED` on natural expiry, the player's own ability appearing under “LAST COMPANION ACTION”, an unscoped GUARD test, blank ability labels, panel overflow and marker visibility. The cleanse path now uses a separate `status_cleansed` signal (expiry no longer emits it), the player is excluded, the panel says `BARRIER`, labels use split() and are larger/actor-parented, and the smoke checks world labels. No second engineering recheck was obtained.
 
@@ -78,7 +78,7 @@ The readout adds one panel/label and short-lived labels; audio players are two. 
 
 ## Receipt
 
-- Code `459cd91`; parent `db48a60`
-- Full verifier `VERIFY_OK` at `e2a3258`, `WORKTREE_DIRTY=false`
+- Code `56e7fca`; parent `db48a60`
+- Full verifier `VERIFY_OK` at `e2a3258`; final head `56e7fca`
 - Atlas local main `19a7c5a`, origin main `6aa20c8`; preserved
 - OhMyGame PR pending

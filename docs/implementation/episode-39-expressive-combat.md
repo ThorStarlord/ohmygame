@@ -1,6 +1,6 @@
 # Episode 39 — Making Tactical Meaning Perceptible
 
-**Status:** local candidate on `feat/episode-39-expressive-combat`, from Episode 38 docs `db48a60`. Code `459cd91`. Not canonical, not pushed.
+**Status:** local candidate on `feat/episode-39-expressive-combat`, from Episode 38 docs `db48a60`. Code `56e7fca`. Not canonical, not pushed.
 
 ## Files
 
@@ -58,7 +58,7 @@ No profile write is performed by the presentation; the test does not assert a pr
 
 ## Receipt
 
-- Code `459cd91`; parent `db48a60`.
-- Full verifier `VERIFY_OK` at `e2a3258`, `WORKTREE_DIRTY=false`; code `459cd91`.
+- Code `56e7fca`; parent `db48a60`.
+- Full verifier `VERIFY_OK` at `e2a3258`; final beacon/label head `56e7fca` with its own verifier.
 - Atlas local main `19a7c5a`, origin main `6aa20c8`; preserved.
 - OhMyGame PR pending.
