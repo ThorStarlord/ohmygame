@@ -19,14 +19,14 @@ The asset was not missing or unsuitable. The rendered body was simply too small/
 - `game/ruined_causeway.tscn` — camera offset (8,10,8), fov 68.
 - `game/scripts/visual/actor_visual.gd` — hostile-only no-shadow fill light (`range 2.8`, `energy 1.05`).
 - `game/scripts/world/combat_presentation.gd` — compact readout `470×92`; nearest-target ring removed; beacons/HP/party labels retained.
-- `game/scripts/runtime/area_strike.gd`, `line_strike.gd` — full boundary for the entire warning; alpha-only progress; source validity guard for a freed source.
+- `game/scripts/runtime/area_strike.gd`, `line_strike.gd`, `hook_line.gd` — full boundary for the entire warning; alpha-only progress; stable source instance ID cancels the pending strike if the caster dies; HookLine full 2×width zone; LineStrike spawned at ground height.
 - `tests/smoke_ep40_enemy_visibility.gd`, `smoke_ep40_telegraph.gd`, `smoke_ep40_legit_route.gd`; registered in both verifiers.
 - `tests/play_ep40_walk.gd` — actual input route from Approach through the gate to Bridge/Courtyard.
 
 ## Authority preserved
 
-- Collision capsules, attack reach, targeting, navigation, spawn positions, enemy behavior, damage, statuses, cooldowns and encounter topology unchanged.
-- Camera is presentation-only; player control and input ownership unchanged.
+- Collision capsules, attack reach, targeting, navigation, spawn positions, enemy behavior, statuses, cooldowns and encounter topology unchanged.
+- Camera is presentation-only; player control and input ownership unchanged. It feeds screen-relative mouse aim for DPS, so the screen-to-world mapping changes with framing, though input rules do not.
 - Telegraph timings/radii/width/length/damage unchanged.
 - No new enemy, ability, status, progression resource or combat authority.
 

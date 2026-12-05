@@ -1,7 +1,7 @@
 # Episode 40 Pilot — Expressive Combat Production v2
 
 **Code:** `feat/episode-40-embodied-combat`, branched from Episode 39 docs `9a428df` (code `56e7fca`).
-**Status:** local candidate; not canonical, not pushed. Full verifier `VERIFY_OK` at `445683c`; final telegraph-rim head has its own verifier.
+**Status:** local candidate; not canonical, not pushed. Full verifier `VERIFY_OK` at `ef02f64`, `WORKTREE_DIRTY=false`.
 
 ## Recovered foundation
 
@@ -31,7 +31,7 @@ Direct runtime inspection of the actual bridge:
 
 ### Interface
 
-- Episode 39 panel reduced from `500×210` to `470×92`, font 12; no empty section padding.
+- Episode 39 panel reduced to three compact lines (`THREATS / STATUS / ACTION`, `470×78`, font 12); no blank separators. Threat state now says `MELEE`/`RANGED`/`CAST` (capability), not a fabricated `STRIKE`/`FRACTURE` commitment.
 - Nearest-hostile target ring **removed**: nearest is not the player's selected target and the ring implied a targeting relationship the authority does not provide.
 - Enemy beacons/HP labels remain supporting aids, not the primary representation.
 
@@ -39,7 +39,7 @@ Direct runtime inspection of the actual bridge:
 
 - `AreaStrike` and `LineStrike` now display the **full authored boundary for the whole warning interval**; progress is expressed by alpha only.
 - Radius `2.0`, width `3.2`, length `3.8`, delays, damage and resolution are unchanged.
-- A real Courtyard defect was found and fixed: an area strike could resolve after its source actor was freed and pass a freed object to `take_damage`. The source is now passed only if valid; damage authority is unchanged.
+- A real Courtyard/Elite defect was found and fixed: area/line/hook strikes could resolve after their caster died, passing a freed source (and losing facing mitigation if null). Pending strikes now cancel when their source instance ID becomes invalid; this intentionally removes posthumous damage and preserves source attribution while the caster lives. HookLine also now displays its full 2×width hit zone and no longer shrinks; LineStrike is spawned at ground height.
 
 ## Legitimate route
 
@@ -70,7 +70,7 @@ This replaces the Episode 39 prepared bridge-trigger probe. The earlier blockage
 ## Tests
 
 - `smoke_ep40_enemy_visibility` — 3 hostiles, visible models, scale ≥0.84, hostile fill, capsule `0.5/1.8` unchanged.
-- `smoke_ep40_telegraph` — full boundary at 0.2 s, resolution/cleanup.
+- `smoke_ep40_telegraph` — full boundary at 0.2 s, source-death cancellation, resolution/cleanup.
 - `smoke_ep40_legit_route` — actual Approach clear, gate opening, Bridge activation.
 - Episode 39 smoke still passes.
 
@@ -99,6 +99,6 @@ This replaces the Episode 39 prepared bridge-trigger probe. The earlier blockage
 ## Receipt
 
 - Code pending commit; parent `9a428df`
-- Full verifier `VERIFY_OK` at `445683c`; final rim verifier pending
+- Full verifier `VERIFY_OK` at `ef02f64`, `WORKTREE_DIRTY=false`
 - Atlas main `19a7c5a` / origin `6aa20c8` preserved
 - OhMyGame PR pending
