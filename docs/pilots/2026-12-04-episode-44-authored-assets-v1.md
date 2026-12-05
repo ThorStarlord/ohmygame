@@ -35,12 +35,16 @@
 
 Fresh 44a recognized that the cliff is genuinely no longer a box: irregular faceted mass, uneven silhouette, useful enclosing mass at overview. It also found: the bridge frame dominated by one pale rock plane with no span/parapet/far side; the refuge still reads as a literal open-topped box with a clipped flat teal panel; a new courtyard cube reads as placeholder/target; characters largely identified by detached labels; enemies not visible as bodies; no sky/horizon; flat green plane/hard slab edge remains. The after was judged weaker than the before around the mid-ground because the authored cliff/refuge replaced a more authored gatehouse/stall. The authored cliffs were then scaled down and moved outside the bridge, but there is no fresh re-observation of that revision.
 
+## Engineering recheck — NOT SOUND, blockers repaired
+
+Independent engineering found the refuge authored on the wrong Blender axis (roof a vertical panel, ~5.4 m tall in-game), cliffs still cutting the bridge deck and standing 3.88 m above floor, no authored-asset test, dead rock/lamp/shadows and stale docs. Repairs: cube helper now converts (x,height,z) to Blender (x,z,y); refuge re-exported with a horizontal roof; cliffs moved to |x|≈10.2 and scaled to 0.55 height so their tops stay below the deck; lamp repositioned; authored asset metadata + smoke assertions for 40 cliffs, refuge AABB height, and no cliffs near the bridge. No independent recheck of the repairs was obtained.
+
 ## Limits
 
 - Geometry remains faceted/low-poly and material-only; no UV textures authored.
 - The cliffs read as a pale quarry wall from the Approach and still do not fully resolve the crossing composition.
 - Refuge is visible but blank-walled from some angles.
-- Fresh 44a negative; independent engineering recheck pending; no performance measurement.
+- Fresh 44a pre-repair negative; independent repair recheck pending; no performance measurement.
 - Tool/licence: Blender is GPL; original assets authored by this session, no external asset licences.
 
 ## Receipt

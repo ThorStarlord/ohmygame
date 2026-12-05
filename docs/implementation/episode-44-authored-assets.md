@@ -30,6 +30,13 @@ No collision or gameplay authority changes. Environment smoke passes; full verif
 
 Fresh 44a: authored cliff reads as stronger enclosing rock mass, but bridge composition is dominated by pale rock, refuge remains box-like, enemies are label-only, and no horizon/terrace edge persists. No post-revision fresh observation.
 
+## Engineering repairs
+
+- Blender Z-up conversion fixed in the cube helper; refuge re-exported with horizontal roof.
+- Cliffs moved outside bridge (|x|≈10.2) and lowered (scale y 0.55), tops below deck.
+- Lamp light moved toward authored lantern; authored cliff/refuge metadata and smoke assertions added.
+- Dead ROCK_A preload and unused moss claims remain to reconcile.
+
 ## Limits
 
 Faceted low-poly art; no UV textures; cliffs read as pale wall from Approach; refuge blank-walled from some angles; fresh/engineering pending; no performance measurement.
