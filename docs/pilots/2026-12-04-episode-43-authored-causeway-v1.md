@@ -1,7 +1,7 @@
 # Episode 43 Pilot — Environmental Art Direction and Asset Production v1
 
 **Code:** `feat/episode-43-authored-causeway`, from Episode 42 docs `a398b88` (code `e64df46`).
-**Status:** local candidate; not canonical, not pushed. Full verifier `VERIFY_OK` at `f5e8585`, `WORKTREE_DIRTY=false`.
+**Status:** local candidate; not canonical, not pushed. Full verifier `VERIFY_OK` at `bf74c36`, `WORKTREE_DIRTY=false`.
 
 ## Recovered foundation
 
@@ -52,6 +52,12 @@ No collision, navigation, encounter, gate, progression, camera ownership, input 
 
 Fresh 43a recognized real gains: a lower camera, warm directional key, long soft shadows, varied conifer/round treeline, lit gatehouse, teal accents and a bridge view that reads as dusk architecture. It still called the result a well-lit *model* of a courtyard, not a place in a landscape: no horizon/sky, flat green plane beyond the terrace, hard bevel/black seam, vacant centre, props as isolated islands, no functional door/stairs/gate/cart/well, four architectural vocabularies, identical repeated panels/ornaments, and enemies that read as pale sacks or rubble without labels. The bridge’s far side and what it crosses remain black fill.
 
+## Engineering recheck — SOUND WITH CONDITIONS
+
+Independent engineering confirmed no blocking collision/navigation/authority defect and preserved screen-relative input, but found major presentation conditions: the refuge intersected the gatehouse tower/lintel and floated; all 20 talus boxes were buried; the terrain noise caused a ~110 ms per-load first-frame hitch; trees were 88 placed, not 120; normals were all +Y; camera edge occlusions (boss-east conifer, courtyard-east arcade lintel) appeared; smoke did not cover the new work.
+
+Repairs: refuge relocated to x=-8.6,z=9 outside the tower and seated on terrain; buried talus removed; cliff boxes moved outside the bridge footprint; terrain normals derived from the heightfield; noise texture statically cached and tree crown materials shared; boss-east conifers pruned; smoke normal check now accepts true up-facing slope normals. The ~110 ms first-load texture generation was not re-measured; no independent recheck of the repairs was obtained. Camera edge occlusions remain a minor limitation.
+
 ## Limits
 
 - No local modeling tool; authored meshes remain primitive-derived, not production sculpts.
@@ -59,7 +65,7 @@ Fresh 43a recognized real gains: a lower camera, warm directional key, long soft
 - Ravine cliffs are box segments, not authored rock forms; the bridge still reads partly as a stage pier.
 - The larger Lantern Vale regional identity remains generic.
 - No same-place restoration production.
-- No human qualification; fresh 43a negative; independent engineering recheck pending.
+- No human qualification; fresh 43a negative; independent repair recheck pending.
 
 ## Disposition
 
@@ -67,6 +73,6 @@ Fresh 43a recognized real gains: a lower camera, warm directional key, long soft
 
 ## Receipt
 
-- Parent `a398b88`; code/verifier `f5e8585`.
+- Parent `a398b88`; code/verifier `bf74c36`.
 - Atlas main `19a7c5a` / origin `6aa20c8` preserved.
 - OhMyGame PR pending.
