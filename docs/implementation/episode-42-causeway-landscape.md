@@ -35,12 +35,20 @@ Before `ep42-before/00-hearth-before.png`; after `00-approach-start.png`, `01-br
 
 Fresh 42a still reads a flat green tabletop, cloned trees, no sky/horizon, and a bridge whose ravine is asserted by architecture/labels rather than visible landform. The heightfield did not resolve the camera-composed diorama.
 
+## Blockers repaired after independent recheck
+
+- Ridges moved outward/lower to keep the camera line above terrain.
+- Far terrain term moved beyond every playable floor; per-floor mesh sampling now asserts no vertex above y=0.02.
+- Winding reversed, normals up, cull back.
+- Dead `_valley/_ravine` removed.
+- Environment smoke now checks floor clearance, normals, ridge placement and gate.
+
 ## Limits
 
 Low-poly trees, broad slopes, no sky, restoration unchanged, no human qualification, no independent recheck, no frame-time measurement.
 
 ## Receipt
 
-- Parent `0290a96`; code/verifier `6337c97`.
+- Parent `0290a96`; code/verifier `e64df46`.
 - Atlas main `19a7c5a` / origin `6aa20c8` preserved.
 - OhMyGame PR pending.

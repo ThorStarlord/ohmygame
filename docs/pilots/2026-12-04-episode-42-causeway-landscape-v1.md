@@ -1,7 +1,7 @@
 # Episode 42 Pilot — Spatial and Environmental Production v2
 
 **Code:** `feat/episode-42-causeway-landscape`, from Episode 41 `0290a96`.
-**Status:** local candidate; not canonical, not pushed. Full verifier `VERIFY_OK` at `6337c97`, `WORKTREE_DIRTY=false`.
+**Status:** local candidate; not canonical, not pushed. Full verifier `VERIFY_OK` at `e64df46`, `WORKTREE_DIRTY=false`.
 
 ## Recovered foundation
 
@@ -54,6 +54,12 @@ The road now crosses a ravine at the bridge (z≈−12), with plateau approaches
 
 Fresh 42a read the torch-lit threshold/compound and its warm stone/teal palette, but still described the surrounding landscape as a flat dark-green tabletop: hard straight platform cuts, 6–8 cloned conifers and one boulder, no sky/horizon, no visible ravine floor or cliff walls from the play shots, the bridge disappearing off-frame, generic ancient-Mediterranean identity, and close combat readable but range threats not matched to bodies. It called the bridge a stage wing, not a crossing. The heightfield exists, but the camera-composed views still do not sell the drop; the fresh observer could not reconcile the before/after geography.
 
+## Independent engineering recheck — NOT SOUND, blockers repaired
+
+The Ep42 recheck found: `EastRidge` at x[16,40] top y=10 occluded the isometric camera from legal east-side boss/courtyard floor; the terrain far-term started at |z+20|=32 and raised the rear 72 m² of BossGround above y=0, hiding y=0.03 telegraphs; terrain winding/normals were inverted and only `CULL_DISABLED` masked it; dead `_valley/_ravine` still contained latent floor-covering geometry.
+
+Repairs: ridges moved to x≈±46 with top y≈5; far term starts at |z+20|≥70, outside every floor; side hills start at |x|=14; triangle winding reversed and normals explicitly up with `CULL_BACK`; dead `_valley/_ravine` removed. `smoke_ep41_environment` now samples every floor's mesh vertices for terrain above y=0.02, asserts +Y normals, ridge position/height and gate position. A clean full verifier was rerun after these repairs. **No independent recheck of the repaired build was obtained.**
+
 ## Limits
 
 - Trees are low-poly and sparse; hills still read as broad slopes, not a fully natural landform.
@@ -69,6 +75,6 @@ Fresh 42a read the torch-lit threshold/compound and its warm stone/teal palette,
 
 ## Receipt
 
-- Parent `0290a96`; code/verifier `6337c97`.
+- Parent `0290a96`; code/verifier `e64df46`.
 - Atlas main `19a7c5a` / origin `6aa20c8` preserved.
 - OhMyGame PR pending.
