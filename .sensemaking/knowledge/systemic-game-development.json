@@ -1881,6 +1881,97 @@
         "revisit_when": "Another rig/attachment.",
         "claim_ceiling": "One rig; no general framework."
       }
+    },
+    {
+      "id": "observation:ep39-bridge-baseline-silent",
+      "kind": "observation",
+      "statement": "The Ruined Causeway bridge (Reaver x2 + Hexer) baseline showed only a debug Job/Guard/HP/Stamina line and the progression panel: no threat names/distances, conditions, companion actions, enemy markers, damage numbers or readable enemies at native 1280x720.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-39-expressive-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep39-before/00-causeway-before.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Prepared bridge-trigger state, Episode 38 code.",
+        "primary_evidence": "docs/assets/ep39-before/00-causeway-before.png",
+        "original_outcome": "Combat information absent or textual-only.",
+        "revisit_when": "A human or stronger capture.",
+        "claim_ceiling": "Stills only."
+      }
+    },
+    {
+      "id": "observation:ep39-readout-markers-bound",
+      "kind": "observation",
+      "statement": "Episode 39 added a presentation-only tactical readout (actual hostile name/distance/state, party barrier/statuses, last companion ability_executed) and world markers/HP% for enemies and party, plus actual damage/status/cleanse labels and two bound WAVs. No combat state or authority was changed.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-39-expressive-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/00-causeway-after.png",
+        "file:docs/assets/ep39-after/04-world-markers-crop.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Prepared bridge encounter, 1280x720.",
+        "primary_evidence": "docs/assets/ep39-after/00-causeway-after.png",
+        "original_outcome": "Threats and party identity visible in-world; readout textual.",
+        "revisit_when": "A second fresh observer or human.",
+        "claim_ceiling": "Agent stills; no temporal/human qualification."
+      }
+    },
+    {
+      "id": "observation:ep39-fresh-no-bodies",
+      "kind": "observation",
+      "statement": "Fresh 39a (pre-marker stills) saw the readout as the only concrete threat signal, could not point to a Reaver, could not tell friend from foe, and saw no attack/impact/health bar. World enemy/party markers with HP% were added after that observation; no fresh re-observation of the marker build returned.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-39-expressive-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/04-world-markers-crop.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Stills/GIF only.",
+        "primary_evidence": "docs/assets/ep39-after/04-world-markers-crop.png",
+        "original_outcome": "Negative pre-marker evidence preserved.",
+        "revisit_when": "A live fresh session.",
+        "claim_ceiling": "No live/fresh confirmation of markers."
+      }
+    },
+    {
+      "id": "observation:ep39-recheck-conditions",
+      "kind": "observation",
+      "statement": "Independent engineering recheck found the presentation presentation-only and correctly bound except for false CLEANSED on natural expiry, player abilities under LAST COMPANION ACTION, an unscoped GUARD test, blank ability labels and panel overflow. Those were repaired (separate status_cleansed, player excluded, BARRIER/test scope, split(), larger labels); no second recheck was obtained.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-39-expressive-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/00-causeway-after.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Code review, no engine run.",
+        "primary_evidence": "docs/assets/ep39-after/00-causeway-after.png",
+        "original_outcome": "SOUND WITH CONDITIONS; conditions repaired without recheck.",
+        "revisit_when": "The next combat episode.",
+        "claim_ceiling": "No final SOUND recheck."
+      }
+    },
+    {
+      "id": "lesson:presentation-reveals-authority",
+      "kind": "lesson",
+      "statement": "Combat presentation becomes meaningful when it reveals authoritative state and events (enemy composition/range, party barrier/statuses, actual ability_executed, damage deltas) and fails when it becomes a text log over invisible bodies. World markers tied to the actual actors were necessary; the readout alone did not make the fight perceptible.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-39-expressive-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/00-causeway-after.png",
+        "file:docs/assets/ep39-after/04-world-markers-crop.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Bridge encounter.",
+        "original_outcome": "Readout alone felt like a log; markers improved attribution.",
+        "revisit_when": "Another combat encounter.",
+        "claim_ceiling": "One encounter; no human readability result."
+      }
     }
   ],
   "relations": [
@@ -3464,6 +3555,42 @@
       "object": "observation:ep38-offsets-constant",
       "evidence_refs": [
         "file:docs/assets/ep38-after/00-hearth-coherent.png"
+      ]
+    },
+    {
+      "id": "rel:ep39-readout-learned-from-baseline",
+      "subject": "observation:ep39-readout-markers-bound",
+      "predicate": "learned_from",
+      "object": "observation:ep39-bridge-baseline-silent",
+      "evidence_refs": [
+        "file:docs/assets/ep39-before/00-causeway-before.png"
+      ]
+    },
+    {
+      "id": "rel:ep39-fresh-learned-from-marker",
+      "subject": "observation:ep39-fresh-no-bodies",
+      "predicate": "references",
+      "object": "observation:ep39-readout-markers-bound",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/04-world-markers-crop.png"
+      ]
+    },
+    {
+      "id": "rel:ep39-recheck-learned-from-readout",
+      "subject": "observation:ep39-recheck-conditions",
+      "predicate": "learned_from",
+      "object": "observation:ep39-readout-markers-bound",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/00-causeway-after.png"
+      ]
+    },
+    {
+      "id": "rel:ep39-lesson-references-baseline",
+      "subject": "lesson:presentation-reveals-authority",
+      "predicate": "references",
+      "object": "observation:ep39-bridge-baseline-silent",
+      "evidence_refs": [
+        "file:docs/assets/ep39-before/00-causeway-before.png"
       ]
     }
   ]
