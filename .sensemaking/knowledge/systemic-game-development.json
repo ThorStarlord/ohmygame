@@ -1972,6 +1972,95 @@
         "revisit_when": "Another combat encounter.",
         "claim_ceiling": "One encounter; no human readability result."
       }
+    },
+    {
+      "id": "observation:ep39-world-markers-beacons",
+      "kind": "observation",
+      "statement": "After fresh 39b could not see Reaver bodies and found Brold/Cayde labels floating over paving, Episode 39 added red vertical beacons at each actual hostile and restricted party labels to the player, Sigrid and Eira. The readout and markers remain presentation-only.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-39-expressive-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/00-causeway-after.png",
+        "file:docs/assets/ep39-after/04-world-markers-crop.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Prepared bridge encounter.",
+        "primary_evidence": "docs/assets/ep39-after/00-causeway-after.png",
+        "original_outcome": "Enemy positions now have a world anchor; no fresh recheck.",
+        "revisit_when": "A live fresh observer.",
+        "claim_ceiling": "Agent stills only."
+      }
+    },
+    {
+      "id": "observation:ep39-clean-compromise",
+      "kind": "observation",
+      "statement": "The committed Episode 39 bridge evidence still lacks visible Reaver bodies, end-to-end Fracture→cleanse, damage numbers, and death/kill feedback; the readout and beacons carry the tactical state rather than the enemies themselves.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-39-expressive-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/00-causeway-after.png",
+        "file:docs/assets/ep39-after/04-world-markers-crop.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Prepared bridge, stills/GIF.",
+        "primary_evidence": "docs/assets/ep39-after/04-world-markers-crop.png",
+        "original_outcome": "Negative limits preserved.",
+        "revisit_when": "Expressive Combat v2.",
+        "claim_ceiling": "Agent visual evidence only."
+      }
+    },
+    {
+      "id": "lesson:markers-need-world-anchors",
+      "kind": "lesson",
+      "statement": "A readable tactical layer needs a world anchor for each actual actor: floating name/HP labels alone can stack over empty paving when the enemy body is dark or occluded. Vertical beacons bound to actual hostile positions plus restricted party labels made enemy location perceptible where text alone did not.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-39-expressive-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/00-causeway-after.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Ruined Causeway bridge.",
+        "original_outcome": "Beacons added after fresh negative.",
+        "revisit_when": "Another combat encounter.",
+        "claim_ceiling": "One encounter; no human result."
+      }
+    },
+    {
+      "id": "lesson:cleanse-must-be-distinguished-from-expiry",
+      "kind": "lesson",
+      "statement": "A status-removed signal is not a cleanse: natural expiry and real cleansing must be separate presentation events, or the game falsely rewards the player for waiting. Episode 39 added a dedicated status_cleansed signal so expiry no longer emits CLEANSED or the cleanse cue.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-39-expressive-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/00-causeway-after.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Combat status presentation.",
+        "original_outcome": "Expiry false-positive repaired.",
+        "revisit_when": "Any cleanse/support presentation.",
+        "claim_ceiling": "Code/test, no listening."
+      }
+    },
+    {
+      "id": "lesson:companion-line-must-be-companion-only",
+      "kind": "lesson",
+      "statement": "A panel labelled 'last companion action' must exclude the player's own AbilityExecutor events, and its tests must scope condition substrings; otherwise the display and its smoke can both pass while showing the wrong actor or the word GUARDIAN instead of BARRIER.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-39-expressive-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/00-causeway-after.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Combat presentation/test.",
+        "original_outcome": "Player excluded; BARRIER scoped test.",
+        "revisit_when": "Another HUD.",
+        "claim_ceiling": "One panel."
+      }
     }
   ],
   "relations": [
@@ -3591,6 +3680,42 @@
       "object": "observation:ep39-bridge-baseline-silent",
       "evidence_refs": [
         "file:docs/assets/ep39-before/00-causeway-before.png"
+      ]
+    },
+    {
+      "id": "rel:ep39-beacons-learned-from-fresh",
+      "subject": "lesson:markers-need-world-anchors",
+      "predicate": "learned_from",
+      "object": "observation:ep39-world-markers-beacons",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/00-causeway-after.png"
+      ]
+    },
+    {
+      "id": "rel:ep39-clean-compromise-references-markers",
+      "subject": "observation:ep39-clean-compromise",
+      "predicate": "references",
+      "object": "observation:ep39-world-markers-beacons",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/04-world-markers-crop.png"
+      ]
+    },
+    {
+      "id": "rel:ep39-cleanse-learned-from-compromise",
+      "subject": "lesson:cleanse-must-be-distinguished-from-expiry",
+      "predicate": "references",
+      "object": "observation:ep39-clean-compromise",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/00-causeway-after.png"
+      ]
+    },
+    {
+      "id": "rel:ep39-companion-references-beacons",
+      "subject": "lesson:companion-line-must-be-companion-only",
+      "predicate": "references",
+      "object": "observation:ep39-world-markers-beacons",
+      "evidence_refs": [
+        "file:docs/assets/ep39-after/00-causeway-after.png"
       ]
     }
   ]
