@@ -2605,6 +2605,96 @@
         "revisit_when": "Regional transfer or transformation.",
         "claim_ceiling": "One corridor; no human."
       }
+    },
+    {
+      "id": "observation:ep46-archive-hall",
+      "kind": "observation",
+      "statement": "A reproducible Blender archive reading hall (cutaway stone/timber shell, four shelf bays, windows, banner, press, braziers, 9x7m apron) replaced the Silent Archive reading room's 3.9m backdrop/shelves/rug while retaining the existing table, readers, copyist animation, copies, board, lamp and interaction. Runtime uses GLB only.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-46-silent-archive-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep46-after/00-reading-room.png",
+        "file:docs/assets/ep46-after/archive_reading_hall-preview.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Archive reading room.",
+        "primary_evidence": "docs/assets/ep46-after/00-reading-room.png",
+        "original_outcome": "Readability win; still a pavilion.",
+        "revisit_when": "Character activity episode.",
+        "claim_ceiling": "Agent stills."
+      }
+    },
+    {
+      "id": "observation:ep46-presentation",
+      "kind": "observation",
+      "statement": "The Archive scene camera offset changed 10,12,10→9,11,9 and the reading HUD panel moved from y430/900px to y568/620px. The room, player, and route marker remain visible; the reading panel no longer covers the subject.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-46-silent-archive-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep46-after/00-reading-room.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Archive.",
+        "primary_evidence": "docs/assets/ep46-after/00-reading-room.png",
+        "original_outcome": "Better framing/less occlusion.",
+        "revisit_when": "Next Archive pass.",
+        "claim_ceiling": "One view."
+      }
+    },
+    {
+      "id": "observation:ep46-fresh",
+      "kind": "observation",
+      "statement": "Fresh 46a judged After better than Before as a readability/presentation win: book wall legible, readers at a table, player/route label visible, HUD out of the subject. It still reads as a small open-front book pavilion on a plinth, not a living institution; fair-copy/damaged-original work, press, windows and material differentiation are not readable without HUD text.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-46-silent-archive-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep46-after/00-reading-room.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Stills.",
+        "primary_evidence": "docs/assets/ep46-after/00-reading-room.png",
+        "original_outcome": "Partial; activity is next.",
+        "revisit_when": "Character embodiment.",
+        "claim_ceiling": "No audio/motion."
+      }
+    },
+    {
+      "id": "observation:ep46-verifier",
+      "kind": "observation",
+      "statement": "Full verifier VERIFY_OK at afab435 with WORKTREE_DIRTY=false; Archive reading smoke, Chronos hidden-room contract, and full First Journey still pass. Independent engineering recheck pending.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-46-silent-archive-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep46-after/00-reading-room.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Verification.",
+        "primary_evidence": "docs/assets/ep46-after/00-reading-room.png",
+        "original_outcome": "Technical closure.",
+        "revisit_when": "Next candidate.",
+        "claim_ceiling": "One run."
+      }
+    },
+    {
+      "id": "lesson:archive-activity-next",
+      "kind": "lesson",
+      "statement": "Adding a substantially stronger authored reading hall and better framing made the Archive reading room more legible but did not make it a living institution. The dominant remaining gap is ordinary intellectual activity: readers/copyists need visible fair copies, damaged originals, writing/pen gestures and differentiated working poses, not more architecture or HUD explanation.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-46-silent-archive-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep46-after/00-reading-room.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Archive.",
+        "original_outcome": "Architecture adequate; activity HUD-only.",
+        "revisit_when": "Character activity responsibility.",
+        "claim_ceiling": "One room."
+      }
     }
   ],
   "relations": [
@@ -4476,6 +4566,42 @@
       "object": "observation:ep45-bridge-not-legible",
       "evidence_refs": [
         "file:docs/assets/ep45-after/01-bridge.png"
+      ]
+    },
+    {
+      "id": "rel:ep46-presentation-learned-from-hall",
+      "subject": "observation:ep46-presentation",
+      "predicate": "learned_from",
+      "object": "observation:ep46-archive-hall",
+      "evidence_refs": [
+        "file:docs/assets/ep46-after/00-reading-room.png"
+      ]
+    },
+    {
+      "id": "rel:ep46-fresh-references-hall",
+      "subject": "observation:ep46-fresh",
+      "predicate": "references",
+      "object": "observation:ep46-archive-hall",
+      "evidence_refs": [
+        "file:docs/assets/ep46-after/00-reading-room.png"
+      ]
+    },
+    {
+      "id": "rel:ep46-verifier-references-hall",
+      "subject": "observation:ep46-verifier",
+      "predicate": "references",
+      "object": "observation:ep46-archive-hall",
+      "evidence_refs": [
+        "file:docs/assets/ep46-after/00-reading-room.png"
+      ]
+    },
+    {
+      "id": "rel:ep46-lesson-learned-from-fresh",
+      "subject": "lesson:archive-activity-next",
+      "predicate": "learned_from",
+      "object": "observation:ep46-fresh",
+      "evidence_refs": [
+        "file:docs/assets/ep46-after/00-reading-room.png"
       ]
     }
   ]
