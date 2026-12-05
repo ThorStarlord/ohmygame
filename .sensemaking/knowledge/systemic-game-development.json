@@ -2335,6 +2335,96 @@
         "revisit_when": "Next environmental production.",
         "claim_ceiling": "One corridor."
       }
+    },
+    {
+      "id": "observation:ep43-art-diagnosis",
+      "kind": "observation",
+      "statement": "Episode 42's diorama persistence was a combined composition/assets/material/production-method limitation: a high survey camera, hidden ravine, single-form cloned trees, flat stone/terrain colours, and box-by-box construction without a governing target.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-43-authored-causeway-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep43-before/00-approach-before.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Causeway Approach.",
+        "primary_evidence": "docs/assets/ep43-before/00-approach-before.png",
+        "original_outcome": "Combined limitation, not pure asset fidelity.",
+        "revisit_when": "Art asset capability.",
+        "claim_ceiling": "Visual analysis."
+      }
+    },
+    {
+      "id": "observation:ep43-art-pass",
+      "kind": "observation",
+      "statement": "Episode 43 lowered the isometric camera from y10 to y8, added terrain UV/noise, varied 120 trees across three authored forms, added box ravine cliff walls/talus, and built a Waykeeper refuge with shelter, supplies, board and lamp. No Blender was available; all forms were GDScript-authored or retained KayKit architecture.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-43-authored-causeway-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep43-after/00-approach-start.png",
+        "file:docs/assets/ep43-after/01-bridge.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Approach/Bridge.",
+        "primary_evidence": "docs/assets/ep43-after/00-approach-start.png",
+        "original_outcome": "Lighting/trees/refuge improved; composition not resolved.",
+        "revisit_when": "Asset capability.",
+        "claim_ceiling": "Agent stills."
+      }
+    },
+    {
+      "id": "observation:ep43-fresh-model",
+      "kind": "observation",
+      "statement": "Fresh 43a recognized the lower camera, warm key, soft shadows, varied treeline, lit gatehouse and bridge dusk architecture, but still called the result a well-lit model of a courtyard: no horizon/sky, flat plane, hard terrace seam, vacant centre, generic/repeated architecture, enemies unreadable without labels, and the bridge far side unresolved.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-43-authored-causeway-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep43-after/01-bridge.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Stills/GIF.",
+        "primary_evidence": "docs/assets/ep43-after/01-bridge.png",
+        "original_outcome": "Art direction not yet convincing.",
+        "revisit_when": "Stronger asset production.",
+        "claim_ceiling": "No live/audio."
+      }
+    },
+    {
+      "id": "observation:ep43-verifier",
+      "kind": "observation",
+      "statement": "Episode 43 obtained a clean full verifier `VERIFY_OK` at f5e8585 with WORKTREE_DIRTY=false, after Ep42's blocked-worktree carryover. Environment collision/floor/normals/gate tests still pass.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-43-authored-causeway-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep43-after/00-approach-start.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Verification.",
+        "primary_evidence": "docs/assets/ep43-after/00-approach-start.png",
+        "original_outcome": "Technical closure.",
+        "revisit_when": "Next candidate.",
+        "claim_ceiling": "One run."
+      }
+    },
+    {
+      "id": "lesson:art-direction-needs-authored-forms",
+      "kind": "lesson",
+      "statement": "A lower camera, material noise, varied primitive trees and a refuge can improve a scene without ending its diorama reading. Without authored landform/architecture assets and a composition that shows the bridge's far side and a world beyond the terrace, procedural primitive production remains the dominant ceiling.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-43-authored-causeway-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep43-after/00-approach-start.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Causeway.",
+        "original_outcome": "Technical/art pass partial.",
+        "revisit_when": "Modeling capability or regional transfer.",
+        "claim_ceiling": "One corridor; no human."
+      }
     }
   ],
   "relations": [
@@ -4098,6 +4188,42 @@
       "object": "observation:ep42-fresh-still-diorama",
       "evidence_refs": [
         "file:docs/assets/ep42-after/01-bridge.png"
+      ]
+    },
+    {
+      "id": "rel:ep43-pass-learned-from-diagnosis",
+      "subject": "observation:ep43-art-pass",
+      "predicate": "learned_from",
+      "object": "observation:ep43-art-diagnosis",
+      "evidence_refs": [
+        "file:docs/assets/ep43-after/00-approach-start.png"
+      ]
+    },
+    {
+      "id": "rel:ep43-fresh-references-pass",
+      "subject": "observation:ep43-fresh-model",
+      "predicate": "references",
+      "object": "observation:ep43-art-pass",
+      "evidence_refs": [
+        "file:docs/assets/ep43-after/01-bridge.png"
+      ]
+    },
+    {
+      "id": "rel:ep43-verifier-references-pass",
+      "subject": "observation:ep43-verifier",
+      "predicate": "references",
+      "object": "observation:ep43-art-pass",
+      "evidence_refs": [
+        "file:docs/assets/ep43-after/00-approach-start.png"
+      ]
+    },
+    {
+      "id": "rel:ep43-lesson-learned-from-fresh",
+      "subject": "lesson:art-direction-needs-authored-forms",
+      "predicate": "learned_from",
+      "object": "observation:ep43-fresh-model",
+      "evidence_refs": [
+        "file:docs/assets/ep43-after/00-approach-start.png"
       ]
     }
   ]
