@@ -2061,6 +2061,99 @@
         "revisit_when": "Another HUD.",
         "claim_ceiling": "One panel."
       }
+    },
+    {
+      "id": "observation:ep40-enemy-visibility-root-cause",
+      "kind": "observation",
+      "statement": "The Ruined Causeway enemy models were instantiated and visible all along: scale .72, camera offset (10,12,10)/fov75 ~19m, dark bone material on an unlit bridge. A 1.15m skeleton projected to roughly 30-35px; labels/beacons compensated. Missing models, hidden proxies, collision misalignment and asset unsuitability were rejected.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-40-embodied-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep40-before/00-bridge-before.png",
+        "file:docs/assets/ep40-after/00-bridge-arrival.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Actual runtime bridge, Episode 39 code.",
+        "primary_evidence": "docs/assets/ep40-before/00-bridge-before.png",
+        "original_outcome": "Cause: scale+camera+darkness+label compensation.",
+        "revisit_when": "Another framing or enemy.",
+        "claim_ceiling": "One scene/machine."
+      }
+    },
+    {
+      "id": "observation:ep40-enemy-bodies-read",
+      "kind": "observation",
+      "statement": "Visual scale .88 Reaver/Hexer, .84 Bombardier, .9 Bulwark; camera (8,10,8)/fov68; hostile-only fill light. A legitimate walk through Approach/gate at Bridge showed two Skeleton Minion Reaver bodies with blades and HP/name plates; prepared frame showed the maroon Skeleton Mage Hexer. Collision remained 0.5/1.8.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-40-embodied-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep40-after/00-bridge-arrival.png",
+        "file:docs/assets/ep40-after/07-reaver-hexer-crop.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Legit Bridge + prepared Hexer.",
+        "primary_evidence": "docs/assets/ep40-after/00-bridge-arrival.png",
+        "original_outcome": "Bodies visible; labels still supporting.",
+        "revisit_when": "Fresh/human test.",
+        "claim_ceiling": "Agent stills; no frame-time measurement."
+      }
+    },
+    {
+      "id": "observation:ep40-telegraph-full-boundary",
+      "kind": "observation",
+      "statement": "AreaStrike/LineStrike previously scaled from 90% to 100% during the warning, showing a smaller safe-looking area than the actual resolution. Both now show the full authored radius/width/length for the whole warning; progress is alpha-only. A bright emissive boundary was added after fresh 40a could not read the low-contrast disc.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-40-embodied-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep40-after/05-telegraph-full-radius.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Controlled geometry; Courtyard natural not captured.",
+        "primary_evidence": "docs/assets/ep40-after/05-telegraph-full-radius.png",
+        "original_outcome": "Truthful full boundary; no natural cast evidence.",
+        "revisit_when": "A natural Courtyard Bombardier cast.",
+        "claim_ceiling": "Controlled probe only."
+      }
+    },
+    {
+      "id": "observation:ep40-fresh-silhouettes",
+      "kind": "observation",
+      "statement": "Fresh 40a separated Reaver (bone skull, yellow eyes) and Hexer (maroon bent cone hat) without labels, but friend/foe still relied on orange/pale nameplates; Bulwark/Bombardier bodies were not visible in the courtyard stills; the first controlled telegraph disc read as hue-only/allies, prompting the orange rim.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-40-embodied-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep40-after/07-reaver-hexer-crop.png",
+        "file:docs/assets/ep40-after/05-telegraph-full-radius.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Stills/GIF only.",
+        "primary_evidence": "docs/assets/ep40-after/07-reaver-hexer-crop.png",
+        "original_outcome": "Silhouettes readable; friend/foe label-dependent.",
+        "revisit_when": "A label-reduced or live test.",
+        "claim_ceiling": "No live/fresh post-rim observation."
+      }
+    },
+    {
+      "id": "lesson:embodied-visibility-is-composition",
+      "kind": "lesson",
+      "statement": "When enemy models already exist, better markers do not fix embodiment. The relevant composition was visual scale, camera distance and local light, combined with reduced interface obstruction. Increasing visual scale without touching collision/reach preserved authority while making the actual bodies readable; a telegraph must show its full dangerous boundary and use shape/luminance, not hue alone.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-40-embodied-combat-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep40-after/00-bridge-arrival.png",
+        "file:docs/assets/ep40-after/05-telegraph-full-radius.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Ruined Causeway.",
+        "original_outcome": "Bodies and boundary improved; causality still unobserved.",
+        "revisit_when": "Environmental or further combat work.",
+        "claim_ceiling": "One encounter; no human result."
+      }
     }
   ],
   "relations": [
@@ -3716,6 +3809,42 @@
       "object": "observation:ep39-world-markers-beacons",
       "evidence_refs": [
         "file:docs/assets/ep39-after/00-causeway-after.png"
+      ]
+    },
+    {
+      "id": "rel:ep40-bodies-learned-from-root",
+      "subject": "observation:ep40-enemy-bodies-read",
+      "predicate": "learned_from",
+      "object": "observation:ep40-enemy-visibility-root-cause",
+      "evidence_refs": [
+        "file:docs/assets/ep40-after/00-bridge-arrival.png"
+      ]
+    },
+    {
+      "id": "rel:ep40-telegraph-learned-from-fresh",
+      "subject": "observation:ep40-telegraph-full-boundary",
+      "predicate": "learned_from",
+      "object": "observation:ep40-fresh-silhouettes",
+      "evidence_refs": [
+        "file:docs/assets/ep40-after/05-telegraph-full-radius.png"
+      ]
+    },
+    {
+      "id": "rel:ep40-fresh-references-root",
+      "subject": "observation:ep40-fresh-silhouettes",
+      "predicate": "references",
+      "object": "observation:ep40-enemy-visibility-root-cause",
+      "evidence_refs": [
+        "file:docs/assets/ep40-after/07-reaver-hexer-crop.png"
+      ]
+    },
+    {
+      "id": "rel:ep40-lesson-references-bodies",
+      "subject": "lesson:embodied-visibility-is-composition",
+      "predicate": "references",
+      "object": "observation:ep40-enemy-bodies-read",
+      "evidence_refs": [
+        "file:docs/assets/ep40-after/00-bridge-arrival.png"
       ]
     }
   ]
