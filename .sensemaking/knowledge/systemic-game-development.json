@@ -2695,6 +2695,78 @@
         "revisit_when": "Character activity responsibility.",
         "claim_ceiling": "One room."
       }
+    },
+    {
+      "id": "observation:ep47-attempt",
+      "kind": "observation",
+      "statement": "An articulated ArchiveSceneActor (box/capsule bodies, IK arms, head/torso pivots) and a five-beat examine/interpret/transcribe/compare/preserve loop with damaged original, fair copy, quill/ink and satchel were implemented and captured in a test inspection view. At ordinary scale the actors were ~40-60px, props blended into the table, party members occluded the scene, and phase images looked static.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-47-fair-copy-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep47-attempt/00-workbench.png",
+        "file:docs/assets/ep47-attempt/02-compare.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Reading room.",
+        "primary_evidence": "docs/assets/ep47-attempt/00-workbench.png",
+        "original_outcome": "Not recognizable; reverted.",
+        "revisit_when": "Character/perceptual scale work.",
+        "claim_ceiling": "Agent stills; no fresh."
+      }
+    },
+    {
+      "id": "observation:ep47-revert",
+      "kind": "observation",
+      "statement": "The Episode 47 game/test changes were reverted to Episode 46 code `8426667`/docs `6449e00`; only negative documentation and attempt images were retained. No Episode 47 gameplay change ships in the candidate.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-47-fair-copy-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep47-before/00-reading-room.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Candidate.",
+        "primary_evidence": "docs/assets/ep47-before/00-reading-room.png",
+        "original_outcome": "Clean revert.",
+        "revisit_when": "Next character work.",
+        "claim_ceiling": "Runtime baseline."
+      }
+    },
+    {
+      "id": "observation:ep47-inspection-limit",
+      "kind": "observation",
+      "statement": "A test-only east-side inspection camera made the table larger but still did not make hand/document work legible; proximity-triggered camera retargeting risked breaking player-relative control and was removed.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-47-fair-copy-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep47-attempt/00-workbench.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Presentation.",
+        "primary_evidence": "docs/assets/ep47-attempt/00-workbench.png",
+        "original_outcome": "Camera not sufficient.",
+        "revisit_when": "Scene scale study.",
+        "claim_ceiling": "One view."
+      }
+    },
+    {
+      "id": "lesson:ep47-scale-before-animation",
+      "kind": "lesson",
+      "statement": "Adding articulated actors, beats and manuscripts without first solving perceptual scale produces invisible animation. At this camera/room scale the player and companions dominate the frame and the two workers are too small to distinguish. The next attempt must prove that roles, hands and documents are readable at ordinary gameplay scale before investing in choreography.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-47-fair-copy-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep47-attempt/00-workbench.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Archive scene.",
+        "original_outcome": "Negative; scope the next step correctly.",
+        "revisit_when": "Character/perceptual-scale episode.",
+        "claim_ceiling": "One room."
+      }
     }
   ],
   "relations": [
@@ -4602,6 +4674,42 @@
       "object": "observation:ep46-fresh",
       "evidence_refs": [
         "file:docs/assets/ep46-after/00-reading-room.png"
+      ]
+    },
+    {
+      "id": "rel:ep47-revert-learned-from-attempt",
+      "subject": "observation:ep47-revert",
+      "predicate": "learned_from",
+      "object": "observation:ep47-attempt",
+      "evidence_refs": [
+        "file:docs/assets/ep47-attempt/00-workbench.png"
+      ]
+    },
+    {
+      "id": "rel:ep47-inspection-references-attempt",
+      "subject": "observation:ep47-inspection-limit",
+      "predicate": "references",
+      "object": "observation:ep47-attempt",
+      "evidence_refs": [
+        "file:docs/assets/ep47-attempt/00-workbench.png"
+      ]
+    },
+    {
+      "id": "rel:ep47-lesson-learned-from-attempt",
+      "subject": "lesson:ep47-scale-before-animation",
+      "predicate": "learned_from",
+      "object": "observation:ep47-attempt",
+      "evidence_refs": [
+        "file:docs/assets/ep47-attempt/00-workbench.png"
+      ]
+    },
+    {
+      "id": "rel:ep47-lesson-references-revert",
+      "subject": "lesson:ep47-scale-before-animation",
+      "predicate": "references",
+      "object": "observation:ep47-revert",
+      "evidence_refs": [
+        "file:docs/assets/ep47-before/00-reading-room.png"
       ]
     }
   ]
