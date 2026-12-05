@@ -30,8 +30,12 @@ Replace the forty freestanding cliff instances with **four coordinated authored 
 - The banks remain low-poly displaced cubes; from the Bridge camera the right bank reads as a green/pale shelf, and the ravine/far bank is still not strongly legible.
 - The refuge now has an open front and visible interior, but still reads as a small boxy shelter.
 - No sky/horizon; the base slab edge remains.
-- No fresh observer or independent engineering recheck of this revision; no frame-time measurement.
-- Full verifier `VERIFY_OK` at `73c788a`, `WORKTREE_DIRTY=false`.
+- Fresh 45a: After better narrowly — open refuge works, near wall exists — but bridge still lacks far bank/floor/horizon and enemies remain label-first. Independent engineering recheck of repairs pending; no frame-time measurement.
+- Full verifier pending after final bank/orphan repairs.
+
+## Independent engineering — SOUND WITH CONDITIONS
+
+Engineering confirmed no collision/route/combat blocking and a genuine refuge orientation fix, but found the z=−16 banks intersecting the walkable courtyard edge, orphan cliff/rock GLBs and `.blend1` backups still shipping, identical bank variants, a retaining wall through the open refuge front, and a weak AABB test. Repairs: banks moved to |x|=25 (inner edge ≈9.85 m, clear of courtyard), old cliff/rock GLBs + imports removed, backups removed, retaining wall removed, all four banks use the single retained bank mesh, and the test now checks world-AABB inner edge ≥9 m. No independent recheck of these repairs returned.
 
 ## Disposition
 
