@@ -2425,6 +2425,96 @@
         "revisit_when": "Modeling capability or regional transfer.",
         "claim_ceiling": "One corridor; no human."
       }
+    },
+    {
+      "id": "observation:ep44-blender-capability",
+      "kind": "observation",
+      "statement": "Official Blender 4.5.5 LTS portable Windows x64 was downloaded, SHA256-verified, extracted outside tracked trees, and exercised via background-mode Python. Exact path and version are recorded; runtime does not depend on Blender.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-44-authored-assets-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep44-after/causeway_cliff_a-preview.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Host tooling.",
+        "primary_evidence": "docs/assets/ep44-after/causeway_cliff_a-preview.png",
+        "original_outcome": "Operational authored-asset capability.",
+        "revisit_when": "Tool/version change.",
+        "claim_ceiling": "One host."
+      }
+    },
+    {
+      "id": "observation:ep44-authored-assets",
+      "kind": "observation",
+      "statement": "Four editable Blender sources (two varied ravine cliffs, small rock, integrated Waykeeper refuge) were authored, exported GLB, previewed, and imported to Godot. The cliffs replace box walls; refuge replaces box refuge; sources are excluded from Godot via art/.gdignore; runtime uses GLB only.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-44-authored-assets-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep44-after/causeway_cliff_a-preview.png",
+        "file:docs/assets/ep44-after/00-approach-start.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Causeway.",
+        "primary_evidence": "docs/assets/ep44-after/00-approach-start.png",
+        "original_outcome": "Assets integrated; composition weak.",
+        "revisit_when": "Authored v2.",
+        "claim_ceiling": "Agent stills."
+      }
+    },
+    {
+      "id": "observation:ep44-render-revision",
+      "kind": "observation",
+      "statement": "The first cliff exported as a low round boulder and the refuge with a detached sloped roof; preview/render observation led to taller faceted cliffs, limited moss, flat roof, refuge rotation, then lowering cliffs and moving them outside the bridge after they occluded it.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-44-authored-assets-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep44-after/causeway_cliff_a-preview.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Authoring loop.",
+        "primary_evidence": "docs/assets/ep44-after/causeway_cliff_a-preview.png",
+        "original_outcome": "Revision exercised; final placement still weak.",
+        "revisit_when": "Next assets.",
+        "claim_ceiling": "One family."
+      }
+    },
+    {
+      "id": "observation:ep44-fresh-negative",
+      "kind": "observation",
+      "statement": "Fresh 44a recognized the cliff as an authored faceted mass rather than a box, but found the bridge frame dominated by pale rock, refuge still box-like, courtyard cube placeholder, no horizon/span/far side, enemies visible only as labels, and after weaker than before in mid-ground.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-44-authored-assets-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep44-after/01-bridge.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Stills/GIF.",
+        "primary_evidence": "docs/assets/ep44-after/01-bridge.png",
+        "original_outcome": "Capability visible; composition not improved.",
+        "revisit_when": "Authored v2.",
+        "claim_ceiling": "No live/audio."
+      }
+    },
+    {
+      "id": "lesson:authored-tool-does-not-guarantee-composition",
+      "kind": "lesson",
+      "statement": "Acquiring Blender and exporting authored GLBs materially expands production capability, but primitive-derived silhouettes, pale untextured rock, a box-like refuge and unchanged camera/terrain composition can make the in-game result weaker than the previous stage. The next value comes from using the tool for coherent authored forms and composition, not from tool availability.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-44-authored-assets-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep44-after/01-bridge.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Causeway.",
+        "original_outcome": "Capability achieved; art result partial.",
+        "revisit_when": "Authored Environmental Production v2.",
+        "claim_ceiling": "One asset family."
+      }
     }
   ],
   "relations": [
@@ -4224,6 +4314,42 @@
       "object": "observation:ep43-fresh-model",
       "evidence_refs": [
         "file:docs/assets/ep43-after/00-approach-start.png"
+      ]
+    },
+    {
+      "id": "rel:ep44-assets-learned-from-tool",
+      "subject": "observation:ep44-authored-assets",
+      "predicate": "learned_from",
+      "object": "observation:ep44-blender-capability",
+      "evidence_refs": [
+        "file:docs/assets/ep44-after/causeway_cliff_a-preview.png"
+      ]
+    },
+    {
+      "id": "rel:ep44-revision-learned-from-assets",
+      "subject": "observation:ep44-render-revision",
+      "predicate": "learned_from",
+      "object": "observation:ep44-authored-assets",
+      "evidence_refs": [
+        "file:docs/assets/ep44-after/causeway_cliff_a-preview.png"
+      ]
+    },
+    {
+      "id": "rel:ep44-fresh-references-assets",
+      "subject": "observation:ep44-fresh-negative",
+      "predicate": "references",
+      "object": "observation:ep44-authored-assets",
+      "evidence_refs": [
+        "file:docs/assets/ep44-after/01-bridge.png"
+      ]
+    },
+    {
+      "id": "rel:ep44-lesson-learned-from-fresh",
+      "subject": "lesson:authored-tool-does-not-guarantee-composition",
+      "predicate": "learned_from",
+      "object": "observation:ep44-fresh-negative",
+      "evidence_refs": [
+        "file:docs/assets/ep44-after/01-bridge.png"
       ]
     }
   ]
