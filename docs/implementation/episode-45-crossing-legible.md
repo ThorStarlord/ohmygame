@@ -18,6 +18,12 @@ No collision, navigation, gate, encounter, progression, travel, History, Chronos
 
 `ep45-before/`, `ep45-after/`, `crossing-sequence.gif` (3 frames). Actual-input walk; full First Journey 3/3.
 
+## Engineering repairs
+
+- Banks moved to |x|=25, inner AABB ≈9.85 m, clear of courtyard.
+- Orphan cliff/rock GLBs/imports, `.blend1` backups and retaining-wall crossover removed.
+- Four banks reuse the single retained bank mesh; test now checks AABB inner edge ≥9 m.
+
 ## Limits
 
 Banks are low-poly; ravine/far bank remain weakly legible; refuge still boxy; no fresh/independent recheck; no performance measurement.
