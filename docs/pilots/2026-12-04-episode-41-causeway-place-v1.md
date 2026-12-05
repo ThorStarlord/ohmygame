@@ -67,6 +67,12 @@ All geometry is original simple mesh construction; architecture uses the existin
 - Episode 40 legitimate-route/camera/combat tests still pass; full First Journey 3/3, 0 defeats.
 - Full verifier `VERIFY_OK` at `0c0ef08`, `WORKTREE_DIRTY=false`; fresh 41a pre-horizon evidence; engineering recheck pending.
 
+## Engineering recheck — NOT SOUND, blockers repaired
+
+An independent engineering recheck found the no-collision claim mechanically true but the layer not presentation-only in effect: `GateMass` sat inside the live boss arena at `z=-45`, hiding boss/player from the unchanged camera; `RimWest/RimEast` covered playable side strips 0.4 m above the floor, hiding ground telegraphs; scatter Y was 20–22 m above the world; well/table/lintel/lanterns stood inside playable footprints. The first two were spatial-authority/readability blockers.
+
+Repairs: `GateMass/GateCrown` moved to `z=-65`, behind the `z[-61,-43]` boss arena; rim slabs moved outside the ±11 m playable width with their top below floor; well/table/lintel/retaining walls/lanterns moved outside playable footprints; scatter Y corrected to −8.6/−0.3 and sphere proportions fixed. A prepared boss-approach still (`06-boss-sightline.png`) shows no wall across the arena; no independent recheck of the repairs was obtained.
+
 ## Limits
 
 - Architecture is simple block construction; it establishes place hierarchy but is not production-detail art.

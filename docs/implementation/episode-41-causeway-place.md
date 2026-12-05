@@ -34,6 +34,14 @@ The actual-input walk clears Approach, opens the gate, crosses Bridge, enters Co
 
 Before `ep41-before/00-causeway-before.png`; after `ep41-after/00..05`, `traversal-sequence.gif` (4 frames).
 
+## Engineering blockers repaired
+
+- `GateMass/GateCrown` moved from `z=-45` (inside the boss arena) to `z=-65`, behind it.
+- `RimWest/RimEast` moved outside the ±11 m playable width; tops below floor, so they cannot cover ground telegraphs.
+- Well, inspection table, fallen lintel, retaining walls and lantern posts moved outside playable footprints.
+- Scatter Y corrected from 20/22 to −8.6/−0.3; squashed sphere proportions fixed.
+- `06-boss-sightline.png` verifies the boss-approach camera is not blocked by the gate mass.
+
 ## Cost
 
 Draw calls 548 with landscape / 421 hidden = **+127**; 213 nodes. No frame-time measurement. This is a significant but bounded cost for the place foundation; merging repeated boxes into material-batched MultiMeshes is the obvious next optimization if this corridor is extended.
