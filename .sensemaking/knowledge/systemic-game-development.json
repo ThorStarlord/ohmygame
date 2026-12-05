@@ -2245,6 +2245,96 @@
         "revisit_when": "Environmental transformation/regional transfer.",
         "claim_ceiling": "One corridor; no human result."
       }
+    },
+    {
+      "id": "observation:ep42-verification-carryover",
+      "kind": "observation",
+      "statement": "Episode 41's final verifier was nonqualifying because the verifier generated untracked .import files and a diagnostic script; all tests themselves passed. Episode 42 obtained a clean full verifier at 6337c97 with WORKTREE_DIRTY=false.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-42-causeway-landscape-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep42-after/00-approach-start.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Verifier workflow.",
+        "primary_evidence": "docs/assets/ep42-after/00-approach-start.png",
+        "original_outcome": "Qualifying clean verification restored.",
+        "revisit_when": "Verifier changes.",
+        "claim_ceiling": "One run."
+      }
+    },
+    {
+      "id": "observation:ep42-diorama-cause",
+      "kind": "observation",
+      "statement": "Episode 41's ravine walls/footings ran parallel to the road at x≈±10.6, so the road read as running along a shelf rather than crossing a ravine. Flat green terrain, distant/off-frame trees and weak camera composition reinforced the diorama.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-42-causeway-landscape-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep42-after/00-approach-start.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Causeway.",
+        "primary_evidence": "docs/assets/ep42-after/00-approach-start.png",
+        "original_outcome": "Primary geography was wrong, not just decoration.",
+        "revisit_when": "Environmental v3.",
+        "claim_ceiling": "Visual analysis."
+      }
+    },
+    {
+      "id": "observation:ep42-heightfield-crossing",
+      "kind": "observation",
+      "statement": "Episode 42 replaced the parallel slabs with a 12k-vertex heightfield: north/south plateaus at -0.35m, a perpendicular ravine at z[-16,-8] centred -9.35m, rising wooded side hills, 120 trees, 26 rocks and ridge masses. GateMass sits at z=-65 behind the boss arena. No collision or gameplay authority changed.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-42-causeway-landscape-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep42-after/00-approach-start.png",
+        "file:docs/assets/ep42-after/01-bridge.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Approach/Bridge/Courtyard.",
+        "primary_evidence": "docs/assets/ep42-after/01-bridge.png",
+        "original_outcome": "True crossing exists; camera composition still weak.",
+        "revisit_when": "Asset foundation.",
+        "claim_ceiling": "One corridor."
+      }
+    },
+    {
+      "id": "observation:ep42-fresh-still-diorama",
+      "kind": "observation",
+      "statement": "Fresh 42a still read the landscape as a flat green tabletop with cloned trees, no sky/horizon, hard platform cuts and a bridge whose ravine was asserted by architecture rather than visible landform. Close combat was readable; Bulwark/Bombardier labels were not matched to bodies.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-42-causeway-landscape-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep42-after/00-approach-start.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Stills/GIF.",
+        "primary_evidence": "docs/assets/ep42-after/00-approach-start.png",
+        "original_outcome": "Diorama persists in camera-composed views.",
+        "revisit_when": "Stronger asset foundation.",
+        "claim_ceiling": "No live/audio."
+      }
+    },
+    {
+      "id": "lesson:heightfield-is-not-landscape-without-composition",
+      "kind": "lesson",
+      "statement": "A heightfield and trees do not by themselves eliminate a diorama: if the camera sees low-relief slopes, cloned vegetation and a bridge whose drop is hidden under its own shadow, the place still reads as a slab. Composition, landform scale and visible ravine section matter more than adding terrain vertices.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-42-causeway-landscape-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep42-after/01-bridge.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Causeway.",
+        "original_outcome": "Heightfield retained but insufficient.",
+        "revisit_when": "Next environmental production.",
+        "claim_ceiling": "One corridor."
+      }
     }
   ],
   "relations": [
@@ -3972,6 +4062,42 @@
       "object": "observation:ep41-fresh-diorama",
       "evidence_refs": [
         "file:docs/assets/ep41-after/05-place-crop.png"
+      ]
+    },
+    {
+      "id": "rel:ep42-diorama-learned-from-verification",
+      "subject": "observation:ep42-diorama-cause",
+      "predicate": "learned_from",
+      "object": "observation:ep42-verification-carryover",
+      "evidence_refs": [
+        "file:docs/assets/ep42-after/00-approach-start.png"
+      ]
+    },
+    {
+      "id": "rel:ep42-heightfield-learned-from-diorama",
+      "subject": "observation:ep42-heightfield-crossing",
+      "predicate": "learned_from",
+      "object": "observation:ep42-diorama-cause",
+      "evidence_refs": [
+        "file:docs/assets/ep42-after/01-bridge.png"
+      ]
+    },
+    {
+      "id": "rel:ep42-fresh-references-heightfield",
+      "subject": "observation:ep42-fresh-still-diorama",
+      "predicate": "references",
+      "object": "observation:ep42-heightfield-crossing",
+      "evidence_refs": [
+        "file:docs/assets/ep42-after/00-approach-start.png"
+      ]
+    },
+    {
+      "id": "rel:ep42-lesson-references-fresh",
+      "subject": "lesson:heightfield-is-not-landscape-without-composition",
+      "predicate": "learned_from",
+      "object": "observation:ep42-fresh-still-diorama",
+      "evidence_refs": [
+        "file:docs/assets/ep42-after/01-bridge.png"
       ]
     }
   ]
