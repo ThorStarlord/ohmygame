@@ -2154,6 +2154,97 @@
         "revisit_when": "Environmental or further combat work.",
         "claim_ceiling": "One encounter; no human result."
       }
+    },
+    {
+      "id": "observation:ep41-floor-artifact-cause",
+      "kind": "observation",
+      "statement": "The Causeway floor stripes were directional shadow acne from thin coplanar floor-dressing MultiMesh tiles casting onto themselves, not duplicate-platform z-fighting. Removing floor cast shadows and raising shadow bias/normal bias removed the stripes; characters and architecture still cast.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-41-causeway-place-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep41-after/04-hearth-overview.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Ruined Causeway native render.",
+        "primary_evidence": "docs/assets/ep41-after/04-hearth-overview.png",
+        "original_outcome": "Clean floor after repair.",
+        "revisit_when": "Another lighting/mesh change.",
+        "claim_ceiling": "Visual still; no pixel metric."
+      }
+    },
+    {
+      "id": "observation:ep41-causeway-place",
+      "kind": "observation",
+      "statement": "The Causeway gained a presentation-only valley/ravine composition, gatehouse, bridge piers/arches/refuges, courtyard arcade/inspection house/well, beacon tower and route lamps. Architecture uses warm stone, teal roofs and timber lanterns; the platforms now read as built infrastructure above terrain instead of a black-void box.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-41-causeway-place-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep41-after/00-bridge-arrival.png",
+        "file:docs/assets/ep41-after/02-courtyard-arrival.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Approach/Bridge/Courtyard, legit walk.",
+        "primary_evidence": "docs/assets/ep41-after/00-bridge-arrival.png",
+        "original_outcome": "Place foundation established; block-level detail.",
+        "revisit_when": "Environmental v2.",
+        "claim_ceiling": "Agent stills; no human qualification."
+      }
+    },
+    {
+      "id": "observation:ep41-legit-route-and-cost",
+      "kind": "observation",
+      "statement": "The environment was exercised through the actual-input Approach→gate→Bridge→Courtyard route. Landscape adds 213 nodes and +127 draw calls (548 vs 421 hidden) with no new collision or authority change; no frame-time measured.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-41-causeway-place-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep41-after/00-bridge-arrival.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Causeway, native.",
+        "primary_evidence": "docs/assets/ep41-after/00-bridge-arrival.png",
+        "original_outcome": "Legit traversal survived; cost measured.",
+        "revisit_when": "If extended.",
+        "claim_ceiling": "Draw calls only."
+      }
+    },
+    {
+      "id": "observation:ep41-fresh-diorama",
+      "kind": "observation",
+      "statement": "Fresh 41a recognized the arrival sequence, warm stone/teal palette, bridge/courtyard/colonnade/pylon, but still called the scene a fragment on a green plane: hard void boundary, no sky/horizon, empty plain, cloned props, and generic fantasy rather than a specific culture. Combat was readable mainly through labels.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-41-causeway-place-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep41-after/04-hearth-overview.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Still/GIF only.",
+        "primary_evidence": "docs/assets/ep41-after/04-hearth-overview.png",
+        "original_outcome": "Place foundation partial; diorama boundary remains.",
+        "revisit_when": "Environmental v2/transfer.",
+        "claim_ceiling": "No live/fresh post-repair."
+      }
+    },
+    {
+      "id": "lesson:place-is-more-than-filling-the-void",
+      "kind": "lesson",
+      "statement": "Filling a black void with terrain and architecture establishes a place foundation, but does not by itself create a specific regional place: hard world boundaries, empty plains, cloned props, absent horizon/sky and unreadable ruin still read as a dressed greybox. The artifact fix (self-shadow) was separable from the geographical composition and both were necessary.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-04-episode-41-causeway-place-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep41-after/00-bridge-arrival.png",
+        "file:docs/assets/ep41-after/05-place-crop.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Causeway.",
+        "original_outcome": "Foundation retained; specificity pending.",
+        "revisit_when": "Environmental transformation/regional transfer.",
+        "claim_ceiling": "One corridor; no human result."
+      }
     }
   ],
   "relations": [
@@ -3845,6 +3936,42 @@
       "object": "observation:ep40-enemy-bodies-read",
       "evidence_refs": [
         "file:docs/assets/ep40-after/00-bridge-arrival.png"
+      ]
+    },
+    {
+      "id": "rel:ep41-place-learned-from-artifact",
+      "subject": "observation:ep41-causeway-place",
+      "predicate": "learned_from",
+      "object": "observation:ep41-floor-artifact-cause",
+      "evidence_refs": [
+        "file:docs/assets/ep41-after/04-hearth-overview.png"
+      ]
+    },
+    {
+      "id": "rel:ep41-route-references-place",
+      "subject": "observation:ep41-legit-route-and-cost",
+      "predicate": "references",
+      "object": "observation:ep41-causeway-place",
+      "evidence_refs": [
+        "file:docs/assets/ep41-after/00-bridge-arrival.png"
+      ]
+    },
+    {
+      "id": "rel:ep41-fresh-references-place",
+      "subject": "observation:ep41-fresh-diorama",
+      "predicate": "references",
+      "object": "observation:ep41-causeway-place",
+      "evidence_refs": [
+        "file:docs/assets/ep41-after/04-hearth-overview.png"
+      ]
+    },
+    {
+      "id": "rel:ep41-lesson-references-fresh",
+      "subject": "lesson:place-is-more-than-filling-the-void",
+      "predicate": "learned_from",
+      "object": "observation:ep41-fresh-diorama",
+      "evidence_refs": [
+        "file:docs/assets/ep41-after/05-place-crop.png"
       ]
     }
   ]
