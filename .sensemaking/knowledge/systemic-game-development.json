@@ -2873,6 +2873,41 @@
         "revisit_when": "Motion readabilty.",
         "claim_ceiling": "One character."
       }
+    },
+    {
+      "id": "observation:ep49-stroke-not-coupled",
+      "kind": "observation",
+      "statement": "Episode 49 produced a visible growing stroke and a held-tool silhouette in inspection crops, but engineering found the quill nib below the paper, the baked hand sweep opposite the stroke growth, the quill not truly parented to the hand, and the stroke not paper-local. The runtime was reverted.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-49-first-visible-stroke.md",
+      "evidence_refs": [
+        "file:docs/assets/ep49-attempt/stroke-visible-crop.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Archive copyist attempt.",
+        "primary_evidence": "docs/assets/ep49-attempt/stroke-visible-crop.png",
+        "original_outcome": "Not sound; reverted.",
+        "revisit_when": "Purpose-built action.",
+        "claim_ceiling": "Agent + independent engineering."
+      }
+    },
+    {
+      "id": "lesson:ep49-author-action-together",
+      "kind": "lesson",
+      "statement": "A visible stroke is not an embodied action. Hand, tool, sheet and stroke must be authored in one consistent local space and asserted together (tip above paper, sweep direction, nib at stroke leading edge). Camera claims must distinguish configured offset from effective target and capture-time presentation competition; focus_enabled=false makes focus_offset irrelevant.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-49-first-visible-stroke.md",
+      "evidence_refs": [
+        "file:docs/assets/ep49-attempt/copyist-stroke-crop.gif"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Embodied action production.",
+        "original_outcome": "Negative.",
+        "revisit_when": "Next action.",
+        "claim_ceiling": "Two attempts."
+      }
     }
   ],
   "relations": [
@@ -4852,6 +4887,24 @@
       "object": "observation:ep48-motion-subtle",
       "evidence_refs": [
         "file:docs/assets/ep48-after/2026-12-05T23-18-28/copyist-motion.gif"
+      ]
+    },
+    {
+      "id": "rel:ep49-stroke-learned-from-attempt",
+      "subject": "observation:ep49-stroke-not-coupled",
+      "predicate": "learned_from",
+      "object": "observation:ep48-motion-subtle",
+      "evidence_refs": [
+        "file:docs/assets/ep49-attempt/README.md"
+      ]
+    },
+    {
+      "id": "rel:ep49-lesson-learned-from-stroke",
+      "subject": "lesson:ep49-author-action-together",
+      "predicate": "learned_from",
+      "object": "observation:ep49-stroke-not-coupled",
+      "evidence_refs": [
+        "file:docs/assets/ep49-attempt/README.md"
       ]
     }
   ]
