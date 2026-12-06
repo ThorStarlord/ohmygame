@@ -2978,6 +2978,41 @@
         "revisit_when": "Multi-threat presentation.",
         "claim_ceiling": "One encounter."
       }
+    },
+    {
+      "id": "observation:ep52-tactical-readable",
+      "kind": "observation",
+      "statement": "The courtyard exchange was made more tactical: the area warning is warm orange with a contracting white timer ring and an imminent white rim; the line warning is cool blue with its own sweep; live-strike cues are colour-coded; outcome labels distinguish AREA MISS, LINE HIT -16, BLOCKED and CANCELLED; and an actual evade gets its own cue. Prepared evidence records area 0 hits, line 1 hit/16, plus 8 HP from Reaver melee. Fresh observation still calls attribution partly text-dependent because the attacks resolve close together and the line lacks a dedicated pre-warning.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-52-tactical-combat.md",
+      "evidence_refs": [
+        "file:docs/assets/ep52-prepared/2026-12-06T11-35-33/frame-35.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Courtyard encounter; prepared and ordinary entry.",
+        "primary_evidence": "docs/assets/ep52-prepared/2026-12-06T11-35-33/tactical-native.gif",
+        "original_outcome": "Area miss; line hit; partial tactical readability.",
+        "revisit_when": "Ordinary outcome capture or other strikes.",
+        "claim_ceiling": "Partial; no human."
+      }
+    },
+    {
+      "id": "lesson:ep52-distinct-outcome-codes",
+      "kind": "lesson",
+      "statement": "Tactical readability improves when each strike has distinct geometry, colour, timing and outcome vocabulary: warm contracting area versus cool directional line, and AREA/LINE MISS/HIT/BLOCKED labels derived from real resolution. However, distinct codes do not solve near-simultaneous resolutions or unrelated melee damage; source and timing must still be separated, and a thick timer ring can imply a false shrinking danger boundary.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-52-tactical-combat.md",
+      "evidence_refs": [
+        "file:docs/assets/ep52-diagnostics.txt"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Strike presentation.",
+        "original_outcome": "Partial improvement.",
+        "revisit_when": "Overlap composition.",
+        "claim_ceiling": "One encounter."
+      }
     }
   ],
   "relations": [
@@ -5011,6 +5046,24 @@
       "object": "observation:ep51-causal-courtyard",
       "evidence_refs": [
         "file:docs/assets/ep51-after/2026-12-06T09-01-32/manifest.json"
+      ]
+    },
+    {
+      "id": "rel:ep52-tactical-learned-from-ep51",
+      "subject": "observation:ep52-tactical-readable",
+      "predicate": "learned_from",
+      "object": "observation:ep51-causal-courtyard",
+      "evidence_refs": [
+        "file:docs/assets/ep52-prepared/2026-12-06T11-35-33/frame-40.png"
+      ]
+    },
+    {
+      "id": "rel:ep52-codes-learned-from-tactical",
+      "subject": "lesson:ep52-distinct-outcome-codes",
+      "predicate": "learned_from",
+      "object": "observation:ep52-tactical-readable",
+      "evidence_refs": [
+        "file:docs/assets/ep52-diagnostics.txt"
       ]
     }
   ]

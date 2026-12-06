@@ -1,0 +1,25 @@
+﻿===== area_hit =====
+SCENARIO=area_hit
+AREA=[[1, 16.0, 0.0]] LINE=[] CANCELLED=false
+HP=84.0/100.0 BARRIER=0.0/0.0 POS=(0.0, 0.9, -20.0)
+===== area_miss =====
+SCENARIO=area_miss
+AREA=[[0, 0.0, 0.0]] LINE=[] CANCELLED=false
+HP=100.0/100.0 BARRIER=0.0/0.0 POS=(-1.363834, 0.9, -22.37277)
+===== area_barrier =====
+SCENARIO=area_barrier
+AREA=[[1, 0.0, 16.0]] LINE=[] CANCELLED=false
+HP=100.0/100.0 BARRIER=4.0/20.0 POS=(0.0, 0.9, -20.0)
+===== area_cancel =====
+SCENARIO=area_cancel
+AREA=[] LINE=[] CANCELLED=true
+HP=100.0/100.0 BARRIER=0.0/0.0 POS=(0.0, 0.9, -20.0)
+===== line_hit =====
+SCENARIO=line_hit
+AREA=[] LINE=[[1, 16.0, 0.0]] CANCELLED=false
+HP=84.0/100.0 BARRIER=0.0/0.0 POS=(0.0, 0.9, -20.0)
+===== line_miss =====
+SCENARIO=line_miss
+AREA=[] LINE=[[0, 0.0, 0.0]] CANCELLED=false
+HP=100.0/100.0 BARRIER=0.0/0.0 POS=(-2.355814, 0.9, -18.63095)
+
