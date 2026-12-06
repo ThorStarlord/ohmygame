@@ -35,13 +35,13 @@
 
 - **A — coherent character: PASS at inspection.** Mage reads as a stylized person with coherent head/hair/face/robe/sleeves/hands/feet and belongs to Atlas's character language.
 - **B — working pose: PASS at inspection.** Hands on paper, head down, desk/ink/quill; unprimed crop reads “person writing/reading at a desk”.
-- **C — meaningful motion: PARTIAL.** `Write` moves the right hand ~0.16m and ink lines advance, but at native 1280×720 the motion is subtle; it is clear in crop/GIF, not immediate at a glance.
+- **C — meaningful motion: FAIL.** `Write` moves the right hand ~0.16m, but a fresh observer found the hand/pen/page effectively static across the 2.7s GIF; the ruled grid is not read as writing. At native 1280×720 the action is not recognizable without the HUD caption.
 
 ## Self-recognition / limits
 
 - Native: copyist is secondary at right; player and Sigrid are larger in foreground; copyist dark blue/black under hall light. HUD carries the “copyist” word.
-- Crop: coherent face/robe/paper/hands, head down; likely “writing at a desk”.
-- Quill is a desk prop, not physically held; hand moves over it. No independent fresh or engineering verdict returned.
+- Crop: coherent face/robe/paper/hands, head down; reads as “a person at a desk with a document”, not clearly as writing/copying.
+- Quill is a desk prop, not physically held; hand moves over it. Independent fresh observers: one saw only “a person at a desk with a document”; another found no coherent motion in the GIF. Engineering recheck returned SOUND WITH CONDITIONS and kept the ink/camera/quill/contact conditions open.
 - One action only; no complete Fair Copy, no collaborative preservation, no institution-wide claim.
 
 ## Engineering
@@ -53,7 +53,9 @@
 
 ## Decision
 
-Retain the adapted character, working pose, one writing loop, and capture reliability. Do **not** claim a complete scene or strong ordinary-distance motion. Next bounded responsibility: **motion readability / presentation scale** for this one character, before two-character interaction or another Fair Copy attempt.
+Retain the adapted character and static working pose. Do **not** claim a recognizable writing action, visible ink progress, or a complete scene. A later attempt at a hand-held quill, growing ink stroke and stronger camera framing was **not retained**: the camera's own focus_offset overrode the intended 4.2 framing, capture became a wide shot, and no trustworthy action evidence was obtained. The tree was reverted to `ba5eb5e`.
+
+Next bounded responsibility: **motion readability / presentation scale** for this one character, before two-character interaction or another Fair Copy attempt.
 
 ## Repositories
 
