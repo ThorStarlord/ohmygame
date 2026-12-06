@@ -2908,6 +2908,41 @@
         "revisit_when": "Next action.",
         "claim_ceiling": "Two attempts."
       }
+    },
+    {
+      "id": "observation:ep50-artillery-readable",
+      "kind": "observation",
+      "statement": "The courtyard Bombardier area strike was made perceptible with a full-radius ground mark on open ground, a tall center beacon and reticle, a source projectile, a strict THROW/LINE marker cue, and a resolution impact. The baseline warning was an occluded sliver at the gate. A prepared run at player z=-20 showed the warning and impact at native scale; the Bombardier area was dodged, while a separate Bulwark line strike caused the 16 damage.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-50-readable-encounter.md",
+      "evidence_refs": [
+        "file:docs/assets/ep50-after/2026-12-06T06-40-24/00.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Courtyard encounter, prepared entry.",
+        "primary_evidence": "docs/assets/ep50-after/2026-12-06T06-40-24/artillery-native.gif",
+        "original_outcome": "Warning improved; impact visible; area dodged, line hit.",
+        "revisit_when": "Ordinary traversal.",
+        "claim_ceiling": "Prepared; no human."
+      }
+    },
+    {
+      "id": "lesson:ep50-overlap-attribution",
+      "kind": "lesson",
+      "statement": "When two authoritative strikes overlap, a visible detonation can be mistaken for the damage cause. Timing and event attribution must be recorded: the Bombardier area lived t=35-1362 ms and dealt no HP change at resolution, while HP fell 60->44 at t=492 ms with a live Bulwark line. Presentation should distinguish each threat's source and consequence, and tests should record the attribution rather than infer it from proximity.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-50-readable-encounter.md",
+      "evidence_refs": [
+        "file:docs/assets/ep50-after/2026-12-06T06-40-24/manifest.json"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Combat presentation.",
+        "original_outcome": "Corrected after engineering review.",
+        "revisit_when": "Multi-threat presentation.",
+        "claim_ceiling": "One encounter."
+      }
     }
   ],
   "relations": [
@@ -4905,6 +4940,24 @@
       "object": "observation:ep49-stroke-not-coupled",
       "evidence_refs": [
         "file:docs/assets/ep49-attempt/README.md"
+      ]
+    },
+    {
+      "id": "rel:ep50-readable-learned-from-ep39",
+      "subject": "observation:ep50-artillery-readable",
+      "predicate": "learned_from",
+      "object": "observation:ep39-readout-markers-bound",
+      "evidence_refs": [
+        "file:docs/assets/ep50-before/baseline-telegraph.png"
+      ]
+    },
+    {
+      "id": "rel:ep50-overlap-learned-from-artillery",
+      "subject": "lesson:ep50-overlap-attribution",
+      "predicate": "learned_from",
+      "object": "observation:ep50-artillery-readable",
+      "evidence_refs": [
+        "file:docs/assets/ep50-after/2026-12-06T06-40-24/manifest.json"
       ]
     }
   ]
