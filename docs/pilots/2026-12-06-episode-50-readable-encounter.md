@@ -1,6 +1,6 @@
 # Episode 50 Pilot — The Readable Encounter
 
-**Status:** local candidate from Ep48 runtime `f5cc2d2` (Ep49 reverted); not canonical, not pushed.
+**Status:** PARTIAL retained candidate from Ep48 runtime `f5cc2d2` (Ep49 reverted); not canonical, not pushed.
 
 ## Encounter selected
 
@@ -47,6 +47,27 @@ Presentation-only, tied to existing authority:
 - The player's evade/up input is actual input, triggered by the warning's existence; it is not a scripted teleport. It cleared the Bombardier area but did not prevent the separate Bulwark line hit.
 - HUD text remains present; the test does not remove essential interface.
 
+## Independent recognition
+
+Fresh observer on the retained run (without docs/source):
+
+- The **area warning is now immediately visible** in the open courtyard: filled orange ellipse, tall beacon/reticle, Bombardier `THROW` and Bulwark `LINE` cues.
+- The **Bombardier is recognizable** as a hooded bomb-headed ranged enemy; the Bulwark is visible as the shielded brute; the Reaver remains partly hidden at the gate.
+- **Source-to-zone link is weak**: the projectile is only a few pixels at 1280 and the throw itself is not clearly staged.
+- **Impact reads as a colour change / disc**, not a convincing blast; no hit reaction or damage number.
+- **Damage causality is mistimed/ambiguous**: HP 60→44 at 492 ms, while the area resolves at 1362 ms with no HP change; the hit belongs to the overlapping Bulwark line. A viewer can attribute the damage to the wrong attack.
+- **Player response is not legible as an evade**; the player shifts/drifts rather than clearly dashing, and the camera follow masks distance.
+- **Threshold occlusion remains**: at the gate the full ground circle is still clipped and the labels stack; the tall beacon/marker are the surviving cues.
+- Verdict: **recognizable artillery warning and meaningful improvement, but not yet a fully recognizable encounter**.
+
+## Engineering
+
+- Recheck: **SOUND WITH CONDITIONS**. The impact tween/lifetime, real-radius assertions, shell+PowerShell smoke registration, capture assertions and threshold evidence were fixed.
+- **Major correction:** the 16-point damage was attributed to the Bombardier area in an earlier draft; timing shows it belongs to the overlapping Bulwark line. The docs above now state that.
+- Remaining minor: `_action_pulse` entries are not pruned; the “native” GIF is a 640×360 downscale; smoke does not cover cue/LINE; no performance measurement.
+- **Full verifier `VERIFY_OK` at `42a3fac`**, `WORKTREE_DIRTY=false`; `game/` tree at `42a3fac` is identical to runtime `179fb3d`. Later commits are tests/docs/evidence only.
+- No human qualification.
+
 ## Limits
 
 - Prepared, not natural traversal; no human qualification.
@@ -61,5 +82,5 @@ Presentation-only, tied to existing authority:
 
 ## Repositories
 
-- Runtime `179fb3d`; final docs `6de0456`. Ep50 full verifier `VERIFY_OK` at `42a3fac`, whose `game/` tree is identical to `179fb3d`; later changes are tests/docs only. Not pushed, no Atlas PR, not merged. Main `19a7c5a` / origin `6aa20c8`.
+- Runtime `179fb3d`; final docs `aaf8179` + this record. Ep50 full verifier `VERIFY_OK` at `42a3fac`, whose `game/` tree is identical to `179fb3d`; later changes are tests/docs only. Not pushed, no Atlas PR, not merged. Main `19a7c5a` / origin `6aa20c8`.
 - OhMyGame PR pending.

@@ -1,6 +1,6 @@
 # Episode 50 — Readable Encounter
 
-**Status:** local candidate; runtime `179fb3d`; not canonical, not pushed.
+**Status:** PARTIAL retained candidate; runtime `179fb3d`; not canonical, not pushed.
 
 ## Implementation
 
@@ -15,6 +15,10 @@
 ## Authority
 
 No combat damage, delay, radius, targeting, AI, companion, encounter topology, gate, camera, HUD layout, History, Hearth, Chronos, travel, save or profile state changed by the presentation. The commit cue is gated by a live authoritative strike.
+
+## Recognition / claim ceiling
+
+Fresh observer found the artillery warning clearly improved and the Bombardier/Bulwark cues visible, but the source throw and impact staging remain weak, the player's evade is not legible, and HP damage at 492 ms belongs to the overlapping Bulwark line rather than the area that resolves at 1362 ms. The encounter is recognizable as a warning/hazard beat, not fully as a causal exchange.
 
 ## Limits
 
