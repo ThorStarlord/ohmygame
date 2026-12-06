@@ -1,0 +1,65 @@
+# Episode 50 Pilot — The Readable Encounter
+
+**Status:** local candidate from Ep48 runtime `f5cc2d2` (Ep49 reverted); not canonical, not pushed.
+
+## Encounter selected
+
+**Courtyard `pack.courtyard` — Bulwark, Bombardier, Reaver** in `game/ruined_causeway.tscn`.
+
+Rationale: this is the only route encounter with existing anticipation. The Bombardier's area strike has a 1.35 s delay and 2.0 m radius; the Bulwark's line strike has 0.8 s. Reaver melee and Hexer fracture resolve inside the same decision call, so making them anticipatory would require changing combat timing/AI, which is out of scope. The area/line strike scripts are shared by later encounters, so the presentation improvement transfers.
+
+## Baseline diagnosis
+
+Prepared courtyard observation (teleport into the trigger, no movement, basic attack):
+
+- Player HP fell `76 → 60 → 44 → 28` in 5.2 s from 16-point strike hits.
+- One area strike existed for six sampled frames.
+- The only visible warning was a thin orange arc at the base of the gate; the player's feet and most of the ground circle were hidden by the gate wall.
+- Bombardier's `1H_Ranged_Shoot` animation ended long before the 1.35 s area impact; no projectile or impact cue existed.
+- The tactical readout's ACTION line remained `--`; the HUD did not indicate a pending hostile attack.
+
+**Dominant weakness:** the warning geometry was correct but spatially occluded at the courtyard threshold, and the source-to-impact chain was not perceptible.
+
+## Creative solution
+
+Presentation-only, tied to existing authority:
+
+- **Source cue:** a bright projectile arcs from the Bombardier to the exact area center over the existing `delay_seconds`, landing at resolution; the source gets a short glow.
+- **Spatial cue:** the full-radius ground fill and rim remain the actual damage boundary; a tall orange beacon and rotating reticle at the center survive the gate occlusion, without drawing the ground boundary through geometry.
+- **Commit cue:** when a hostile `action_started` fires, `CombatPresentation` checks for a live area/line strike with that `source_actor` and briefly appends `THROW`/`LINE` to that enemy's marker. Reaver/Hexer instant actions cannot trigger a false cue.
+- **Impact:** a brief expanding ring/flash at the strike center when damage resolves, above the deck.
+- **Honesty:** the earlier `no_depth_test` rim overlay was removed; the boundary is not drawn through the gate. No damage, delay, radius, targeting, AI, camera or encounter topology changed.
+
+## Final gameplay evidence
+
+- Prepared courtyard entry at `(0, 0.9, -20)`, actual `pack.courtyard` spawn.
+- Real input: basic attack until the warning appears, then **evade + move-up** at the warning, held for 20 frames.
+- 90 native 1280x720 frames at **30.47 fps**; warning visible from frame 0, area resolves at **t=1362ms**, a large orange impact burst is visible at frame 42, and the strike is gone by frame 50.
+- Area strike was live from **t=35ms to t=1362ms**. Player HP dropped **60 → 44 at t=492ms**, while the area was still pending; there is no HP change at area resolution. The 16-point hit is therefore consistent with the overlapping **Bulwark line strike** (the `LINE` cue is visible in frame 00), not the Bombardier area. The Bombardier area appears to have been dodged; the encounter reads as a two-threat beat and the run does **not** prove a clean single-action dodge.
+- [Native GIF](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/artillery-native.gif), [crop GIF](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/artillery-crop.gif), [warning frame](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/00.png), [after evade](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/20.png), [after impact](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/50.png).
+- Baseline: `docs/assets/ep50-before/baseline-telegraph.png`.
+- Threshold diagnostic: `docs/assets/ep50-threshold/2026-12-06T06-30-48/threshold.png` — at the occluded gate position the tall beacon, reticle, Bombardier `THROW` pulse and projectile remain visible.
+
+## Evidence conditions
+
+- The prepared test teleports into the courtyard trigger and uses a disposable profile; this is **not ordinary traversal**.
+- `manifest.worktree_dirty` is true because the evidence directory was untracked at capture; runtime code is clean at `179fb3d`.
+- The player's evade/up input is actual input, triggered by the warning's existence; it is not a scripted teleport. It cleared the Bombardier area but did not prevent the separate Bulwark line hit.
+- HUD text remains present; the test does not remove essential interface.
+
+## Limits
+
+- Prepared, not natural traversal; no human qualification.
+- Bombardier is still small/far; the projectile and marker carry much of the source read.
+- The 16-point HP loss belongs to the overlapping Bulwark line; the Bombardier area's detonation is visible but did not damage the player in this run. The warning and two-threat consequence are legible; clean avoidance of both is not proven.
+- Bulwark's line strike now gets a `LINE` marker pulse; its spatial line remains less readable than the area circle.
+- The final run contains two overlapping threats; the area's detonation and the line's HP damage are separated in time but can still be attributed to the wrong attack by a viewer.
+- `manifest.worktree_dirty` is true only because the evidence directory was untracked; the runtime tree was clean.
+- The “native” GIF is a 640x360 downscale; the 1280x720 stills are the native evidence.
+- Other HUD panels remain dense; no interface redesign.
+- No complete combat-system realization, no claim about all encounters or the whole First Journey.
+
+## Repositories
+
+- Runtime `179fb3d`; final docs `6de0456`. Ep50 full verifier `VERIFY_OK` at `42a3fac`, whose `game/` tree is identical to `179fb3d`; later changes are tests/docs only. Not pushed, no Atlas PR, not merged. Main `19a7c5a` / origin `6aa20c8`.
+- OhMyGame PR pending.
