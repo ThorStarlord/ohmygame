@@ -1,6 +1,6 @@
 # Episode 48 Pilot — The Working Character
 
-**Status:** local candidate from Ep46 `6bc0b50` (runtime `8426667`); retained **partial**. Final code `4c6bd8a`; final docs `8c9147b` + this record. Not canonical, not pushed.
+**Status:** local candidate from Ep46 `6bc0b50` (runtime `8426667`); retained **partial**. Final code `4e368fc`/`f350bbe`; full verifier `VERIFY_OK` at `f5cc2d2`, worktree clean. Not canonical, not pushed.
 
 ## Entry
 
@@ -28,7 +28,7 @@
 
 - New unique directory per run: `user://ep48-captures/<timestamp>/`.
 - `manifest.json` records candidate SHA, scene, viewport, player start and ordinary/test-only status.
-- Retained run: `docs/assets/ep48-after/2026-12-05T23-18-28/`; manifest SHA `4c6bd8a` (runtime unchanged at final docs `8c9147b`).
+- Retained run: `docs/assets/ep48-after/2026-12-05T23-37-00/`; manifest SHA `f350bbe`; worktree_dirty=true at capture because an older untracked run was present; final tree clean at `f5cc2d2`.
 - Six motion frames 0.4s apart + crops/GIF; no stale filename reuse.
 
 ## Checkpoints
@@ -49,7 +49,7 @@
 - `EP29_ARCHIVE_READING_OK`.
 - `tests/play_ep48_copyist.gd`: unique capture dir/manifest; `CAMERA_ENTER=(4.2,5.8,4.2)`, `CAMERA_EXIT=(9,11,9)`, `ANIM current=Write playing=true`.
 - **Full verifier `VERIFY_OK` at `8c9147b`, `WORKTREE_DIRTY=false`**.
-- No independent engineering recheck; no performance measurement; capture manifest at `4c6bd8a` is runtime-identical to `8c9147b` (docs-only commit after).
+- No independent engineering recheck; no performance measurement. Test now asserts panel visibility, reproduces camera restore, and records the actual git SHA; an older untracked run made the manifest's worktree_dirty true at capture, but the final tree is clean.
 
 ## Decision
 
