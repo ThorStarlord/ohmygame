@@ -46,9 +46,9 @@
 
 ## Engineering
 
-- `EP29_ARCHIVE_READING_OK`.
+- Ep48 focused test and the Archive smoke passed.
 - `tests/play_ep48_copyist.gd`: unique capture dir/manifest; `CAMERA_ENTER=(4.2,5.8,4.2)`, `CAMERA_EXIT=(9,11,9)`, `ANIM current=Write playing=true`.
-- **Full verifier `VERIFY_OK` at `8c9147b`, `WORKTREE_DIRTY=false`**.
+- **Full verifier `VERIFY_OK` at `f5cc2d2`, `WORKTREE_DIRTY=false`**.
 - No independent engineering recheck; no performance measurement. Test now asserts panel visibility, reproduces camera restore, and records the actual git SHA; an older untracked run made the manifest's worktree_dirty true at capture, but the final tree is clean.
 
 ## Decision
@@ -59,5 +59,5 @@ Next bounded responsibility: **motion readability / presentation scale** for thi
 
 ## Repositories
 
-- Atlas runtime `4c6bd8a`; docs `8c9147b` + this record; clean. Not pushed, no Atlas PR, not merged. main `19a7c5a` / origin `6aa20c8`.
+- Atlas runtime `f5cc2d2`; docs `8c9147b` + this record; clean. Not pushed, no Atlas PR, not merged. main `19a7c5a` / origin `6aa20c8`.
 - OhMyGame PR pending.
