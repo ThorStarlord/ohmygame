@@ -62,7 +62,7 @@ No changes to damage, delay, radius, targeting, stamina, AI, encounter compositi
 - `docs/assets/ep52-prepared/2026-12-06T11-35-33/`.
 - 66 native 1280×720 frames; 640×360 GIF derivatives; `frames/` holds all native stills.
 - Recording starts before pack start; pack at captured frame 2; Bombardier action captured (`action_started` through `node_added`).
-- Area: 0 hits, 0 applied. Line: 1 hit, 16 applied. HP 100→92 at area/Reaver melee, then 84 at line hit; **extra 8 is Reaver melee**.
+- Area: 0 hits, 0 applied. Line: 1 hit, 16 applied. HP 100→92→76: the area resolves as a miss, the line hits for 16, and an additional 8 HP is **inferred** to be Reaver melee (not proven by a recorded source event).
 - Evade: 1 executed; displacement recorded; payment and signal.
 - Source metadata: `enemy.bombardier`, `enemy.bulwark`; line width/length/delay/damage recorded.
 - `worktree_dirty:false`, `dirty_files:[]`.
