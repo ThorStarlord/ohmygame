@@ -2767,6 +2767,41 @@
         "revisit_when": "Character/perceptual-scale episode.",
         "claim_ceiling": "One room."
       }
+    },
+    {
+      "id": "observation:ep47b-retry",
+      "kind": "observation",
+      "statement": "A second Ep47 attempt rebuilt the reader/copyist as block actors, staged a five-beat fair-copy loop and added bounded table framing. Mechanical defects were reduced (arm reach clamp, camera offset save/restore, 1.5m interaction away from Hearth, thicker lines), but fresh and self observation still did not establish two distinguishable manuscript workers or a source-to-copy relationship.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-47b-fair-copy-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep47-after/00-reading-room.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Archive reading room.",
+        "primary_evidence": "docs/assets/ep47-after/00-reading-room.png",
+        "original_outcome": "Not recognized; reverted.",
+        "revisit_when": "Character/perceptual production.",
+        "claim_ceiling": "Agent stills; no final fresh."
+      }
+    },
+    {
+      "id": "lesson:ep47b-character-scale-blocker",
+      "kind": "lesson",
+      "statement": "Two attempts at the fair-copy scene failed for the same reason: at this camera/room scale the reader/copyist block figures and their tools are too small and visually ambiguous, and the player/companions compete for the frame. More animation/beats do not fix this. A bounded character-production and perceptual-scale responsibility must establish recognizable roles and documents before another scene attempt.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-47b-fair-copy-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep47-after/00-reading-room.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Archive scene.",
+        "original_outcome": "Reverted; next capability bounded.",
+        "revisit_when": "Character production.",
+        "claim_ceiling": "Two attempts."
+      }
     }
   ],
   "relations": [
@@ -4710,6 +4745,15 @@
       "object": "observation:ep47-revert",
       "evidence_refs": [
         "file:docs/assets/ep47-before/00-reading-room.png"
+      ]
+    },
+    {
+      "id": "rel:ep47b-lesson-learned-from-retry",
+      "subject": "lesson:ep47b-character-scale-blocker",
+      "predicate": "learned_from",
+      "object": "observation:ep47b-retry",
+      "evidence_refs": [
+        "file:docs/assets/ep47-after/00-reading-room.png"
       ]
     }
   ]
