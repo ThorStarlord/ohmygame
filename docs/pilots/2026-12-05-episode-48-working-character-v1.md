@@ -1,0 +1,61 @@
+# Episode 48 Pilot — The Working Character
+
+**Status:** local candidate from Ep46 `6bc0b50` (runtime `8426667`); retained **partial**. Final code `4c6bd8a`; final docs `8c9147b` + this record. Not canonical, not pushed.
+
+## Entry
+
+- Worktree `H:\GithubRepositories\atlas-ep48`, branch `feat/episode-48-working-character`.
+- `git diff 6449e00..HEAD -- game tests` empty at entry; runtime `8426667`; prior `VERIFY_OK`.
+- Ep47 negative evidence preserved; no complete Fair Copy retry.
+
+## Approach
+
+**A — adapt existing KayKit Mage**. Inspected Mage's 41-bone rig and animation library; chose adaptation over a new rig or external asset because it preserves Atlas's chibi/stylized character language, hands/feet/face/clothing, and animation compatibility at low risk.
+
+- Removed hat, staff, wand, spellbooks and helper sphere.
+- Posed spine/chest/head toward a writing desk; IK-posed both hands to paper; baked a 25-frame `Write` loop; exported skinned GLB.
+- Editable source `art/source/archive/archive_copyist.blend`; script `tools/art/author_archive_copyist.py`; runtime GLB; no Blender at runtime.
+
+## Integration
+
+- One Mage copyist replaces the two block readers; writing desk, paper, ruled/ink lines, pen/quill and four prepared copies on the table.
+- `Write` plays at 0.4× and loops; ink line count advances with animation progress.
+- Bounded table camera framing on approach with exact offset restore to `(9,11,9)`; smoke/test passes enter/exit offsets.
+- HUD panel centered lower; prompt copy changed to one copyist.
+- No collision, History/Hearth/Chronos/copy/progression/travel/save/profile authority changes.
+
+## Capture reliability
+
+- New unique directory per run: `user://ep48-captures/<timestamp>/`.
+- `manifest.json` records candidate SHA, scene, viewport, player start and ordinary/test-only status.
+- Retained run: `docs/assets/ep48-after/2026-12-05T23-18-28/`; manifest SHA `4c6bd8a` (runtime unchanged at final docs `8c9147b`).
+- Six motion frames 0.4s apart + crops/GIF; no stale filename reuse.
+
+## Checkpoints
+
+- **A — coherent character: PASS at inspection.** Mage reads as a stylized person with coherent head/hair/face/robe/sleeves/hands/feet and belongs to Atlas's character language.
+- **B — working pose: PASS at inspection.** Hands on paper, head down, desk/ink/quill; unprimed crop reads “person writing/reading at a desk”.
+- **C — meaningful motion: PARTIAL.** `Write` moves the right hand ~0.16m and ink lines advance, but at native 1280×720 the motion is subtle; it is clear in crop/GIF, not immediate at a glance.
+
+## Self-recognition / limits
+
+- Native: copyist is secondary at right; player and Sigrid are larger in foreground; copyist dark blue/black under hall light. HUD carries the “copyist” word.
+- Crop: coherent face/robe/paper/hands, head down; likely “writing at a desk”.
+- Quill is a desk prop, not physically held; hand moves over it. No independent fresh or engineering verdict returned.
+- One action only; no complete Fair Copy, no collaborative preservation, no institution-wide claim.
+
+## Engineering
+
+- `EP29_ARCHIVE_READING_OK`.
+- `tests/play_ep48_copyist.gd`: unique capture dir/manifest; `CAMERA_ENTER=(4.2,5.8,4.2)`, `CAMERA_EXIT=(9,11,9)`, `ANIM current=Write playing=true`.
+- **Full verifier `VERIFY_OK` at `8c9147b`, `WORKTREE_DIRTY=false`**.
+- No independent engineering recheck; no performance measurement; capture manifest at `4c6bd8a` is runtime-identical to `8c9147b` (docs-only commit after).
+
+## Decision
+
+Retain the adapted character, working pose, one writing loop, and capture reliability. Do **not** claim a complete scene or strong ordinary-distance motion. Next bounded responsibility: **motion readability / presentation scale** for this one character, before two-character interaction or another Fair Copy attempt.
+
+## Repositories
+
+- Atlas runtime `4c6bd8a`; docs `8c9147b` + this record; clean. Not pushed, no Atlas PR, not merged. main `19a7c5a` / origin `6aa20c8`.
+- OhMyGame PR pending.

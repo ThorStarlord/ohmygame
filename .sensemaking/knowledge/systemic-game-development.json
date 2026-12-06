@@ -2802,6 +2802,77 @@
         "revisit_when": "Character production.",
         "claim_ceiling": "Two attempts."
       }
+    },
+    {
+      "id": "observation:ep48-copyist-adapt",
+      "kind": "observation",
+      "statement": "KayKit Mage was adapted in Blender into one Archive copyist: hat/weapons/spellbooks removed, arms IK-posed to a desk, 25-frame Write loop baked, skinned GLB exported. In Godot the copyist replaces the block readers; desk/paper/pen/quill/four copies and a 0.4x Write loop are integrated.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-48-working-character-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep48-after/2026-12-05T23-18-28/crop-0.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Archive reading room.",
+        "primary_evidence": "docs/assets/ep48-after/2026-12-05T23-18-28/crop-0.png",
+        "original_outcome": "Coherent character and pose; motion subtle.",
+        "revisit_when": "Motion readability.",
+        "claim_ceiling": "Agent crop/native."
+      }
+    },
+    {
+      "id": "observation:ep48-capture-reliability",
+      "kind": "observation",
+      "statement": "Episode 48 replaced reusable capture filenames with a unique timestamped directory and a manifest recording candidate SHA, scene, viewport, player start and ordinary/test-only status. Camera enter/exit offsets were verified at (4.2,5.8,4.2) and (9,11,9).",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-48-working-character-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep48-after/2026-12-05T23-18-28/manifest.json"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Capture process.",
+        "primary_evidence": "docs/assets/ep48-after/2026-12-05T23-18-28/manifest.json",
+        "original_outcome": "Trustworthy per-run evidence.",
+        "revisit_when": "Any capture.",
+        "claim_ceiling": "One run."
+      }
+    },
+    {
+      "id": "observation:ep48-motion-subtle",
+      "kind": "observation",
+      "statement": "The adapted copyist is coherent and the writing pose reads at inspection, but at native 1280x720 the copyist is secondary and dark, the player/Sigrid dominate the foreground, and the Write hand motion is subtle; it is clearer only in crop/GIF. No independent fresh or engineering final returned.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-48-working-character-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep48-after/2026-12-05T23-18-28/02-reading-room.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Native gameplay.",
+        "primary_evidence": "docs/assets/ep48-after/2026-12-05T23-18-28/02-reading-room.png",
+        "original_outcome": "Partial; motion next.",
+        "revisit_when": "Motion/presentation.",
+        "claim_ceiling": "No independent."
+      }
+    },
+    {
+      "id": "lesson:ep48-motion-readability-next",
+      "kind": "lesson",
+      "statement": "Adapting an existing coherent character solved the block-figure quality problem and produced a recognizable desk pose, but the one writing action is too subtle at native scale. The next bounded work should amplify motion readability and composition (hand/quill amplitude, light/contrast, camera) before adding a second character or retrying the complete scene.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-05-episode-48-working-character-v1.md",
+      "evidence_refs": [
+        "file:docs/assets/ep48-after/2026-12-05T23-18-28/copyist-motion.gif"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Archive character.",
+        "original_outcome": "Partial retained.",
+        "revisit_when": "Motion readabilty.",
+        "claim_ceiling": "One character."
+      }
     }
   ],
   "relations": [
@@ -4754,6 +4825,33 @@
       "object": "observation:ep47b-retry",
       "evidence_refs": [
         "file:docs/assets/ep47-after/00-reading-room.png"
+      ]
+    },
+    {
+      "id": "rel:ep48-capture-learned-from-copyist",
+      "subject": "observation:ep48-capture-reliability",
+      "predicate": "learned_from",
+      "object": "observation:ep48-copyist-adapt",
+      "evidence_refs": [
+        "file:docs/assets/ep48-after/2026-12-05T23-18-28/manifest.json"
+      ]
+    },
+    {
+      "id": "rel:ep48-motion-references-copyist",
+      "subject": "observation:ep48-motion-subtle",
+      "predicate": "references",
+      "object": "observation:ep48-copyist-adapt",
+      "evidence_refs": [
+        "file:docs/assets/ep48-after/2026-12-05T23-18-28/02-reading-room.png"
+      ]
+    },
+    {
+      "id": "rel:ep48-lesson-learned-from-motion",
+      "subject": "lesson:ep48-motion-readability-next",
+      "predicate": "learned_from",
+      "object": "observation:ep48-motion-subtle",
+      "evidence_refs": [
+        "file:docs/assets/ep48-after/2026-12-05T23-18-28/copyist-motion.gif"
       ]
     }
   ]
