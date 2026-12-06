@@ -24,27 +24,27 @@ Prepared courtyard observation (teleport into the trigger, no movement, basic at
 
 Presentation-only, tied to existing authority:
 
-- **Source cue:** a bright projectile arcs from the Bombardier to the exact area center over the existing `delay_seconds`, landing at resolution; the source gets a short glow.
+- **Source cue:** a projectile is authored to arc from the Bombardier to the exact area center over the existing `delay_seconds`; in the fresh native observation it was not perceptible and the Bombardier appeared static.
 - **Spatial cue:** the full-radius ground fill and rim remain the actual damage boundary; a tall orange beacon and rotating reticle at the center survive the gate occlusion, without drawing the ground boundary through geometry.
 - **Commit cue:** when a hostile `action_started` fires, `CombatPresentation` checks for a live area/line strike with that `source_actor` and briefly appends `THROW`/`LINE` to that enemy's marker. Reaver/Hexer instant actions cannot trigger a false cue.
-- **Impact:** a brief expanding ring/flash at the strike center when damage resolves, above the deck.
+- **Impact:** a brief expanding ring/flash at the strike center when the strike resolves. Fresh observation read it as a red-to-gold disc colour change rather than a convincing blast.
 - **Honesty:** the earlier `no_depth_test` rim overlay was removed; the boundary is not drawn through the gate. No damage, delay, radius, targeting, AI, camera or encounter topology changed.
 
 ## Final gameplay evidence
 
 - Prepared courtyard entry at `(0, 0.9, -20)`, actual `pack.courtyard` spawn.
 - Real input: basic attack until the warning appears, then **evade + move-up** at the warning, held for 20 frames.
-- 90 native 1280x720 frames at **30.47 fps**; warning visible from frame 0, area resolves at **t=1362ms**, a large orange impact burst is visible at frame 42, and the strike is gone by frame 50.
-- Area strike was live from **t=35ms to t=1362ms**. Player HP dropped **60 → 44 at t=492ms**, while the area was still pending; there is no HP change at area resolution. The 16-point hit is therefore consistent with the overlapping **Bulwark line strike** (the `LINE` cue is visible in frame 00), not the Bombardier area. The Bombardier area appears to have been dodged; the encounter reads as a two-threat beat and the run does **not** prove a clean single-action dodge.
-- [Native GIF](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/artillery-native.gif), [crop GIF](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/artillery-crop.gif), [warning frame](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/00.png), [after evade](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/20.png), [after impact](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/50.png).
+- 90 native 1280x720 frames at **30.47 fps**; warning visible from frame 0, area resolves at **t=1362ms**, and the strike is gone by frame 50. The fresh observer could not perceive a convincing impact frame.
+- Area strike was live from **t=35ms to t=1362ms**. Player HP dropped **60 → 44 at t=492ms**, while the area was still pending; there is no HP change at area resolution. The 16-point hit is therefore consistent with the overlapping **Bulwark line strike** (the `LINE` cue is visible in frame 00), not the Bombardier area. The area caused no HP change at resolution, but the fresh observer saw no legible player evade and the run does **not** prove a clean dodge.
+- [Native GIF](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/artillery-native.gif), [crop GIF](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/artillery-crop.gif), [warning frame](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/00.png), [frame 20](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/20.png), [after impact](H:/GithubRepositories/atlas-ep50/docs/assets/ep50-after/2026-12-06T06-40-24/50.png).
 - Baseline: `docs/assets/ep50-before/baseline-telegraph.png`.
-- Threshold diagnostic: `docs/assets/ep50-threshold/2026-12-06T06-30-48/threshold.png` — at the occluded gate position the tall beacon, reticle, Bombardier `THROW` pulse and projectile remain visible.
+- Threshold diagnostic: `docs/assets/ep50-threshold/2026-12-06T06-30-48/threshold.png` — at the occluded gate position the tall beacon, reticle and Bombardier `THROW` pulse remain visible above the parapet; the ground area is still mostly occluded.
 
 ## Evidence conditions
 
 - The prepared test teleports into the courtyard trigger and uses a disposable profile; this is **not ordinary traversal**.
 - `manifest.worktree_dirty` is true because the evidence directory was untracked at capture; runtime code is clean at `179fb3d`.
-- The player's evade/up input is actual input, triggered by the warning's existence; it is not a scripted teleport. It cleared the Bombardier area but did not prevent the separate Bulwark line hit.
+- The player's evade/up input is actual input, triggered by the warning's existence; it is not a scripted teleport. The area produced no HP change at resolution, but a clean evade is not visually demonstrated.
 - HUD text remains present; the test does not remove essential interface.
 
 ## Independent recognition
@@ -53,12 +53,13 @@ Fresh observer on the retained run (without docs/source):
 
 - The **area warning is now immediately visible** in the open courtyard: filled orange ellipse, tall beacon/reticle, Bombardier `THROW` and Bulwark `LINE` cues.
 - The **Bombardier is recognizable** as a hooded bomb-headed ranged enemy; the Bulwark is visible as the shielded brute; the Reaver remains partly hidden at the gate.
-- **Source-to-zone link is weak**: the projectile is only a few pixels at 1280 and the throw itself is not clearly staged.
+- **Source-to-zone link is weak**: the fresh observer saw no projectile or throw; the Bombardier appeared completely static. The authored projectile is not perceptible at native scale.
+- **Timing cue does not match damage**: the column/hoop descends toward the ground while the only HP loss occurs at 0.45 s, 0.8 s before the visual resolution; the gold flare itself changes no HP.
 - **Impact reads as a colour change / disc**, not a convincing blast; no hit reaction or damage number.
 - **Damage causality is mistimed/ambiguous**: HP 60→44 at 492 ms, while the area resolves at 1362 ms with no HP change; the hit belongs to the overlapping Bulwark line. A viewer can attribute the damage to the wrong attack.
-- **Player response is not legible as an evade**; the player shifts/drifts rather than clearly dashing, and the camera follow masks distance.
+- **Player response is not legible as an evade**; the fresh observer saw the player stand through the red phase, with no step, roll, backstep or shield raise. Whether the area was avoided is visually undecidable.
 - **Threshold occlusion remains**: at the gate the full ground circle is still clipped and the labels stack; the tall beacon/marker are the surviving cues.
-- Verdict: **recognizable artillery warning and meaningful improvement, but not yet a fully recognizable encounter**.
+- Verdict: **warning existence/extent is clearly improved; source, response and outcome are not yet recognizable. The encounter remains PARTIAL.**
 
 ## Engineering
 
@@ -71,9 +72,11 @@ Fresh observer on the retained run (without docs/source):
 ## Limits
 
 - Prepared, not natural traversal; no human qualification.
-- Bombardier is still small/far; the projectile and marker carry much of the source read.
+- Bombardier is still small/far and did not visibly animate in the fresh observation; the marker carries the source read, not the projectile.
+- The descending column/hoop reads as a timer but does not predict the damage timing, which can teach the wrong dodge moment.
 - The 16-point HP loss belongs to the overlapping Bulwark line; the Bombardier area's detonation is visible but did not damage the player in this run. The warning and two-threat consequence are legible; clean avoidance of both is not proven.
 - Bulwark's line strike now gets a `LINE` marker pulse; its spatial line remains less readable than the area circle.
+- The area impact reads as a red-to-gold colour change, not a blast; no hit reaction, damage number or knockback connects it to the HP loss.
 - The final run contains two overlapping threats; the area's detonation and the line's HP damage are separated in time but can still be attributed to the wrong attack by a viewer.
 - `manifest.worktree_dirty` is true only because the evidence directory was untracked; the runtime tree was clean.
 - The “native” GIF is a 640x360 downscale; the 1280x720 stills are the native evidence.

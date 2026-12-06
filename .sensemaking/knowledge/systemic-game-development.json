@@ -2912,7 +2912,7 @@
     {
       "id": "observation:ep50-artillery-readable",
       "kind": "observation",
-      "statement": "The courtyard Bombardier area strike was made perceptible with a full-radius ground mark on open ground, a tall center beacon and reticle, a source projectile, a strict THROW/LINE marker cue, and a resolution impact. The baseline warning was an occluded sliver at the gate. A prepared run at player z=-20 showed the warning and impact at native scale; the Bombardier area was dodged, while a separate Bulwark line strike caused the 16 damage.",
+      "statement": "The courtyard Bombardier warning was made clearly perceptible: full-radius ground mark, tall center beacon/reticle and a strict THROW/LINE marker cue. The baseline warning was an occluded sliver at the gate. In the prepared final run the area produced no HP change at resolution, but the authored projectile was not perceptible, the Bombardier appeared static, the impact read as a red-to-gold colour change, and a clean player evade was not visually demonstrated. The 16-point loss at 492 ms belongs to the overlapping Bulwark line.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-12-06-episode-50-readable-encounter.md",
       "evidence_refs": [
@@ -2930,7 +2930,7 @@
     {
       "id": "lesson:ep50-overlap-attribution",
       "kind": "lesson",
-      "statement": "When two authoritative strikes overlap, a visible detonation can be mistaken for the damage cause. Timing and event attribution must be recorded: the Bombardier area lived t=35-1362 ms and dealt no HP change at resolution, while HP fell 60->44 at t=492 ms with a live Bulwark line. Presentation should distinguish each threat's source and consequence, and tests should record the attribution rather than infer it from proximity.",
+      "statement": "When two authoritative strikes overlap, visible detonation and timing cues can teach the wrong cause and dodge moment. Record attribution: the Bombardier area lived t=35-1362 ms with no HP change at resolution, while HP fell 60->44 at t=492 ms with a live Bulwark line. A descending hoop timer that does not predict damage, and an impact that reads as a colour change, are not sufficient causal feedback.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-12-06-episode-50-readable-encounter.md",
       "evidence_refs": [
