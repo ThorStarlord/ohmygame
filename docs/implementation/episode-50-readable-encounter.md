@@ -18,7 +18,7 @@ No combat damage, delay, radius, targeting, AI, companion, encounter topology, g
 
 ## Recognition / claim ceiling
 
-Fresh observer found the artillery warning clearly improved and the Bombardier/Bulwark cues visible, but the source throw and impact staging remain weak, the player's evade is not legible, and HP damage at 492 ms belongs to the overlapping Bulwark line rather than the area that resolves at 1362 ms. The encounter is recognizable as a warning/hazard beat, not fully as a causal exchange.
+Fresh observation found the artillery warning clearly improved and the Bombardier/Bulwark cues visible, but the Bombardier appeared static with no perceptible projectile, the impact read as a colour change, the player's evade was not legible, and HP damage at 492 ms belongs to the overlapping Bulwark line rather than the area that resolves at 1362 ms. The encounter is recognizable as a warning/hazard beat, not as a causal exchange.
 
 ## Limits
 
