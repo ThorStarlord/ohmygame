@@ -4,16 +4,16 @@
 
 ## Executive verdict
 
-The strongest retained relationship is **Sigrid's existing Vanguard Challenge under the player's Protect command**, made spatially consequential by one narrow change: when Sigrid has challenged a hostile while assigned to Protect, she moves toward a destination 2.6 m from the player toward that hostile instead of standing beside the player. The 1.8 m arrival tolerance means the observed stand-off is closer to ~1.3 m; the destination, not the actual separation, is 2.6 m.
+The strongest retained relationship is **Sigrid's existing Vanguard Challenge under the player's Protect command**, made spatially consequential by one narrow change: when Sigrid has challenged a hostile while assigned to Protect, she moves toward a destination 2.6 m from the player toward that hostile instead of standing beside the player. On Protect with no hostile yet present she pre-positions 2.6 m forward; the 0.45 m arrival tolerance yields an observed separation of 2.58–2.64 m.
 
 In the prepared A/B:
 
-- **Protect / Ranger player:** player HP 100→84; Sigrid HP 90→70; one Challenge; only the Bombardier is directly threat-forced. Bulwark and Reaver later target Sigrid because she becomes the nearest party actor. Player can retreat from the line and survive.
-- **Hold / Ranger player:** player HP 100→52; Sigrid HP 90; zero Challenges; all three enemies target the player.
+- **Protect / Acolyte player:** player HP **100→100**; Sigrid HP 90→66; one Challenge. All hostiles target Sigrid by frame 20; the first Bombardier area lands on Sigrid, not the player. The player is 2.58–2.64 m behind Sigrid and takes no damage.
+- **Hold / Acolyte player:** player HP **100→76**; Sigrid HP 90; zero Challenges; all three enemies target the player. Same player input: stand, Ward at frame 70, Mend at 85.
 
-The difference is real and player-visible: the enemy telegraph and attention move to Sigrid, and the player can leave the danger line while she holds it. A gold `CHALLENGE` beam and label make the redirection perceptible.
+The difference is real and player-visible: Sigrid stands 2.6 m ahead of the player, the enemy area lands on her, and the player remains untouched. A gold `CHALLENGE` beam and label mark the redirection.
 
-It is **partial**: the first Bombardier area is already launched at the player before Sigrid can challenge, so it still damages the player; the player's meaningful action in the retained run is **retreat/reposition**, not an attack on a created opening. No ordinary-route cooperative capture was completed. This is not full cooperative gameplay.
+It is **partial**: the player's executed action is support (Ward/Mend) with no proven barrier/HP contribution, and no offensive exploit is shown. No ordinary-route cooperative capture was completed. The first area now lands on Sigrid, but the relationship is still prepared and small-scale.
 
 ## Recovered state
 
@@ -26,10 +26,10 @@ It is **partial**: the first Bombardier area is already launched at the player b
 
 **Selected:** Protect command → Sigrid Vanguard challenge → hostile attention redirected → player can withdraw from the threatened line while Sigrid holds it.
 
-- Player switches to **Ranger**; existing role coverage makes **Sigrid Vanguard** and **Eira Acolyte**. This is a legitimate player Job choice.
+- Player switches to **Acolyte**; existing role coverage makes **Sigrid Vanguard** and **Eira Ranger**. This is a legitimate player Job choice.
 - `Y Protect` is existing command authority.
 - Sigrid's existing `ability.vanguard.challenge` applies real `apply_threat` for 4 s; it is not a new taunt rule.
-- The narrow addition is **positioning**: under Protect, after a successful Challenge, Sigrid moves to 2.6 m from the protected player toward the challenged hostile. Before, she stood beside the player, so the Bombardier area and Bulwark line still covered both.
+- The narrow addition is **positioning**: under Protect, Sigrid pre-positions 2.6 m ahead; after a Challenge she holds that separation toward the challenged hostile. Before, she stood beside the player, so the Bombardier area and Bulwark line covered both.
 
 **Rejected:**
 
@@ -41,7 +41,7 @@ It is **partial**: the first Bombardier area is already launched at the player b
 
 - `game/scripts/runtime/companion_controller.gd`
   - Tracks `_challenge_target`/`_challenge_remaining` after a successful Challenge.
-  - Under `Command.PROTECT`, moves to a point 2.6 m from the protected actor toward the challenged hostile while the challenge is active.
+  - Under `Command.PROTECT`, pre-positions 2.6 m forward with no hostile, and 2.6 m toward the challenged or nearest hostile otherwise; arrival tolerance 0.45 m.
   - Existing Challenge, threat, targeting, damage, cooldowns, commands and ownership unchanged.
 - `game/scripts/world/combat_presentation.gd`
   - On `ability.vanguard.challenge`, draws a temporary gold link from the challenger to the hostile and leaves the existing `CHALLENGE` text.
@@ -53,19 +53,19 @@ No player/companion damage values, radii, stamina, AI decision rules, encounter 
 
 ## Evidence
 
-- `docs/assets/ep53-coop/coop-2026-12-06T13-27-24/` — 100 native frames, clean manifest, `worktree_dirty:false`.
-- `docs/assets/ep53-solo/solo-2026-12-06T13-27-47/` — 100 native frames, clean manifest.
-- Both: player Ranger, Sigrid Vanguard, Eira Acolyte; prepared courtyard placement; disposable profile.
-- Coop: Challenge 1; all targets Sigrid by frame 30; player HP 84; Sigrid HP 70.
-- Solo: Challenge 0; all targets Player; player HP 52; Sigrid HP 90. The A/B is party-vs-solo, not a single-variable positioning test: player movement and Eira participation also differ.
-- Gold Challenge link visible in `docs/assets/ep53-coop/coop-2026-12-06T13-27-24/frame-10.png`.
+- `docs/assets/ep53-coop/coop-2026-12-06T13-41-26/` — 100 native frames, clean manifest, `worktree_dirty:false`.
+- `docs/assets/ep53-solo/solo-2026-12-06T13-41-50/` — 100 native frames, clean manifest.
+- Both: player Acolyte, Sigrid Vanguard, Eira Ranger; prepared courtyard placement; disposable profile.
+- Coop: Challenge 1; all targets Sigrid by frame 20; player HP 100; Sigrid HP 66; Eira damages the Bombardier as Ranger; player Ward on Sigrid at frame 70.
+- Solo: Challenge 0; all targets Player; player HP 76; Sigrid HP 90. Player input is identical (stand, Ward, Mend); the A/B still differs in companion participation and target availability, not only positioning.
+- Gold Challenge link visible in `docs/assets/ep53-coop/coop-2026-12-06T13-41-26/frame-10.png`.
 - GIFs are 640×360 derivatives; `frames/` holds native 1280×720 stills.
 
 ## Character identity and authority
 
 - Sigrid: INTERCEPT — recognises exposure and moves before danger is decisive. The Challenge + Protect positioning expresses that as actual conduct, not a cosmetic effect.
-- Eira: ANTICIPATE — present as Acolyte but not the primary relationship in this pass.
-- Player Job choice changes companion role coverage (Ranger → Sigrid Vanguard, Eira Acolyte); this is existing authority, not forced staging.
+- Eira: ANTICIPATE — present as Ranger, firing from the party; fresh observation most clearly saw her ranged contribution rather than Sigrid’s protection.
+- Player Job choice changes companion role coverage (Acolyte → Sigrid Vanguard, Eira Ranger); this is existing authority, not forced staging.
 - No human-controlled companion was staged.
 
 ## Player agency and ordinary gameplay
