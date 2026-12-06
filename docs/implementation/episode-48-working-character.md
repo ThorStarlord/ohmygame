@@ -11,7 +11,7 @@
 
 ## Evidence
 
-`docs/assets/ep48-after/2026-12-05T23-18-28/` unique run + manifest (SHA `4c6bd8a`), six motion frames, crops/GIF; Blender previews under `source/`.
+`docs/assets/ep48-after/2026-12-05T23-37-00/` unique run + manifest (SHA `4c6bd8a`), six motion frames, crops/GIF; Blender previews under `source/`.
 
 ## Limits
 
