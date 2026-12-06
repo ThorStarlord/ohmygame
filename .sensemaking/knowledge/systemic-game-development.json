@@ -3017,7 +3017,7 @@
     {
       "id": "observation:ep53-protect-intercept",
       "kind": "observation",
-      "statement": "Under Protect with a Ranger player, Sigrid becomes Vanguard and uses the existing Challenge; Bombardier is directly threat-forced and Bulwark/Reaver later target Sigrid as nearest. Player HP ends 84 vs 52 in the parked-companion condition, with Sigrid taking damage and Eira also participating. The 2.6m value is only the movement destination; the 1.8m arrival tolerance leaves ~1.3m separation. Fresh observation saw the HP/artillery difference but not a clear aggro switch or protective act.",
+      "statement": "With an Acolyte player, Sigrid becomes Vanguard and pre-positions 2.58-2.64 m ahead under Protect. All hostiles target nearest Sigrid from frame 20. Eira (Ranger) damages and kills the Bombardier, cancelling its area before impact; the player ends at 100 HP versus 76 in the parked-companion condition, with Sigrid at 66. The player Ward lands on Sigrid and absorbs at least 8 barrier damage; Mend is unaffordable. Fresh observation credited Eira and Sigrid barrier, not a clear Challenge/interposition act; the player remained a near-bystander.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-12-06-episode-53-cooperative-play.md",
       "evidence_refs": [
@@ -3035,7 +3035,7 @@
     {
       "id": "lesson:ep53-positioning-is-cooperation",
       "kind": "lesson",
-      "statement": "A taunt is not cooperation by itself. Challenge redirected only the Bombardier; Protect positioning made Sigrid the nearest target for the others and changed the player's survival from 52 to 84 HP, but the first Bombardier area was already launched before Challenge, the actual stand-off was ~1.3m, and the player only retreated. Cooperative readability requires the protective act itself to be visible, not just a healthier outcome or an ally's damage.",
+      "statement": "A taunt or proximity is not cooperation by itself. Protect positioning changed targeting and kept the player at 100 HP versus 76, but the A/B is party-vs-solo, Eira kills the Bombardier only in one condition, the first area is cancelled rather than landing, and the player is a near-bystander. Cooperation becomes legible only when the protective conduct itself is visible and the comparison isolates it.",
       "authority_kind": "document",
       "authority_ref": "docs/pilots/2026-12-06-episode-53-cooperative-play.md",
       "evidence_refs": [
