@@ -3013,6 +3013,41 @@
         "revisit_when": "Overlap composition.",
         "claim_ceiling": "One encounter."
       }
+    },
+    {
+      "id": "observation:ep53-protect-intercept",
+      "kind": "observation",
+      "statement": "Under Protect with a Ranger player, Sigrid becomes Vanguard and uses the existing Challenge; Bombardier is directly threat-forced and Bulwark/Reaver later target Sigrid as nearest. Player HP ends 84 vs 52 in the parked-companion condition, with Sigrid taking damage and Eira also participating. The 2.6m value is only the movement destination; the 1.8m arrival tolerance leaves ~1.3m separation. Fresh observation saw the HP/artillery difference but not a clear aggro switch or protective act.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-53-cooperative-play.md",
+      "evidence_refs": [
+        "file:docs/assets/ep53-coop/coop-2026-12-06T13-27-24/frame-10.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Courtyard prepared A/B.",
+        "primary_evidence": "docs/assets/ep53-coop/coop-2026-12-06T13-27-24/coop-native.gif",
+        "original_outcome": "Cooperative gameplay partial.",
+        "revisit_when": "Ordinary co-op or matched positioning A/B.",
+        "claim_ceiling": "Prepared; party-vs-solo; no human."
+      }
+    },
+    {
+      "id": "lesson:ep53-positioning-is-cooperation",
+      "kind": "lesson",
+      "statement": "A taunt is not cooperation by itself. Challenge redirected only the Bombardier; Protect positioning made Sigrid the nearest target for the others and changed the player's survival from 52 to 84 HP, but the first Bombardier area was already launched before Challenge, the actual stand-off was ~1.3m, and the player only retreated. Cooperative readability requires the protective act itself to be visible, not just a healthier outcome or an ally's damage.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-53-cooperative-play.md",
+      "evidence_refs": [
+        "file:docs/assets/ep53-solo/solo-2026-12-06T13-27-47/manifest.json"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Companion cooperation.",
+        "original_outcome": "Partial.",
+        "revisit_when": "Matched A/B and ordinary co-op.",
+        "claim_ceiling": "One encounter."
+      }
     }
   ],
   "relations": [
@@ -5064,6 +5099,24 @@
       "object": "observation:ep52-tactical-readable",
       "evidence_refs": [
         "file:docs/assets/ep52-diagnostics.txt"
+      ]
+    },
+    {
+      "id": "rel:ep53-protect-learned-from-ep52",
+      "subject": "observation:ep53-protect-intercept",
+      "predicate": "learned_from",
+      "object": "observation:ep52-tactical-readable",
+      "evidence_refs": [
+        "file:docs/assets/ep53-coop/coop-2026-12-06T13-27-24/frame-10.png"
+      ]
+    },
+    {
+      "id": "rel:ep53-positioning-learned-from-protect",
+      "subject": "lesson:ep53-positioning-is-cooperation",
+      "predicate": "learned_from",
+      "object": "observation:ep53-protect-intercept",
+      "evidence_refs": [
+        "file:docs/assets/ep53-solo/solo-2026-12-06T13-27-47/manifest.json"
       ]
     }
   ]
