@@ -6,7 +6,7 @@
 
 - Adapted KayKit Mage in Blender: hat/weapons/spellbooks removed, desk pose with IK hands, 25-frame `Write` loop baked.
 - `art/source/archive/archive_copyist.blend`, `tools/art/author_archive_copyist.py`, `game/assets/original/archive/archive_copyist.glb`.
-- Godot: one copyist, writing desk/paper/ink/quill/pen, four copies, `Write` loop at 0.4×, ink line progress.
+- Godot: one copyist, writing desk/paper/ink/quill/pen, four copies, `Write` loop at 0.4×. Ruled grid visible; no visible ink progress in the retained run.
 - Camera framing with exact offset save/restore; HUD panel at x330; prompt copy changed.
 
 ## Evidence
@@ -15,7 +15,7 @@
 
 ## Limits
 
-Player/Sigrid foreground, dark copyist at native scale, subtle motion, quill is a desk prop; no independent fresh/engineering final; no performance measurement.
+Player/Sigrid foreground, dark copyist at native scale, motion effectively static/not recognizable at native; quill is a desk prop. Fresh observers and engineering recheck found the action unproven; ink/camera/quill/contact conditions remain. No performance measurement.
 
 ## Receipt
 
