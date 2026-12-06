@@ -2943,6 +2943,41 @@
         "revisit_when": "Multi-threat presentation.",
         "claim_ceiling": "One encounter."
       }
+    },
+    {
+      "id": "observation:ep51-causal-courtyard",
+      "kind": "observation",
+      "statement": "The courtyard exchange was made macro-causally readable. A prepared run recorded the Bombardier area missing (resolved 0 hits) while the overlapping Bulwark line hit for 16 (HP 100->84), with a red screen flash from actual health loss; the executed evade cost stamina and displaced the player 4.26 m. Fresh observation called it a recognizable causal exchange: leave the disc, the throw misses; the line fires and the hit is visible. Source-to-warning, countdowns, and clean attribution remain weak.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-51-causal-combat.md",
+      "evidence_refs": [
+        "file:docs/assets/ep51-after/2026-12-06T09-01-32/frame-37.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Courtyard encounter; prepared entry.",
+        "primary_evidence": "docs/assets/ep51-after/2026-12-06T09-01-32/causal-native.gif",
+        "original_outcome": "Area miss; line hit 16; visible red flash.",
+        "revisit_when": "Ordinary traversal or other strikes.",
+        "claim_ceiling": "Macro-causal; source/timing weak; no human."
+      }
+    },
+    {
+      "id": "lesson:ep51-outcome-from-strike",
+      "kind": "lesson",
+      "statement": "Outcome feedback must be driven by each strike's own resolved target data, not by the impact effect or a generic screen flash. Area and line strikes now emit hit_count/applied/absorbed from actual take_damage and barrier deltas, so an area miss is visually different from a line hit. A generic damage flash still cannot attribute overlapping attacks; source and resolution need separate cues.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-51-causal-combat.md",
+      "evidence_refs": [
+        "file:docs/assets/ep51-after/2026-12-06T09-01-32/manifest.json"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Strike presentation.",
+        "original_outcome": "Corrected Ep50 attribution.",
+        "revisit_when": "Multi-threat presentation.",
+        "claim_ceiling": "One encounter."
+      }
     }
   ],
   "relations": [
@@ -4958,6 +4993,24 @@
       "object": "observation:ep50-artillery-readable",
       "evidence_refs": [
         "file:docs/assets/ep50-after/2026-12-06T06-40-24/manifest.json"
+      ]
+    },
+    {
+      "id": "rel:ep51-causal-learned-from-ep50",
+      "subject": "observation:ep51-causal-courtyard",
+      "predicate": "learned_from",
+      "object": "observation:ep50-artillery-readable",
+      "evidence_refs": [
+        "file:docs/assets/ep51-after/2026-12-06T09-01-32/frame-37.png"
+      ]
+    },
+    {
+      "id": "rel:ep51-outcome-learned-from-causal",
+      "subject": "lesson:ep51-outcome-from-strike",
+      "predicate": "learned_from",
+      "object": "observation:ep51-causal-courtyard",
+      "evidence_refs": [
+        "file:docs/assets/ep51-after/2026-12-06T09-01-32/manifest.json"
       ]
     }
   ]
