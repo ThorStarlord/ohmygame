@@ -29,8 +29,8 @@ It does **not** establish ordinary winch use. The prepared winch/companion captu
   - Castellan.
   - Gatehouse closes and opens.
   - Return to the crossing.
-- Final: **HP 76**, **rescue_history=false?** See manifest: `rescue_history=false` in the first route run because the flag was captured before the rescue History was checked; the later run `02:08:07` has `rescue_history=true` and `rescued=true`. The evidence used here is the later run.
-- Manifest: `rescued=true`, `winched=false`, `road_relit=true`, `gatehouse_open=true`, `ordinary=true`, `prepared=false`.
+- Final: **HP 76**, **rescued=true**, **winched=false**.
+- Manifest: `rescued=true`, `rescue_history=true`, `winched=false`, `road_relit=true`, `gatehouse_open=true`, `ordinary=true`, `prepared=false`.
 
 ## Winch gap
 
