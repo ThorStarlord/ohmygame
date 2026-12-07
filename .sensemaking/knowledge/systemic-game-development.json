@@ -3188,6 +3188,41 @@
         "revisit_when": "Encounter progression/culmination.",
         "claim_ceiling": "One linked decision."
       }
+    },
+    {
+      "id": "observation:ep56-isolation-cover",
+      "kind": "observation",
+      "statement": "The Courtyard winch now isolates the Bombardier nonlethally: the enemy stays alive, leaves the hostile group, its strikes are cancelled, the director drops it without kill/progression credit, and the pack completes when the remaining Bulwark and Reaver are defeated. The hold is damage-interruptible. With an Acolyte player, Sigrid set to Protect and commanded, Ward on Sigrid (barrier 28), all three Courtyard hostiles target Sigrid, the player holds at 100 HP and the winch completes. Without cover the hold is interrupted. This is real companion-enabled player agency. An attempted Castellan artillery reinforcement regressed Saga travel and was reverted.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-56-culmination.md",
+      "evidence_refs": [
+        "file:docs/assets/ep56-winch/2026-12-07T00-02-21/before-winch.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Causeway Courtyard.",
+        "primary_evidence": "docs/assets/ep56-winch/2026-12-07T00-02-21/winch-decision.gif",
+        "original_outcome": "Nonlethal isolation with companion cover.",
+        "revisit_when": "Ordinary rescue traversal and Castellan culmination.",
+        "claim_ceiling": "Prepared capture; no ordinary traversal; no human."
+      }
+    },
+    {
+      "id": "lesson:ep56-culmination-reverted",
+      "kind": "lesson",
+      "statement": "A boss reinforcement used to make an earlier choice consequential can regress the whole route if it remains in the encounter and interferes with travel. It was also narratively wrong because the direct route already kills the Bombardier. The attempted Castellan link was removed; the retained adventure value is the Bridge rescue, the Courtyard nonlethal isolation, companion cover and the survivor in restored traffic. The principal confrontation remains unfinished as a culmination.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-56-culmination.md",
+      "evidence_refs": [
+        "file:docs/assets/ep56-winch/2026-12-07T00-02-21/after-winch.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Causeway adventure.",
+        "original_outcome": "Culmination reverted; adventure partial.",
+        "revisit_when": "Castellan culmination.",
+        "claim_ceiling": "One chapter."
+      }
     }
   ],
   "relations": [
@@ -5329,6 +5364,24 @@
       "object": "observation:ep56-linked-winch",
       "evidence_refs": [
         "file:docs/assets/ep56-winch/2026-12-06T23-44-08/after-winch.png"
+      ]
+    },
+    {
+      "id": "rel:ep56-cover-learned-from-winch",
+      "subject": "observation:ep56-isolation-cover",
+      "predicate": "learned_from",
+      "object": "observation:ep56-linked-winch",
+      "evidence_refs": [
+        "file:docs/assets/ep56-winch/2026-12-07T00-02-21/before-winch.png"
+      ]
+    },
+    {
+      "id": "rel:ep56-culmination-learned-from-cover",
+      "subject": "lesson:ep56-culmination-reverted",
+      "predicate": "learned_from",
+      "object": "observation:ep56-isolation-cover",
+      "evidence_refs": [
+        "file:docs/assets/ep56-winch/2026-12-07T00-02-21/after-winch.png"
       ]
     }
   ]
