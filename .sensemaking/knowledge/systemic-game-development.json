@@ -3293,6 +3293,41 @@
         "revisit_when": "Encounter staging.",
         "claim_ceiling": "One route."
       }
+    },
+    {
+      "id": "observation:ep56-prearm-winch",
+      "kind": "observation",
+      "statement": "The gate winch is now a pre-engagement choice at the bridge gate. After rescuing the Waykeeper, the player can hold the winch before entering the Courtyard; this arms it. When the Courtyard pack starts, the armed winch isolates the Bombardier immediately, removing the race against companion damage. An ordinary windowed route with actual input completed rescue, pre-arm, winch, remaining Courtyard combat, Elite, Castellan, gatehouse reopening and restored return: rescued=true, winched=true, bombardier_isolated=true, player HP 100.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-56-cooperative.md",
+      "evidence_refs": [
+        "file:docs/assets/ep56-ordinary/2026-12-07T02-46-24/02b-rescued.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Causeway Courtyard.",
+        "primary_evidence": "docs/assets/ep56-ordinary/2026-12-07T02-46-24/cooperative-causeway.gif",
+        "original_outcome": "Ordinary rescue + winch + full route.",
+        "revisit_when": "Silent Archive transfer.",
+        "claim_ceiling": "Synthetic input; no human."
+      }
+    },
+    {
+      "id": "lesson:ep56-commitment-staging",
+      "kind": "lesson",
+      "statement": "When an environmental intervention competes with autonomous companion damage, moving it closer is not enough; the encounter needs an explicit preparation window. Arming the winch before the Courtyard starts preserves companion competence, direct combat and the nonlethal isolation consequence, while giving the player a real choice about when to commit. The ordinary winch is then a pre-engagement preparation, not a during-combat cover demonstration.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-56-cooperative.md",
+      "evidence_refs": [
+        "file:docs/assets/ep56-ordinary/2026-12-07T02-46-24/03-courtyard-win.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Causeway encounter staging.",
+        "original_outcome": "Playable tactical alternative.",
+        "revisit_when": "Other encounter interventions.",
+        "claim_ceiling": "One encounter."
+      }
     }
   ],
   "relations": [
@@ -5488,6 +5523,24 @@
       "object": "observation:ep56-ordinary-rescue",
       "evidence_refs": [
         "file:docs/assets/ep56-ordinary/2026-12-07T02-08-07/03-courtyard-win.png"
+      ]
+    },
+    {
+      "id": "rel:ep56-prearm-learned-from-ordinary",
+      "subject": "observation:ep56-prearm-winch",
+      "predicate": "learned_from",
+      "object": "observation:ep56-ordinary-rescue",
+      "evidence_refs": [
+        "file:docs/assets/ep56-ordinary/2026-12-07T02-46-24/07-return.png"
+      ]
+    },
+    {
+      "id": "rel:ep56-commitment-learned-from-prearm",
+      "subject": "lesson:ep56-commitment-staging",
+      "predicate": "learned_from",
+      "object": "observation:ep56-prearm-winch",
+      "evidence_refs": [
+        "file:docs/assets/ep56-ordinary/2026-12-07T02-46-24/03-courtyard-win.png"
       ]
     }
   ]
