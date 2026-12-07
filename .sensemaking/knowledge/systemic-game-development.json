@@ -3118,6 +3118,41 @@
         "revisit_when": "Ordinary return/encounter progression.",
         "claim_ceiling": "One chapter."
       }
+    },
+    {
+      "id": "observation:ep56-bridge-rescue",
+      "kind": "observation",
+      "statement": "The Bridge now contains an optional trapped Waykeeper. The player can leave the fight line and use world_interact to free them; the rescue records durable history.causeway.waykeeper_rescue and adds a survivor to the restored return traffic (7 instead of 6). Ignoring the rescue still completes the chapter with the smaller return consequence. The rescue is a real optional adventure objective, but one objective does not transform the full encounter progression.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-56-bridge-rescue.md",
+      "evidence_refs": [
+        "file:docs/assets/ep56-rescue/2026-12-06T23-32-39/before-rescue.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Causeway Bridge.",
+        "primary_evidence": "docs/assets/ep56-rescue/2026-12-06T23-32-39/waykeeper-rescue.gif",
+        "original_outcome": "Optional rescue with return survivor.",
+        "revisit_when": "Ordinary rescue playthrough.",
+        "claim_ceiling": "Prepared capture; headless input test; no human."
+      }
+    },
+    {
+      "id": "lesson:ep56-optional-objective",
+      "kind": "lesson",
+      "statement": "An optional rescue with a durable return consequence is a meaningful adventure objective, but it does not by itself create a coherent encounter progression. The player must choose exposure and time versus combat line; companions can cover but are not required; ignoring the rescue changes the payoff rather than blocking progression. A stronger chapter needs several linked decisions or encounter structures, not one rescue attached to an otherwise unchanged sequence.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-56-bridge-rescue.md",
+      "evidence_refs": [
+        "file:docs/assets/ep56-rescue/2026-12-06T23-32-39/return-traffic.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Causeway adventure.",
+        "original_outcome": "Adventure partial.",
+        "revisit_when": "Encounter progression.",
+        "claim_ceiling": "One objective."
+      }
     }
   ],
   "relations": [
@@ -5223,6 +5258,24 @@
       "object": "observation:ep55-road-endures",
       "evidence_refs": [
         "file:docs/assets/ep55-return/2026-12-06T22-52-41/before.png"
+      ]
+    },
+    {
+      "id": "rel:ep56-rescue-learned-from-ep55",
+      "subject": "observation:ep56-bridge-rescue",
+      "predicate": "learned_from",
+      "object": "observation:ep55-road-endures",
+      "evidence_refs": [
+        "file:docs/assets/ep56-rescue/2026-12-06T23-32-39/before-rescue.png"
+      ]
+    },
+    {
+      "id": "rel:ep56-objective-learned-from-rescue",
+      "subject": "lesson:ep56-optional-objective",
+      "predicate": "learned_from",
+      "object": "observation:ep56-bridge-rescue",
+      "evidence_refs": [
+        "file:docs/assets/ep56-rescue/2026-12-06T23-32-39/return-traffic.png"
       ]
     }
   ]
