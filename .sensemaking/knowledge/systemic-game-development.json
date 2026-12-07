@@ -3398,6 +3398,41 @@
         "revisit_when": "Other knowledge bosses.",
         "claim_ceiling": "One encounter."
       }
+    },
+    {
+      "id": "observation:ep58-yard-measure",
+      "kind": "observation",
+      "statement": "The Creature Yard now has an overfull trough that heals nearby Hunger hostiles by 4 every 2 seconds. The player can set one measure through the existing world_interact action; the healing aura stops, the trough/glow close, and the creature shifts away. An ordinary route walked Garden Edge into the Creature Yard and set the measure successfully (trough_measured=true, HP76). This is a local site consequence; the Regent and other sites are unchanged.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-07-episode-58-yard.md",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T10-58-41/03-trough-before.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Infinite Hunger Creature Yard.",
+        "primary_evidence": "docs/assets/ep58-yard/2026-12-07T10-58-41/measure-the-yard.gif",
+        "original_outcome": "Ordinary measure at the trough.",
+        "revisit_when": "Other Hunger sites.",
+        "claim_ceiling": "Synthetic input; one site; no human."
+      }
+    },
+    {
+      "id": "lesson:ep58-site-interaction",
+      "kind": "lesson",
+      "statement": "A site-level Infinite Hunger interaction works when it uses the stable event-driven world_interact path, a single press, and a local healing relationship. The overfull trough is not a boss flag: measuring it stops enemy recovery in the Creature Yard. This is the reliable first increment the failed timed Regent measure was not. The next site should express a different practical relationship rather than repeat the trough.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-07-episode-58-yard.md",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T10-58-41/04-trough-measured.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Infinite Hunger adventure.",
+        "original_outcome": "Creature Yard local intervention.",
+        "revisit_when": "Orchard/Regent.",
+        "claim_ceiling": "One site."
+      }
     }
   ],
   "relations": [
@@ -5647,6 +5682,24 @@
       "object": "observation:ep57-herald-barrier",
       "evidence_refs": [
         "file:docs/assets/ep57-ordinary/2026-12-07T07-47-24/07-reading-room.png"
+      ]
+    },
+    {
+      "id": "rel:ep58-trough-learned-from-failure",
+      "subject": "observation:ep58-yard-measure",
+      "predicate": "learned_from",
+      "object": "observation:ep57-herald-barrier",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T10-58-41/04-trough-measured.png"
+      ]
+    },
+    {
+      "id": "rel:ep58-site-learned-from-trough",
+      "subject": "lesson:ep58-site-interaction",
+      "predicate": "learned_from",
+      "object": "observation:ep58-yard-measure",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T10-58-41/03-trough-before.png"
       ]
     }
   ]
