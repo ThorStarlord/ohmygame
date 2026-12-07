@@ -3048,6 +3048,41 @@
         "revisit_when": "Matched A/B and ordinary co-op.",
         "claim_ceiling": "One encounter."
       }
+    },
+    {
+      "id": "observation:ep54-positioning-value",
+      "kind": "observation",
+      "statement": "Matched old-vs-new Protect with the same Acolyte player, actual command input and pack: old b5859e6 kept Sigrid 0.73 m beside the player, all enemies targeted the player and player HP ended 76; new d7c301b placed her 2.58 m ahead, all enemies targeted Sigrid, and player HP ended 100 with Sigrid 66. This establishes a real gameplay benefit from the Protect positioning change.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-54-protect-playable.md",
+      "evidence_refs": [
+        "file:docs/assets/ep54-positioning/new/frame-20.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Courtyard prepared A/B across two runtime revisions.",
+        "primary_evidence": "docs/assets/ep54-positioning/new/positioning-native.gif",
+        "original_outcome": "Positioning value confirmed.",
+        "revisit_when": "Ordinary-route Protect.",
+        "claim_ceiling": "Diagnostic dirty captures; prepared; no human."
+      }
+    },
+    {
+      "id": "lesson:ep54-protect-partial",
+      "kind": "lesson",
+      "statement": "Protect positioning is mechanically useful but not yet playable cooperation. The player can issue the command and Ward Sigrid, but remains a near-bystander; Eira’s kill cancels the Bombardier area; the A/B is party-vs-solo and no ordinary-route capture exists. A companion command becomes cooperative gameplay only when the player can recognize the intervention and deliberately accomplish something through it.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-54-protect-playable.md",
+      "evidence_refs": [
+        "file:docs/assets/ep54-positioning/old/frame-20.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Companion command.",
+        "original_outcome": "Mechanically useful, experientially partial.",
+        "revisit_when": "Ordinary-route encounter.",
+        "claim_ceiling": "One encounter."
+      }
     }
   ],
   "relations": [
@@ -5117,6 +5152,24 @@
       "object": "observation:ep53-protect-intercept",
       "evidence_refs": [
         "file:docs/assets/ep53-solo/solo-2026-12-06T13-27-47/manifest.json"
+      ]
+    },
+    {
+      "id": "rel:ep54-positioning-learned-from-ep53",
+      "subject": "observation:ep54-positioning-value",
+      "predicate": "learned_from",
+      "object": "observation:ep53-protect-intercept",
+      "evidence_refs": [
+        "file:docs/assets/ep54-positioning/new/frame-20.png"
+      ]
+    },
+    {
+      "id": "rel:ep54-protect-partial-learned-from-value",
+      "subject": "lesson:ep54-protect-partial",
+      "predicate": "learned_from",
+      "object": "observation:ep54-positioning-value",
+      "evidence_refs": [
+        "file:docs/assets/ep54-positioning/old/frame-20.png"
       ]
     }
   ]
