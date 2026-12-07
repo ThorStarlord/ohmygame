@@ -3363,6 +3363,41 @@
         "revisit_when": "Other knowledge chapters.",
         "claim_ceiling": "One chapter."
       }
+    },
+    {
+      "id": "observation:ep57-herald-barrier",
+      "kind": "observation",
+      "statement": "The Herald now begins with a visible Unbroken Silence barrier that reduces all damage to zero until its first Absolute Stillness. If the Cantor account was read, an interrupt during that cast breaks the barrier and cancels the Stillness; without the reading, the interrupt does not break it, the Stillness resolves, and the barrier then breaks. The ordinary route records cast_captured=true, barrier_broken=true, barrier_interrupted=true and HP100, so the cast and interrupt actually occurred in ordinary play. The exact interrupt actor is not logged.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-07-episode-57-herald.md",
+      "evidence_refs": [
+        "file:docs/assets/ep57-ordinary/2026-12-07T07-47-24/05b-herald-cast.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Silent Archive Herald.",
+        "primary_evidence": "docs/assets/ep57-ordinary/2026-12-07T07-47-24/silence-broken.gif",
+        "original_outcome": "Visible barrier, cast, interrupt and broken barrier in ordinary play.",
+        "revisit_when": "Infinite Hunger transfer.",
+        "claim_ceiling": "Synthetic input; actor unlogged; no human."
+      }
+    },
+    {
+      "id": "lesson:ep57-knowledge-gate",
+      "kind": "lesson",
+      "statement": "Knowledge becomes a gameplay gate when reading the account is what makes an existing interrupt able to break the Herald's Silence barrier. The uninformed player can still win by letting the Stillness resolve and the barrier break, but the informed player can prevent the Hush. This is stronger than an automatic counter because the player must understand the opening and the party must act, while the encounter remains completable without the reading.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-07-episode-57-herald.md",
+      "evidence_refs": [
+        "file:docs/assets/ep57-ordinary/2026-12-07T07-47-24/04-cantor-read.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Silent Archive knowledge application.",
+        "original_outcome": "Knowledge-gated interrupt/barrier break.",
+        "revisit_when": "Other knowledge bosses.",
+        "claim_ceiling": "One encounter."
+      }
     }
   ],
   "relations": [
@@ -5594,6 +5629,24 @@
       "object": "observation:ep57-cantor-account",
       "evidence_refs": [
         "file:docs/assets/ep57-ordinary/2026-12-07T03-17-56/04-cantor-read.png"
+      ]
+    },
+    {
+      "id": "rel:ep57-barrier-learned-from-cantor",
+      "subject": "observation:ep57-herald-barrier",
+      "predicate": "learned_from",
+      "object": "observation:ep57-cantor-account",
+      "evidence_refs": [
+        "file:docs/assets/ep57-ordinary/2026-12-07T07-47-24/05b-herald-cast.png"
+      ]
+    },
+    {
+      "id": "rel:ep57-gate-learned-from-barrier",
+      "subject": "lesson:ep57-knowledge-gate",
+      "predicate": "learned_from",
+      "object": "observation:ep57-herald-barrier",
+      "evidence_refs": [
+        "file:docs/assets/ep57-ordinary/2026-12-07T07-47-24/07-reading-room.png"
       ]
     }
   ]
