@@ -3328,6 +3328,41 @@
         "revisit_when": "Other encounter interventions.",
         "claim_ceiling": "One encounter."
       }
+    },
+    {
+      "id": "observation:ep57-cantor-account",
+      "kind": "observation",
+      "statement": "The Silent Archive now has a knowledge chain: recover the Cantor's account in the Scriptorium, read it at the Cantor lectern, and the named Herald's first Absolute Stillness is countered. The restored reading room shows 'CATALOGUE RESTORED - The Cantor's account is legible' only when the reading History exists. An ordinary windowed route completed the Archive with folio=true, index_read=true, HP100, Herald defeated and the restored catalogue visible on return.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-07-episode-57-silent-archive.md",
+      "evidence_refs": [
+        "file:docs/assets/ep57-ordinary/2026-12-07T03-17-56/02-scriptorium-folio.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Silent Archive.",
+        "primary_evidence": "docs/assets/ep57-ordinary/2026-12-07T03-17-56/knowledge-survives.gif",
+        "original_outcome": "Knowledge changes the Herald's first Stillness and the restored catalogue.",
+        "revisit_when": "Infinite Hunger transfer.",
+        "claim_ceiling": "Synthetic input; no human."
+      }
+    },
+    {
+      "id": "lesson:ep57-knowledge-action",
+      "kind": "lesson",
+      "statement": "Knowledge becomes gameplay when a recovered account is interpreted at the place where it matters and changes a concrete later situation. One folio, one lectern reading and one countered cast is stronger than a collection of lore pickups. The return label must read the same History, so the restored catalogue is a consequence of the reading rather than a generic completion decoration. Eira's clue supports recognition without solving the reading.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-07-episode-57-silent-archive.md",
+      "evidence_refs": [
+        "file:docs/assets/ep57-ordinary/2026-12-07T03-17-56/04-cantor-read.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Silent Archive adventure.",
+        "original_outcome": "Knowledge-driven adventure advance.",
+        "revisit_when": "Other knowledge chapters.",
+        "claim_ceiling": "One chapter."
+      }
     }
   ],
   "relations": [
@@ -5541,6 +5576,24 @@
       "object": "observation:ep56-prearm-winch",
       "evidence_refs": [
         "file:docs/assets/ep56-ordinary/2026-12-07T02-46-24/03-courtyard-win.png"
+      ]
+    },
+    {
+      "id": "rel:ep57-account-learned-from-ep29",
+      "subject": "observation:ep57-cantor-account",
+      "predicate": "learned_from",
+      "object": "observation:ep56-prearm-winch",
+      "evidence_refs": [
+        "file:docs/assets/ep57-ordinary/2026-12-07T03-17-56/07-reading-room.png"
+      ]
+    },
+    {
+      "id": "rel:ep57-knowledge-learned-from-account",
+      "subject": "lesson:ep57-knowledge-action",
+      "predicate": "learned_from",
+      "object": "observation:ep57-cantor-account",
+      "evidence_refs": [
+        "file:docs/assets/ep57-ordinary/2026-12-07T03-17-56/04-cantor-read.png"
       ]
     }
   ]
