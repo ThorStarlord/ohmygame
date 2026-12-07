@@ -3083,6 +3083,41 @@
         "revisit_when": "Ordinary-route encounter.",
         "claim_ceiling": "One encounter."
       }
+    },
+    {
+      "id": "observation:ep55-road-endures",
+      "kind": "observation",
+      "statement": "The restored Causeway return now shows ordinary traffic: two handcarts and four Waykeeper travellers use the bridge only when the road-relit consequence is active, while the same return before restoration is empty. The HUD reads 'THE ROAD ENDURES - Neighbors and supplies can travel again.' The traffic hides in Chronos historical context. This materially connects the chapter's combat accomplishment to resumed ordinary life, although encounter progression and player agency are unchanged.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-55-integrated-causeway.md",
+      "evidence_refs": [
+        "file:docs/assets/ep55-return/2026-12-06T22-52-41/after-02.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Causeway return visit.",
+        "primary_evidence": "docs/assets/ep55-return/2026-12-06T22-52-41/road-endures.gif",
+        "original_outcome": "Visible restored traffic.",
+        "revisit_when": "Ordinary post-completion return.",
+        "claim_ceiling": "Prepared return; no human."
+      }
+    },
+    {
+      "id": "lesson:ep55-visible-restoration",
+      "kind": "lesson",
+      "statement": "Restoration becomes an adventure payoff when the world shows ordinary people using what the player reopened, not just a completion label. A bounded ambient-traffic presentation can carry that meaning without a new economy. However, visible traffic does not repair encounter progression or player agency; those remain separate adventure responsibilities.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-55-integrated-causeway.md",
+      "evidence_refs": [
+        "file:docs/assets/ep55-return/2026-12-06T22-52-41/before.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Causeway restoration.",
+        "original_outcome": "Integrated adventure partial.",
+        "revisit_when": "Ordinary return/encounter progression.",
+        "claim_ceiling": "One chapter."
+      }
     }
   ],
   "relations": [
@@ -5170,6 +5205,24 @@
       "object": "observation:ep54-positioning-value",
       "evidence_refs": [
         "file:docs/assets/ep54-positioning/old/frame-20.png"
+      ]
+    },
+    {
+      "id": "rel:ep55-road-learned-from-ep28",
+      "subject": "observation:ep55-road-endures",
+      "predicate": "learned_from",
+      "object": "observation:ep50-artillery-readable",
+      "evidence_refs": [
+        "file:docs/assets/ep55-return/2026-12-06T22-52-41/after-02.png"
+      ]
+    },
+    {
+      "id": "rel:ep55-restoration-learned-from-road",
+      "subject": "lesson:ep55-visible-restoration",
+      "predicate": "learned_from",
+      "object": "observation:ep55-road-endures",
+      "evidence_refs": [
+        "file:docs/assets/ep55-return/2026-12-06T22-52-41/before.png"
       ]
     }
   ]
