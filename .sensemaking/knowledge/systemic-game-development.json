@@ -3433,6 +3433,41 @@
         "revisit_when": "Orchard/Regent.",
         "claim_ceiling": "One site."
       }
+    },
+    {
+      "id": "observation:ep58-full-circuit",
+      "kind": "observation",
+      "statement": "The Infinite Hunger open circuit now runs end to end in ordinary play: Garden Edge, Orchard, Creature Yard with a measured trough, Harvest Keeper and Regent. The trough heal assertion shows an injured hostile 130->134 and then 134->134 after measurement. The ordinary manifest records trough_measured=true, regent_defeated=true and HP84. The Regent now opens with Endless Banquet. Orchard, Keeper and Living Restoration remain unchanged.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-07-episode-58-circuit.md",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T11-50-58/03-trough-before.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Infinite Hunger circuit.",
+        "primary_evidence": "docs/assets/ep58-yard/2026-12-07T11-50-58/circuit-and-regent.gif",
+        "original_outcome": "Full ordinary circuit and Regent defeat.",
+        "revisit_when": "Orchard/Keeper/restoration.",
+        "claim_ceiling": "Synthetic input; no human."
+      }
+    },
+    {
+      "id": "lesson:ep58-trough-heal",
+      "kind": "lesson",
+      "statement": "The Creature Yard trough is now proven as a real healing source: an injured hostile gains 4 HP over one interval, and measurement stops further trough healing. Disabling companions for attribution makes the assertion meaningful. The interaction is local and session-only; it does not prove healthy creature recovery. Orchard and Harvest Keeper still need different practical relationships rather than repeated aura-stop mechanics.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-07-episode-58-circuit.md",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T11-50-58/04-trough-measured.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Infinite Hunger site gameplay.",
+        "original_outcome": "Numerical trough effect and full circuit.",
+        "revisit_when": "Orchard/Keeper.",
+        "claim_ceiling": "One site."
+      }
     }
   ],
   "relations": [
@@ -5700,6 +5735,24 @@
       "object": "observation:ep58-yard-measure",
       "evidence_refs": [
         "file:docs/assets/ep58-yard/2026-12-07T10-58-41/03-trough-before.png"
+      ]
+    },
+    {
+      "id": "rel:ep58-circuit-learned-from-trough",
+      "subject": "observation:ep58-full-circuit",
+      "predicate": "learned_from",
+      "object": "observation:ep58-yard-measure",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T11-50-58/07-regent-down.png"
+      ]
+    },
+    {
+      "id": "rel:ep58-heal-learned-from-circuit",
+      "subject": "lesson:ep58-trough-heal",
+      "predicate": "learned_from",
+      "object": "observation:ep58-full-circuit",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T11-50-58/03-trough-before.png"
       ]
     }
   ]
