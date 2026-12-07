@@ -11,7 +11,7 @@ Status: **INTEGRATED ADVENTURE PARTIAL/SUBSTANTIAL**. Runtime/tests `5295ebf`; f
   - requires folio History;
   - `world_interact` records `history.silent_archive.index_read`, sets `ArchiveRunState.index_read`.
 - `ArchiveRunState` session-local.
-- `SilenceHerald._begin_stillness` cancels the first cast if `index_read`.
+- `SilenceHerald._begin_stillness` cancels the first cast if `index_read` (prepared test only; ordinary Herald dies before the cast).
 - `ArchiveReadingRoom` catalogue label / announcement reads `index_read` History.
 
 ## Tests
