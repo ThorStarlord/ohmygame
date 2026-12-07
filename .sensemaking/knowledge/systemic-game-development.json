@@ -3223,6 +3223,41 @@
         "revisit_when": "Castellan culmination.",
         "claim_ceiling": "One chapter."
       }
+    },
+    {
+      "id": "observation:ep56-gatehouse",
+      "kind": "observation",
+      "statement": "The Castellan arena now closes a gatehouse portcullis behind the party when the boss encounter begins and reopens it when the Castellan is defeated. The gate is the visible obstacle that held the crossing; its opening is the immediate spatial consequence of victory. This is a meaningful culmination, but the boss body/mechanics and Elite are unchanged, and no ordinary rescue/winch traversal exists.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-56-gatehouse.md",
+      "evidence_refs": [
+        "file:docs/assets/ep56-gatehouse/2026-12-07T01-44-02/gate-closed.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Causeway Castellan arena.",
+        "primary_evidence": "docs/assets/ep56-gatehouse/2026-12-07T01-44-02/gatehouse.gif",
+        "original_outcome": "Gatehouse closes and reopens.",
+        "revisit_when": "Ordinary route.",
+        "claim_ceiling": "Prepared capture; no human."
+      }
+    },
+    {
+      "id": "lesson:ep56-ordinary-harness-gap",
+      "kind": "lesson",
+      "statement": "A bot extension that walks to the rescue, commands Protect/Ward and holds the winch stalled and produced no ordinary route; it was stopped and reverted. The prepared interaction and companion evidence remain valid, but ordinary playability is not established. Future production should fix the route harness or perform a human-led traversal before claiming the linked content is ordinarily playable.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-56-gatehouse.md",
+      "evidence_refs": [
+        "file:docs/assets/ep56-gatehouse/2026-12-07T01-44-02/gate-open.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Causeway adventure.",
+        "original_outcome": "Ordinary harness gap.",
+        "revisit_when": "Ordinary traversal.",
+        "claim_ceiling": "Unfinished."
+      }
     }
   ],
   "relations": [
@@ -5382,6 +5417,24 @@
       "object": "observation:ep56-isolation-cover",
       "evidence_refs": [
         "file:docs/assets/ep56-winch/2026-12-07T00-02-21/after-winch.png"
+      ]
+    },
+    {
+      "id": "rel:ep56-gatehouse-learned-from-win",
+      "subject": "observation:ep56-gatehouse",
+      "predicate": "learned_from",
+      "object": "observation:ep56-isolation-cover",
+      "evidence_refs": [
+        "file:docs/assets/ep56-gatehouse/2026-12-07T01-44-02/gate-closed.png"
+      ]
+    },
+    {
+      "id": "rel:ep56-harness-learned-from-gate",
+      "subject": "lesson:ep56-ordinary-harness-gap",
+      "predicate": "learned_from",
+      "object": "observation:ep56-gatehouse",
+      "evidence_refs": [
+        "file:docs/assets/ep56-gatehouse/2026-12-07T01-44-02/gate-open.png"
       ]
     }
   ]
