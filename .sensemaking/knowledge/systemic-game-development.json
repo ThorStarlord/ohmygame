@@ -3258,6 +3258,41 @@
         "revisit_when": "Ordinary traversal.",
         "claim_ceiling": "Unfinished."
       }
+    },
+    {
+      "id": "observation:ep56-ordinary-rescue",
+      "kind": "observation",
+      "statement": "An ordinary windowed Causeway traversal using actual movement, combat and rescue input freed the trapped Waykeeper, completed Approach/Bridge/Courtyard/Elite/Castellan, saw the gatehouse close and reopen, and returned to the crossing with road-relit traffic active. Rescue History persisted and the survivor is visible. The Bombardier was killed by the party before a winch hold completed, so the ordinary route did not use the winch.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-56-ordinary.md",
+      "evidence_refs": [
+        "file:docs/assets/ep56-ordinary/2026-12-07T02-08-07/02b-rescued.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Causeway ordinary route.",
+        "primary_evidence": "docs/assets/ep56-ordinary/2026-12-07T02-08-07/ordinary-causeway.gif",
+        "original_outcome": "Ordinary rescue and chapter completion.",
+        "revisit_when": "Ordinary winch/companion route.",
+        "claim_ceiling": "Synthetic input, not human."
+      }
+    },
+    {
+      "id": "lesson:ep56-ordinary-winch-gap",
+      "kind": "lesson",
+      "statement": "The winch's 1.4s damage-interruptible hold competes with companion damage. In ordinary play the party killed the Bombardier before the hold completed; the winch became unavailable because its target was dead. The prepared winch/cover relationship is real but not yet ordinary playable. Future staging must give the player a reachable, early opportunity to choose the winch before the party removes the target, without making the direct fight wrong.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-56-ordinary.md",
+      "evidence_refs": [
+        "file:docs/assets/ep56-ordinary/2026-12-07T02-08-07/03-courtyard-win.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Causeway winch.",
+        "original_outcome": "Ordinary winch gap.",
+        "revisit_when": "Encounter staging.",
+        "claim_ceiling": "One route."
+      }
     }
   ],
   "relations": [
@@ -5435,6 +5470,24 @@
       "object": "observation:ep56-gatehouse",
       "evidence_refs": [
         "file:docs/assets/ep56-gatehouse/2026-12-07T01-44-02/gate-open.png"
+      ]
+    },
+    {
+      "id": "rel:ep56-ordinary-learned-from-gate",
+      "subject": "observation:ep56-ordinary-rescue",
+      "predicate": "learned_from",
+      "object": "observation:ep56-gatehouse",
+      "evidence_refs": [
+        "file:docs/assets/ep56-ordinary/2026-12-07T02-08-07/07-return.png"
+      ]
+    },
+    {
+      "id": "rel:ep56-winch-gap-learned-from-ordinary",
+      "subject": "lesson:ep56-ordinary-winch-gap",
+      "predicate": "learned_from",
+      "object": "observation:ep56-ordinary-rescue",
+      "evidence_refs": [
+        "file:docs/assets/ep56-ordinary/2026-12-07T02-08-07/03-courtyard-win.png"
       ]
     }
   ]
