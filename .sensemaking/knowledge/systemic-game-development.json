@@ -3153,6 +3153,41 @@
         "revisit_when": "Encounter progression.",
         "claim_ceiling": "One objective."
       }
+    },
+    {
+      "id": "observation:ep56-linked-winch",
+      "kind": "observation",
+      "statement": "Episode 56 now links two successive situations. The Bridge rescue is executed through actual windowed world_interact events after moving from polling to _unhandled_input. With the rescue History, the Courtyard exposes an east winch: holding world_interact for 1.4s removes the Bombardier and closes the terrace. Without the rescue, the winch is unavailable and the Bombardier remains fightable. The rescue survivor keeps a red scarf at the Bridge, at the winch and in restored traffic. This is a real linked player decision, though the remaining encounters are unchanged and companion contribution is not demonstrated as required.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-56-linked-causeway.md",
+      "evidence_refs": [
+        "file:docs/assets/ep56-winch/2026-12-06T23-44-08/before-winch.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Causeway Bridge/Courtyard.",
+        "primary_evidence": "docs/assets/ep56-winch/2026-12-06T23-44-08/winch-decision.gif",
+        "original_outcome": "Linked decision and survivor recognition.",
+        "revisit_when": "Ordinary rescue/winch traversal and companion cover.",
+        "claim_ceiling": "Prepared captures; headless winch test; no human."
+      }
+    },
+    {
+      "id": "lesson:ep56-linked-decision",
+      "kind": "lesson",
+      "statement": "A linked decision needs both information and changed practical conditions. The rescue produces knowledge of the east winch; the winch removes a real threat and preserves a legitimate direct-fight alternative. This is stronger than an optional interaction with only a cosmetic return effect. It still does not make the chapter complete: the remaining encounters and the Castellan do not depend on the decision, and companion cover remains optional rather than demonstrated as consequential.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-06-episode-56-linked-causeway.md",
+      "evidence_refs": [
+        "file:docs/assets/ep56-winch/2026-12-06T23-44-08/after-winch.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Causeway adventure.",
+        "original_outcome": "Adventure partial, linked increment retained.",
+        "revisit_when": "Encounter progression/culmination.",
+        "claim_ceiling": "One linked decision."
+      }
     }
   ],
   "relations": [
@@ -5276,6 +5311,24 @@
       "object": "observation:ep56-bridge-rescue",
       "evidence_refs": [
         "file:docs/assets/ep56-rescue/2026-12-06T23-32-39/return-traffic.png"
+      ]
+    },
+    {
+      "id": "rel:ep56-winch-learned-from-rescue",
+      "subject": "observation:ep56-linked-winch",
+      "predicate": "learned_from",
+      "object": "observation:ep56-bridge-rescue",
+      "evidence_refs": [
+        "file:docs/assets/ep56-winch/2026-12-06T23-44-08/before-winch.png"
+      ]
+    },
+    {
+      "id": "rel:ep56-linked-lesson",
+      "subject": "lesson:ep56-linked-decision",
+      "predicate": "learned_from",
+      "object": "observation:ep56-linked-winch",
+      "evidence_refs": [
+        "file:docs/assets/ep56-winch/2026-12-06T23-44-08/after-winch.png"
       ]
     }
   ]
