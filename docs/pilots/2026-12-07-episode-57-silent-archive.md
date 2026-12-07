@@ -65,7 +65,8 @@ Evidence: `docs/assets/ep57-ordinary/2026-12-07T03-17-56/` — threshold, folio,
 
 ## Verification
 
-- `EP57_INDEX_OK`.
+- `EP57_INDEX_OK` (prepared; the Herald first Stillness is forced and countered).
+- **Ordinary limitation:** the ordinary route did not observe a Stillness cast; the Herald died earlier. The automatic counter is therefore not demonstrated in ordinary play.
 - Prior Causeway/First Journey checks retained.
 - **Full verifier `VERIFY_OK` at `5295ebf`, `WORKTREE_DIRTY=false`.**
 
