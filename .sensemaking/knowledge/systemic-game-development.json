@@ -3573,6 +3573,41 @@
         "revisit_when": "Ordinary recovery pressure.",
         "claim_ceiling": "Prepared checks."
       }
+    },
+    {
+      "id": "observation:ep58-earned-restoration",
+      "kind": "observation",
+      "statement": "The earned 3/3 sandbox profile (local-primary, Infinite Hunger History) enters Mossbell Day, reaches the Brambleback Yard with active focus and prompt, presses L, and settles the Brambleback (SETTLED=true). The same succeeds when entering Mossbell Day from a Mossbell Hunger transition. The earlier integrated failure was an instrument/navigation failure, not station or transition authority.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-58-earned-restoration.md",
+      "evidence_refs": [
+        "file:docs/assets/ep58-earned/02-bramble-settled.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Mossbell Living Restoration.",
+        "primary_evidence": "docs/assets/ep58-earned/00-bramble-prompt.png",
+        "original_outcome": "Earned profile settles the Brambleback.",
+        "revisit_when": "Continuous playthrough restoration.",
+        "claim_ceiling": "Diagnostic checkpoint, not single continuous run; no human."
+      }
+    },
+    {
+      "id": "lesson:ep58-arrival-instrument",
+      "kind": "lesson",
+      "statement": "Walking toward authored station coordinates is not evidence of arrival. The reliable condition is the station Area3D overlap plus an active player and prompt before input. The prepared station test and the earned-profile direct/transition tests both succeed when that condition is used; the integrated extension failed because it pressed L without establishing it. No game geometry change was warranted.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-58-earned-restoration.md",
+      "evidence_refs": [
+        "file:docs/assets/ep58-earned/00-bramble-prompt.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Restoration arrival instrumentation.",
+        "original_outcome": "Diagnostic correction.",
+        "revisit_when": "Continuous route.",
+        "claim_ceiling": "One station."
+      }
     }
   ],
   "relations": [
@@ -5912,6 +5947,24 @@
       "object": "observation:ep58-keeper-regent-heal",
       "evidence_refs": [
         "file:docs/assets/ep58-restoration/02-02-post-bramble-settled.png"
+      ]
+    },
+    {
+      "id": "rel:ep58-earned-learned-from-recovery",
+      "subject": "observation:ep58-earned-restoration",
+      "predicate": "learned_from",
+      "object": "observation:ep58-living-restoration",
+      "evidence_refs": [
+        "file:docs/assets/ep58-earned/02-bramble-settled.png"
+      ]
+    },
+    {
+      "id": "rel:ep58-arrival-learned-from-earned",
+      "subject": "lesson:ep58-arrival-instrument",
+      "predicate": "learned_from",
+      "object": "observation:ep58-earned-restoration",
+      "evidence_refs": [
+        "file:docs/assets/ep58-earned/00-bramble-prompt.png"
       ]
     }
   ]
