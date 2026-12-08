@@ -3818,6 +3818,41 @@
         "revisit_when": "Command trace.",
         "claim_ceiling": "One interaction."
       }
+    },
+    {
+      "id": "observation:ep59-protect-applied",
+      "kind": "observation",
+      "statement": "The legitimately trained Waykeeper profile applied Protect to Sigrid in Infinite Hunger. Barrier went 20.0 to 5.0 when a 15-point hit landed; Sigrid's health stayed 90.0; the barrier expired to 0.0 after 6.2 s. This was a diagnostic scene entry with hostiles disabled, not an ordinary encounter.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-protect-application.md",
+      "evidence_refs": [
+        "file:tests/play_ep59_protect_apply.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Protective application.",
+        "primary_evidence": "EP59_PROTECT_APPLY_OK barrier=20.0->5.0 hp=90.0->90.0",
+        "original_outcome": "Barrier absorption and expiry.",
+        "revisit_when": "Ordinary encounter.",
+        "claim_ceiling": "Diagnostic, hostiles disabled."
+      }
+    },
+    {
+      "id": "lesson:ep59-protect-application",
+      "kind": "lesson",
+      "statement": "The capability is real on the trained profile: it absorbs before health and expires. But the test disabled hostiles and invoked Protect through the companion path, so it does not establish that a player would choose Protect, that a companion continued contributing, or that the barrier changed an encounter outcome. The next evidence must preserve real enemy pressure and a deliberate command.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-protect-application.md",
+      "evidence_refs": [
+        "file:tests/play_ep59_protect_apply.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Protective gameplay.",
+        "original_outcome": "Barrier math.",
+        "revisit_when": "Ordinary pressure.",
+        "claim_ceiling": "Diagnostic."
+      }
     }
   ],
   "relations": [
@@ -6283,6 +6318,24 @@
       "object": "observation:ep59-intentional-acquisition",
       "evidence_refs": [
         "file:tests/play_ep59_training_direct.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-protect-learned-from-intentional",
+      "subject": "observation:ep59-protect-applied",
+      "predicate": "learned_from",
+      "object": "observation:ep59-intentional-acquisition",
+      "evidence_refs": [
+        "file:tests/play_ep59_protect_apply.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-protect-lesson-learned-from",
+      "subject": "lesson:ep59-protect-application",
+      "predicate": "learned_from",
+      "object": "observation:ep59-protect-applied",
+      "evidence_refs": [
+        "file:tests/play_ep59_protect_apply.gd"
       ]
     }
   ]
