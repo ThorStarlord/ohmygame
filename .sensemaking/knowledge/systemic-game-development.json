@@ -3503,6 +3503,41 @@
         "revisit_when": "Regent evidence.",
         "claim_ceiling": "No cast capture."
       }
+    },
+    {
+      "id": "observation:ep58-living-restoration",
+      "kind": "observation",
+      "statement": "With Infinite Hunger History, Mossbell Day shows the measured-abundance beds, feeding bell, luminous scar bed and post-Hunger garden. The Brambleback station rings once, fills one measure, waits, and marks recovery when the creature settles; the practice states feeding more is not automatically helping more. This is the existing restored-capability experience, exercised with a prepared all-Saga profile rather than a fresh ordinary journey.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-07-episode-58-restoration.md",
+      "evidence_refs": [
+        "file:docs/assets/ep58-restoration/02-02-post-bramble-settled.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Mossbell Living Restoration.",
+        "primary_evidence": "docs/assets/ep58-restoration/01-01-post-garden.png",
+        "original_outcome": "Beds, bell, scar and settling survive in ordinary Mossbell.",
+        "revisit_when": "Fresh end-to-end restoration.",
+        "claim_ceiling": "Prepared profile; no human."
+      }
+    },
+    {
+      "id": "lesson:ep58-restoration-exercise",
+      "kind": "lesson",
+      "statement": "Living Restoration already expresses recovered capability through ordinary practice: a bell, one measure, waiting and a creature settling, with the luminous scar retained as a teaching plot. The meaningful sequence is not a new prop or announcement; it is the return of a working relationship between need, nourishment, recovery and satisfaction. The next step is to exercise it with a profile earned through the developed adventure, not to add more restoration scenery.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-07-episode-58-restoration.md",
+      "evidence_refs": [
+        "file:docs/assets/ep58-restoration/00-00-post-arrival.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Infinite Hunger restoration.",
+        "original_outcome": "Exercise of existing restoration.",
+        "revisit_when": "Fresh ordinary restoration.",
+        "claim_ceiling": "Prepared profile."
+      }
     }
   ],
   "relations": [
@@ -5806,6 +5841,24 @@
       "object": "observation:ep58-orchard-cut",
       "evidence_refs": [
         "file:docs/assets/ep58-yard/2026-12-07T23-03-09/07-regent-down.png"
+      ]
+    },
+    {
+      "id": "rel:ep58-restoration-learned-from-circuit",
+      "subject": "observation:ep58-living-restoration",
+      "predicate": "learned_from",
+      "object": "observation:ep58-orchard-cut",
+      "evidence_refs": [
+        "file:docs/assets/ep58-restoration/02-02-post-bramble-settled.png"
+      ]
+    },
+    {
+      "id": "rel:ep58-exercise-learned-from-restoration",
+      "subject": "lesson:ep58-restoration-exercise",
+      "predicate": "learned_from",
+      "object": "observation:ep58-living-restoration",
+      "evidence_refs": [
+        "file:docs/assets/ep58-restoration/01-01-post-garden.png"
       ]
     }
   ]
