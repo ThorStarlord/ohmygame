@@ -3783,6 +3783,41 @@
         "revisit_when": "Prompt priority fix.",
         "claim_ceiling": "One scene."
       }
+    },
+    {
+      "id": "observation:ep59-intentional-acquisition",
+      "kind": "observation",
+      "statement": "A pre-training profile with an earned Causeway rescue and Vanguard approached Larkspur's Waykeeper teaching from outside. The moved teaching area physically overlapped, was active, showed the explicit prompt 'L — Take up the Waykeeper teaching', and L recorded history.guardian.waykeeper_training. The Hearth process was disabled while the teaching was active. Revision advanced 6->8 instead of 6->7, indicating a second command path remains.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-intentional-acquisition.md",
+      "evidence_refs": [
+        "file:docs/assets/ep59-waykeeper/00-waykeeper-trained.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Intentional acquisition.",
+        "primary_evidence": "TRAINED before=false after=true rev=8",
+        "original_outcome": "Explicit teaching prompt and training.",
+        "revisit_when": "Protect application.",
+        "claim_ceiling": "Direct scene entry; second command unresolved."
+      }
+    },
+    {
+      "id": "lesson:ep59-interaction-ownership",
+      "kind": "lesson",
+      "statement": "Spatial relocation and an explicit HUD prompt make the teaching legible, but a 6->8 revision shows another listener still executes during the same L press. Prompt ownership is not interaction ownership. The next correction must identify and suppress the second command, then verify a single revision increment.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-intentional-acquisition.md",
+      "evidence_refs": [
+        "file:tests/play_ep59_training_direct.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Interaction authority.",
+        "original_outcome": "Measured second command.",
+        "revisit_when": "Command trace.",
+        "claim_ceiling": "One interaction."
+      }
     }
   ],
   "relations": [
@@ -6230,6 +6265,24 @@
       "object": "observation:ep59-ordinary-training",
       "evidence_refs": [
         "file:docs/assets/ep59-waykeeper/00-waykeeper-trained.png"
+      ]
+    },
+    {
+      "id": "rel:ep59-intentional-learned-from-ordinary",
+      "subject": "observation:ep59-intentional-acquisition",
+      "predicate": "learned_from",
+      "object": "observation:ep59-ordinary-training",
+      "evidence_refs": [
+        "file:docs/assets/ep59-waykeeper/00-waykeeper-trained.png"
+      ]
+    },
+    {
+      "id": "rel:ep59-ownership-learned-from-intentional",
+      "subject": "lesson:ep59-interaction-ownership",
+      "predicate": "learned_from",
+      "object": "observation:ep59-intentional-acquisition",
+      "evidence_refs": [
+        "file:tests/play_ep59_training_direct.gd"
       ]
     }
   ]
