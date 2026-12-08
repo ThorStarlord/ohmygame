@@ -3643,6 +3643,41 @@
         "revisit_when": "Next production.",
         "claim_ceiling": "No new gameplay."
       }
+    },
+    {
+      "id": "observation:ep59-waykeeper",
+      "kind": "observation",
+      "statement": "A Causeway rescue History now changes the Protect command: the protecting companion gains a one-time 20 barrier for 6 seconds. Without the rescue History, Protect is unchanged. The capability is proven by EP59_WAYKEEPER_OK using prepared rescue History and is spent once per scene. It creates a practical choice between Protect and Focus and persists through History without a new progression field.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-waykeeper.md",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_waykeeper.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Heroic progression.",
+        "primary_evidence": "EP59_WAYKEEPER_OK",
+        "original_outcome": "Cross-Saga protection capability.",
+        "revisit_when": "Ordinary rescue-to-Archive run.",
+        "claim_ceiling": "Prepared History; no human."
+      }
+    },
+    {
+      "id": "lesson:ep59-cross-saga-protection",
+      "kind": "lesson",
+      "statement": "A small, existing-command capability can carry a Saga accomplishment into later combat without a new progression system: the rescue History makes Protect materially better once, and the player must choose when to spend it. The next evidence must earn the rescue ordinarily and use the barrier in Archive or Hunger, not merely assert it with prepared History.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-waykeeper.md",
+      "evidence_refs": [
+        "file:game/scripts/runtime/companion_controller.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Episode 59 heroic progression.",
+        "original_outcome": "Waykeeper capability.",
+        "revisit_when": "Ordinary integration.",
+        "claim_ceiling": "One capability."
+      }
     }
   ],
   "relations": [
@@ -6018,6 +6053,24 @@
       "object": "observation:ep59-homecoming-baseline",
       "evidence_refs": [
         "file:docs/assets/ep59-homecoming/00-ending-overlay.png"
+      ]
+    },
+    {
+      "id": "rel:ep59-waykeeper-learned-from-homecoming",
+      "subject": "observation:ep59-waykeeper",
+      "predicate": "learned_from",
+      "object": "observation:ep59-homecoming-baseline",
+      "evidence_refs": [
+        "file:docs/assets/ep59-homecoming/00-larkspur-homecoming.png"
+      ]
+    },
+    {
+      "id": "rel:ep59-protection-learned-from-waykeeper",
+      "subject": "lesson:ep59-cross-saga-protection",
+      "predicate": "learned_from",
+      "object": "observation:ep59-waykeeper",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_waykeeper.gd"
       ]
     }
   ]
