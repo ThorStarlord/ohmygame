@@ -3468,6 +3468,41 @@
         "revisit_when": "Orchard/Keeper.",
         "claim_ceiling": "One site."
       }
+    },
+    {
+      "id": "observation:ep58-orchard-cut",
+      "kind": "observation",
+      "statement": "The Orchard now has an overgrown passage blocking the short route to the Harvest Keeper. Cutting it with world_interact opens the route while leaving a preserved flowering edge. The ordinary circuit used the cut: Garden Edge -> Orchard -> cut -> Keeper -> Creature Yard/measure -> Regent, with trough_measured=true, regent_defeated=true and HP83.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-07-episode-58-ecological.md",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T23-03-09/01c-overgrowth-before.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Infinite Hunger Orchard.",
+        "primary_evidence": "docs/assets/ep58-yard/2026-12-07T23-03-09/orchard-circuit.gif",
+        "original_outcome": "Orchard passage cleared in ordinary route.",
+        "revisit_when": "Living Restoration.",
+        "claim_ceiling": "Synthetic input; no human."
+      }
+    },
+    {
+      "id": "lesson:ep58-regent-phase",
+      "kind": "lesson",
+      "statement": "Opening with Endless Banquet at full health wasted the heal and never created meaningful recovery pressure. Arming the banquet once the Regent first falls to 75% makes self-restoration a real mid-fight event while preserving direct combat. The ordinary route defeated the Regent, but the banquet frame and heal amount are not captured, so the phase is enacted but not visually proven.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-07-episode-58-ecological.md",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T23-03-09/07-regent-down.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Infinite Hunger Regent.",
+        "original_outcome": "75% banquet phase.",
+        "revisit_when": "Regent evidence.",
+        "claim_ceiling": "No cast capture."
+      }
     }
   ],
   "relations": [
@@ -5753,6 +5788,24 @@
       "object": "observation:ep58-full-circuit",
       "evidence_refs": [
         "file:docs/assets/ep58-yard/2026-12-07T11-50-58/03-trough-before.png"
+      ]
+    },
+    {
+      "id": "rel:ep58-orchard-learned-from-circuit",
+      "subject": "observation:ep58-orchard-cut",
+      "predicate": "learned_from",
+      "object": "observation:ep58-full-circuit",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T23-03-09/01d-overgrowth-cleared.png"
+      ]
+    },
+    {
+      "id": "rel:ep58-phase-learned-from-orchard",
+      "subject": "lesson:ep58-regent-phase",
+      "predicate": "learned_from",
+      "object": "observation:ep58-orchard-cut",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T23-03-09/07-regent-down.png"
       ]
     }
   ]
