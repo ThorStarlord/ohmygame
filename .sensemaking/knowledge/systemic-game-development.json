@@ -3608,6 +3608,41 @@
         "revisit_when": "Continuous route.",
         "claim_ceiling": "One station."
       }
+    },
+    {
+      "id": "observation:ep59-homecoming-baseline",
+      "kind": "observation",
+      "statement": "The existing Episode 32 homecoming works through ordinary windowed gameplay: title Begin through all three Sagas (3/3, 0 defeats), ending overlay, Walk the road home to Larkspur, cart/measure/refusal sequence, and actual travel to post-Hunger Mossbell restoration. Captures show the ending, cart, return and restoration. No new Episode 59 gameplay was retained in this pass.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-lantern-vale.md",
+      "evidence_refs": [
+        "file:docs/assets/ep59-homecoming/00-ending-overlay.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "First Journey homecoming.",
+        "primary_evidence": "docs/assets/ep59-homecoming/03-mossbell-restoration.png",
+        "original_outcome": "Homecoming baseline works.",
+        "revisit_when": "Hero progression/companion integration.",
+        "claim_ceiling": "Synthetic input; no human."
+      }
+    },
+    {
+      "id": "lesson:ep59-baseline-foundation",
+      "kind": "lesson",
+      "statement": "The First Journey already contains a playable optional homecoming and actual travel to restored Mossbell; the missing work is not basic ending connectivity. Episode 59 should build on this baseline rather than adding another homecoming interaction. The strongest future opportunities are heroic progression, continuous Brambleback restoration within the homecoming run, and Archive consolidation.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-lantern-vale.md",
+      "evidence_refs": [
+        "file:docs/assets/ep59-homecoming/01-larkspur-homecoming.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Episode 59 direction.",
+        "original_outcome": "Baseline validated; production pending.",
+        "revisit_when": "Next production.",
+        "claim_ceiling": "No new gameplay."
+      }
     }
   ],
   "relations": [
@@ -5965,6 +6000,24 @@
       "object": "observation:ep58-earned-restoration",
       "evidence_refs": [
         "file:docs/assets/ep58-earned/00-bramble-prompt.png"
+      ]
+    },
+    {
+      "id": "rel:ep59-homecoming-learned-from-ep58",
+      "subject": "observation:ep59-homecoming-baseline",
+      "predicate": "learned_from",
+      "object": "observation:ep58-earned-restoration",
+      "evidence_refs": [
+        "file:docs/assets/ep59-homecoming/03-mossbell-restoration.png"
+      ]
+    },
+    {
+      "id": "rel:ep59-direction-learned-from-baseline",
+      "subject": "lesson:ep59-baseline-foundation",
+      "predicate": "learned_from",
+      "object": "observation:ep59-homecoming-baseline",
+      "evidence_refs": [
+        "file:docs/assets/ep59-homecoming/00-ending-overlay.png"
       ]
     }
   ]
