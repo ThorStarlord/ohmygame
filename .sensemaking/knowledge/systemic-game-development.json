@@ -3713,6 +3713,41 @@
         "revisit_when": "Ordinary training.",
         "claim_ceiling": "Prepared test."
       }
+    },
+    {
+      "id": "observation:ep59-training-transactional",
+      "kind": "observation",
+      "statement": "Waykeeper training now records through a transactional ProgressionService.record_training: it checks rescue eligibility, clones the profile, adds the training History, commits through the existing durable revision/command/event path, and is idempotent. The smoke proves trained and untrained Protect and duplicate training; full VERIFY_OK at f86c24a. It is still prepared History, not an ordinary Hearth visit.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-waykeeper.md",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_waykeeper.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Progression authority.",
+        "primary_evidence": "EP59_WAYKEEPER_OK",
+        "original_outcome": "Transactional training.",
+        "revisit_when": "Ordinary training.",
+        "claim_ceiling": "Prepared."
+      }
+    },
+    {
+      "id": "lesson:ep59-training-authority",
+      "kind": "lesson",
+      "statement": "Training must use the same durable command/revision/event authority as other progression, not a direct store save. The training History is the authentic accomplishment record; the Protect capability is derived from it and is not a second persistence layer. Idempotence prevents duplicate History and duplicate rewards. Ordinary acquisition remains the evidence gap.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-waykeeper.md",
+      "evidence_refs": [
+        "file:game/scripts/progression/progression_service.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Episode 59 progression.",
+        "original_outcome": "Transactional training.",
+        "revisit_when": "Ordinary acquisition.",
+        "claim_ceiling": "Prepared."
+      }
     }
   ],
   "relations": [
@@ -6124,6 +6159,24 @@
       "object": "observation:ep59-waykeeper-training",
       "evidence_refs": [
         "file:game/scripts/world/waykeeper_training.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-transaction-learned-from-training",
+      "subject": "observation:ep59-training-transactional",
+      "predicate": "learned_from",
+      "object": "observation:ep59-waykeeper-training",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_waykeeper.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-authority-learned-from-transaction",
+      "subject": "lesson:ep59-training-authority",
+      "predicate": "learned_from",
+      "object": "observation:ep59-training-transactional",
+      "evidence_refs": [
+        "file:game/scripts/progression/progression_service.gd"
       ]
     }
   ]
