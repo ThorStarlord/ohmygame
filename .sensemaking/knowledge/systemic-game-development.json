@@ -3678,6 +3678,41 @@
         "revisit_when": "Ordinary integration.",
         "claim_ceiling": "One capability."
       }
+    },
+    {
+      "id": "observation:ep59-waykeeper-training",
+      "kind": "observation",
+      "statement": "The Causeway rescue now opens a Waykeeper teaching at Larkspur's Hearth rather than granting power automatically. The player must have Vanguard training and choose the teaching; it records history.guardian.waykeeper_training. Only then does Protect give a companion a one-time 20 barrier for 6 seconds. EP59_WAYKEEPER_OK covers trained and untrained cases; full VERIFY_OK at 3bba95d. No Job-discipline catalog change.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-waykeeper.md",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_waykeeper.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Heroic progression.",
+        "primary_evidence": "EP59_WAYKEEPER_OK",
+        "original_outcome": "Training-gated Protect capability.",
+        "revisit_when": "Ordinary training/use.",
+        "claim_ceiling": "Prepared History; no human."
+      }
+    },
+    {
+      "id": "lesson:ep59-training-not-bonus",
+      "kind": "lesson",
+      "statement": "The rescue is now biography and an opportunity, not automatic combat power. The mechanical capability comes from a deliberate training act recorded through existing History and profile save authority. This preserves the boundary between accomplishment, biography and buildcraft. The remaining gap is ordinary acquisition and later use: the test prepares the training History instead of walking to the Hearth.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-waykeeper.md",
+      "evidence_refs": [
+        "file:game/scripts/world/waykeeper_training.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Episode 59 buildcraft.",
+        "original_outcome": "Training choice.",
+        "revisit_when": "Ordinary training.",
+        "claim_ceiling": "Prepared test."
+      }
     }
   ],
   "relations": [
@@ -6071,6 +6106,24 @@
       "object": "observation:ep59-waykeeper",
       "evidence_refs": [
         "file:tests/smoke_ep59_waykeeper.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-training-learned-from-waykeeper",
+      "subject": "observation:ep59-waykeeper-training",
+      "predicate": "learned_from",
+      "object": "observation:ep59-waykeeper",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_waykeeper.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-training-lesson-learned-from",
+      "subject": "lesson:ep59-training-not-bonus",
+      "predicate": "learned_from",
+      "object": "observation:ep59-waykeeper-training",
+      "evidence_refs": [
+        "file:game/scripts/world/waykeeper_training.gd"
       ]
     }
   ]
