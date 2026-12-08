@@ -3538,6 +3538,41 @@
         "revisit_when": "Fresh ordinary restoration.",
         "claim_ceiling": "Prepared profile."
       }
+    },
+    {
+      "id": "observation:ep58-keeper-regent-heal",
+      "kind": "observation",
+      "statement": "Prepared authority checks now prove both recovery antagonists: Harvest Keeper Excess Harvest heals exactly 45 (230->275), and the Regent's threshold-triggered Endless Banquet heals exactly 70 (532->602 after the 75% trigger). A Keeper warning label reports the 1.7s cast and 45 recovery. These are isolated checks, not ordinary cast captures. The ordinary circuit and Living Restoration exercise remain.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-58-recovery.md",
+      "evidence_refs": [
+        "file:docs/assets/ep58-restoration/02-02-post-bramble-settled.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Infinite Hunger recovery.",
+        "primary_evidence": "EP58_KEEPER_OK heal=230->275; EP58_REGENT_OK heal=532->602",
+        "original_outcome": "Numerical self-healing authority.",
+        "revisit_when": "Ordinary cast capture.",
+        "claim_ceiling": "Prepared checks; no human."
+      }
+    },
+    {
+      "id": "lesson:ep58-recovery-pair",
+      "kind": "lesson",
+      "statement": "The Keeper and Regent now express two scales of the same pathological recovery: a mid-fight 45 self-heal with party Unsated, and a threshold 70 heal after the Regent reaches 75%. Numerical proof is stronger than inferring from defeat, but it still does not prove the player perceives or responds in ordinary play. The next evidence must connect cast, label, player interruption/endurance, and the party's recovery state in one temporal sequence.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-58-recovery.md",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T23-03-09/07-regent-down.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Infinite Hunger combat.",
+        "original_outcome": "Recovery authority proven.",
+        "revisit_when": "Ordinary recovery pressure.",
+        "claim_ceiling": "Prepared checks."
+      }
     }
   ],
   "relations": [
@@ -5859,6 +5894,24 @@
       "object": "observation:ep58-living-restoration",
       "evidence_refs": [
         "file:docs/assets/ep58-restoration/01-01-post-garden.png"
+      ]
+    },
+    {
+      "id": "rel:ep58-keeper-learned-from-circuit",
+      "subject": "observation:ep58-keeper-regent-heal",
+      "predicate": "learned_from",
+      "object": "observation:ep58-full-circuit",
+      "evidence_refs": [
+        "file:docs/assets/ep58-yard/2026-12-07T23-03-09/07-regent-down.png"
+      ]
+    },
+    {
+      "id": "rel:ep58-pair-learned-from-keeper",
+      "subject": "lesson:ep58-recovery-pair",
+      "predicate": "learned_from",
+      "object": "observation:ep58-keeper-regent-heal",
+      "evidence_refs": [
+        "file:docs/assets/ep58-restoration/02-02-post-bramble-settled.png"
       ]
     }
   ]
