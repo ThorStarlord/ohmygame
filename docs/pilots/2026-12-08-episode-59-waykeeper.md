@@ -14,8 +14,9 @@ The B+C composition is preserved: the rescue is biography and opportunity; the c
 
 - `WaykeeperTraining` Area3D at Larkspur `(0,0.9,13)`.
 - Requires rescue History and Vanguard.
-- Records `history.guardian.waykeeper_training` through existing `PlayerProfile.add_history` and `ProfileStore.save`.
+- Records `history.guardian.waykeeper_training` through a new transactional `ProgressionService.record_training` (clone, durable save, idempotent command, progression event).
 - No new Job discipline, skill tree, currency, profile field or stat system.
+- Training is idempotent through the existing applied-command authority; no duplicate History or direct store save.
 - Companion Protect checks rescue History **and** the training History.
 - `_waykeeper_gift_used` remains once per scene.
 - Baseline Protect is unchanged for everyone who does not train.
@@ -37,7 +38,7 @@ The B+C composition is preserved: the rescue is biography and opportunity; the c
 - No alternative training cost or trade-off; training is free once the rescue happened.
 - No custom feedback beyond the existing barrier visual.
 - No fresh/human review.
-- **Full verifier `VERIFY_OK` at `3bba95d`, `WORKTREE_DIRTY=false`.**
+- **Full verifier `VERIFY_OK` at `f86c24a`, `WORKTREE_DIRTY=false`.**
 
 ## Verification
 
