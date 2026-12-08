@@ -3748,6 +3748,41 @@
         "revisit_when": "Ordinary acquisition.",
         "claim_ceiling": "Prepared."
       }
+    },
+    {
+      "id": "observation:ep59-ordinary-training",
+      "kind": "observation",
+      "statement": "Using a profile with the ordinary Episode 56 Causeway rescue, Larkspur was entered, the WaykeeperTraining area physically overlapped, the player was active, L was delivered, and history.guardian.waykeeper_training changed from absent to present. The transactional revision advanced 6 to 7. Capture retained. The HUD prompt named Hearth Commons rather than the Waykeeper teaching, revealing a focus/readability defect.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-ordinary-training.md",
+      "evidence_refs": [
+        "file:docs/assets/ep59-waykeeper/00-waykeeper-trained.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Ordinary acquisition.",
+        "primary_evidence": "TRAINED before=false after=true rev=7",
+        "original_outcome": "Training earned from rescue profile.",
+        "revisit_when": "Prompt fix/later application.",
+        "claim_ceiling": "Direct scene entry, not authorized travel; no human."
+      }
+    },
+    {
+      "id": "lesson:ep59-training-focus-overlap",
+      "kind": "lesson",
+      "statement": "Physical overlap and successful transaction are not sufficient interaction readability. At the teaching, the HUD prompt was controlled by Hearth Commons, so L recorded Waykeeper training behind a prompt that named something else. The teaching must be discoverable as its own focused interaction, or its overlap/priority must be corrected. Later Protect application remains unproven.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-ordinary-training.md",
+      "evidence_refs": [
+        "file:docs/assets/ep59-waykeeper/00-waykeeper-trained.png"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Interaction focus.",
+        "original_outcome": "Measured prompt mismatch.",
+        "revisit_when": "Prompt priority fix.",
+        "claim_ceiling": "One scene."
+      }
     }
   ],
   "relations": [
@@ -6177,6 +6212,24 @@
       "object": "observation:ep59-training-transactional",
       "evidence_refs": [
         "file:game/scripts/progression/progression_service.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-ordinary-learned-from-transaction",
+      "subject": "observation:ep59-ordinary-training",
+      "predicate": "learned_from",
+      "object": "observation:ep59-training-transactional",
+      "evidence_refs": [
+        "file:docs/assets/ep59-waykeeper/00-waykeeper-trained.png"
+      ]
+    },
+    {
+      "id": "rel:ep59-focus-learned-from-ordinary",
+      "subject": "lesson:ep59-training-focus-overlap",
+      "predicate": "learned_from",
+      "object": "observation:ep59-ordinary-training",
+      "evidence_refs": [
+        "file:docs/assets/ep59-waykeeper/00-waykeeper-trained.png"
       ]
     }
   ]
