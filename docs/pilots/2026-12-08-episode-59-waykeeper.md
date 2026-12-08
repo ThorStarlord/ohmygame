@@ -1,43 +1,45 @@
-# Episode 59 — Heroic Development: Waykeeper Interpose
+# Episode 59 — Heroic Development: Waykeeper Training
 
-**Status:** retained local candidate, **INTEGRATED ADVENTURE PARTIAL**. Runtime/tests pending final commit.
+**Status:** retained local candidate, **HEROIC-DEVELOPMENT PARTIAL**. Runtime/tests pending final commit.
 
 ## Executive verdict
 
-A concrete Causeway-to-protection development now exists.
+The automatic rescue barrier was replaced by a legitimate training choice.
 
-After the ordinary **Bridge rescue**, the Causeway History `history.causeway.waykeeper_rescue` is present. When the player next orders a companion to **Protect**, that companion receives a one-time **20-point, 6-second barrier** — the Waykeeper interpose. The capability is persisted by History, requires no new progression field and is spent once per scene instance.
+The Causeway rescue records `history.causeway.waykeeper_rescue`, but grants no combat power by itself. It opens a **Waykeeper teaching** at Larkspur's Hearth. The player must come to the teaching with Vanguard training and choose it; this records `history.guardian.waykeeper_training`. Only then does **Protect** grant a companion a one-time **20 barrier / 6 s**.
 
-This is not new equipment or a stat: it changes the practical value of the existing **Protect** command and gives the player a reason to choose protection over Focus.
+The B+C composition is preserved: the rescue is biography and opportunity; the capability comes from a deliberate training act.
 
 ## Implementation
 
-- `PrototypeCompanionController.set_protect` checks the rescue History.
-- If present and not yet used, the companion gains a **20 barrier / 6 s**.
-- `_waykeeper_gift_used` prevents repeated refills within the same scene.
-- No new ability, item, profile field, UI or damage change.
-- The capability is dormant without the rescue History.
+- `WaykeeperTraining` Area3D at Larkspur `(0,0.9,13)`.
+- Requires rescue History and Vanguard.
+- Records `history.guardian.waykeeper_training` through existing `PlayerProfile.add_history` and `ProfileStore.save`.
+- No new Job discipline, skill tree, currency, profile field or stat system.
+- Companion Protect checks rescue History **and** the training History.
+- `_waykeeper_gift_used` remains once per scene.
+- Baseline Protect is unchanged for everyone who does not train.
 
-`EP59_WAYKEEPER_OK`.
+`EP59_WAYKEEPER_OK` covers trained and untrained cases.
 
 ## Practical relationship
 
-- **With rescue:** Protect grants the companion an opening barrier; the player can choose Protect to keep a companion contributing through a dangerous opening.
-- **Without rescue:** Protect behaves exactly as before.
-- **Later contexts:** the same capability applies in Archive or Hunger encounters; no Saga-specific gate.
-- Alternative builds remain: Focus, Hold, direct combat and Job-specific approaches are untouched.
+- The rescue alone changes no combat numbers.
+- Training is an explicit optional act at an ordinary Hearth.
+- After training, Protect carries an opening barrier once per scene.
+- The player can choose not to train; the rescue remains meaningful biography.
+- Alternative builds and direct approaches are untouched.
 
 ## Limits
 
-- The capability is proven with a prepared rescue History, not a single ordinary Causeway-rescue-to-later-encounter run.
-- No ordinary capture of the barrier in a later Saga.
-- The 20/6 values are a first-pass balance; no comparison against Counterpressure/Warden of Grace builds.
-- No companion-specific feedback beyond the existing barrier visual.
+- Training is proven by prepared History, not an ordinary walk-to-Hearth interaction.
+- No ordinary cross-Saga use of the barrier in Archive or Hunger.
+- No alternative training cost or trade-off; training is free once the rescue happened.
+- No custom feedback beyond the existing barrier visual.
 - No fresh/human review.
-- **Full verifier `VERIFY_OK` at `3699a83`, `WORKTREE_DIRTY=false`.**
+- **Full verifier `VERIFY_OK` at `3bba95d`, `WORKTREE_DIRTY=false`.**
 
 ## Verification
 
 - `EP59_WAYKEEPER_OK`.
-- **Full verifier `VERIFY_OK` at `3699a83`.**
-- Prior Causeway, Archive and Hunger checks preserved.
+- **Full verifier `VERIFY_OK` at `3bba95d`.**
