@@ -3958,6 +3958,41 @@
         "revisit_when": "Live builds.",
         "claim_ceiling": "Prepared."
       }
+    },
+    {
+      "id": "observation:ep59-live-vanguard",
+      "kind": "observation",
+      "statement": "In the same live Harvest Keeper encounter on the earned profile, Bastion ended at 86.3 HP and Counterguard at 81.0 from 100, with companions at 90 in both. Effective damage_taken_multiplier was 0.72 vs 1.00. No damage injected; hostiles and companions active. No player abilities or companion commands were issued; style was set through the diagnostic variant path.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-live-vanguard.md",
+      "evidence_refs": [
+        "file:tests/play_ep59_variant_live.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Live Vanguard.",
+        "primary_evidence": "bastion 100->86.3; counterguard 100->81.0",
+        "original_outcome": "Live survival margin.",
+        "revisit_when": "Active abilities.",
+        "claim_ceiling": "No input abilities or player-facing selection."
+      }
+    },
+    {
+      "id": "lesson:ep59-bastion-margin",
+      "kind": "lesson",
+      "statement": "Bastion's live advantage is a real survival margin under identical exposure, not a catalog artifact. Counterguard pays for damage/role gain with more incoming damage. The next meaningful test is not more passive exposure but active play: Guard Stance, Shield Bash, Intercept, Hold the Line, positioning and companion commands, plus a player-facing way to choose the style.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-live-vanguard.md",
+      "evidence_refs": [
+        "file:game/scripts/runtime/vanguard_variant_controller.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Vanguard gameplay.",
+        "original_outcome": "Margin confirmed.",
+        "revisit_when": "Active abilities.",
+        "claim_ceiling": "Passive live trial."
+      }
     }
   ],
   "relations": [
@@ -6493,6 +6528,24 @@
       "subject": "lesson:ep59-variant-existing",
       "predicate": "learned_from",
       "object": "observation:ep59-vanguard-reconciliation",
+      "evidence_refs": [
+        "file:game/scripts/runtime/vanguard_variant_controller.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-live-vanguard-learned-from-reconcile",
+      "subject": "observation:ep59-live-vanguard",
+      "predicate": "learned_from",
+      "object": "observation:ep59-vanguard-reconciliation",
+      "evidence_refs": [
+        "file:tests/play_ep59_variant_live.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-margin-learned-from-live",
+      "subject": "lesson:ep59-bastion-margin",
+      "predicate": "learned_from",
+      "object": "observation:ep59-live-vanguard",
       "evidence_refs": [
         "file:game/scripts/runtime/vanguard_variant_controller.gd"
       ]
