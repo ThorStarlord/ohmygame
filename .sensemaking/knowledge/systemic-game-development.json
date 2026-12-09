@@ -3993,6 +3993,41 @@
         "revisit_when": "Active abilities.",
         "claim_ceiling": "Passive live trial."
       }
+    },
+    {
+      "id": "observation:ep59-vanguard-hotkeys",
+      "kind": "observation",
+      "statement": "The historical Bastion/Counterguard keys were missing from the executable controller. Keys 5 and 4 now select Bastion and Counterguard through VanguardVariantController._unhandled_input. Both selections were exercised in live Harvest Keeper combat with basic attacks: Bastion ended at 100 HP, Counterguard at 81. Bastion at 100 is anomalous and not a clean comparison. No Guard Stance, Shield Bash, Intercept, Hold the Line or Protect input was exercised.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-vanguard-active.md",
+      "evidence_refs": [
+        "file:tests/play_ep59_vanguard_active.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Vanguard selection.",
+        "primary_evidence": "EP59_VANGUARD_ACTIVE_OK; bastion 100; counter 81",
+        "original_outcome": "Selection hotkeys restored.",
+        "revisit_when": "Active kit.",
+        "claim_ceiling": "No full encounter or active abilities."
+      }
+    },
+    {
+      "id": "lesson:ep59-selection-restored",
+      "kind": "lesson",
+      "statement": "The 4/5 style controls were genuinely missing from current input handling, so restoring them was warranted. Selection alone does not make the builds playable: the active defensive kit and encounter outcome are still unexercised, and the Bastion 100-HP result suggests the trial did not produce comparable exposure.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-vanguard-active.md",
+      "evidence_refs": [
+        "file:game/scripts/runtime/vanguard_variant_controller.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Vanguard input.",
+        "original_outcome": "Restored selection.",
+        "revisit_when": "Active kit.",
+        "claim_ceiling": "Anomalous comparison."
+      }
     }
   ],
   "relations": [
@@ -6546,6 +6581,24 @@
       "subject": "lesson:ep59-bastion-margin",
       "predicate": "learned_from",
       "object": "observation:ep59-live-vanguard",
+      "evidence_refs": [
+        "file:game/scripts/runtime/vanguard_variant_controller.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-hotkeys-learned-from-live",
+      "subject": "observation:ep59-vanguard-hotkeys",
+      "predicate": "learned_from",
+      "object": "observation:ep59-live-vanguard",
+      "evidence_refs": [
+        "file:tests/play_ep59_vanguard_active.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-selection-learned-from-hotkeys",
+      "subject": "lesson:ep59-selection-restored",
+      "predicate": "learned_from",
+      "object": "observation:ep59-vanguard-hotkeys",
       "evidence_refs": [
         "file:game/scripts/runtime/vanguard_variant_controller.gd"
       ]
