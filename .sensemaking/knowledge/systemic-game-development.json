@@ -3853,6 +3853,41 @@
         "revisit_when": "Ordinary pressure.",
         "claim_ceiling": "Diagnostic."
       }
+    },
+    {
+      "id": "observation:ep59-live-protect",
+      "kind": "observation",
+      "statement": "In a live Harvest Keeper encounter on the trained profile, one Protect command gave both Sigrid and Eira a 20 barrier. The player took 19 damage (100->81); both companions stayed at 90; both barriers expired to 0 after ~6 s. No damage was injected. The test does not show that either barrier absorbed a hit, only that it applied and expired under live processing.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-live-protect.md",
+      "evidence_refs": [
+        "file:tests/play_ep59_live_protect.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Live Protect.",
+        "primary_evidence": "EP59_LIVE_PROTECT_OK player 100->81, barriers 20->0",
+        "original_outcome": "Live application and expiry.",
+        "revisit_when": "Absorption trace.",
+        "claim_ceiling": "No absorption attribution."
+      }
+    },
+    {
+      "id": "lesson:ep59-live-protect-modest",
+      "kind": "lesson",
+      "statement": "Waykeeper's Teaching is a modest ancillary technique. Live application and expiry are real, but the command grants both companions the barrier and the test cannot show absorption or a changed outcome. It should not carry the heroic-development responsibility. Stronger buildcraft must come from existing Vanguard/Bastion/Counterguard, equipment, preparation and companion cooperation.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-live-protect.md",
+      "evidence_refs": [
+        "file:game/scripts/runtime/companion_controller.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Guardian buildcraft.",
+        "original_outcome": "Modest capability.",
+        "revisit_when": "Broader build.",
+        "claim_ceiling": "One encounter."
+      }
     }
   ],
   "relations": [
@@ -6336,6 +6371,24 @@
       "object": "observation:ep59-protect-applied",
       "evidence_refs": [
         "file:tests/play_ep59_protect_apply.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-live-learned-from-application",
+      "subject": "observation:ep59-live-protect",
+      "predicate": "learned_from",
+      "object": "observation:ep59-protect-applied",
+      "evidence_refs": [
+        "file:tests/play_ep59_live_protect.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-modest-learned-from-live",
+      "subject": "lesson:ep59-live-protect-modest",
+      "predicate": "learned_from",
+      "object": "observation:ep59-live-protect",
+      "evidence_refs": [
+        "file:game/scripts/runtime/companion_controller.gd"
       ]
     }
   ]
