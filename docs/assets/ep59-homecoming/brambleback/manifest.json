@@ -1,0 +1,82 @@
+{
+  "automated_profile_root": "user://tests/profiles",
+  "captures": [
+    {
+      "name": "00-homecoming-waiting",
+      "path": "C:/Users/Admin/AppData/Roaming/Godot/app_userdata/Atlas- First Journey/tests/ep59-homecoming/run-1498633/00-homecoming-waiting.png"
+    },
+    {
+      "name": "01-homecoming-approach",
+      "path": "C:/Users/Admin/AppData/Roaming/Godot/app_userdata/Atlas- First Journey/tests/ep59-homecoming/run-1498633/01-homecoming-approach.png"
+    },
+    {
+      "name": "02-homecoming-eating",
+      "path": "C:/Users/Admin/AppData/Roaming/Godot/app_userdata/Atlas- First Journey/tests/ep59-homecoming/run-1498633/02-homecoming-eating.png"
+    },
+    {
+      "name": "03-homecoming-settled",
+      "path": "C:/Users/Admin/AppData/Roaming/Godot/app_userdata/Atlas- First Journey/tests/ep59-homecoming/run-1498633/03-homecoming-settled.png"
+    },
+    {
+      "name": "04-homecoming-fresh-reentry",
+      "path": "C:/Users/Admin/AppData/Roaming/Godot/app_userdata/Atlas- First Journey/tests/ep59-homecoming/run-1498633/04-homecoming-fresh-reentry.png"
+    }
+  ],
+  "checks": {
+    "durable_dictionary_unchanged": true,
+    "durable_revision_unchanged": true,
+    "feed_resting_held": true,
+    "fresh_reentry_unfed": true,
+    "hunger_only_animal_absent": true,
+    "measure_given_visually": true,
+    "offering_restores_player_camera": true,
+    "refusal_after_feeding": true,
+    "steady_refusal_before_feeding": true,
+    "without_hunger_animal_absent": true
+  },
+  "display_server": "Windows",
+  "final_profile_revision": 15,
+  "limits": [
+    "No bell rings at Larkspur: the feeding bell is a Mossbell yard object.",
+    "Feeding is session-local; a fresh scene instance always starts unfed.",
+    "No human playthrough or fresh/human review was performed."
+  ],
+  "live_profile_root_untouched": true,
+  "profile_revision": 15,
+  "profile_root": "user://tests/ep59-homecoming",
+  "profile_snapshot_equal": true,
+  "profiles": [
+    {
+      "infinite_hunger": false,
+      "label": "without-hunger",
+      "measured_provision": false,
+      "packs": 10,
+      "profile_id": "ep59-homecoming-without-hunger-1515977",
+      "revision": 10,
+      "root": "user://tests/ep59-homecoming",
+      "shared_coordination": true
+    },
+    {
+      "infinite_hunger": true,
+      "label": "hunger-only",
+      "measured_provision": true,
+      "packs": 5,
+      "profile_id": "ep59-homecoming-hunger-only-3897021",
+      "revision": 5,
+      "root": "user://tests/ep59-homecoming",
+      "shared_coordination": false
+    },
+    {
+      "infinite_hunger": true,
+      "label": "all-saga",
+      "measured_provision": true,
+      "packs": 15,
+      "profile_id": "ep59-homecoming-all-saga-5180374",
+      "revision": 15,
+      "root": "user://tests/ep59-homecoming",
+      "shared_coordination": true
+    }
+  ],
+  "run_id": "run-1498633",
+  "scene": "res://game/larkspur_commons.tscn"
+}
