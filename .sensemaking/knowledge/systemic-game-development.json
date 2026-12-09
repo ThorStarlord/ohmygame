@@ -3923,6 +3923,41 @@
         "revisit_when": "Live play.",
         "claim_ceiling": "Prepared."
       }
+    },
+    {
+      "id": "observation:ep59-vanguard-reconciliation",
+      "kind": "observation",
+      "statement": "The prior claim that Vanguard Bastion and Counterguard were mechanically identical was wrong. The executable VanguardVariantController already gives Counterguard 1.25 outgoing damage, 1.20 role gain and 1.0 damage taken, and Bastion 0.78 outgoing, 0.85 role, 0.72 damage taken, plus automated Shield Strike. The newly added JobDisciplineCatalog modifiers had no runtime consumer and were reverted. EP59_VANGUARD_BUILDS_OK; full VERIFY_OK at fa06ca9.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-vanguard-builds.md",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_vanguard_builds.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Vanguard reconciliation.",
+        "primary_evidence": "COUNTER 1.25/1.20/1.00; BASTION 0.78/0.85/0.72",
+        "original_outcome": "Executable identities confirmed.",
+        "revisit_when": "Live comparison.",
+        "claim_ceiling": "Prepared assertion."
+      }
+    },
+    {
+      "id": "lesson:ep59-variant-existing",
+      "kind": "lesson",
+      "statement": "The real discipline identity lives in VanguardVariantController, not the discipline catalog. Adding inert catalog modifiers duplicated and obscured existing behavior. Future build work must trace the executable consumer before treating a catalog as authoritative, and must compare live behavior rather than infer identity from neutral data.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-vanguard-builds.md",
+      "evidence_refs": [
+        "file:game/scripts/runtime/vanguard_variant_controller.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Build authority.",
+        "original_outcome": "Catalog correction.",
+        "revisit_when": "Live builds.",
+        "claim_ceiling": "Prepared."
+      }
     }
   ],
   "relations": [
@@ -6442,6 +6477,24 @@
       "object": "observation:ep59-vanguard-builds",
       "evidence_refs": [
         "file:game/scripts/progression/job_discipline_catalog.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-reconcile-learned-from-builds",
+      "subject": "observation:ep59-vanguard-reconciliation",
+      "predicate": "learned_from",
+      "object": "observation:ep59-vanguard-builds",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_vanguard_builds.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-variant-learned-from-reconcile",
+      "subject": "lesson:ep59-variant-existing",
+      "predicate": "learned_from",
+      "object": "observation:ep59-vanguard-reconciliation",
+      "evidence_refs": [
+        "file:game/scripts/runtime/vanguard_variant_controller.gd"
       ]
     }
   ]
