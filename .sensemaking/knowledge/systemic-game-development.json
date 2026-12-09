@@ -4098,6 +4098,41 @@
         "revisit_when": "Bastion.",
         "claim_ceiling": "No ability trace."
       }
+    },
+    {
+      "id": "observation:ep59-bastion-complete",
+      "kind": "observation",
+      "statement": "The same ordinary Infinite Hunger circuit completed on Bastion: EP58_YARD_OK measured=true hp=83, Garden Edge/Orchard/Keeper/Creature Yard/Regent. Counterguard's completed circuit was 82.64 HP. Both styles are real completions. Bastion was set diagnostically before the route. The earlier Bastion 100-HP anomaly was an instrument/targeting artifact.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-bastion-complete.md",
+      "evidence_refs": [
+        "file:docs/assets/ep59-bastion-complete/07-regent-down.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Bastion circuit.",
+        "primary_evidence": "EP58_YARD_OK hp=83",
+        "original_outcome": "Completed Bastion circuit.",
+        "revisit_when": "Ability trace.",
+        "claim_ceiling": "Diagnostic style; no ability trace."
+      }
+    },
+    {
+      "id": "lesson:ep59-both-vanguard-complete",
+      "kind": "lesson",
+      "statement": "Both Vanguard disciplines complete the ordinary circuit, so the route is not gated by the damage/defense trade. The meaningful comparison is now tactical economy and responsibility, not whether either build can finish. Ability acceptance, Guard, interruptions and companion contribution remain untraced.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-bastion-complete.md",
+      "evidence_refs": [
+        "file:docs/assets/ep59-bastion-complete/manifest.json"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Build viability.",
+        "original_outcome": "Both complete.",
+        "revisit_when": "Tactical trace.",
+        "claim_ceiling": "No ability trace."
+      }
     }
   ],
   "relations": [
@@ -6707,6 +6742,24 @@
       "object": "observation:ep59-counterguard-complete",
       "evidence_refs": [
         "file:docs/assets/ep59-vanguard-complete/manifest.json"
+      ]
+    },
+    {
+      "id": "rel:ep59-bastion-learned-from-counter",
+      "subject": "observation:ep59-bastion-complete",
+      "predicate": "learned_from",
+      "object": "observation:ep59-counterguard-complete",
+      "evidence_refs": [
+        "file:docs/assets/ep59-bastion-complete/07-regent-down.png"
+      ]
+    },
+    {
+      "id": "rel:ep59-both-learned-from-bastion",
+      "subject": "lesson:ep59-both-vanguard-complete",
+      "predicate": "learned_from",
+      "object": "observation:ep59-bastion-complete",
+      "evidence_refs": [
+        "file:docs/assets/ep59-bastion-complete/manifest.json"
       ]
     }
   ]
