@@ -4133,6 +4133,41 @@
         "revisit_when": "Tactical trace.",
         "claim_ceiling": "No ability trace."
       }
+    },
+    {
+      "id": "observation:ep59-guardian-build",
+      "kind": "observation",
+      "statement": "On the earned disposable Guardian profile, Wayfinder Core was equipped and Cadence Focus crafted through existing equip_item/reforge_equipped_core_focus authority. Costs: 20 Gold (100->80), 2 Refinement Ore (5->3). Effective build: core.wayfinder + focus.cadence, role gain multipliers 1.12 and 1.06. Revision 11->13, transactions committed. EP59_GUARDIAN_BUILD_OK. No live encounter with the build yet.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-guardian-build.md",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_guardian_build.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Guardian equipment.",
+        "primary_evidence": "BUILD core=wayfinder focus=cadence gold=80 ore=3 rev=13",
+        "original_outcome": "Durable preferred build.",
+        "revisit_when": "Live use.",
+        "claim_ceiling": "Prepared transaction; no live encounter."
+      }
+    },
+    {
+      "id": "lesson:ep59-equipment-investment",
+      "kind": "lesson",
+      "statement": "Wayfinder + Cadence is a legitimate, paid, durable role-gain build for a Bastion protector. The construction establishes the developmental loop through acquisition cost and configuration, but not yet a new practical possibility: no live encounter has shown that the added role gain meaningfully expands Guard-funded intervention. The next evidence must be play, not another transaction.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-guardian-build.md",
+      "evidence_refs": [
+        "file:game/scripts/progression/itemization_catalog.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Buildcraft.",
+        "original_outcome": "Equipment investment.",
+        "revisit_when": "Live encounter.",
+        "claim_ceiling": "No live consequence."
+      }
     }
   ],
   "relations": [
@@ -6760,6 +6795,24 @@
       "object": "observation:ep59-bastion-complete",
       "evidence_refs": [
         "file:docs/assets/ep59-bastion-complete/manifest.json"
+      ]
+    },
+    {
+      "id": "rel:ep59-build-learned-from-bastion",
+      "subject": "observation:ep59-guardian-build",
+      "predicate": "learned_from",
+      "object": "observation:ep59-bastion-complete",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_guardian_build.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-investment-learned-from-build",
+      "subject": "lesson:ep59-equipment-investment",
+      "predicate": "learned_from",
+      "object": "observation:ep59-guardian-build",
+      "evidence_refs": [
+        "file:game/scripts/progression/itemization_catalog.gd"
       ]
     }
   ]
