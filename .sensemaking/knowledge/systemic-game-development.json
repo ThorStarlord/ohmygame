@@ -4028,6 +4028,41 @@
         "revisit_when": "Active kit.",
         "claim_ceiling": "Anomalous comparison."
       }
+    },
+    {
+      "id": "observation:ep59-vanguard-duel",
+      "kind": "observation",
+      "statement": "Both Vanguard styles were played in live Harvest Keeper combat with 54 basic attacks and repeated action_1/2/3 and command_protect. Counterguard ended at 57.1 HP, Bastion at 69.9 from 100. One hostile remained after 40 s, so neither encounter completed. Style selection was diagnostic, not keyboard. No ability acceptance/rejection or Guard trace.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-vanguard-duel.md",
+      "evidence_refs": [
+        "file:tests/play_ep59_vanguard_duel.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Active Vanguard.",
+        "primary_evidence": "counter 57.1; bastion 69.9; hostiles=1",
+        "original_outcome": "Live active play, incomplete encounter.",
+        "revisit_when": "Encounter completion.",
+        "claim_ceiling": "Diagnostic selection; no completion."
+      }
+    },
+    {
+      "id": "lesson:ep59-vanguard-active-difference",
+      "kind": "lesson",
+      "statement": "Bastion's survival margin holds under longer active play (69.9 vs 57.1), so the variant distinction is meaningful in combat. However, the instrument still does not complete the encounter, trace accepted abilities or measure Guard/protection. Survival is not the same as accomplishing the objective.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-vanguard-duel.md",
+      "evidence_refs": [
+        "file:game/scripts/runtime/vanguard_variant_controller.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Build difference.",
+        "original_outcome": "Margin under active play.",
+        "revisit_when": "Completion.",
+        "claim_ceiling": "Incomplete."
+      }
     }
   ],
   "relations": [
@@ -6599,6 +6634,24 @@
       "subject": "lesson:ep59-selection-restored",
       "predicate": "learned_from",
       "object": "observation:ep59-vanguard-hotkeys",
+      "evidence_refs": [
+        "file:game/scripts/runtime/vanguard_variant_controller.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-duel-learned-from-live",
+      "subject": "observation:ep59-vanguard-duel",
+      "predicate": "learned_from",
+      "object": "observation:ep59-live-vanguard",
+      "evidence_refs": [
+        "file:tests/play_ep59_vanguard_duel.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-diff-learned-from-duel",
+      "subject": "lesson:ep59-vanguard-active-difference",
+      "predicate": "learned_from",
+      "object": "observation:ep59-vanguard-duel",
       "evidence_refs": [
         "file:game/scripts/runtime/vanguard_variant_controller.gd"
       ]
