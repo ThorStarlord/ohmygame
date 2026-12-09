@@ -3888,6 +3888,41 @@
         "revisit_when": "Broader build.",
         "claim_ceiling": "One encounter."
       }
+    },
+    {
+      "id": "observation:ep59-vanguard-builds",
+      "kind": "observation",
+      "statement": "Counterguard and Bastion now have mechanical identities through existing discipline modifiers. Counterguard: damage 1.08, role gain 1.15, stability 0.95, barrier 1.00. Bastion: damage 0.92, role gain 1.00, stability 1.20, barrier 1.25. EP59_VANGUARD_BUILDS_OK; full VERIFY_OK at 8ef890c. No live comparable encounter was run.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-vanguard-builds.md",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_vanguard_builds.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Vanguard buildcraft.",
+        "primary_evidence": "EP59_VANGUARD_BUILDS_OK",
+        "original_outcome": "Distinct discipline modifiers.",
+        "revisit_when": "Live comparison.",
+        "claim_ceiling": "Prepared modifier assertion."
+      }
+    },
+    {
+      "id": "lesson:ep59-build-identity",
+      "kind": "lesson",
+      "statement": "The Vanguard disciplines were cosmetically distinct but mechanically identical. Giving Counterguard active damage/role gain and Bastion barrier/stability creates two coherent attention patterns without a new system. The difference is only proven numerically; it still needs live comparison of what each notices, positions for and spends Guard on.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-vanguard-builds.md",
+      "evidence_refs": [
+        "file:game/scripts/progression/job_discipline_catalog.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Build identity.",
+        "original_outcome": "Mechanical distinction.",
+        "revisit_when": "Live play.",
+        "claim_ceiling": "Prepared."
+      }
     }
   ],
   "relations": [
@@ -6389,6 +6424,24 @@
       "object": "observation:ep59-live-protect",
       "evidence_refs": [
         "file:game/scripts/runtime/companion_controller.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-builds-learned-from-live",
+      "subject": "observation:ep59-vanguard-builds",
+      "predicate": "learned_from",
+      "object": "observation:ep59-live-protect",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_vanguard_builds.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-buildlesson-learned-from",
+      "subject": "lesson:ep59-build-identity",
+      "predicate": "learned_from",
+      "object": "observation:ep59-vanguard-builds",
+      "evidence_refs": [
+        "file:game/scripts/progression/job_discipline_catalog.gd"
       ]
     }
   ]
