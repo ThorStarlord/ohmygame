@@ -4063,6 +4063,41 @@
         "revisit_when": "Completion.",
         "claim_ceiling": "Incomplete."
       }
+    },
+    {
+      "id": "observation:ep59-counterguard-complete",
+      "kind": "observation",
+      "statement": "The ordinary Infinite Hunger circuit completed on the default Counterguard Vanguard with actual movement, attacks, interactions and companion processing. EP58_YARD_OK measured=true hp=83; manifest ordinary=true, prepared=false, trough_measured=true, regent_defeated=true. This includes Keeper and Regent completion, so the prior 40-second stall was an instrument/targeting problem, not Counterguard incapability.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-counterguard-complete.md",
+      "evidence_refs": [
+        "file:docs/assets/ep59-vanguard-complete/07-regent-down.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Counterguard circuit.",
+        "primary_evidence": "EP58_YARD_OK hp=83; regent_defeated=true",
+        "original_outcome": "Completed Counterguard circuit.",
+        "revisit_when": "Bastion comparison.",
+        "claim_ceiling": "Temp profile; no ability trace."
+      }
+    },
+    {
+      "id": "lesson:ep59-combat-completion",
+      "kind": "lesson",
+      "statement": "Counterguard can complete the circuit under ordinary input; the failed duel was not evidence of build weakness. Completion does not yet prove meaningful ability use, Guard economy or interruption. The next comparison should transfer the proven movement/targeting method to Bastion, not rerun the stalled fixed-position loop.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-08-episode-59-counterguard-complete.md",
+      "evidence_refs": [
+        "file:docs/assets/ep59-vanguard-complete/manifest.json"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Vanguard combat.",
+        "original_outcome": "Completion.",
+        "revisit_when": "Bastion.",
+        "claim_ceiling": "No ability trace."
+      }
     }
   ],
   "relations": [
@@ -6654,6 +6689,24 @@
       "object": "observation:ep59-vanguard-duel",
       "evidence_refs": [
         "file:game/scripts/runtime/vanguard_variant_controller.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-counter-complete-learned-from-duel",
+      "subject": "observation:ep59-counterguard-complete",
+      "predicate": "learned_from",
+      "object": "observation:ep59-vanguard-duel",
+      "evidence_refs": [
+        "file:docs/assets/ep59-vanguard-complete/07-regent-down.png"
+      ]
+    },
+    {
+      "id": "rel:ep59-completion-learned-from-counter",
+      "subject": "lesson:ep59-combat-completion",
+      "predicate": "learned_from",
+      "object": "observation:ep59-counterguard-complete",
+      "evidence_refs": [
+        "file:docs/assets/ep59-vanguard-complete/manifest.json"
       ]
     }
   ]
