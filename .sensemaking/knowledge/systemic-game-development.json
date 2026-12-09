@@ -4168,6 +4168,153 @@
         "revisit_when": "Live encounter.",
         "claim_ceiling": "No live consequence."
       }
+    },
+    {
+      "id": "observation:ep59-guard-chain",
+      "kind": "observation",
+      "statement": "Copies of the retained revision-13 Wayfinder Core plus Cadence Focus profile and the ordinary Hearthsteel baseline were loaded into a prepared live Regent of Plenty encounter and driven through the normal AbilityExecutor path. Four Guard Stance successes plus Hold the Line left 30.8208 Guard on the developed build and 16.5000 on Hearthsteel (delta 14.32); the following Intercept executed only with the developed equipment (28.985 left) and failed unavailable on the baseline. No Guard was granted directly and no damage was injected. EP59_GUARD_CHAIN_OK.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-09-episode-59-guardian-chain.md",
+      "evidence_refs": [
+        "file:tests/play_ep59_guard_chain.gd",
+        "file:docs/assets/ep59-guard-chain/guard-chain.log"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Guardian protective economy.",
+        "primary_evidence": "EP59_GUARD_CHAIN_SUMMARY equipped_hold=30.82 baseline_hold=16.50 delta=14.32",
+        "original_outcome": "Retained practical relationship.",
+        "revisit_when": "Ordinary-play demonstration of the retained build.",
+        "claim_ceiling": "Prepared encounter and positioning; no damage-reduction event was observed."
+      }
+    },
+    {
+      "id": "lesson:ep59-guard-relationship",
+      "kind": "lesson",
+      "statement": "The retained equipment investment now has a practical consequence rather than only a transaction record: Hold the Line remains affordable on both builds, but only the Wayfinder plus Cadence build can follow it with Intercept in the same turn. The Guardian's next evidence should be ordinary play with this build, not another equipment transaction or preparation study.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-09-episode-59-guardian-chain.md",
+      "evidence_refs": [
+        "file:tests/play_ep59_guard_chain.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Buildcraft and Guardian economy.",
+        "original_outcome": "A resource-funded second intervention.",
+        "revisit_when": "Ordinary Infinite Hunger demonstration.",
+        "claim_ceiling": "Prepared encounter only; no human, feel, or balance claim."
+      }
+    },
+    {
+      "id": "observation:ep59-archive-consolidation",
+      "kind": "observation",
+      "statement": "The Episode 57 Herald barrier was a hidden early return, not the documented visible zero-damage state: the incoming multiplier was never suppressed and no barrier nodes existed. Episode 59 made Unbroken Silence real and visible, restored the captured prior multiplier exactly, restricted the opening to the first declared-interrupt Absolute Stillness, seeded durable Cantor knowledge into ArchiveRunState on entry while keeping the counter per fight, and made the lectern write transactional. Read and no-read ordinary routes both defeated the Herald; the no-read route applied three Hush applications and the area strike. EP57_INDEX_OK, EP57_BARRIER_OK, EP59_ARCHIVE_HERALD_OK.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-09-episode-59-archive-consolidation.md",
+      "evidence_refs": [
+        "file:game/scripts/runtime/silence_herald.gd",
+        "file:tests/smoke_ep59_archive_herald.gd",
+        "file:docs/assets/ep59-archive/read/manifest.json",
+        "file:docs/assets/ep59-archive/no-read/manifest.json"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Silent Archive Herald.",
+        "primary_evidence": "EP57_ORDINARY_OK mode=read interrupted=true; EP57_ORDINARY_OK mode=no-read interrupted=false resolved=true hush=true",
+        "original_outcome": "Barrier and durable knowledge made authoritative.",
+        "revisit_when": "Adjacent folio save path or a second knowledge relationship.",
+        "claim_ceiling": "Automated headless and windowed runs; no human play."
+      }
+    },
+    {
+      "id": "lesson:ep59-durable-knowledge",
+      "kind": "lesson",
+      "statement": "Interpretive knowledge can be durable History without making the reading mandatory: the reading persists across save/reload and re-entry, the prepared opening is available without re-reading, and the per-fight counter still requires a real declared interrupt each time. Trustworthy knowledge should outlive the scene; its use should not become a permanent auto-win.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-09-episode-59-archive-consolidation.md",
+      "evidence_refs": [
+        "file:game/scripts/world/archive_run_state.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Knowledge and consequence.",
+        "original_outcome": "Durable knowledge with a session-local use.",
+        "revisit_when": "A second knowledge-to-consequence relationship.",
+        "claim_ceiling": "One relationship; no general knowledge system claimed."
+      }
+    },
+    {
+      "id": "observation:ep59-homecoming-continuous",
+      "kind": "observation",
+      "statement": "On an earned all-Saga profile, the Larkspur homecoming now includes the Condition.RESTORED working Brambleback beside the existing cart. Offering the cart's one Mossbell measure through the ordinary Hearth interaction makes the animal approach, eat the four cart roots, and hold a resting posture while the cart reads ONE MEASURE GIVEN. Presence derives from existing earned History and world consequences; feeding is session-local, a fresh visit starts unfed, and the durable profile revision and dictionary were unchanged. EP59_HOMECOMING_BRAMBLEBACK_OK.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-09-episode-59-homecoming.md",
+      "evidence_refs": [
+        "file:game/scripts/world/larkspur_homecoming.gd",
+        "file:tests/play_ep59_homecoming_brambleback.gd",
+        "file:docs/assets/ep59-homecoming/brambleback/manifest.json"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Larkspur homecoming.",
+        "primary_evidence": "EP59_HOMECOMING_BRAMBLEBACK_OK; BEFORE_FEED rev=15; FEED_DONE resting=true roots=0 rev=15",
+        "original_outcome": "One uninterrupted earned homecoming.",
+        "revisit_when": "A natural all-Saga playthrough.",
+        "claim_ceiling": "Constructed all-Saga profile; automated renders, no human play."
+      }
+    },
+    {
+      "id": "lesson:ep59-consequence-without-meter",
+      "kind": "lesson",
+      "statement": "The homecoming consequence is earned through existing Saga History and world consequences, not through a new durable meter: the same one measure is given, eaten, and reflected on the cart, and a fresh visit is honestly unfed. Consequential continuity does not require another persistent counter.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-09-episode-59-homecoming.md",
+      "evidence_refs": [
+        "file:game/scripts/world/larkspur_homecoming.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Consequential world continuity.",
+        "original_outcome": "Earned consequence without a new state.",
+        "revisit_when": "Scale C broadening.",
+        "claim_ceiling": "One homecoming scene; feeding durability is not claimed."
+      }
+    },
+    {
+      "id": "observation:ep59-discipline-integrity",
+      "kind": "observation",
+      "statement": "Three player-facing discipline-selection integrity defects were demonstrated and fixed: a reused command id could report success while leaving the previous discipline stored (the retained earned profile was in this state), a duplicate raw-key path let the executable variant drift from durable identity, and selection failed open without a loaded profile. Selection now commits durably through one path, fails closed, and reloads consistently. A serialized schema-6 profile migrated 6 to 8 with no loss and no fabricated unlocks; v6 selections carry forward as selections only, with no retroactive experience. EP59_DISCIPLINE_INTEGRITY_OK.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-09-episode-59-discipline-training.md",
+      "evidence_refs": [
+        "file:game/scripts/progression/progression_service.gd",
+        "file:tests/smoke_ep59_discipline_integrity.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Job discipline selection.",
+        "primary_evidence": "EP59_DISCIPLINE_INTEGRITY_OK; SCHEMA6_TO_8_PRESERVED_OK origin=job.acolyte jobs=vanguard,acolyte,ranger,arcanist",
+        "original_outcome": "One durable, validated selection authority.",
+        "revisit_when": "A non-Vanguard executable discipline identity.",
+        "claim_ceiling": "Vanguard executable identity only; headless synthesized input."
+      }
+    },
+    {
+      "id": "lesson:ep59-selection-authority",
+      "kind": "lesson",
+      "statement": "State-dependent player choices need a command identity that cannot be mistaken for a replay of an older state, or an explicit check that the requested state actually differs. One authoritative durable selection path is better than a persisted path plus a cosmetic duplicate.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-09-episode-59-discipline-training.md",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_discipline_integrity.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Durable player choices.",
+        "original_outcome": "Command-id and selection-path integrity.",
+        "revisit_when": "Any new state-dependent durable command.",
+        "claim_ceiling": "Discipline selection specifically; no general audit of every command id."
+      }
     }
   ],
   "relations": [
@@ -6813,6 +6960,70 @@
       "object": "observation:ep59-guardian-build",
       "evidence_refs": [
         "file:game/scripts/progression/itemization_catalog.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-guard-chain-learned-from-build",
+      "subject": "observation:ep59-guard-chain",
+      "predicate": "learned_from",
+      "object": "observation:ep59-guardian-build",
+      "evidence_refs": [
+        "file:tests/play_ep59_guard_chain.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-guard-lesson-learned-from-chain",
+      "subject": "lesson:ep59-guard-relationship",
+      "predicate": "learned_from",
+      "object": "observation:ep59-guard-chain",
+      "evidence_refs": [
+        "file:docs/assets/ep59-guard-chain/guard-chain.log"
+      ]
+    },
+    {
+      "id": "rel:ep59-archive-learned-from-cantor",
+      "subject": "observation:ep59-archive-consolidation",
+      "predicate": "learned_from",
+      "object": "observation:ep57-cantor-account",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-09-episode-59-archive-consolidation.md"
+      ]
+    },
+    {
+      "id": "rel:ep59-archive-supersedes-herald-barrier",
+      "subject": "observation:ep59-archive-consolidation",
+      "predicate": "supersedes",
+      "object": "observation:ep57-herald-barrier",
+      "evidence_refs": [
+        "file:game/scripts/runtime/silence_herald.gd",
+        "file:docs/assets/ep59-archive/read/05b-herald-barrier-cast.png"
+      ]
+    },
+    {
+      "id": "rel:ep59-durable-knowledge-extends-gate",
+      "subject": "lesson:ep59-durable-knowledge",
+      "predicate": "extends",
+      "object": "lesson:ep57-knowledge-gate",
+      "evidence_refs": [
+        "file:game/scripts/world/archive_run_state.gd"
+      ]
+    },
+    {
+      "id": "rel:ep59-homecoming-lesson-learned-from-homecoming",
+      "subject": "lesson:ep59-consequence-without-meter",
+      "predicate": "learned_from",
+      "object": "observation:ep59-homecoming-continuous",
+      "evidence_refs": [
+        "file:docs/assets/ep59-homecoming/brambleback/manifest.json"
+      ]
+    },
+    {
+      "id": "rel:ep59-selection-lesson-learned-from-integrity",
+      "subject": "lesson:ep59-selection-authority",
+      "predicate": "learned_from",
+      "object": "observation:ep59-discipline-integrity",
+      "evidence_refs": [
+        "file:tests/smoke_ep59_discipline_integrity.gd"
       ]
     }
   ]

@@ -1,0 +1,26 @@
+Episode 59 exact-head local verifier receipt
+
+command: ./scripts/verify.ps1 (Windows, bundled Godot 4.7.2.stable.official.ed1daf0bf)
+CANDIDATE_SHA=f0e1ff6036710538457f810767a0139c25956ef3
+WORKTREE_DIRTY=false
+registered check invocations: 80
+VERIFY_OK
+VERIFY_EXIT=0
+
+Episode 59 checks registered in this run:
+- res://tests/smoke_ep59_archive_herald.gd -> EP59_ARCHIVE_HERALD_OK
+- res://tests/smoke_ep59_discipline_integrity.gd -> EP59_DISCIPLINE_INTEGRITY_OK
+- res://tests/play_ep59_homecoming_brambleback.gd -> EP59_HOMECOMING_BRAMBLEBACK_OK
+
+Episode 57 checks re-run after the consolidation:
+- res://tests/smoke_ep57_index.gd -> EP57_INDEX_OK durable=yes revision=2 replay_barrier=0.0
+- res://tests/smoke_ep57_barrier.gd -> EP57_BARRIER_OK absorbed_health=700 restored=1.0 hush=party later_interrupt=tag
+
+Non-qualifying runs and probes are not receipts. The dirty preflight was discarded.
+Console noise from pre-existing enemy/castellan teardown paths and the intentional
+locked-profile negative case does not change any exit code; every registered
+invocation exited zero.
+
+The measurement instrument `tests/play_ep59_guard_chain.gd` and the ordinary
+Herald routes are not part of the verifier: they are live/prepared instruments and
+were run separately (see their pilot documents).

@@ -1,0 +1,57 @@
+﻿{
+  "episode": 59,
+  "source_profile": {
+    "id": "ep56-ordinary-2105162",
+    "revision": 13,
+    "sha256": "DC989CB798D51EC614208ADC1886A5F1BC6C45DFC358ADA54BBCAF8127F288B7",
+    "path": "user://tests/ep56-ordinary/ep56-ordinary-2105162.profile.json",
+    "modified": "2026-12-09T14:05:17-03:00",
+    "modified_by_exercise": false
+  },
+  "prepared": {
+    "scene": "res://game/mossbell_hunger.tscn",
+    "pack": "pack.hunger.regent",
+    "bastion_selection": "player-facing ProgressionService.set_job_discipline with a diagnostic command id",
+    "positioning": "prepared player and companion placement; Eira HOLD, Sigrid FOLLOW",
+    "injected_damage": false,
+    "active_hostile_processing": true
+  },
+  "equipped": {
+    "core": "core.wayfinder",
+    "focus": "focus.cadence",
+    "quality": "quality.reliable",
+    "item_role_gain": 1.1872,
+    "effective_role_multiplier": 1.00912,
+    "gain_per_success": 18.16416,
+    "guard_after_four": 72.65664,
+    "guard_after_hold": 30.8208,
+    "intercept": true,
+    "guard_after_intercept": 28.98496
+  },
+  "baseline": {
+    "core": "core.hearthsteel",
+    "focus": "",
+    "quality": "quality.reliable",
+    "item_role_gain": 1.0,
+    "effective_role_multiplier": 0.85,
+    "gain_per_success": 15.3,
+    "guard_after_four": 61.2,
+    "guard_after_hold": 16.5,
+    "intercept": false,
+    "intercept_reason": "unavailable"
+  },
+  "delta_hold": 14.32,
+  "prediction_matched": {
+    "equipped": 30.82,
+    "baseline": 16.5
+  },
+  "protective_consequence": {
+    "hold_window_active": true,
+    "intercept_protected_ally": "companion.eira",
+    "intercept_protected_state": true,
+    "protected_damage_observed": 0,
+    "limit": "the live boss died under companion pressure before the Hold window produced a hit, so no damage-reduction event was observed"
+  },
+  "evidence_log": "docs/assets/ep59-guard-chain/guard-chain.log",
+  "recorded_at": "2026-12-09T16:16:15"
+}
