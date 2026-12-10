@@ -75,9 +75,11 @@ After the tow is set, the compact is cut:
 - The far crew takes the other end. The player must stay inside the ring while the
   crews re-weave; progress fills over about five seconds.
 - Seam pulses push the unguarded player back and reduce progress. **Hold the Line**
-  (the existing Vanguard major) keeps the Guardian anchored; the companions brace
-  the far side and the scene supplies the Guard resource for that existing major.
-  Guard Stance and ordinary movement remain available.
+  (the existing Vanguard major) keeps the Guardian anchored. **Episode 63 removed
+  the scene-supplied Guard**: the player must build Guard, or use the stamina brace
+  (15 with Sigrid present, 30 alone); the companions' presence is a bounded
+  contribution, not an unconditional resource. See
+  `episode-63-tideweave-hearth.md`.
 - No new combat, status, quest, dialogue, bond or interaction system is used. The
   pressure is positional and uses existing movement, guard, companion presence and
   interaction.
@@ -99,8 +101,10 @@ After the tow is set, the compact is cut:
 
 - No new profile field, schema version, item, reward, currency, relationship score,
   reputation, quest or dialogue authority.
-- The only durable write is the existing `HistoryRecord` authority through
-  `ProgressionService.record_world_event`.
+- The only durable write in the Episode 62 civic act is the existing
+  `HistoryRecord` authority through `ProgressionService.record_world_event`.
+  Episode 63 adds Hearth domain commits through the existing
+  `restore_hearth_domain` authority.
 - Local `phase`, `choice`, `progress`, the far raft position and the visuals are
   session-local and reset with the scene.
 - The player controller gained two small public helpers:
@@ -131,9 +135,10 @@ Adapted or newly authored:
 
 Not generalized (deliberately): there is no generic region framework, Hearth
 catalog entry, regional preparation, settlement simulation, dialogue engine or
-second world-state authority. The Hearth-barge is a **portable Hearth practice** in
-presentation; it is not a new progression Hearth. A future production region would
-need real Hearth/service integration, but this slice does not fake it.
+second world-state authority. In Episode 62 the Hearth-barge was presentation only;
+**Episode 63 gives it the existing Hearth identity
+`hearth.tideweave.hearthbarge`**, two session moorings and a real Rest service. A
+future production region would still need deeper Hearth/service integration.
 
 ## Independent corrective — Larkspur interaction owner
 

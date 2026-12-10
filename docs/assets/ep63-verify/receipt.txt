@@ -1,0 +1,51 @@
+Episode 63 exact-head local verifier receipt
+
+command: ./scripts/verify.ps1 (Windows, bundled Godot 4.7.2.stable.official.ed1daf0bf)
+CANDIDATE_SHA=2a392cd7b0cb370d67ef7de082bb1abaa2c0111b
+WORKTREE_DIRTY=false
+registered check invocations: 87
+failed markers: 0
+VERIFY_OK
+VERIFY_EXIT=0
+
+Episode 63 checks in this run:
+- res://tests/play_ep63_tideweave_hearth.gd
+  EP63_HEARTH_OK school=true mooring=true rest=true hold_the_line=true compact=true shared_passage=true
+  EP63_COMPACT_FAULT_OK fail_closed=true retry_once=true
+  EP63_TIDEWEAVE_HEARTH_OK
+- res://tests/smoke_ep63_mossbell_owner.gd
+  EP63_MOSSBELL_OWNER_OVERLAP_OK first_press_delta=1 one_command_per_press=true
+  EP63_MOSSBELL_OWNER_STATION_OVERLAP_OK story_first=true station_second=true
+  EP63_MOSSBELL_OWNER_OWNERSHIP_OK stations=true alternates=true overlap_alt=true
+  EP63_MOSSBELL_OWNER_PERSISTENCE_OK fail_closed=true retry_once=true
+  EP63_MOSSBELL_OWNER_OK one_command_per_press=true prompt_matches_recipient=true alternates=true fail_closed=true
+- Earlier continuity still passes:
+  EP62_TIDEWEAVE_REACH_OK (school brace=true; salvage hearth=true compact=false; Causeway travel)
+  EP62_INTERACTION_OWNER_OK, EP61_COURAGE_TO_TRUST_OK, EP60_TEACHING_INDEX_OK,
+  EP59_ARCHIVE_HERALD_OK, EP59_WAYKEEPER_OK, EP57_INDEX_OK, EP57_BARRIER_OK,
+  FIRST_JOURNEY_PLAYTHROUGH_OK (3/3, defeats=0)
+- Hearth catalog/service smoke: the new Tideweave Hearth is derived through the
+  existing HearthProgressState/service path; the focused test proves a real Rest
+  service at the moved Hearth, and persistence of stage/services on re-entry.
+
+Runtime-integrity note:
+The first full Episode 63 run (at 46b74ec) printed `String formatting error: not
+all arguments converted` from two prompt strings whose `%` applied only to the last
+concatenated fragment. Commit 2a392cd parenthesized the concatenations before
+formatting. This final run has zero formatting errors, zero failed markers, no
+Tideweave scene parse error, and exit status 0.
+
+Independent corrective:
+Mossbell's per-area dispatch is corrected with a bounded MossbellInteractionOwner
+reusing the Larkspur participant contract; the overlap, station alternate,
+ownership, persistence failure and retry are covered. Record:
+docs/implementation/mossbell-interaction-owner.md.
+
+Console noise: pre-existing enemy/castellan teardown errors, encounter-director
+absolute-path reads outside the active tree, intentional negative profile-store
+JSON cases, and ObjectDB/resource leak warnings. No `_FAILED` marker; exit 0. No
+hosted CI claim.
+
+Epoch VII is assessed as sufficiently constructed at the bounded-region evidence
+class (reconciliation candidate; owner adoption required). See
+docs/analysis/2026-12-10-epoch-vii-assessment.md. Episode 64 is not started.
