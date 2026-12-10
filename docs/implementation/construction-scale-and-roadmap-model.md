@@ -290,10 +290,12 @@ branching, a settlement-history simulation, or a consequence for every Saga beat
 
 **Purpose:** increase Scale A only after Lantern Vale's current grammar has been sufficiently integrated.
 
-**State:** **CURRENT EPOCH from 2026-12-10.** Owner-adopted under the Episode 62
-mission; see [Epoch VII transition](epoch-vii-transition.md). Scale A is the
-active frontier; Scale C is retained and exercised through the new region; Scale D
-is held; Scale B expands only where a concrete gameplay relationship warrants it.
+**State:** **RECONCILED and CLOSED 2026-12-10** under owner direction in the
+Episode 64 mission. See
+[Epoch VII reconciliation](epoch-vii-reconciliation.md) and the retained
+[assessment](../analysis/2026-12-10-epoch-vii-assessment.md). Scale A is held as
+sufficient for the bounded second-region test; Scale B becomes active under Epoch
+VIII; Scale C is retained; Scale D is held.
 
 Build one materially different region to test whether Atlas's world model generalizes beyond Lantern Vale.
 
@@ -319,6 +321,12 @@ human qualification or release readiness.
 ### Epoch VIII — Endgame Atlas
 
 **Purpose:** determine whether endgame can reuse accumulated build, world, and historical identity instead of becoming a disconnected treadmill.
+
+**State:** **CURRENT EPOCH from 2026-12-10.** Owner-adopted under the Episode 64
+mission; see [Epoch VIII transition](epoch-viii-transition.md). Scale B is the
+active frontier, bounded to the Rift Echo veteran adventure; Scale C is retained;
+Scale A is held; Scale D is held. The older Endgame Atlas work is input and was
+reconciled against the current runtime before reuse.
 
 Earlier Endgame Atlas PR work is retained as evidence/input for this epoch. Its age or existence does not make it automatically canonical or merge-worthy.
 
@@ -347,11 +355,12 @@ This includes the retained Package-8 / FP-001 field-qualification responsibility
 
 The present construction state is interpreted qualitatively as:
 
-- **Scale A — World & Content Breadth:** **ACTIVE FRONTIER** under Epoch VII.
-- **Scale B — System & Build Depth:** **CONDITIONAL** — expand only where a concrete
-  gameplay relationship in the new region warrants it.
+- **Scale A — World & Content Breadth:** **HELD** — sufficient for the bounded
+  second-region test under reconciled Epoch VII.
+- **Scale B — System & Build Depth:** **ACTIVE FRONTIER** under Epoch VIII, bounded
+  to the Rift Echo veteran adventure and the reuse of accumulated build/biography.
 - **Scale C — World Continuity & Consequence:** **RETAINED / EXERCISED** through the
-  new region; reconciled under Epoch VI.
+  restored Causeway and Tideweave coordination; reconciled under Epoch VI.
 - **Scale D — Playable Integration & Social Scope:** reconciled 2026-12-10 for the
   bounded local co-op path; **HOLD**.
 
@@ -364,9 +373,9 @@ reconciled 2026-12-10
         ↓
 C — consequential Living Restoration/history (reconciled)
         ↓
-A — one materially distinct second region (CURRENT)
+A — one materially distinct second region (reconciled)
         ↓
-B — only where the region's gameplay relationship warrants
+B — endgame reuse of accumulated build and biography (CURRENT)
 ```
 
 This is a current strategic direction, not an irrevocable schedule. New evidence may warrant a different frontier.

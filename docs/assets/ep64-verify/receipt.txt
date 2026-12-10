@@ -1,0 +1,52 @@
+Episode 64 exact-head local verifier receipt
+
+command: ./scripts/verify.ps1 (Windows, bundled Godot 4.7.2.stable.official.ed1daf0bf)
+CANDIDATE_SHA=b7cad4d06e7b860bdf265b8f77a7d3f58ca70f35
+WORKTREE_DIRTY=false
+registered check invocations: 88
+failed markers: 0
+VERIFY_OK
+VERIFY_EXIT=0
+
+Episode 64 checks in this run:
+- res://tests/play_ep64_veteran_return.gd
+  EP64_VETERAN_COORDINATED_OK first_clear=true resonant=true replay_idempotent=true
+  EP64_VETERAN_BASELINE_OK first_clear=true resonant=true replay_idempotent=true
+  EP64_VETERAN_RETURN_OK
+
+Earlier continuity still passes:
+- EP63_TIDEWEAVE_HEARTH_OK, EP63_MOSSBELL_OWNER_OK
+- EP62_TIDEWEAVE_REACH_OK, EP62_INTERACTION_OWNER_OK
+- EP61_COURAGE_TO_TRUST_OK, EP61_INTERACTION_OWNERSHIP_OK
+- EP60_TEACHING_INDEX_OK, EP59_* (waykeeper, archive herald, builds, discipline/training)
+- EP58_RECOVERY_OK, EP57_*, EP56_*, EP55_TRAFFIC_OK, EP54_*
+- FIRST_JOURNEY_PLAYTHROUGH_OK (3/3, defeats=0), route/title/retry/completion smokes
+- Package 11/12/13/15/16–35 and co-op/replica smokes.
+
+Runtime-integrity note:
+An earlier full run at 0a3f520 reported `Can't use get_node() with absolute
+paths from outside the active scene tree` from encounter completion and the
+deferred Atlas adventure refresh during scene teardown. Commit d5f9d85 uses the
+tree root and early-returns outside the tree. This final run has zero failed
+markers and no Episode 64 absolute-path teardown errors. Remaining console noise
+(enemy `add_child` during teardown, ObjectDB/resource leaks, intentional negative
+ProfileStore JSON cases, a discipline test profile-directory warning) is pre-existing
+and does not change the exit status.
+
+Evidence:
+- Rift Echo transformed packs, canonical gate identity, Fracture pressure.
+- One first-clear Atlas History + one Resonant unlock; no Gold/Ore or ordinary Saga
+  milestone replay.
+- Resonant Focus reforge: stability 1.10, interrupt +4.
+- Return to restored Causeway camp; veteran marker.
+- Replay idempotent, no revision/History change.
+- Baseline full route without Tideweave.
+- Tideweave Compact + portable Hearth Connection enables the optional Tidewise
+  passage: approach trigger/gate removed, side passage visible, remaining four
+  responsibilities completed.
+
+Authority and epoch:
+- Epoch VII reconciled and closed; Epoch VIII — Endgame Atlas adopted; Scale B active.
+- Existing History/unlock/commit authority only; no new profile schema, seasonal
+  reset, entry fee, endless tier or second equipment ladder.
+- No human/release qualification claim. No Episode 65.
