@@ -4750,6 +4750,153 @@
         "revisit_when": "A human Continue playtest is attempted.",
         "claim_ceiling": "Prepared positioning; automated input; no human session."
       }
+    },
+    {
+      "id": "observation:ep62-tideweave-reach",
+      "kind": "observation",
+      "statement": "Episode 62 begins Epoch VII with a bounded second-region slice, Tideweave Reach. The player travels from the Causeway through the existing regional-travel service, takes part in the Tide Assembly's Morning Weave (tow the school raft or the salvage raft; the other stays on the tide ledger), faces Division (the clean separation of functioning parts from the relationships that let them function together), holds the Divided Channel with the existing Hold the Line major, and restores the compact as one moving chain. One existing world_event History record (history.tideweave.compact_renewed); no new profile field, schema, item, reward or relationship score. EP62_TIDEWEAVE_REACH_OK; EP62_SCHOOL_OK; EP62_SALVAGE_DECLINED_OK; EP62_CAUSEWAY_TRAVEL_OK.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-10-episode-62-tideweave-reach.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-62-tideweave-reach.md",
+        "file:docs/assets/ep62-verify/receipt.txt",
+        "file:docs/assets/ep62-tideweave/manifest.json"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Epoch VII first bounded slice.",
+        "primary_evidence": "School restored=true durable=true; declined durable=false; Causeway travel OK.",
+        "original_outcome": "A playable, materially different second-region slice.",
+        "revisit_when": "The Reach is deepened or a second region is attempted.",
+        "claim_ceiling": "One slice, not a full region or campaign; prepared positioning and automated captures."
+      }
+    },
+    {
+      "id": "lesson:continuity-as-movement",
+      "kind": "lesson",
+      "statement": "A region can answer continuity through adaptive movement and durable relationships instead of permanent structures. Tideweave Reach's portable Hearth-barge, tide ledger, tow obligations, distributed song-charts, crew belonging, tidecaller partnerships and regional dependencies generate a different ordinary life from Lantern Vale's rooted archive/repair commons. The design is not a biome reskin: the civic activity itself (who moves together today) and the failure mode (every crew can survive alone) follow from that continuity strategy. Internal disagreement (Mooring Compact vs Free Tide vs Reefbound) keeps it from being a monoculture.",
+      "authority_kind": "document",
+      "authority_ref": "docs/world/tideweave-reach.md",
+      "evidence_refs": [
+        "file:docs/world/tideweave-reach.md",
+        "file:game/scripts/world/tideweave_reach.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Regional design.",
+        "original_outcome": "A second coherent continuity strategy expressed in ordinary life.",
+        "revisit_when": "A third region or deeper Reach content is designed.",
+        "claim_ceiling": "One bounded region conception; not a full regional canon."
+      }
+    },
+    {
+      "id": "lesson:division-clean-separation",
+      "kind": "lesson",
+      "statement": "Division is expressed as clean, beautiful separation rather than corruption: the tow-line parts without fraying, the unchosen raft drifts whole, the Hearth fire splits into two perfect flames, the water mirrors, and the Even Hand perfects the cut without dialogue or a health bar. Ordinary crews remain competent and self-sufficient; what disappears is the relationship. The Guardian's contribution is not a superpower but standing in the cut long enough for the crews to re-weave, using the existing Hold the Line. Restoration is an adapted continuation (a moving chain, one fire, the same legitimate disagreement), not a rebuilt fixed town.",
+      "authority_kind": "document",
+      "authority_ref": "docs/world/saga-division-tideweave.md",
+      "evidence_refs": [
+        "file:docs/world/saga-division-tideweave.md",
+        "file:game/scripts/world/tideweave_reach.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Concept expression.",
+        "original_outcome": "A Concept-specific pressure and Guardian intervention.",
+        "revisit_when": "Another Division expression or Saga is designed.",
+        "claim_ceiling": "One bounded pressure; Division remains exploratory canon."
+      }
+    },
+    {
+      "id": "observation:ep62-interaction-owner",
+      "kind": "observation",
+      "statement": "The Larkspur scene now has a bounded single interaction owner. LarkspurInteractionOwner defers the per-area world_interact pollers, selects exactly one overlapping recipient per press by availability, explicit priority and proximity, owns the prompt during a meaningful overlap, and never falls through to another durable command after a failure or completion. It corrects the Artificer/Sigrid double dispatch (one press previously revision 15 to 17) and removes the earlier Origin/teaching pair guard and Hearth process hack. The Waykeeper teaching volume moved to (0, 0.9, 19.0) 9x3x3 so its centre is reachable. EP62_INTERACTION_OWNER_OK; failed persistence is fail-closed and retryable. Mossbell's ordinary-life scene still self-dispatches per area (same class, deliberately out of scope).",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/larkspur-interaction-owner.md",
+      "evidence_refs": [
+        "file:game/scripts/world/larkspur_interaction_owner.gd",
+        "file:tests/smoke_ep62_interaction_owner.gd",
+        "file:docs/assets/ep62-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Larkspur interaction ownership.",
+        "primary_evidence": "EP62_OWNER_OVERLAP_OK one_command_per_press=true prompt_matches_recipient=true",
+        "original_outcome": "One recipient per press and a reachable teaching.",
+        "revisit_when": "Mossbell or another scene is migrated.",
+        "claim_ceiling": "Larkspur only; not a universal interaction framework."
+      }
+    },
+    {
+      "id": "observation:epoch-vii-transition",
+      "kind": "observation",
+      "statement": "Under owner direction in the Episode 62 mission, Atlas transitioned from Epoch VI to Epoch VII — Second-Region Test on 2026-12-10. Scale A is the active frontier; Scale C is retained and exercised through the new region; Scale D is held; Scale B is conditional on a concrete gameplay relationship. Epoch VI is closed on its three consequence classes and natural-Continue evidence. The transition is recorded in a governing decision and reflected in the scale model and STATUS, without inflating evidence into human qualification or release readiness.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vii-transition.md",
+      "evidence_refs": [
+        "file:docs/implementation/construction-scale-and-roadmap-model.md",
+        "file:docs/implementation/epoch-vii-transition.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Epoch transition.",
+        "original_outcome": "Epoch VII current; Scale A active; C retained; D held; B conditional.",
+        "revisit_when": "The epoch is reconciled or closed.",
+        "claim_ceiling": "Owner-adopted transition; no human/release claim."
+      }
+    },
+    {
+      "id": "observation:epoch-vii-first-slice",
+      "kind": "observation",
+      "statement": "Epoch VII's first bounded slice satisfies much of the exit condition at the repository-runtime class: a distinct continuity strategy, one Concept pressure, a Guardian intervention, a History-backed restoration visible on re-entry, reuse of existing authorities, and ordinary Causeway travel. It does not make the epoch complete: Hearth progression, a second ordinary institution and a fuller regional consequence remain unbuilt. The review keeps Epoch VII open and recommends deepening Tideweave Reach before opening another region.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vii-second-region-review.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-vii-second-region-review.md",
+        "file:docs/implementation/episode-62-tideweave-reach.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Epoch VII progress.",
+        "original_outcome": "First slice evidenced; epoch remains open.",
+        "revisit_when": "The Reach is deepened.",
+        "claim_ceiling": "Qualitative first-slice assessment; no full-region claim."
+      }
+    },
+    {
+      "id": "lesson:region-generalization-boundary",
+      "kind": "lesson",
+      "statement": "Atlas's world model generalizes at the level of meaning and authority (continuity strategy to institutions to ordinary activity to Concept pressure to Guardian intervention to History-backed continuation), but not yet at the level of region assembly: a new region still needs a bespoke scene, HUD, prop set, route wiring and pressure script. That is the Scale A boundary. The correct response is to deepen a concrete region and extract only what a second region proves it needs, not to build a generic region framework before the test is complete.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vii-second-region-review.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-62-tideweave-reach.md",
+        "file:game/scripts/world/tideweave_reach.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Architecture generalization.",
+        "original_outcome": "A named boundary between meaning-level and assembly-level reuse.",
+        "revisit_when": "A second region is attempted.",
+        "claim_ceiling": "One-region evidence; no general platform claim."
+      }
+    },
+    {
+      "id": "decision:deepen-tideweave",
+      "kind": "decision",
+      "statement": "Recommended next Epoch VII responsibility (owner decision; not started): deepen Tideweave Reach rather than open a third region. Integrate the portable Hearth into existing Hearth authority and services; add one more ordinary civic institution (for example the Migrant School or the salvage ledger) that Division can also transform; and exercise a second later consequence of the renewed compact on a return visit. No generic region/dialogue/quest/bond framework; no new progression schema; no co-op expansion; no Episode 63 start.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vii-second-region-review.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-vii-second-region-review.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Epoch VII next step.",
+        "original_outcome": "A recommendation, not an adopted package.",
+        "revisit_when": "The owner selects the next bounded responsibility.",
+        "claim_ceiling": "Recommendation only; no implementation claimed."
+      }
     }
   ],
   "relations": [
@@ -7670,6 +7817,69 @@
       "predicate": "extends",
       "object": "decision:epoch-vi-program",
       "evidence_refs": ["file:docs/implementation/epoch-vi-developmental-program.md"]
+    },
+    {
+      "id": "rel:ep62-learned-from-ep61",
+      "subject": "observation:ep62-tideweave-reach",
+      "predicate": "learned_from",
+      "object": "observation:ep61-courage-to-trust",
+      "evidence_refs": ["file:docs/implementation/episode-62-tideweave-reach.md"]
+    },
+    {
+      "id": "rel:ep62-learned-from-epoch-vi",
+      "subject": "observation:ep62-tideweave-reach",
+      "predicate": "learned_from",
+      "object": "observation:epoch-vi-reconciliation",
+      "evidence_refs": ["file:docs/implementation/epoch-vi-reconciliation.md"]
+    },
+    {
+      "id": "rel:continuity-movement-learned-from-ep62",
+      "subject": "lesson:continuity-as-movement",
+      "predicate": "learned_from",
+      "object": "observation:ep62-tideweave-reach",
+      "evidence_refs": ["file:docs/world/tideweave-reach.md"]
+    },
+    {
+      "id": "rel:division-clean-learned-from-ep62",
+      "subject": "lesson:division-clean-separation",
+      "predicate": "learned_from",
+      "object": "observation:ep62-tideweave-reach",
+      "evidence_refs": ["file:docs/world/saga-division-tideweave.md"]
+    },
+    {
+      "id": "rel:interaction-owner-learned-from-waykeeper",
+      "subject": "observation:ep62-interaction-owner",
+      "predicate": "learned_from",
+      "object": "observation:ep61-waykeeper-ownership",
+      "evidence_refs": ["file:docs/implementation/larkspur-interaction-owner.md"]
+    },
+    {
+      "id": "rel:epoch-vii-transition-learned-from-epoch-vi",
+      "subject": "observation:epoch-vii-transition",
+      "predicate": "learned_from",
+      "object": "observation:epoch-vi-reconciliation",
+      "evidence_refs": ["file:docs/implementation/epoch-vii-transition.md"]
+    },
+    {
+      "id": "rel:epoch-vii-first-slice-learned-from-ep62",
+      "subject": "observation:epoch-vii-first-slice",
+      "predicate": "learned_from",
+      "object": "observation:ep62-tideweave-reach",
+      "evidence_refs": ["file:docs/implementation/epoch-vii-second-region-review.md"]
+    },
+    {
+      "id": "rel:region-boundary-learned-from-ep62",
+      "subject": "lesson:region-generalization-boundary",
+      "predicate": "learned_from",
+      "object": "observation:ep62-tideweave-reach",
+      "evidence_refs": ["file:docs/implementation/epoch-vii-second-region-review.md"]
+    },
+    {
+      "id": "rel:deepen-tideweave-learned-from-review",
+      "subject": "decision:deepen-tideweave",
+      "predicate": "learned_from",
+      "object": "observation:epoch-vii-first-slice",
+      "evidence_refs": ["file:docs/implementation/epoch-vii-second-region-review.md"]
     }
   ]
 }

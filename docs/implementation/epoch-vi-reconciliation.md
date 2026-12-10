@@ -1,10 +1,10 @@
 # Epoch VI Reconciliation and Next-Frontier Recommendation
 
-**Status:** reconciliation **candidate** prepared after Episode 61. This document
-records evidence and a recommendation; it does **not** unilaterally change the
-governing epoch state in
-[construction-scale-and-roadmap-model.md](../decisions/construction-scale-and-roadmap-model.md).
-Owner adoption is required for the next frontier.
+**Status:** reconciliation candidate prepared after Episode 61. **Owner direction
+adopted Epoch VII and authorized Episode 62 on 2026-12-10**; this document is
+retained as the Epoch VI reconciliation and the evidence for that transition. See
+`docs/decisions/epoch-vii-transition.md`. It records evidence and a recommendation;
+it does not by itself change the governing epoch state.
 
 ## Recovered exit condition
 
@@ -110,8 +110,16 @@ This verdict does **not** claim:
 
 - human play, balance, difficulty or presentation polish;
 - that every Saga, every companion or every station has a consequence;
-- that the Artificer/Sigrid overlap or the Waykeeper revision anomaly is fixed;
+- that the Artificer/Sigrid overlap is fixed;
 - that the evidence breadth is release-scale.
+
+**Post-reconciliation correction.** The retained Waykeeper revision 6 → 8 anomaly
+was separately identified and corrected after this reconciliation was drafted:
+`OriginAcolyte` overlapped the reachable teaching edge, a bounded teaching-first
+guard now prevents the duplicate command, and a registered regression proves the
+ownership. That correction is independent of the Epoch VI verdict and does not
+change it. The Artificer/Sigrid overlap remains open. See
+`docs/implementation/waykeeper-training-revision-investigation.md`.
 
 ## Next-frontier recommendation
 
@@ -135,10 +143,16 @@ Cautions and required framing before any Epoch VII construction:
   and one Saga-shaped pressure), not a region-sized commitment.
 - Do not treat this recommendation as an adopted epoch change, a schedule, or
   authorization to start Episode 62.
+
+**Adopted 2026-12-10:** the owner direction in the Episode 62 mission adopted
+Epoch VII and authorized its bounded construction. The caution above is retained
+as the pre-adoption record; the current transition is in
+`docs/decisions/epoch-vii-transition.md`.
 - Preserve the Lantern Vale evidence and grammar as the reference case; do not
   retroactively inflate earlier evidence.
-- The Artificer overlap and the Waykeeper revision anomaly remain independent
-  corrective responsibilities and are not prerequisites for the recommendation.
+- The Artificer/Sigrid overlap remains an independent corrective responsibility and
+  is not a prerequisite for the recommendation. The Waykeeper 6 → 8 anomaly was
+  separately corrected in Episode 61; it is no longer an open corrective item.
 
 ## Development Strategy Review
 

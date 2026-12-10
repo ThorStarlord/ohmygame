@@ -1,0 +1,56 @@
+Episode 62 exact-head local verifier receipt
+
+command: ./scripts/verify.ps1 (Windows, bundled Godot 4.7.2.stable.official.ed1daf0bf)
+CANDIDATE_SHA=fffb61f2bf9f5d4fd05d44a678d175bef29b7644
+WORKTREE_DIRTY=false
+registered check invocations: 85
+failed markers: 0
+VERIFY_OK
+VERIFY_EXIT=0
+
+Episode 62 checks in this run:
+- res://tests/play_ep62_tideweave_reach.gd
+  EP62_SCHOOL_OK choice=school restored=true durable=true
+  EP62_SALVAGE_DECLINED_OK durable=false
+  EP62_CAUSEWAY_TRAVEL_OK
+  EP62_TIDEWEAVE_REACH_OK
+- res://tests/smoke_ep62_interaction_owner.gd
+  EP62_OWNER_OVERLAP_OK one_command_per_press=true prompt_matches_recipient=true
+  EP62_OWNER_OWNERSHIP_OK station=true origin=true teaching=true repeated=true
+  EP62_OWNER_PERSISTENCE_OK fail_closed=true retry_once=true
+  EP62_OWNER_USABILITY_OK centre_z=19.00 reachable_z=19.55 walking=true
+  EP62_INTERACTION_OWNER_OK overlapping_once=true no_fallthrough=true owned_prompt=true reachable_teaching=true
+- res://tests/play_ep61_courage_to_trust.gd
+  EP61_COURAGE_TO_TRUST_OK
+- res://tests/play_ep60_teaching_index.gd
+  EP60_TEACHING_INDEX_OK
+- res://tests/smoke_ep61_interaction_ownership.gd
+  EP61_INTERACTION_OWNERSHIP_OK
+- res://tests/smoke_package_22_job_training_origin.gd
+  PACKAGE_22_JOB_TRAINING_ORIGIN_SMOKE_OK
+- First Journey remains intact:
+  FIRST_JOURNEY_PLAYTHROUGH_OK, JOURNEY 3/3 finished=true, defeats=0
+- Causeway/world regressions:
+  WORLD_CONSEQUENCES_SMOKE_OK, EP28_RETURN_VISIT_OK, EP55_TRAFFIC_OK
+
+Asset import note:
+The first Episode 62 commit wrote the new scene/script/test with a UTF-8 BOM;
+Godot loaded them but the asset-import scanner reported a parse error at the
+scene's first line. Commit fffb61f rewrote them without BOM (no content change).
+This final run has no Tideweave parse error.
+
+Independent corrective:
+The Larkspur scene-level interaction owner corrects the Artificer/Sigrid
+double-dispatch and the Waykeeper teaching position. One press, one recipient;
+the failed-persistence path is fail-closed; the ordinary station and alternate
+actions are preserved. Record: docs/implementation/larkspur-interaction-owner.md.
+Mossbell's ordinary-life scene still self-dispatches per area (same class,
+deliberately out of scope).
+
+Console noise: pre-existing enemy/castellan `add_child` errors during teardown,
+encounter-director absolute-path reads outside the active tree, intentional
+negative profile-store JSON cases, and ObjectDB/resource leak warnings. No
+`_FAILED` marker appears; exit status 0. No hosted CI claim.
+
+The focused second-region evidence is in docs/pilots/2026-12-10-episode-62-tideweave-reach.md;
+Epoch VII remains open (one slice is not a complete region).
