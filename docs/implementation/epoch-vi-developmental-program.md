@@ -1,7 +1,10 @@
 # Epoch VI — Consequential Living Continuity: Developmental Program
 
-**Status:** adopted with the Epoch V → Epoch VI transition (2026-12-10). This is a
-program, not an Episode 60 execution. It selects one next bounded production
+**Status:** adopted with the Epoch V → Epoch VI transition (2026-12-10). Sequence 1
+(The Teaching Index) was implemented in Episode 60; see
+`docs/implementation/episode-60-teaching-index.md` and the progress review
+`docs/analysis/2026-12-10-epoch-vi-progress-and-strategy-review.md`. This is a
+program, not an Episode 61 execution. It selected one next bounded production
 responsibility; it does not authorize packages beyond that.
 
 **Governing purpose** (`docs/decisions/construction-scale-and-roadmap-model.md`):

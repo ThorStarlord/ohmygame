@@ -1,0 +1,40 @@
+Episode 60 exact-head local verifier receipt
+
+command: ./scripts/verify.ps1 (Windows, bundled Godot 4.7.2.stable.official.ed1daf0bf)
+CANDIDATE_SHA=304cb4a8f20f2d829a189e77003efed78067eff6
+WORKTREE_DIRTY=false
+registered check invocations: 81
+failed markers: 0
+VERIFY_OK
+VERIFY_EXIT=0
+
+Episode 60 checks in this run:
+- res://tests/play_ep60_teaching_index.gd
+  EP60_UNREAD_OK request=true offer=false written=false
+  EP60_WITH_READING_OK contributed=true lesson=3 companion_lines=2 revision_unchanged=true
+  EP60_UNSHARED_OK contributed=true companion_lines=0
+  EP60_WITHOUT_ARCHIVE_OK request=false
+  EP60_TEACHING_INDEX_OK
+- res://tests/smoke_ep59_archive_herald.gd
+  EP59_ARCHIVE_HERALD_OK prior_multiplier=0.6 failed_save=locked durable=yes
+  folio=locked,retry,idempotent,refused
+- res://tests/smoke_ep57_index.gd
+  EP57_INDEX_OK durable=yes revision=3 replay_barrier=0.0
+- res://tests/smoke_ep58_overgrowth.gd
+  EP58_OVERGROWTH_OK
+
+Integrity note: an earlier full run at 3234d38 printed VERIFY_OK while
+EP58_OVERGROWTH_FAILED was visible, because the Episode 58 registration did not
+check the exit code and the interaction test could press before the area had seen
+the player. The check now waits for area entry and retries the press; the Episode
+57/58 checks and the Episode 59 Waykeeper check now stop the suite on a non-zero
+exit. This receipt is the clean re-run after that correction (304cb4a). The count
+is 81 registered invocations (80 before the Episode 60 registration).
+
+No hosted/CI claim. Console teardown noise from pre-existing enemy/castellan and
+intentional negative-save cases does not change any exit code; no `_FAILED`
+marker appears in this run.
+
+The measurement instruments `tests/play_ep59_guard_chain.gd` and the ordinary
+Herald routes are not part of the verifier; they remain separate live/prepared
+evidence in their own pilot records.
