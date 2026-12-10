@@ -4483,6 +4483,138 @@
         "revisit_when": "The next Scale C candidate is chosen.",
         "claim_ceiling": "Authoring judgment, not a player-experience claim."
       }
+    },
+    {
+      "id": "observation:ep60-teaching-index",
+      "kind": "observation",
+      "statement": "Episode 60 makes the Cantor's account useful in Larkspur's civic life. With the Archive restored and the account genuinely read, the Teaching Terrace offers K — Offer the Cantor's account; the public reader checks the testimony against the Roadwarden and Archive records, writes a three-line teaching index (the Herald is named, the first Stillness opens it, a declared interrupt breaks the Silence), gathers two listeners and teaches it for the visit. Without the reading the request stays unanswered and no offer appears. The act is session-local, writes no profile/History/item, resets on re-entry while the reading persists, and gates companion lines on the shared Archive milestone plus present participation. Verified on unread, shared, unshared and no-Archive profiles; the reading is acquired through real folio/lectern input and the handoff is the ordinary Archive-to-Larkspur travel interaction. EP60_TEACHING_INDEX_OK.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-10-episode-60-teaching-index.md",
+      "evidence_refs": [
+        "file:game/scripts/world/teaching_index.gd",
+        "file:tests/play_ep60_teaching_index.gd",
+        "file:docs/assets/ep60-teaching-index/manifest.json",
+        "file:docs/assets/ep60-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Scale C knowledge-to-civic consequence.",
+        "primary_evidence": "EP60_WITH_READING_OK contributed=true lesson=3 companion_lines=2 revision_unchanged=true",
+        "original_outcome": "A second durable knowledge-to-consequence relationship.",
+        "revisit_when": "A natural journey or human playtest is attempted.",
+        "claim_ceiling": "Prepared profile and positioning; ordinary travel transition only; no human play."
+      }
+    },
+    {
+      "id": "lesson:knowledge-civic-work",
+      "kind": "lesson",
+      "statement": "Recovered knowledge becomes civic only when someone can do real work with it. The Cantor's account is testimony, the teaching index is the reader's locally constructed pedagogical apparatus, and the Archive index copy remains at the Causeway; the Guardian gives knowledge, not a teleported object, and the reader checks and organizes it. This required no new profile field, History record, item, dialogue system or quest: the durable reading was already sufficient. Making knowledge useful also respects its optionality — unread players still see an honest unanswered request.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-60-teaching-index.md",
+      "evidence_refs": [
+        "file:game/scripts/world/teaching_index.gd",
+        "file:game/scripts/world/larkspur_morning_circuit.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Consequential Living Continuity.",
+        "original_outcome": "Meaningful civic use without new state.",
+        "revisit_when": "Another knowledge-to-consequence relationship is designed.",
+        "claim_ceiling": "One place and one institution; no generalization claimed."
+      }
+    },
+    {
+      "id": "observation:ep60-folio-transaction",
+      "kind": "observation",
+      "statement": "The retained Archive folio recovery defect was corrected: recovery now builds a History record and delegates to ProgressionService.record_world_event, which reuses the unchanged _commit (durable-profile refusal, revision +1, world_event_recorded audit, CAS save, adopt-after-save). A locked, failed or non-durable save leaves the folio visible, monitoring and retryable with a truthful failure label instead of claiming recovery. The extended Herald smoke proves locked, retry, idempotent retry and non-durable refusal; the lectern was deliberately left untouched because routing it through _commit would change its command-id and durable-flag behaviour.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/archive-folio-transactional-recovery.md",
+      "evidence_refs": [
+        "file:game/scripts/progression/progression_service.gd",
+        "file:game/scripts/world/archive_folio.gd",
+        "file:tests/smoke_ep59_archive_herald.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Archive persistence.",
+        "primary_evidence": "EP59_ARCHIVE_HERALD_OK folio=locked,retry,idempotent,refused",
+        "original_outcome": "Transactional recovery without a persistence refactor.",
+        "revisit_when": "Causeway rescue's identical legacy save shape is taken up.",
+        "claim_ceiling": "One folio; stale-lock recovery and the store-wide -1 CAS bypass remain out of scope."
+      }
+    },
+    {
+      "id": "lesson:verification-must-fail-closed",
+      "kind": "lesson",
+      "statement": "A verifier exit code is only evidence if every registered check can stop it. An Episode 60 full run printed VERIFY_OK while EP58_OVERGROWTH_FAILED was visible: the older registration did not check the exit code, and the interaction test could press before the area had seen the player. The check now waits for entry and retries the press, and the Episode 57/58 and Episode 59 Waykeeper registrations now stop the suite on a non-zero exit. Tests that log failures while still printing their OK marker, or that rely on a single timing-sensitive input edge, are not fail-closed evidence.",
+      "authority_kind": "document",
+      "authority_ref": "docs/assets/ep60-verify/receipt.txt",
+      "evidence_refs": [
+        "file:tests/smoke_ep58_overgrowth.gd",
+        "file:scripts/verify.ps1"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Verification integrity.",
+        "original_outcome": "A false VERIFY_OK was found and the relevant checks now fail closed.",
+        "revisit_when": "Any new registered check or flaky interaction test.",
+        "claim_ceiling": "Targeted correction; older unguarded registrations outside Episode 57/58/59 Waykeeper were not all audited."
+      }
+    },
+    {
+      "id": "observation:epoch-vi-progress",
+      "kind": "observation",
+      "statement": "Epoch VI class assessment after Episode 60: Saga restoration→later interaction is strongly evidenced in several forms (Causeway return crew and loads, Archive reading room/copies, Mossbell restoration, homecoming); interpretive/knowledge→later interaction is strongly evidenced twice (Cantor reading→Herald opening and Episode 60's teaching index); the companion or Guardian relationship→later interaction class is only partially evidenced by the Waykeeper rescue→teaching→Protect chain, because no companion relationship changes an interaction outcome and the rescued person is not identified. The epoch remains open; adding another Saga or knowledge label would not fill the relationship class.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vi-progress-and-strategy-review.md",
+      "evidence_refs": [
+        "file:docs/decisions/construction-scale-and-roadmap-model.md",
+        "file:docs/implementation/episode-60-teaching-index.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Epoch VI.",
+        "primary_evidence": "Class 1 and 2 strong; class 3 partial via Waykeeper training chain",
+        "original_outcome": "Epoch remains open with one remaining class.",
+        "revisit_when": "A companion relationship consequence is implemented and verified.",
+        "claim_ceiling": "Qualitative class assessment, not a scored quota."
+      }
+    },
+    {
+      "id": "lesson:companion-relationship-gap",
+      "kind": "lesson",
+      "statement": "Atlas's companion layer is characterized but not yet consequential: shared History and the four personal-arc milestones are durable, yet they change dialogue lines only. The distinctive remaining opportunity is a companion's remembered judgment changing a civic request or response, not a bond score, affinity meter or combat bonus. Reviving the dead reflection/chronicle layer or inventing a relationship stat would miss the point.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vi-progress-and-strategy-review.md",
+      "evidence_refs": [
+        "file:game/scripts/progression/companion_relationship_catalog.gd",
+        "file:game/scripts/world/larkspur_morning_circuit.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Companion consequence.",
+        "original_outcome": "The third Epoch VI class is identified as the gap.",
+        "revisit_when": "Remembered Bonds Change a Request is implemented.",
+        "claim_ceiling": "Selection rationale, not an implementation claim."
+      }
+    },
+    {
+      "id": "decision:remembered-bonds-request",
+      "kind": "decision",
+      "statement": "Selected next bounded production responsibility: Remembered Bonds Change a Request. A completed companion personal-arc milestone changes one Larkspur station's request and response when that companion is present, using existing relationship History and no new durable state. It is session-local, must not revive the dead bond/reflection layer, and must not add a bond score, dialogue system, quest system or combat modifier. Acceptance covers milestone-present, milestone-absent and companion-absent cases, walking away, re-entry reset, no profile write, and a fail-closed focused test.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vi-progress-and-strategy-review.md",
+      "evidence_refs": [
+        "file:game/scripts/progression/companion_relationship_catalog.gd",
+        "file:game/scripts/world/larkspur_morning_circuit.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Epoch VI sequence 2.",
+        "original_outcome": "Next responsibility selected.",
+        "revisit_when": "The responsibility is built and verified.",
+        "claim_ceiling": "Selection and scope; no implementation claimed."
+      }
     }
   ],
   "relations": [
@@ -7276,6 +7408,69 @@
       "subject": "lesson:continuity-standing-requests",
       "predicate": "learned_from",
       "object": "observation:epoch-vi-continuity-inventory",
+      "evidence_refs": ["file:docs/implementation/epoch-vi-developmental-program.md"]
+    },
+    {
+      "id": "rel:ep60-teaching-index-learned-from-archive",
+      "subject": "observation:ep60-teaching-index",
+      "predicate": "learned_from",
+      "object": "observation:ep59-archive-consolidation",
+      "evidence_refs": ["file:docs/pilots/2026-12-10-episode-60-teaching-index.md"]
+    },
+    {
+      "id": "rel:ep60-teaching-index-learned-from-transition",
+      "subject": "observation:ep60-teaching-index",
+      "predicate": "learned_from",
+      "object": "decision:epoch-vi-transition",
+      "evidence_refs": ["file:docs/implementation/epoch-vi-developmental-program.md"]
+    },
+    {
+      "id": "rel:knowledge-civic-work-learned-from-ep60",
+      "subject": "lesson:knowledge-civic-work",
+      "predicate": "learned_from",
+      "object": "observation:ep60-teaching-index",
+      "evidence_refs": ["file:game/scripts/world/teaching_index.gd"]
+    },
+    {
+      "id": "rel:ep60-folio-learned-from-closure",
+      "subject": "observation:ep60-folio-transaction",
+      "predicate": "learned_from",
+      "object": "observation:ep59-closure",
+      "evidence_refs": ["file:docs/implementation/archive-folio-transactional-recovery.md"]
+    },
+    {
+      "id": "rel:verification-fail-closed-learned-from-ep60",
+      "subject": "lesson:verification-must-fail-closed",
+      "predicate": "learned_from",
+      "object": "observation:ep60-teaching-index",
+      "evidence_refs": ["file:docs/assets/ep60-verify/receipt.txt"]
+    },
+    {
+      "id": "rel:epoch-vi-progress-learned-from-ep60",
+      "subject": "observation:epoch-vi-progress",
+      "predicate": "learned_from",
+      "object": "observation:ep60-teaching-index",
+      "evidence_refs": ["file:docs/implementation/epoch-vi-progress-and-strategy-review.md"]
+    },
+    {
+      "id": "rel:companion-gap-learned-from-progress",
+      "subject": "lesson:companion-relationship-gap",
+      "predicate": "learned_from",
+      "object": "observation:epoch-vi-progress",
+      "evidence_refs": ["file:docs/implementation/epoch-vi-progress-and-strategy-review.md"]
+    },
+    {
+      "id": "rel:remembered-bonds-learned-from-gap",
+      "subject": "decision:remembered-bonds-request",
+      "predicate": "learned_from",
+      "object": "lesson:companion-relationship-gap",
+      "evidence_refs": ["file:docs/implementation/epoch-vi-progress-and-strategy-review.md"]
+    },
+    {
+      "id": "rel:remembered-bonds-extends-program",
+      "subject": "decision:remembered-bonds-request",
+      "predicate": "extends",
+      "object": "decision:epoch-vi-program",
       "evidence_refs": ["file:docs/implementation/epoch-vi-developmental-program.md"]
     }
   ]
