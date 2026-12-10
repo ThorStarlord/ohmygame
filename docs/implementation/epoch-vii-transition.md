@@ -1,6 +1,8 @@
 # Epoch VII Transition — Second-Region Test
 
-**Status:** owner-adopted transition, 2026-12-10. This record implements the
+**Status:** owner-adopted transition, 2026-12-10. **Reconciled and closed
+2026-12-10** by owner direction in the Episode 64 mission; see
+[Epoch VII reconciliation](epoch-vii-reconciliation.md). This record implements the
 owner direction in the Episode 62 mission. It supersedes the previous "Epoch VI
 current / Scale C active" state without discarding Epoch VI's evidence.
 

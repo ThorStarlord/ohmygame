@@ -1,10 +1,12 @@
 # Epoch VII Assessment After The Hearth That Travels
 
-**Status:** post-Episode 63 assessment and next-frontier recommendation. Verified at
-clean exact head `2a392cd7b0cb370d67ef7de082bb1abaa2c0111b` (`VERIFY_OK`,
-`WORKTREE_DIRTY=false`, 87 registered invocations, 0 failed markers). This is a
-reconciliation candidate for the owner; it does not silently change the governing
-epoch state and does not start Episode 64.
+**Status:** post-Episode 63 assessment and next-frontier recommendation. **Adopted
+2026-12-10** by owner direction in the Episode 64 mission; Epoch VII is reconciled
+and closed (`docs/decisions/epoch-vii-reconciliation.md`) and Epoch VIII is current.
+Verified at clean exact head `2a392cd7b0cb370d67ef7de082bb1abaa2c0111b`
+(`VERIFY_OK`, `WORKTREE_DIRTY=false`, 87 registered invocations, 0 failed markers).
+This is a reconciliation candidate for the owner; it does not silently change the
+governing epoch state. It was adopted in Episode 64.
 
 ## Recovered exit condition
 

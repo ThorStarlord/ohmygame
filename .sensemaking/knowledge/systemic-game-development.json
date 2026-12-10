@@ -5046,6 +5046,152 @@
         "revisit_when": "The owner decides the next epoch.",
         "claim_ceiling": "Recommendation only; no implementation authorization."
       }
+    },
+    {
+      "id": "observation:ep64-rift-echo-composed",
+      "kind": "observation",
+      "statement": "Episode 64 composes Rift Echo end to end at the restored Causeway. A legitimately progressed disposable veteran (five Causeway packs, Connected Hearth) enters with O through the veteran station, fights five transformed responsibilities, earns exactly one Atlas History and one Resonant Focus unlock through the existing History/unlock/commit authority, reforges the earned focus (stability 1.10, interrupt +4), returns to the camp marker that remembers the clear, and replays idempotently. Baseline viability is tested without Tideweave. The historical Endgame Atlas was not live at the prior head: missing completion method, autoload, input action, atlas packs, scene nodes, focus definitions and registered tests. Those were reconciled and repaired; Echo Chorus data/reward authority remains without a composed scene adventure.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-64-veterans-return.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-10-episode-64-veterans-return.md",
+        "file:docs/assets/ep64-verify/receipt.txt",
+        "file:docs/implementation/endgame-runtime-reconciliation.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Endgame Atlas Rift Echo.",
+        "primary_evidence": "EP64_VETERAN_COORDINATED_OK first_clear=true resonant=true replay_idempotent=true",
+        "original_outcome": "One completed veteran adventure with existing authority.",
+        "revisit_when": "Echo Chorus or player-facing modifier anchors are added.",
+        "claim_ceiling": "One Corruption, one region; no general Atlas engine or human claim."
+      }
+    },
+    {
+      "id": "lesson:endgame-existing-authority",
+      "kind": "lesson",
+      "statement": "Endgame can reuse the long-lived hero by composing existing authority rather than adding a second progression stack: HistoryRecord + permanent_unlocks + the existing transactional commit carry first-clear recognition; canonical gate identity is preserved while transformed packs use familiar geography; ordinary Saga milestone progression is bypassed for Atlas packs. The repair was small because the authority already existed; the missing pieces were wiring, definitions and catalog entries.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/endgame-atlas-reward-authority.md",
+      "evidence_refs": [
+        "file:game/scripts/progression/progression_service.gd",
+        "file:game/scripts/runtime/encounter_director.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Endgame progression authority.",
+        "original_outcome": "First clear and replay without a second durable stack.",
+        "revisit_when": "Another Corruption or endgame reward is designed.",
+        "claim_ceiling": "One Corruption; no seasonal/second-ladder claim."
+      }
+    },
+    {
+      "id": "observation:ep64-tidewise-passage",
+      "kind": "observation",
+      "statement": "With Tideweave's renewed Compact and portable Hearth Connection, the restored Causeway camp offers an optional Tidewise passage. Selecting it reads the approach responsibility in advance: the approach trigger/gate are removed and a side route opens to the bridge; bridge, courtyard, elite and boss remain. The flag is session-only, no durable state is written by the choice, and a baseline profile without Tideweave completes the full five-pack route. This makes accumulated development practically consequential without an automatic stat bonus or mandatory checklist.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-64-veterans-return.md",
+      "evidence_refs": [
+        "file:game/scripts/world/veteran_return_station.gd",
+        "file:game/scripts/world/causeway_atlas_adventure.gd",
+        "file:tests/play_ep64_veteran_return.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Interregional endgame continuity.",
+        "primary_evidence": "EP64_VETERAN_COORDINATED_OK and EP64_VETERAN_BASELINE_OK",
+        "original_outcome": "Optional route organization from Tideweave history.",
+        "revisit_when": "A second accumulated-development influence is designed.",
+        "claim_ceiling": "One route option; no human balance claim."
+      }
+    },
+    {
+      "id": "lesson:accumulated-practical-not-stat",
+      "kind": "lesson",
+      "statement": "Accumulated history is more meaningful when it changes the organization of a later activity than when it grants an automatic statistic. Tideweave's Compact and Hearth Connection open a Tidewise route that removes one responsibility while preserving the others; it is optional and baseline-viable. This avoids reducing History to a checklist or a multiplier while still making the veteran's earlier choices matter.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-64-veterans-return.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-64-veterans-return.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Consequential accumulation.",
+        "original_outcome": "Practical opportunity instead of stat bonus.",
+        "revisit_when": "Another accumulated consequence is designed.",
+        "claim_ceiling": "One optional route; no generalization."
+      }
+    },
+    {
+      "id": "observation:epoch-vii-closed",
+      "kind": "observation",
+      "statement": "Epoch VII is reconciled and closed at the documented bounded-region evidence standard. Its seven clauses are met: distinct continuity strategy, Division pressure, Guardian intervention, History/Hearth restoration visible later, existing-authority reuse, ordinary Causeway travel, and First Journey preservation. The region is a functioning materially distinct second region, not a full campaign; that distinction is preserved.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vii-reconciliation.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-vii-assessment.md",
+        "file:docs/assets/ep63-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Epoch VII.",
+        "original_outcome": "Reconciled and closed; Epoch VIII adopted.",
+        "revisit_when": "Do not reopen without new contradictory evidence.",
+        "claim_ceiling": "Bounded-region evidence; no campaign claim."
+      }
+    },
+    {
+      "id": "observation:epoch-viii-active",
+      "kind": "observation",
+      "statement": "Epoch VIII - Endgame Atlas is the current epoch with Scale B active, bounded to A Veteran's Return; Scale C remains retained, Scale A is held after the reconciled second-region test, and Scale D remains held. The bounded exit condition requires a completed veteran adventure, composed existing development, legitimate first-clear/replay/failure authority, an accumulated practical consequence without baseline loss, authority isolation, clean exact-head evidence and no new durable schema. Epoch VIII is not declared closed by Episode 64.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-viii-transition.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-viii-transition.md",
+        "file:docs/implementation/construction-scale-and-roadmap-model.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Epoch VIII.",
+        "original_outcome": "Active epoch; Scale B frontier.",
+        "revisit_when": "Echo Chorus or another bounded endgame responsibility is selected.",
+        "claim_ceiling": "One completed Corruption; no epoch closure claim."
+      }
+    },
+    {
+      "id": "observation:ep64-historical-drift",
+      "kind": "observation",
+      "statement": "The retained Packages 26-33 Endgame Atlas documentation overstated live support. At the prior head the completion method, autoload, input action, scene nodes, atlas packs, Resonant/Lucid definitions and unlock gate were absent, and all seven historical Package 26-33 smokes were unregistered and non-loading. Episode 64 repaired the core needed for one completed adventure; the remaining historical smokes are evidence input, not current qualification. Documentation claims must be reconciled against runtime rather than inherited.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/endgame-runtime-reconciliation.md",
+      "evidence_refs": [
+        "file:docs/implementation/endgame-runtime-reconciliation.md",
+        "file:docs/implementation/episode-64-veterans-return.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Historical implementation drift.",
+        "original_outcome": "Runtime reconciliation before reuse.",
+        "revisit_when": "Echo Chorus or old Package smokes are revisited.",
+        "claim_ceiling": "Repository runtime evidence at the cited heads."
+      }
+    },
+    {
+      "id": "decision:endgame-next-candidate",
+      "kind": "decision",
+      "statement": "Keep Epoch VIII active and preserve the working Rift Echo adventure as the baseline. The honest next candidates, subject to owner direction, are composing Echo Chorus as a second materially different veteran adventure, adding one bounded player-facing modifier/difficulty selection using the existing choice-area scripts, and exercising the Atlas abort/death path explicitly. Do not start Episode 65, add a second equipment ladder, seasonal reset, entry fee or endless tiers.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-64-development-strategy-review.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-64-development-strategy-review.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Epoch VIII next work.",
+        "original_outcome": "Recommendation, not authorization.",
+        "revisit_when": "The owner selects the next bounded responsibility.",
+        "claim_ceiling": "Recommendation only; no Episode 65."
+      }
     }
   ],
   "relations": [
@@ -8092,6 +8238,69 @@
       "predicate": "learned_from",
       "object": "lesson:interaction-ownership-overlap",
       "evidence_refs": ["file:docs/implementation/mossbell-interaction-owner.md"]
+    },
+    {
+      "id": "rel:ep64-learned-from-ep63",
+      "subject": "observation:ep64-rift-echo-composed",
+      "predicate": "learned_from",
+      "object": "observation:ep63-portable-hearth",
+      "evidence_refs": ["file:docs/implementation/episode-64-veterans-return.md"]
+    },
+    {
+      "id": "rel:endgame-authority-learned-from-ep64",
+      "subject": "lesson:endgame-existing-authority",
+      "predicate": "learned_from",
+      "object": "observation:ep64-rift-echo-composed",
+      "evidence_refs": ["file:docs/implementation/endgame-atlas-reward-authority.md"]
+    },
+    {
+      "id": "rel:tidewise-learned-from-ep63",
+      "subject": "observation:ep64-tidewise-passage",
+      "predicate": "learned_from",
+      "object": "observation:ep63-portable-hearth",
+      "evidence_refs": ["file:docs/implementation/episode-64-veterans-return.md"]
+    },
+    {
+      "id": "rel:practical-not-stat-learned-from-tidewise",
+      "subject": "lesson:accumulated-practical-not-stat",
+      "predicate": "learned_from",
+      "object": "observation:ep64-tidewise-passage",
+      "evidence_refs": ["file:docs/implementation/episode-64-veterans-return.md"]
+    },
+    {
+      "id": "rel:epoch-vii-closed-learned-from-ep63",
+      "subject": "observation:epoch-vii-closed",
+      "predicate": "learned_from",
+      "object": "observation:ep63-portable-hearth",
+      "evidence_refs": ["file:docs/implementation/epoch-vii-reconciliation.md"]
+    },
+    {
+      "id": "rel:epoch-viii-learned-from-epoch-vii",
+      "subject": "observation:epoch-viii-active",
+      "predicate": "learned_from",
+      "object": "observation:epoch-vii-closed",
+      "evidence_refs": ["file:docs/implementation/epoch-viii-transition.md"]
+    },
+    {
+      "id": "rel:historical-drift-learned-from-ep64",
+      "subject": "observation:ep64-historical-drift",
+      "predicate": "learned_from",
+      "object": "observation:ep64-rift-echo-composed",
+      "evidence_refs": ["file:docs/implementation/endgame-runtime-reconciliation.md"]
+    },
+    {
+      "id": "rel:next-candidate-learned-from-epoch-viii",
+      "subject": "decision:endgame-next-candidate",
+      "predicate": "learned_from",
+      "object": "observation:epoch-viii-active",
+      "evidence_refs": ["file:docs/implementation/episode-64-development-strategy-review.md"]
+    },
+    {
+      "id": "rel:ep64-learned-from-epoch-vii",
+      "subject": "observation:ep64-rift-echo-composed",
+      "predicate": "learned_from",
+      "object": "observation:epoch-vii-closed",
+      "evidence_refs": ["file:docs/implementation/episode-64-veterans-return.md"]
     }
   ]
 }
