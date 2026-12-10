@@ -4,6 +4,27 @@
 playable slice in Episode 62. This is regional design authority for the slice, not
 a full regional canon or a global encyclopedia.
 
+## Considered regional conceptions
+
+No already-developed named second-region candidate was found in the current
+repository documentation (search of `docs/`, `ROADMAP.md`, and repository text for
+named regions, "Tideweave", and second-region proposals). Three materially
+different conceptions were compared against the Epoch VII test:
+
+| Conception | Continuity answer | Strength | Why not selected |
+| --- | --- | --- | --- |
+| **Tideweave Reach** — Wayfarer Continuity + Living Compact | Move together; carry obligations, routes and portable Hearth practice | Strongest contrast to Lantern Vale's rooted archive/repair; ordinary life is relational; Division follows from its own failure mode | Selected |
+| **Highland Hold** — Rooted Stewardship + Renewal Craft | Rebuild the same terraced hold better after every crisis | Clear craft/repair gameplay; strong visual identity | Too close to Lantern Vale's rooted renewal logic; risks a cosmetic reskin of the Causeway/Larkspur grammar |
+| **Sealed Archive Enclave** — Archive Commons + controlled knowledge | Preserve memory in a guarded institution; decide what may be released | Strong institutional conflict and knowledge play | Repeats the Archive's central question rather than testing a different continuity strategy; also risks a library-only region |
+| **Marsh Compact** — Renewal Craft + Living Compact | Continuously adapt tools and habitats together | Rich ecological/craft interplay | Overlaps Mossbell's ecological ground and Lantern Vale's renewal identity; weaker contrast than mobile/relational continuity |
+
+Tideweave Reach was chosen because it changes the **ordinary civic act** (tow and
+ledger rather than repair queue), the **Hearth form** (portable barge rather than
+fixed site), the **failure mode** (clean separation rather than scarcity or
+corruption), and the **restoration meaning** (re-link a moving chain rather than
+rebuild a place). It is also the owner's preferred creative candidate. The other
+conceptions remain legitimate future regions; none is rejected as un-Atlas.
+
 ## Governing proposition
 
 > **Continuity is carried by adaptive movement and durable relationships, not
