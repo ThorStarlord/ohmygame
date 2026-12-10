@@ -1,15 +1,24 @@
-Episode 59 exact-head local verifier receipt
+Episode 59 closure exact-head local verifier receipt
 
 command: ./scripts/verify.ps1 (Windows, bundled Godot 4.7.2.stable.official.ed1daf0bf)
-CANDIDATE_SHA=f0e1ff6036710538457f810767a0139c25956ef3
+CANDIDATE_SHA=440d8bd5ad7b4c12b4488c861037947b7326d0b6
 WORKTREE_DIRTY=false
 registered check invocations: 80
 VERIFY_OK
 VERIFY_EXIT=0
 
+This head includes the Episode 59 closure correction `815e9c1` (discipline
+commit retry + fail-closed discipline smoke) and the reconciliation documentation.
+A later docs-only commit updates this receipt and the status line; it does not
+change runtime or tests.
+
+Prior Episode 59 production head (before the closure correction):
+`f0e1ff6036710538457f810767a0139c25956ef3`, also clean `VERIFY_OK` with 80
+registered invocations.
+
 Episode 59 checks registered in this run:
 - res://tests/smoke_ep59_archive_herald.gd -> EP59_ARCHIVE_HERALD_OK
-- res://tests/smoke_ep59_discipline_integrity.gd -> EP59_DISCIPLINE_INTEGRITY_OK
+- res://tests/smoke_ep59_discipline_integrity.gd -> EP59_DISCIPLINE_INTEGRITY_OK (fail-closed stages; POST_MIGRATION_EXPLICIT_SELECTION_OK)
 - res://tests/play_ep59_homecoming_brambleback.gd -> EP59_HOMECOMING_BRAMBLEBACK_OK
 
 Episode 57 checks re-run after the consolidation:

@@ -4315,6 +4315,174 @@
         "revisit_when": "Any new state-dependent durable command.",
         "claim_ceiling": "Discipline selection specifically; no general audit of every command id."
       }
+    },
+    {
+      "id": "observation:ep59-closure",
+      "kind": "observation",
+      "statement": "Episode 59 closed at Atlas 4dbdced with clean exact-head verification at 440d8bd (VERIFY_OK, 80 registered invocations). Retained: the measured Wayfinder plus Cadence Bastion Guard chain (30.8208 Guard after Hold the Line versus 16.5000 on Hearthsteel; Intercept executes only on the developed build), the real visible Unbroken Silence barrier with exact multiplier restoration and durable Cantor knowledge (read and no-read ordinary routes), continuous homecoming Brambleback feeding, and durable discipline-selection authority. Claim boundaries: no Hold-window damage prevention, no natural complete journey, no human play.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-59-closure.md",
+      "evidence_refs": [
+        "file:tests/play_ep59_guard_chain.gd",
+        "file:tests/smoke_ep59_archive_herald.gd",
+        "file:tests/play_ep59_homecoming_brambleback.gd",
+        "file:docs/assets/ep59-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Episode 59 closure.",
+        "primary_evidence": "VERIFY_OK at 440d8bd; EP59_GUARD_CHAIN_OK; EP57_ORDINARY_OK (read and no-read); EP59_HOMECOMING_BRAMBLEBACK_OK",
+        "original_outcome": "Closed with claim boundaries intact.",
+        "revisit_when": "The retained corrective responsibilities are taken up.",
+        "claim_ceiling": "Prepared Guardian encounter; constructed homecoming profile; no human play."
+      }
+    },
+    {
+      "id": "lesson:ep59-claim-boundaries",
+      "kind": "lesson",
+      "statement": "Evidence must be stated at the class actually measured. The Guard chain proves additional affordability, successful execution and a protected-actor state, not measured damage prevention. The homecoming proves an integrated scene on a constructed all-Saga profile, not a natural complete journey. A profile transaction-revision anomaly is not a schema migration. And a test that logs a failed assertion without failing the process is not evidence: the discipline smoke now marks completed stages and fails closed.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-59-closure.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-09-episode-59-guardian-chain.md",
+        "file:docs/pilots/2026-12-08-episode-59-intentional-acquisition.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Claim discipline.",
+        "original_outcome": "Boundaries preserved through closure.",
+        "revisit_when": "Any new evidence summary.",
+        "claim_ceiling": "A reasoning rule, not a new measurement."
+      }
+    },
+    {
+      "id": "observation:epoch-v-exit-reconciliation",
+      "kind": "observation",
+      "statement": "Epoch V's six named exit clauses were reconciled on 2026-12-10. Five are fully supported by running-session tests driving the real host and guest scenes over localhost ENet (entry, host-validated movement/ability/interaction, guest-owned reward reconciliation, disconnect seat/companion restoration, no client authority). Clause 2 is supported for the host's authoritative world plus the guest's visible authoritative actor presentation through scriptless proxies; guest environment parity is explicitly not claimed. Ordinary cooperative adventure play, human qualification and release readiness are absent and are not exit requirements. The transition was recorded without broadening the condition.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-v-exit-reconciliation.md",
+      "evidence_refs": [
+        "file:tests/smoke_guest_replica_visibility.gd",
+        "file:game/coop_guest_view.tscn",
+        "file:docs/decisions/construction-scale-and-roadmap-model.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Epoch V exit.",
+        "primary_evidence": "GUEST_REPLICA_VISIBILITY_SMOKE_OK; VERIFY_OK at 440d8bd",
+        "original_outcome": "Exit condition satisfied at the running-session class.",
+        "revisit_when": "Guest environment parity or ordinary co-op play is attempted.",
+        "claim_ceiling": "Clause 2 actor/world reading recorded; no rendered two-process capture or human play."
+      }
+    },
+    {
+      "id": "lesson:epoch-evidence-classes",
+      "kind": "lesson",
+      "statement": "Strategic exit conditions must keep evidence classes separate: repository construction, running-session evidence, ordinary adventure play, human qualification and release readiness. A clause that asks for repository-owned runtime evidence is not satisfied by construction alone, but it also must not be broadened to demand production networking, human trials or environment parity. Any interpretive reading of an ambiguous clause must be recorded with its limits rather than silently used.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-v-exit-reconciliation.md",
+      "evidence_refs": [
+        "file:docs/decisions/construction-scale-and-roadmap-model.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Strategic reconciliation.",
+        "original_outcome": "Honest epoch transition.",
+        "revisit_when": "Any later epoch exit.",
+        "claim_ceiling": "Process rule, not a product claim."
+      }
+    },
+    {
+      "id": "decision:epoch-vi-transition",
+      "kind": "decision",
+      "statement": "Effective 2026-12-10, Epoch VI — Consequential World is the current epoch and Scale C — World Continuity & Consequence is the active frontier; Scale D is reconciled and held (no co-op infrastructure extension by default). Epoch VI is sufficiently constructed when at least three materially distinct durable accomplishments — one Saga restoration, one interpretive/knowledge act, and one companion or Guardian relationship — each change a later playable interaction in a different place or activity, at least one on the critical/Continue path, without a second durable world-state authority or a new progression schema.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-v-exit-reconciliation.md",
+      "evidence_refs": [
+        "file:STATUS.md",
+        "file:ROADMAP.md",
+        "file:docs/decisions/construction-scale-and-roadmap-model.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Strategic epoch.",
+        "original_outcome": "Epoch VI current; Scale C active.",
+        "revisit_when": "Epoch VI exit reconciliation.",
+        "claim_ceiling": "Authority and selection, not implementation."
+      }
+    },
+    {
+      "id": "observation:epoch-vi-continuity-inventory",
+      "kind": "observation",
+      "statement": "Continuity inventory at Atlas 25aef5e: most retained consequence is presentation (WorldConsequenceCatalog sites) or same-visit gesture (the Causeway crew's session-local answer, the Brambleback feeding). Only one durable knowledge-to-gameplay relationship exists (the Cantor reading opening the Herald). No civic, expedition, companion or Guardian interaction consumes the reading; Larkspur's board explicitly asks for an Archive teaching index while never checking index_read. The companion reflection/chronicle layer is dead code, saga.feast_without_end is unsupported, and Hunger Equilibrium / Silence Resonance are equipment imprints, not place mechanics.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vi-developmental-program.md",
+      "evidence_refs": [
+        "file:game/scripts/progression/world_consequence_catalog.gd",
+        "file:game/scripts/world/larkspur_morning_circuit.gd",
+        "file:game/scripts/world/archive_run_state.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Scale C inventory.",
+        "primary_evidence": "No non-combat consumer of index_read; board request unanswered",
+        "original_outcome": "The target class is largely missing.",
+        "revisit_when": "The Teaching Index is implemented.",
+        "claim_ceiling": "Read-only source inventory; no runtime execution."
+      }
+    },
+    {
+      "id": "lesson:continuity-must-change-an-interaction",
+      "kind": "lesson",
+      "statement": "A label or a same-visit gesture is not yet Consequential Living Continuity. The target is a durable accomplishment that changes a later playable interaction in another place or activity, derived from existing History and without a second durable world-state authority. If the desired consequence needs a fact History does not hold, that is an explicit architecture decision, not a reason to add profile state casually.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vi-developmental-program.md",
+      "evidence_refs": [
+        "file:docs/implementation/remembered-route-places.md",
+        "file:.sensemaking/knowledge/world-continuity-architecture.json"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Consequence design.",
+        "original_outcome": "Interaction-changing consequence selected as the target.",
+        "revisit_when": "A consequence needs a non-History fact.",
+        "claim_ceiling": "Design rule, no implemented consequence claimed."
+      }
+    },
+    {
+      "id": "decision:epoch-vi-program",
+      "kind": "decision",
+      "statement": "Epoch VI program selects The Teaching Index as the next bounded production responsibility: Larkspur's existing board request is answered from history.silent_archive.index_read, changing the board line and the reader's reply in one connected civic scene. It is session-local, writes no profile or History, and adds no item, skill tree, co-op surface, generic dialogue/quest system or new world-state catalog. Later sequences: the rescued Waykeeper as the same teacher; companion bonds changing a civic request. Deferred: Guardian mastery as teaching (needs a truthful world-event record); Archive Relay honesty (system semantics).",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vi-developmental-program.md",
+      "evidence_refs": [
+        "file:game/scripts/world/larkspur_morning_circuit.gd",
+        "file:game/scripts/world/archive_run_state.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Epoch VI program.",
+        "original_outcome": "Next bounded responsibility selected.",
+        "revisit_when": "The Teaching Index is built and verified.",
+        "claim_ceiling": "Selection and scope; no implementation claimed."
+      }
+    },
+    {
+      "id": "lesson:continuity-standing-requests",
+      "kind": "lesson",
+      "statement": "The strongest unrealized continuity relationship was already authored as a question: Larkspur's public board asks for an Archive teaching index while the player may already hold the Cantor's account. Before inventing a new subsystem, search the retained world for standing requests that existing durable History can answer; answering one is a connected adventure beat, not subsystem expansion.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vi-developmental-program.md",
+      "evidence_refs": [
+        "file:game/scripts/world/larkspur_morning_circuit.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Content discovery.",
+        "original_outcome": "Connected scene instead of new authority.",
+        "revisit_when": "The next Scale C candidate is chosen.",
+        "claim_ceiling": "Authoring judgment, not a player-experience claim."
+      }
     }
   ],
   "relations": [
@@ -7025,6 +7193,90 @@
       "evidence_refs": [
         "file:tests/smoke_ep59_discipline_integrity.gd"
       ]
+    },
+    {
+      "id": "rel:ep59-closure-learned-from-guard-chain",
+      "subject": "observation:ep59-closure",
+      "predicate": "learned_from",
+      "object": "observation:ep59-guard-chain",
+      "evidence_refs": ["file:tests/play_ep59_guard_chain.gd"]
+    },
+    {
+      "id": "rel:ep59-closure-learned-from-archive",
+      "subject": "observation:ep59-closure",
+      "predicate": "learned_from",
+      "object": "observation:ep59-archive-consolidation",
+      "evidence_refs": ["file:docs/pilots/2026-12-09-episode-59-archive-consolidation.md"]
+    },
+    {
+      "id": "rel:ep59-closure-learned-from-homecoming",
+      "subject": "observation:ep59-closure",
+      "predicate": "learned_from",
+      "object": "observation:ep59-homecoming-continuous",
+      "evidence_refs": ["file:docs/pilots/2026-12-09-episode-59-homecoming.md"]
+    },
+    {
+      "id": "rel:ep59-closure-learned-from-discipline",
+      "subject": "observation:ep59-closure",
+      "predicate": "learned_from",
+      "object": "observation:ep59-discipline-integrity",
+      "evidence_refs": ["file:tests/smoke_ep59_discipline_integrity.gd"]
+    },
+    {
+      "id": "rel:ep59-claim-boundaries-learned-from-closure",
+      "subject": "lesson:ep59-claim-boundaries",
+      "predicate": "learned_from",
+      "object": "observation:ep59-closure",
+      "evidence_refs": ["file:docs/implementation/episode-59-closure.md"]
+    },
+    {
+      "id": "rel:epoch-v-reconciliation-learned-from-closure",
+      "subject": "observation:epoch-v-exit-reconciliation",
+      "predicate": "learned_from",
+      "object": "observation:ep59-closure",
+      "evidence_refs": ["file:docs/assets/ep59-verify/receipt.txt"]
+    },
+    {
+      "id": "rel:epoch-evidence-classes-learned-from-reconciliation",
+      "subject": "lesson:epoch-evidence-classes",
+      "predicate": "learned_from",
+      "object": "observation:epoch-v-exit-reconciliation",
+      "evidence_refs": ["file:docs/implementation/epoch-v-exit-reconciliation.md"]
+    },
+    {
+      "id": "rel:epoch-vi-transition-learned-from-reconciliation",
+      "subject": "decision:epoch-vi-transition",
+      "predicate": "learned_from",
+      "object": "observation:epoch-v-exit-reconciliation",
+      "evidence_refs": ["file:STATUS.md"]
+    },
+    {
+      "id": "rel:continuity-inventory-learned-from-archive",
+      "subject": "observation:epoch-vi-continuity-inventory",
+      "predicate": "learned_from",
+      "object": "observation:ep59-archive-consolidation",
+      "evidence_refs": ["file:game/scripts/world/archive_run_state.gd"]
+    },
+    {
+      "id": "rel:continuity-change-lesson-learned-from-inventory",
+      "subject": "lesson:continuity-must-change-an-interaction",
+      "predicate": "learned_from",
+      "object": "observation:epoch-vi-continuity-inventory",
+      "evidence_refs": ["file:docs/implementation/epoch-vi-developmental-program.md"]
+    },
+    {
+      "id": "rel:epoch-vi-program-learned-from-inventory",
+      "subject": "decision:epoch-vi-program",
+      "predicate": "learned_from",
+      "object": "observation:epoch-vi-continuity-inventory",
+      "evidence_refs": ["file:game/scripts/world/larkspur_morning_circuit.gd"]
+    },
+    {
+      "id": "rel:standing-requests-learned-from-inventory",
+      "subject": "lesson:continuity-standing-requests",
+      "predicate": "learned_from",
+      "object": "observation:epoch-vi-continuity-inventory",
+      "evidence_refs": ["file:docs/implementation/epoch-vi-developmental-program.md"]
     }
   ]
 }
