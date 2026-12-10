@@ -4615,6 +4615,141 @@
         "revisit_when": "The responsibility is built and verified.",
         "claim_ceiling": "Selection and scope; no implementation claimed."
       }
+    },
+    {
+      "id": "observation:ep61-courage-to-trust",
+      "kind": "observation",
+      "statement": "Episode 61 makes Sigrid's durable Shared Authority milestone change a later civic interaction. Without the milestone the Renewal Yard's axle/awning priority is unchanged. With it and Sigrid present, an optional council has Sigrid name the route and lesson constraints without choosing, the Mender own the call, the Guardian back it, and the selected repair prepared while the other stays on the public queue; the Mender and apprentice move to the front bench, a route-constraint marker appears and Sigrid holds the yard edge, available. The civic act is session-local, writes no profile/History/item/reward, resets on re-entry while the milestone persists, and fabricates nothing when Sigrid is absent. The natural first-journey save continued from the title exercises the Causeway return visit, ordinary Archive-to-Larkspur travel, the personal-story milestone (revision 15 to 16 exactly) and the council. EP61_COURAGE_TO_TRUST_OK; EP61_CONTINUE_RETURN_OK.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-10-episode-61-courage-to-trust.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-61-courage-to-trust.md",
+        "file:docs/assets/ep61-verify/receipt.txt",
+        "file:docs/assets/ep61-courage-to-trust/prepared/manifest.json",
+        "file:docs/assets/ep61-courage-to-trust/continue/manifest.json"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Scale C companion-relationship consequence.",
+        "primary_evidence": "EP61_WITH_MILESTONE_OK council=true axle=true awning=true cooperative=true",
+        "original_outcome": "A companion relationship changes a later civic decision and observable activity.",
+        "revisit_when": "A human playtest or another companion consequence is attempted.",
+        "claim_ceiling": "Prepared profiles for focused cases; prepared positioning in the natural Continue exercise."
+      }
+    },
+    {
+      "id": "lesson:trust-preserves-capacity",
+      "kind": "lesson",
+      "statement": "Trust is the preservation of another person's capacity to act, not the transfer of authority to the protagonist. The cooperative Renewal Yard scene works because Sigrid names constraints and stays available without taking the Mender's call; the Mender remains competent and owns the priority; the Guardian supports rather than overrides; both priorities stay legitimate and neither is a superior reward. Developed Sigrid is more capable of sharing responsibility, not passive, and the ordinary Mender is not made incompetent to justify her arc.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-61-courage-to-trust.md",
+      "evidence_refs": [
+        "file:game/scripts/world/larkspur_morning_circuit.gd",
+        "file:game/scripts/world/renewal_yard_workshop.gd",
+        "file:docs/characters/sigrid-personal-arc.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Companion personal-development consequence.",
+        "original_outcome": "A cooperative decision with preserved local authority.",
+        "revisit_when": "Another companion relationship consequence is designed.",
+        "claim_ceiling": "One station and one arc; no general relationship system claimed."
+      }
+    },
+    {
+      "id": "observation:ep61-waykeeper-ownership",
+      "kind": "observation",
+      "statement": "The retained Waykeeper training revision 6 to 8 anomaly is identified and corrected. OriginAcolyte at (0,1.2,17) with a 4x3x4 shape overlaps the reachable south edge of WaykeeperTraining at (0,0.9,24) with a 9x3x9 shape; one world_interact press committed origin_job:job.acolyte (revision 7) and then training:history.guardian.waykeeper_training (revision 8). A bounded guard lets the unrecorded teaching own the overlap press and yields afterward; a null-safe Hearth lookup removes a teardown script error. The registered regression proves training-first, Origin-after and Origin-only. EP61_INTERACTION_OWNERSHIP_OK.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/waykeeper-training-revision-investigation.md",
+      "evidence_refs": [
+        "file:game/scripts/world/waykeeper_training.gd",
+        "file:game/scripts/world/origin_job_selection_area.gd",
+        "file:tests/smoke_ep61_interaction_ownership.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Interaction ownership.",
+        "primary_evidence": "EP61_OWNERSHIP_OVERLAP_OK training_first=true origin_after=true",
+        "original_outcome": "The second command is explained and no longer duplicates.",
+        "revisit_when": "A scene-level interaction arbiter replaces the pair guard.",
+        "claim_ceiling": "Targeted guard; the durable single-owner arbiter remains open."
+      }
+    },
+    {
+      "id": "lesson:interaction-ownership-overlap",
+      "kind": "lesson",
+      "statement": "Polling Input.is_action_just_pressed in multiple Area3D _process handlers makes one press ambiguous when volumes overlap. The Waykeeper/Origin and Sigrid/Artificer cases are the same class: two independent pollers each commit a durable command. A targeted guard can separate one pair, but the durable fix is a scene-level single-owner interaction arbiter that dispatches once and lets areas expose can_interact/interact. The Artificer/Sigrid overlap remains open after the Waykeeper fix.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/waykeeper-training-revision-investigation.md",
+      "evidence_refs": [
+        "file:game/scripts/world/origin_job_selection_area.gd",
+        "file:game/scripts/world/waykeeper_training.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Interaction ownership.",
+        "original_outcome": "A named architectural gap and a bounded correction.",
+        "revisit_when": "More overlapping interactions are found.",
+        "claim_ceiling": "One corrected pair; a second open pair; no general arbiter."
+      }
+    },
+    {
+      "id": "observation:epoch-vi-reconciliation",
+      "kind": "observation",
+      "statement": "Epoch VI is sufficiently constructed at the repository-runtime evidence class. Saga restoration (Causeway return visit, Archive reading room/copies, Mossbell restoration, homecoming), interpretive/knowledge (Cantor reading to Herald; Teaching Index in Larkspur) and companion relationship (Shared Authority to Renewal Yard council) consequences each change later playable interactions in different places or activities. A natural first-journey bot save was continued from the title, exercised the Causeway return visit, travelled ordinarily to Larkspur, earned the personal milestone through its actual interaction (revision 15 to 16 exactly) and ran the council. No second world-state authority or schema was added. The reconciliation is a candidate; owner adoption is required.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vi-reconciliation.md",
+      "evidence_refs": [
+        "file:docs/decisions/construction-scale-and-roadmap-model.md",
+        "file:docs/implementation/episode-61-courage-to-trust.md",
+        "file:docs/assets/ep61-courage-to-trust/continue/manifest.json"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Epoch VI.",
+        "primary_evidence": "Three classes evidenced; natural Continue exercise revision 15 to 16.",
+        "original_outcome": "Epoch VI sufficiently constructed (candidate).",
+        "revisit_when": "Owner adopts or rejects the reconciliation.",
+        "claim_ceiling": "Repository-runtime evidence; no human play or release claim."
+      }
+    },
+    {
+      "id": "decision:epoch-vii-recommendation",
+      "kind": "decision",
+      "statement": "Recommend Epoch VII - Second-Region Test as the next construction frontier, subject to owner adoption. Scale C's three consequence classes now have distinct working forms; another Lantern Vale consequence would repeat proven grammar rather than test whether the world model generalizes. The recommendation requires an owner-approved bounded first responsibility and does not start Episode 62 or a second region. The governing epoch state is not changed silently.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vi-reconciliation.md",
+      "evidence_refs": [
+        "file:docs/decisions/construction-scale-and-roadmap-model.md",
+        "file:STATUS.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Next frontier.",
+        "original_outcome": "A recommendation, not an adopted epoch.",
+        "revisit_when": "The owner decides on the next frontier.",
+        "claim_ceiling": "Recommendation only; no authorization to build a region."
+      }
+    },
+    {
+      "id": "lesson:natural-continue-evidence",
+      "kind": "lesson",
+      "statement": "A natural-journey claim needs a journey, not a prepared profile. Running the first-journey bot with a keep-sandbox flag produces a real save (revision 15, three Sagas, founding pair); pressing Continue from the title then exercises the Causeway return visit and, after ordinary travel, the Renewal Yard council. Scene positioning for the targets is prepared and disclosed; the progression, travel and interactions are ordinary input. The first attempt also exposed the Artificer/Sigrid overlap (revision 15 to 17), so the exercise now stands clear and asserts exactly one personal-story commit.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-10-episode-61-courage-to-trust.md",
+      "evidence_refs": [
+        "file:tests/playthrough_first_journey.gd",
+        "file:tests/play_ep61_continue_return.gd",
+        "file:docs/assets/ep61-courage-to-trust/continue/manifest.json"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Evidence method.",
+        "original_outcome": "A natural Continue exercise distinct from prepared-profile travel.",
+        "revisit_when": "A human Continue playtest is attempted.",
+        "claim_ceiling": "Prepared positioning; automated input; no human session."
+      }
     }
   ],
   "relations": [
@@ -7469,6 +7604,69 @@
     {
       "id": "rel:remembered-bonds-extends-program",
       "subject": "decision:remembered-bonds-request",
+      "predicate": "extends",
+      "object": "decision:epoch-vi-program",
+      "evidence_refs": ["file:docs/implementation/epoch-vi-developmental-program.md"]
+    },
+    {
+      "id": "rel:ep61-learned-from-ep60",
+      "subject": "observation:ep61-courage-to-trust",
+      "predicate": "learned_from",
+      "object": "observation:ep60-teaching-index",
+      "evidence_refs": ["file:docs/implementation/episode-61-courage-to-trust.md"]
+    },
+    {
+      "id": "rel:ep61-learned-from-epoch-vi-progress",
+      "subject": "observation:ep61-courage-to-trust",
+      "predicate": "learned_from",
+      "object": "observation:epoch-vi-progress",
+      "evidence_refs": ["file:docs/implementation/episode-61-courage-to-trust.md"]
+    },
+    {
+      "id": "rel:trust-lesson-learned-from-ep61",
+      "subject": "lesson:trust-preserves-capacity",
+      "predicate": "learned_from",
+      "object": "observation:ep61-courage-to-trust",
+      "evidence_refs": ["file:game/scripts/world/renewal_yard_workshop.gd"]
+    },
+    {
+      "id": "rel:waykeeper-ownership-learned-from-closure",
+      "subject": "observation:ep61-waykeeper-ownership",
+      "predicate": "learned_from",
+      "object": "observation:ep59-closure",
+      "evidence_refs": ["file:docs/implementation/waykeeper-training-revision-investigation.md"]
+    },
+    {
+      "id": "rel:interaction-ownership-learned-from-waykeeper",
+      "subject": "lesson:interaction-ownership-overlap",
+      "predicate": "learned_from",
+      "object": "observation:ep61-waykeeper-ownership",
+      "evidence_refs": ["file:tests/smoke_ep61_interaction_ownership.gd"]
+    },
+    {
+      "id": "rel:epoch-vi-reconciliation-learned-from-ep61",
+      "subject": "observation:epoch-vi-reconciliation",
+      "predicate": "learned_from",
+      "object": "observation:ep61-courage-to-trust",
+      "evidence_refs": ["file:docs/implementation/epoch-vi-reconciliation.md"]
+    },
+    {
+      "id": "rel:natural-continue-learned-from-ep61",
+      "subject": "lesson:natural-continue-evidence",
+      "predicate": "learned_from",
+      "object": "observation:ep61-courage-to-trust",
+      "evidence_refs": ["file:tests/play_ep61_continue_return.gd"]
+    },
+    {
+      "id": "rel:epoch-vii-learned-from-reconciliation",
+      "subject": "decision:epoch-vii-recommendation",
+      "predicate": "learned_from",
+      "object": "observation:epoch-vi-reconciliation",
+      "evidence_refs": ["file:docs/implementation/epoch-vi-reconciliation.md"]
+    },
+    {
+      "id": "rel:epoch-vi-reconciliation-extends-program",
+      "subject": "observation:epoch-vi-reconciliation",
       "predicate": "extends",
       "object": "decision:epoch-vi-program",
       "evidence_refs": ["file:docs/implementation/epoch-vi-developmental-program.md"]
