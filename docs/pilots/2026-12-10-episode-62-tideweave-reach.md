@@ -20,7 +20,7 @@ relationships that make the parts a civilization are cleanly removed.
 
 ```
 EP62_SCHOOL_OK choice=school restored=true durable=true
-EP62_SALVAGE_DECLINED_OK durable=false
+EP62_SALVAGE_DECLINED_OK hearth=true compact=false
 EP62_CAUSEWAY_TRAVEL_OK
 EP62_TIDEWEAVE_REACH_OK
 ```
@@ -46,7 +46,7 @@ answer to "what must continue, and how?"
 | Case | What is exercised |
 | --- | --- |
 | School tow | Arrival; Tide Assembly; `L` tows the school raft; salvage stays on the tide ledger; Division; unchosen raft drifts; the player holds the line with the existing major; one History record; restored compact; re-entry resets the tow and keeps the compact |
-| Salvage declined | `K` tows the salvage raft; Division; the player leaves without holding; re-entry is fresh, no History, revision unchanged |
+| Salvage declined | `K` tows the salvage raft; Division; the player leaves without holding; re-entry is fresh, no Compact History; the tow restores the existing Hearth People domain but writes no Compact |
 | Causeway travel | Disposable profile with the Causeway Saga and `service.regional_travel`; the new `TideweaveTravel` marker carries the player to the Reach through ordinary travel input |
 
 The focused test uses disposable profiles under `user://tests/ep62-tideweave/`.
@@ -69,9 +69,10 @@ Causeway marker is the future/ordinary integration path.
    incompetent or monstrous. The ledger still lists both; the Assembly still meets.
 4. **The cut.** The player walks to the Divided Channel and takes up the compact.
    The far crew takes the other end. Seam pulses push the unguarded Guardian back;
-   **Hold the Line** keeps the Guardian anchored while progress fills. The
-   companions brace the far side; their presence supplies the Guard resource for the
-   existing major. Guard Stance and movement remain available.
+   **Hold the Line** keeps the Guardian anchored while progress fills. Episode 63
+   removed the scene-supplied Guard; the current slice uses built Guard Hold the
+   Line or the stamina brace (15 with Sigrid present, 30 alone). See
+   `2026-12-10-episode-63-tideweave-hearth.md`.
 5. **Restoration.** The rafts re-link, the second flame goes out, the Hearth is one
    ring again, the tidecaller takes the chain, the compact ring lights, and the Even
    Hand recedes. One durable `history.tideweave.compact_renewed` record is written.
@@ -106,8 +107,10 @@ Committed at `docs/assets/ep62-tideweave/`:
 - School case: profile revision 0 → 1, exactly the compact `world_event`; re-entry
   does not increment again; the History is present and the restored state reads from
   it.
-- Declined case: revision unchanged, no compact History, re-entry is fresh.
-- No new profile field, schema, item, reward, relationship score or Hearth state.
+- Declined case: no Compact History, re-entry is fresh; the tow writes one existing
+  Hearth People domain (Episode 63), not a Compact.
+- No new profile field, schema, item, reward or relationship score. The Episode 62
+  civic act adds no Hearth state; Episode 63 adds existing Hearth-domain commits.
   The civic choice, phase, far-raft position and hold progress are session-local.
 
 ## What this establishes

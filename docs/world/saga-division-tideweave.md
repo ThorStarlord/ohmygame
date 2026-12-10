@@ -73,7 +73,10 @@ The Guardian is the one actor whose relationships are **carried rather than
 severed**. Their companions can brace the far side while the Guardian holds the near
 side. The Guardian stands at the Divided Channel and holds the line while the far
 crew re-weaves its end; the seam pushes, the Even Hand perfects the cut, and the
-Guardian's existing **Hold the Line** is the expression of refusing to let go.
+Guardian's existing **Hold the Line** is the distinctive expression of refusing to
+let go. It is not the only legitimate form: a Guardian without Guard can **brace**
+with stamina (15 with Sigrid present, 30 alone), and wait/retry if exhausted.
+Neither path is granted unconditionally by the scene.
 
 This is not a superpower that repairs the world. It is the Guardian's capacity to
 remain in relationship long enough for the crews to do their own re-weaving. The
@@ -87,8 +90,9 @@ the promise.
 3. The player walks to the **Divided Channel** and takes up the compact at the near
    anchor.
 4. **Hold the Line** keeps the Guardian anchored; seam pulses push the unguarded
-   Guardian back and reduce progress. The companions brace the far side, supplying
-   the Guard resource for the existing major.
+   Guardian back and reduce progress. Without Guard, the Guardian can **brace** with
+   stamina (15 with Sigrid present, 30 alone); the companions' presence is a bounded
+   contribution, not a scene-granted resource.
 5. At full re-weaving, the rafts re-link, the fire becomes one ring, the tidecaller
    takes the chain, and the Even Hand recedes.
 6. If the player leaves, the pressure remains unresolved; the Reach is still
@@ -107,6 +111,10 @@ existing movement, guard, companion presence and interaction.
   disagreement; it preserves the obligation to keep disagreeing together.
 - On a later visit, the restored Compact is visible: linked rafts, one fire, the
   lit compact ring, the Even Hand gone. The local tow choice resets.
+- After the Compact, the Migrant School can take the salvage crew's storm lesson
+  and, through a shared passage, carry a joint lesson with the Hearth-barge to
+  either mooring. This restores the Hearth Connection domain; re-entry keeps the
+  same Hearth kindled and the school aboard.
 - Future integration may gate a route, preparation or Hearth service on this
   History; this slice does not add such a system.
 

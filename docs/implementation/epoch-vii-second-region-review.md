@@ -1,10 +1,13 @@
 # Epoch VII — Second-Region Test: First-Slice Review and Strategy
 
 **Status:** Epoch VII opened by owner direction in Episode 62. One bounded second-
-region slice is implemented and exercised at clean exact head
+region slice was implemented and exercised at clean exact head
 `fffb61f2bf9f5d4fd05d44a678d175bef29b7644` (`VERIFY_OK`, `WORKTREE_DIRTY=false`,
-85 registered invocations, 0 failed markers). The epoch is **not closed**; this is
-a first-construction review, not a claim that the second-region test is complete.
+85 registered invocations, 0 failed markers). **Superseded for the epoch verdict by
+the Episode 63 assessment** (`docs/analysis/2026-12-10-epoch-vii-assessment.md`):
+the portable Hearth, Migrant School, shared passage and Mossbell corrective now
+exist, and the seven-clause condition is assessed there. The epoch remained open in
+this earlier review; that was correct for its evidence at the time.
 
 ## Recovered exit condition
 
@@ -99,9 +102,12 @@ Reach and extract only what a second concrete region proves it needs.
   teaching volume moved to `(0, 0.9, 19.0)` `9x3x3` so its centre is reachable.
   Regression: `EP62_INTERACTION_OWNER_OK`. See
   `docs/implementation/larkspur-interaction-owner.md`.
-- Remaining open: `mossbell_day.tscn` still self-dispatches per area (same class,
-  deliberately out of scope); contested-strip prompts use short participant labels;
-  a manual teaching-approach playtest is still worthwhile.
+- Remaining open: contested-strip prompts use short participant labels; a manual
+  teaching-approach playtest is still worthwhile.
+
+**Episode 63 update:** Mossbell now has a bounded `MossbellInteractionOwner` reusing
+the same participant contract; the defect is corrected and regression-tested
+(`EP63_MOSSBELL_OWNER_OK`). See `docs/implementation/mossbell-interaction-owner.md`.
 
 ## Development Strategy Review
 

@@ -4897,6 +4897,155 @@
         "revisit_when": "The owner selects the next bounded responsibility.",
         "claim_ceiling": "Recommendation only; no implementation claimed."
       }
+    },
+    {
+      "id": "observation:ep63-portable-hearth",
+      "kind": "observation",
+      "statement": "Episode 63 gives Tideweave Reach's Hearth-barge the existing Hearth identity hearth.tideweave.hearthbarge with five local objectives mapped to the canonical domains. The same Hearth keeps its id, domains, stage, services and audit history across the sheltered-reef and deep-channel moorings; only the scene position changes. Ordinary civic acts restore domains through the existing restore_hearth_domain path: the Morning Weave restores People, the Migrant School's own lesson restores Memory, and the post-Compact shared passage restores Connection. At two domains the Hearth is kindled and the existing Rest/Field Crafting services are usable at either mooring; the focused test damages and heals at both positions. No new Hearth method, schema, network authority or maintenance obligation. EP63_HEARTH_OK rest=true mooring=true.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-10-episode-63-tideweave-hearth.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-63-tideweave-hearth.md",
+        "file:game/scripts/progression/progression_catalog.gd",
+        "file:docs/assets/ep63-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Portable Hearth progression.",
+        "primary_evidence": "EP63_HEARTH_OK school=true mooring=true rest=true hold_the_line=true compact=true shared_passage=true",
+        "original_outcome": "One Hearth identity and service across two moorings.",
+        "revisit_when": "The Hearth is taken to a third mooring or a connected stage.",
+        "claim_ceiling": "One region, kindled stage, Rest/Field Crafting; no general mobile-Hearth framework."
+      }
+    },
+    {
+      "id": "lesson:hearth-identity-not-coordinates",
+      "kind": "lesson",
+      "statement": "A portable Hearth stays the same Hearth because its identity, restored domains, stage, services and obligations persist, not because its coordinates do. Tideweave's two moorings are scene positions; treating them as separate Hearths would have created a false second progression authority. The Hearth model already supports this without a schema change, provided the scene reads and writes the real Hearth state rather than a local completion flag.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-63-tideweave-hearth.md",
+      "evidence_refs": [
+        "file:game/scripts/progression/hearth_progress_state.gd",
+        "file:game/scripts/world/tideweave_reach.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Hearth continuity.",
+        "original_outcome": "Portable continuity without a second Hearth ontology.",
+        "revisit_when": "Another mobile Hearth or region is designed.",
+        "claim_ceiling": "One region; no generic mobile-base system."
+      }
+    },
+    {
+      "id": "observation:ep63-migrant-school",
+      "kind": "observation",
+      "statement": "The Migrant School is a second ordinary institution: its own route lesson is always available and restores Hearth Memory; the salvage crew's storm lesson is available only after the Compact is renewed; a joint lesson and shared passage require both lessons and the Compact. The school remains competent during Division; what it loses is the ability to borrow the other crew's knowledge. After the shared passage the school skiff follows the Hearth and the Hearth Connection domain is restored; re-entry restores the joint board from the durable Connection + Compact. No generic education/dialogue/quest system.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-63-tideweave-hearth.md",
+      "evidence_refs": [
+        "file:game/scripts/world/tideweave_reach.gd",
+        "file:docs/assets/ep63-tideweave/manifest.json"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Second institution.",
+        "primary_evidence": "school=true shared_passage=true in EP63_HEARTH_OK",
+        "original_outcome": "An institution whose capability depends on cooperation, not competence.",
+        "revisit_when": "A second school activity or cross-region lesson exchange is designed.",
+        "claim_ceiling": "One authored institution; no education system."
+      }
+    },
+    {
+      "id": "lesson:competence-lost-cooperation",
+      "kind": "lesson",
+      "statement": "A crisis can diminish an institution without making its people incompetent. The Migrant School can still teach its own route lesson during Division; it cannot combine the salvage crew's storm knowledge because the relationship is severed. This is a stronger and more honest expression of Division than artificial incompetence, and it gives the later Compact consequence something concrete to restore.",
+      "authority_kind": "document",
+      "authority_ref": "docs/world/saga-division-tideweave.md",
+      "evidence_refs": [
+        "file:docs/world/saga-division-tideweave.md",
+        "file:game/scripts/world/tideweave_reach.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Concept expression.",
+        "original_outcome": "Lost cooperation rather than lost competence.",
+        "revisit_when": "Another Division-affected institution is designed.",
+        "claim_ceiling": "One regional institution and pressure."
+      }
+    },
+    {
+      "id": "observation:ep63-guardian-alternatives",
+      "kind": "observation",
+      "statement": "Episode 63 removed the scene-granted 60 Guard from the Division pressure. Hold the Line remains the distinctive Vanguard protective solution and now requires built Guard; a stamina brace (15 with Sigrid present, 30 alone, 8 seconds) is a bounded alternative available to any Job. Seam pulses push and reduce progress when neither protection is active; the player can wait/regenerate and retry. The companion contribution is explicit and causal (Sigrid braces the far side), not an unconditional resource. The focused test exercises Hold the Line with Guard Stance and the brace in the fault case.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-63-tideweave-hearth.md",
+      "evidence_refs": [
+        "file:game/scripts/world/tideweave_reach.gd",
+        "file:tests/play_ep63_tideweave_hearth.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Guardian expression.",
+        "primary_evidence": "EP63_HEARTH_OK hold_the_line=true; brace available",
+        "original_outcome": "Two legitimate protective forms without unconditional resources.",
+        "revisit_when": "Another Guardian pressure is designed.",
+        "claim_ceiling": "One pressure; no new ability or qualification cycle."
+      }
+    },
+    {
+      "id": "observation:ep63-mossbell-owner",
+      "kind": "observation",
+      "statement": "Mossbell Day had the same per-area world_interact polling as pre-fix Larkspur. Its Sigrid hunger moment overlapped Biomancer training and Garden Terraces; one press could commit a companion milestone and a job training. A bounded MossbellInteractionOwner reuses the Larkspur participant contract, defers the areas, selects one recipient, owns the prompt during meaningful overlaps, and never falls through after a failure or completion. The pre-fix reproduction was revision +2; post-fix +1, with the next press training Biomancer, and persistence failure is fail-closed. mossbell_hunger.tscn has no participant areas and was not migrated.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/mossbell-interaction-owner.md",
+      "evidence_refs": [
+        "file:game/scripts/world/mossbell_interaction_owner.gd",
+        "file:tests/smoke_ep63_mossbell_owner.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Mossbell interaction ownership.",
+        "primary_evidence": "EP63_MOSSBELL_OWNER_OK one_command_per_press=true prompt_matches_recipient=true alternates=true fail_closed=true",
+        "original_outcome": "One recipient per press in Mossbell Day.",
+        "revisit_when": "Another scene with participant areas is migrated.",
+        "claim_ceiling": "Mossbell Day only; no universal framework."
+      }
+    },
+    {
+      "id": "observation:epoch-vii-sufficient",
+      "kind": "observation",
+      "statement": "Epoch VII is assessed as sufficiently constructed at the bounded-region, repository-runtime evidence class after Episode 63. All seven clauses are met: distinct continuity strategy; one Concept pressure; playable Guardian intervention; History/Hearth restoration visible on a later visit; reuse of existing authority without a second world-state authority or new schema; ordinary Causeway travel; First Journey preserved. The portable Hearth, Migrant School, shared passage and Hearth Connection make the region more than an isolated set piece. A full campaign, connected Hearth, fifth domain and human qualification are not required and remain unbuilt.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vii-assessment.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-vii-assessment.md",
+        "file:docs/assets/ep63-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Epoch VII.",
+        "primary_evidence": "Seven clauses met at bounded-region evidence class.",
+        "original_outcome": "Sufficiently constructed (reconciliation candidate).",
+        "revisit_when": "Owner adopts or rejects the reconciliation.",
+        "claim_ceiling": "Repository-runtime evidence; no human/release claim."
+      }
+    },
+    {
+      "id": "decision:epoch-viii-candidate",
+      "kind": "decision",
+      "statement": "Recommend Epoch VIII - Endgame Atlas as the next-frontier candidate, subject to owner adoption. The second-region test now has a functioning materially different region; the next strategic question is whether accumulated world, Hearth, History, companion and regional identity can be reused in an endgame shape rather than a disconnected treadmill. A bounded first responsibility should be selected only after adoption; do not start Episode 64 or a new region. Scale D remains held; Scale B remains conditional.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-vii-assessment.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-vii-assessment.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Next frontier.",
+        "original_outcome": "Recommendation, not an adopted epoch.",
+        "revisit_when": "The owner decides the next epoch.",
+        "claim_ceiling": "Recommendation only; no implementation authorization."
+      }
     }
   ],
   "relations": [
@@ -7880,6 +8029,69 @@
       "predicate": "learned_from",
       "object": "observation:epoch-vii-first-slice",
       "evidence_refs": ["file:docs/implementation/epoch-vii-second-region-review.md"]
+    },
+    {
+      "id": "rel:ep63-learned-from-ep62",
+      "subject": "observation:ep63-portable-hearth",
+      "predicate": "learned_from",
+      "object": "observation:ep62-tideweave-reach",
+      "evidence_refs": ["file:docs/implementation/episode-63-tideweave-hearth.md"]
+    },
+    {
+      "id": "rel:hearth-identity-learned-from-ep63",
+      "subject": "lesson:hearth-identity-not-coordinates",
+      "predicate": "learned_from",
+      "object": "observation:ep63-portable-hearth",
+      "evidence_refs": ["file:docs/world/tideweave-reach.md"]
+    },
+    {
+      "id": "rel:migrant-school-learned-from-ep63",
+      "subject": "observation:ep63-migrant-school",
+      "predicate": "learned_from",
+      "object": "observation:ep63-portable-hearth",
+      "evidence_refs": ["file:docs/implementation/episode-63-tideweave-hearth.md"]
+    },
+    {
+      "id": "rel:competence-cooperation-learned-from-school",
+      "subject": "lesson:competence-lost-cooperation",
+      "predicate": "learned_from",
+      "object": "observation:ep63-migrant-school",
+      "evidence_refs": ["file:docs/world/saga-division-tideweave.md"]
+    },
+    {
+      "id": "rel:guardian-alternatives-learned-from-ep63",
+      "subject": "observation:ep63-guardian-alternatives",
+      "predicate": "learned_from",
+      "object": "observation:ep63-portable-hearth",
+      "evidence_refs": ["file:docs/implementation/episode-63-tideweave-hearth.md"]
+    },
+    {
+      "id": "rel:mossbell-owner-learned-from-ep62-owner",
+      "subject": "observation:ep63-mossbell-owner",
+      "predicate": "learned_from",
+      "object": "observation:ep62-interaction-owner",
+      "evidence_refs": ["file:docs/implementation/mossbell-interaction-owner.md"]
+    },
+    {
+      "id": "rel:epoch-vii-sufficient-learned-from-ep63",
+      "subject": "observation:epoch-vii-sufficient",
+      "predicate": "learned_from",
+      "object": "observation:ep63-portable-hearth",
+      "evidence_refs": ["file:docs/implementation/epoch-vii-assessment.md"]
+    },
+    {
+      "id": "rel:epoch-viii-learned-from-epoch-vii",
+      "subject": "decision:epoch-viii-candidate",
+      "predicate": "learned_from",
+      "object": "observation:epoch-vii-sufficient",
+      "evidence_refs": ["file:docs/implementation/epoch-vii-assessment.md"]
+    },
+    {
+      "id": "rel:mossbell-owner-learned-from-interaction-lesson",
+      "subject": "observation:ep63-mossbell-owner",
+      "predicate": "learned_from",
+      "object": "lesson:interaction-ownership-overlap",
+      "evidence_refs": ["file:docs/implementation/mossbell-interaction-owner.md"]
     }
   ]
 }

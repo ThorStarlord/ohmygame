@@ -80,6 +80,15 @@ relationships that keep returning.
 - **No permanent hearth temple:** the Assembly table, the barge and the ledger are
   the civic furniture; they can be packed onto rafts.
 
+The Hearth-barge is a legitimate Hearth (`hearth.tideweave.hearthbarge`) within the
+existing Hearth authority. Its identity, restored domains, stage and services do
+not change when it moves between the **sheltered reef** and **deep-channel**
+moorings. Ordinary civic acts restore its domains: the Morning Weave restores
+People, the Migrant School's own lesson restores Memory, and the post-Compact
+shared passage restores Connection. At two domains the Hearth is `kindled` and its
+existing Rest/Field Crafting services are usable at either mooring. A mooring is a
+position, not a different Hearth.
+
 ## Belonging, institutions and professions
 
 Belonging is **crew + Compact name**, not land. A person can belong to more than one
