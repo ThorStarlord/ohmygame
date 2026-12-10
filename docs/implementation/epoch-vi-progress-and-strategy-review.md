@@ -1,7 +1,12 @@
 # Epoch VI Progress and Development Strategy Review — After The Teaching Index
 
 **Status:** post-Episode 60 progress review and next-responsibility selection.
-Advisory for execution; it does not initiate Episode 61 by itself.
+**Superseded for the epoch verdict by the Episode 61 reconciliation**
+(`docs/analysis/2026-12-10-epoch-vi-reconciliation.md`): the companion relationship
+class is now evidenced by Sigrid's Shared Authority → Renewal Yard council, and the
+reconciliation finds Epoch VI sufficiently constructed at the repository-runtime
+evidence class. This earlier document remains the record of the Episode 60
+assessment and the Remembered Bonds selection.
 
 ## Recovered exit condition
 
