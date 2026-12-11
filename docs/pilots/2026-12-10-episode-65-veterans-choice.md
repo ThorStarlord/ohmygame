@@ -25,7 +25,7 @@ equipment.
 3. At the camp, `L` selects Rift Barrage; `K` selects Interlocked Trial. The marker
    displays the practical responsibility differences; the Tidewise option is visible
    but not taken.
-4. `O` enters Rift Echo. Active modifier/difficulty match the visible selection; HUD
+4. `I` enters Rift Echo. Active modifier/difficulty match the visible selection; HUD
    shows Rift Barrage; further selection is rejected while active.
 5. Prepared positioning at the approach trigger; combat is played through movement,
    basic attacks and ability rotation. Six player abilities and twenty-two companion

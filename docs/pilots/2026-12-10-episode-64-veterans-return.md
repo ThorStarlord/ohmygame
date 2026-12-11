@@ -40,7 +40,7 @@ EP64_VETERAN_RETURN_OK
 
 ## Evidence path
 
-1. The restored Causeway camp shows `RIFT ECHO / O — Enter`.
+1. The restored Causeway camp shows `RIFT ECHO / I — Enter`.
 2. **Coordinated:** the marker offers the Tidewise passage; L selects it. Entry reads
    the approach in advance: `ApproachTrigger` and `ApproachGate` are gone, the
    Tidewise side passage is visible, and the Rift presentation is applied.
@@ -52,7 +52,7 @@ EP64_VETERAN_RETURN_OK
 5. The Resonant Focus is reforged through the existing field-crafting authority;
    active modifiers are stability ×1.10 and interrupt +4.
 6. O returns to the restored Causeway; the camp marker reads
-   `VETERAN OF THE RIFT / O — Replay`.
+   `VETERAN OF THE RIFT / I — Replay`.
 7. Re-entry and boss completion are idempotent: no History/revision change.
 8. **Baseline:** a profile without Tideweave has no passage option; the approach
    trigger remains and the full five-pack route is cleared, first-clear rewarded,

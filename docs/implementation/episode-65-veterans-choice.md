@@ -21,7 +21,7 @@ The restored Causeway's **Veteran Return** station now owns the pre-entry surfac
 - `K` cycles the authored difficulty: Standard Echo ↔ Interlocked Trial.
 - `X` toggles the Tidewise passage when Tideweave's Compact + portable Hearth
   Connection are present.
-- `O` enters/replays Rift Echo.
+- `I` enters/replays Rift Echo.
 
 The marker explains practical differences in responsibility terms:
 
@@ -146,8 +146,8 @@ EP65_ECHO_CHORUS_OK first_clear=true lucid=true hush_pressure=true split_asymmet
 - `game/scripts/world/veteran_return_station.gd` — selection surface,
   responsibility descriptions, freeze semantics, Tidewise option.
 - `game/ruined_causeway.tscn` — HUD/station context.
-- `game/scripts/runtime/endgame_atlas_presentation.gd` — O return hint.
-- `project.godot` — Atlas action on O, away from the focus-reforge N key.
+- `game/scripts/runtime/endgame_atlas_presentation.gd` — I return hint.
+- `project.godot` — Atlas action on I, away from the focus-reforge N key.
 - `game/scripts/world/archive_echo_chorus_environment.gd`,
   `game/silent_archive.tscn`, `game/scripts/content/endgame_atlas_catalog.gd` —
   Echo Chorus composition.

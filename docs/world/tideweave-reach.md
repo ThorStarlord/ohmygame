@@ -202,6 +202,18 @@ low rafts rather than towers, lanterns rather than stone monuments, a brazier on
 barge rather than a temple. Labels and route markers are painted cloth and knot-work,
 not carved stone.
 
+## The Warning That Travels
+
+A later interregional responsibility grows from the Reach's salvage and Compact
+practices. Lantern Vale's archive identifies a hazardous channel pattern; the Reach's
+crews know what the water will actually do. The player carries the record between
+regions, chooses a **public warning**, **controlled custody**, or (with Eira's
+mature Responsible Disclosure practice) a **layered public route + restricted
+technical annex**, and escorts a traveling crew while setting the channel warning.
+The result is a persistent route marker and one existing world-event History — not a
+Saga completion, Hearth domain, Gold reward or knowledge inventory. The warning
+remains a practical arrangement between institutions, not a new regional authority.
+
 ## Claim ceiling
 
 This document designs one materially distinct region and its complete regional Saga.
