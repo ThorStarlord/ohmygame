@@ -1,7 +1,11 @@
 # Epoch X — Field / Release Qualification: Initial Bounded Program
 
-**Status:** PROPOSED ONLY. Not authorized, not started, no human evidence collected.
-Epoch IX construction is reconciled; this is the recommended next epoch.
+**Status:** ADOPTED as the Epoch X initial bounded program. Preparation is underway;
+no human session has been run. Epoch IX construction is reconciled. Epoch X is
+field/release qualification, not another content epoch.
+
+See [Epoch X transition](../decisions/epoch-x-field-release-qualification.md) for the
+adopted authority and boundaries.
 
 ## Purpose
 
@@ -24,6 +28,9 @@ authority.
 - Epoch IX reconciliation adopted.
 - Owner authorization to begin human qualification.
 - A person available to play and record observations; no fabricated participant.
+
+See [qualification hypotheses](epoch-x-hypotheses.md) for the hypotheses and their
+disconfirmation signals.
 
 ## Bounded scope
 

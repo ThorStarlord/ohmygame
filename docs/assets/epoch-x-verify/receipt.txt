@@ -1,0 +1,39 @@
+Epoch X qualification candidate — exact-head local verifier receipt
+
+command: ./scripts/verify.ps1 (Windows, bundled Godot 4.7.2.stable.official.ed1daf0bf)
+FOUNDATION_SHA=565879fcf46f0e855d28d6869c82041c2f5da7fe
+CANDIDATE_SHA=403e842c01c0bcfca57c95500ad4232e0293d131
+VERIFIED_RUNTIME_SHA=403e842c01c0bcfca57c95500ad4232e0293d131
+WORKTREE_DIRTY=false
+registered check invocations: 98 (runtime/tests verified at VERIFIED_RUNTIME_SHA; later HEAD may be docs-only)
+failed markers: 0
+VERIFY_OK
+VERIFY_EXIT=0
+
+Epoch X preparation checks in this run:
+- Epoch X participant profile isolation
+  EPOCH_X_PROFILE_ISOLATION_OK owner_mtime_unchanged=true
+- Epoch X qualification instrument rehearsal
+  EPOCH_X_QUALIFICATION_REHEARSAL_OK scenario=counterguard telemetry=created profile=isolated
+- All retained Epoch IX construction checks:
+  EP67_WARNING_TRAVELS_OK (layered/custody/public), EP67_WARNING_LIFECYCLE_OK,
+  EP67_EVEN_HAND_AUTHORITY_OK, FIRST_JOURNEY_CONTINUE_OK,
+  FIRST_JOURNEY_PLAYTHROUGH_OK, EP66_WATERS_DIVIDE_OK, EP65_* / EP64_* / EP63_* /
+  EP62_* and earlier retained checks.
+
+Qualification instrumentation added in this candidate:
+- Participant profile root is scoped by ATLAS_QUALIFICATION_SESSION_ID under
+  user://qualification/<session>/profiles; owner live profile is not used.
+- Optional ATLAS_QUALIFICATION_PROFILE_ID supports a disclosed prepared checkpoint.
+- Local launch surface: Start-Atlas-Qualification.cmd /
+  scripts/start-atlas-qualification.ps1.
+- Evidence validation rejects empty telemetry and empty human observation files.
+- Neutral exploratory and targeted observation templates added.
+- No human observation was supplied in this candidate or by this receipt.
+
+Evidence boundary:
+This receipt establishes construction/runtime verification and instrument plumbing
+only. It does not establish human readability, enjoyment, balance, attachment,
+product-hypothesis support, release readiness or release authorization.
+
+No Episode 68; no third production proof; no publication or deployment.
