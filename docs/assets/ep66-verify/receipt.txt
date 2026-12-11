@@ -1,0 +1,57 @@
+Episode 66 exact-head local verifier receipt
+
+command: ./scripts/verify.ps1 (Windows, bundled Godot 4.7.2.stable.official.ed1daf0bf)
+CANDIDATE_SHA=3318ee8a13cf9cc0ac0205f1fc744151580b2a9d
+WORKTREE_DIRTY=false
+registered check invocations: 93
+failed markers: 0
+VERIFY_OK
+VERIFY_EXIT=0
+
+Episode 66 checks in this run:
+- res://tests/play_ep66_waters_divide.gd
+  EP66_SAGA_BEGIN_OK compact_only=false
+  EP66_WAVE_OK index=0
+  EP66_WAVE_OK index=1
+  EP66_WAVE_OK index=2
+  EP66_WAVE_OK index=3
+  EP66_COOPERATION_OK tethers=3 companions=true
+  EP66_SAGA_CLIMAX_OK abilities=10 companions=128 damage=1382.0
+  EP66_LATER_LIFE_OK
+  EP66_WATERS_DIVIDE_OK
+- res://tests/smoke_ep66_even_hand.gd
+  EP66_EVEN_HAND_OK protected=0.15 stability=none restore=input vulnerable=full
+  window_sever=1 pulse=push,sever kill=combat direct_health_writes=0
+
+Earlier continuity still passes:
+- EP65_VETERAN_CHOICE_OK, EP65_CONTEXT_AUTHORITY_OK, EP65_ECHO_CHORUS_OK
+- EP64_VETERAN_RETURN_OK, EP63_TIDEWEAVE_HEARTH_OK, EP63_MOSSBELL_OWNER_OK
+- EP62_TIDEWEAVE_REACH_OK, EP62_INTERACTION_OWNER_OK
+- EP61_COURAGE_TO_TRUST_OK, EP61_INTERACTION_OWNERSHIP_OK
+- EP60_TEACHING_INDEX_OK, EP59_* (archive herald, waykeeper, builds, disciplines)
+- EP58_RECOVERY_OK, EP57_*, EP56_*, EP55_TRAFFIC_OK, EP54_*
+- FIRST_JOURNEY_PLAYTHROUGH_OK (3/3, defeats=0), route/title/retry/completion
+- Package 11/12/13/15/16-35 and co-op/replica smokes.
+
+Construction:
+- Epoch VIII reconciled and closed; Epoch IX Production Breadth adopted.
+- Tideweave Saga authority: five milestones/packs, separate
+  history.saga.tideweave_waters_divide; Compact is a prerequisite, not mastery.
+- Four escalating Division responsibilities and the Even Hand cooperation boss
+  (three tethers + companion proximity; 15% protected damage/no stability; 5s
+  vulnerable window; pulse/window sever; existing line/area/push authority).
+- Saga completion: Connected portable Hearth through its existing five domains,
+  existing services, updated Migrant School board, Assembly Saga Memorial.
+- Later life: return through ordinary Causeway travel and re-entry; memorial, school
+  board and Hearth state persist.
+- First Journey remains its explicit three-Saga contract; Tideweave is a fourth Saga.
+
+Runtime-integrity note:
+No Episode 66-specific runtime/parse error appeared. Remaining console noise is
+pre-existing (enemy add_child during teardown, ObjectDB/resource leaks, intentional
+ProfileStore negative JSON cases, one discipline-test profile-directory warning) and
+does not change the exit status. Prepared positioning is disclosed; combat uses real
+input/ability/companion authority.
+
+Epoch IX is not closed: one additional production proof and a release-shaped
+coherence pass remain. No Episode 67 is started.

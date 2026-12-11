@@ -322,11 +322,10 @@ human qualification or release readiness.
 
 **Purpose:** determine whether endgame can reuse accumulated build, world, and historical identity instead of becoming a disconnected treadmill.
 
-**State:** **CURRENT EPOCH from 2026-12-10.** Owner-adopted under the Episode 64
-mission; see [Epoch VIII transition](epoch-viii-transition.md). Scale B is the
-active frontier, bounded to the Rift Echo veteran adventure; Scale C is retained;
-Scale A is held; Scale D is held. The older Endgame Atlas work is input and was
-reconciled against the current runtime before reuse.
+**State:** **RECONCILED and CLOSED 2026-12-11** by owner direction in the Episode 66
+mission; see [Epoch VIII reconciliation](epoch-viii-reconciliation.md). Rift Echo and
+Echo Chorus remain the working endgame baseline; companion participation and
+biographical consequence remain distinct evidence. Epoch IX is current.
 
 Earlier Endgame Atlas PR work is retained as evidence/input for this epoch. Its age or existence does not make it automatically canonical or merge-worthy.
 
@@ -335,6 +334,12 @@ Reconcile older Endgame experiments against the current product thesis and scale
 ### Epoch IX — Production Breadth
 
 **Purpose:** expand proven grammars into release-scale content.
+
+**State:** **CURRENT EPOCH from 2026-12-11.** Owner-adopted in the Episode 66
+mission; see [Epoch IX transition](epoch-ix-transition.md). Scale A is the active
+frontier; Scale B and C are retained/composed; Scale D is held. The finite program is
+one complete Tideweave Saga (Episode 66) plus one additional production proof and a
+release-shaped coherence pass, selected by DSR. The epoch is not closed.
 
 Only after prior epochs establish their reusable patterns should the repository substantially increase:
 
@@ -355,12 +360,12 @@ This includes the retained Package-8 / FP-001 field-qualification responsibility
 
 The present construction state is interpreted qualitatively as:
 
-- **Scale A — World & Content Breadth:** **HELD** — sufficient for the bounded
-  second-region test under reconciled Epoch VII.
-- **Scale B — System & Build Depth:** **ACTIVE FRONTIER** under Epoch VIII, bounded
-  to the Rift Echo veteran adventure and the reuse of accumulated build/biography.
-- **Scale C — World Continuity & Consequence:** **RETAINED / EXERCISED** through the
-  restored Causeway and Tideweave coordination; reconciled under Epoch VI.
+- **Scale A — World & Content Breadth:** **ACTIVE FRONTIER** under Epoch IX; one
+  complete Tideweave Saga is the first production proof.
+- **Scale B — System & Build Depth:** **RETAINED** (endgame choices, equipment,
+  preparation); no new treadmill.
+- **Scale C — World Continuity & Consequence:** **RETAINED / EXERCISED** through
+  restored Causeway/Archive/Tideweave and later-life consequences.
 - **Scale D — Playable Integration & Social Scope:** reconciled 2026-12-10 for the
   bounded local co-op path; **HOLD**.
 
@@ -375,7 +380,11 @@ C — consequential Living Restoration/history (reconciled)
         ↓
 A — one materially distinct second region (reconciled)
         ↓
-B — endgame reuse of accumulated build and biography (CURRENT)
+B — endgame reuse of accumulated build and biography (reconciled)
+        ↓
+A — production breadth: complete Tideweave Saga (CURRENT)
+        ↓
+one additional production proof (not automatically started)
 ```
 
 This is a current strategic direction, not an irrevocable schedule. New evidence may warrant a different frontier.
