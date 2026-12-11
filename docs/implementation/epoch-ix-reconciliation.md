@@ -4,7 +4,7 @@
 under its adopted six-clause exit condition. This is **not** a human qualification,
 release approval, production-polish claim or Epoch X authorization.
 
-**Verified runtime/tests head:** `47be41df15ed4344dfd71c6e1da2f944ea77b93c`
+**Verified runtime/tests head:** `565879fcf46f0e855d28d6869c82041c2f5da7fe`
 (`VERIFY_OK`, `WORKTREE_DIRTY=false`, 96 registered invocations, 0 failed markers;
 receipt `docs/assets/epoch-ix-final-verify/receipt.txt`).
 

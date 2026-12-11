@@ -1,7 +1,7 @@
 Epoch IX final product-experience integration — exact-head local verifier receipt
 
 command: ./scripts/verify.ps1 (Windows, bundled Godot 4.7.2.stable.official.ed1daf0bf)
-CANDIDATE_SHA=47be41df15ed4344dfd71c6e1da2f944ea77b93c
+CANDIDATE_SHA=565879fcf46f0e855d28d6869c82041c2f5da7fe
 WORKTREE_DIRTY=false
 registered check invocations: 96
 failed markers: 0
@@ -18,12 +18,12 @@ Episode 67 / final integration checks in this run:
   EP67_RECORD_OK mature=false
   EP67_DISCLOSURE_OK mode=custody
   EP67_WAVE_OK index=0..2
-  EP67_WARNING_SET_OK abilities=12 companions=108 damage=1103.0
+  EP67_WARNING_SET_OK abilities=12 companions=107 damage=1103.0
   EP67_BASELINE_OK
   EP67_RECORD_OK mature=false
   EP67_DISCLOSURE_OK mode=public
   EP67_WAVE_OK index=0..3
-  EP67_WARNING_SET_OK abilities=18 companions=178 damage=1831.0
+  EP67_WARNING_SET_OK abilities=19 companions=178 damage=1831.0
   EP67_PUBLIC_OK
   EP67_WARNING_TRAVELS_OK
 - smoke_ep67_even_hand_authority.gd
