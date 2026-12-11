@@ -1,0 +1,65 @@
+Epoch IX final product-experience integration — exact-head local verifier receipt
+
+command: ./scripts/verify.ps1 (Windows, bundled Godot 4.7.2.stable.official.ed1daf0bf)
+CANDIDATE_SHA=47be41df15ed4344dfd71c6e1da2f944ea77b93c
+WORKTREE_DIRTY=false
+registered check invocations: 96
+failed markers: 0
+VERIFY_OK
+VERIFY_EXIT=0
+
+Episode 67 / final integration checks in this run:
+- play_ep67_warning_travels.gd
+  EP67_RECORD_OK mature=true
+  EP67_DISCLOSURE_OK mode=layered
+  EP67_WAVE_OK index=0..2
+  EP67_WARNING_SET_OK abilities=6 companions=55 damage=572.0
+  EP67_LATER_LIFE_OK navigator=true
+  EP67_RECORD_OK mature=false
+  EP67_DISCLOSURE_OK mode=custody
+  EP67_WAVE_OK index=0..2
+  EP67_WARNING_SET_OK abilities=12 companions=108 damage=1103.0
+  EP67_BASELINE_OK
+  EP67_RECORD_OK mature=false
+  EP67_DISCLOSURE_OK mode=public
+  EP67_WAVE_OK index=0..3
+  EP67_WARNING_SET_OK abilities=18 companions=178 damage=1831.0
+  EP67_PUBLIC_OK
+  EP67_WARNING_TRAVELS_OK
+- smoke_ep67_even_hand_authority.gd
+  EP67_EVEN_HAND_AUTHORITY_OK protected_nonlethal=true dead_companion_rejected=true
+- smoke_ep67_warning_lifecycle.gd
+  EP67_WARNING_LIFECYCLE_OK profile_isolation=true title_reset=true
+  locked_fail_closed=true commit_once=true
+- playthrough_first_journey.gd
+  FIRST_JOURNEY_CONTINUE_OK
+  FIRST_JOURNEY_PLAYTHROUGH_OK (3/3, defeats=0)
+- Package 12 Silent Archive assembled scene smoke
+  PACKAGE_12_SECOND_SCENE_SMOKE_OK (no add_child teardown error; watchdog fail-closed)
+- First-journey title/completion/retry/topology, Episodes 28–66, Endgame Atlas,
+  Chronos, durable Hearth/equipment/History, Packages 11–35, co-op/replica checks:
+  retained and passing.
+
+Integrated journey evidence:
+- Completed First Journey → title Continue → Causeway → V Tideweave: observed.
+- Archive Compact → salvage record → Causeway → Tideweave warning: observed.
+- Warning public (4 responsibilities), custody (3), layered with Eira (3): observed.
+- One warning world-event History; no Saga milestones/Gold; navigator and later
+  route observed; warning lifecycle profile/title/lock behavior observed.
+- Atlas entry/return I, companion major O, adventure special U, X player major.
+- Four archived Saga histories and three authored Chronos rifts remain distinct.
+- Windowed captures under docs/assets/ep67-final-product (title, Archive record,
+  warning station, escort, later warning route). Presentation is primitive; no
+  human readability/balance/art claim.
+
+Epoch IX disposition:
+- Six adopted exit clauses satisfied at the construction ceiling.
+- Epoch IX reconciled as sufficiently constructed.
+- Epoch X — Field / Release Qualification recommended; FP-001-based bounded plan
+  prepared. Epoch X is NOT authorized or started.
+- No Episode 68; no release, publish or human qualification claimed.
+
+Remaining console noise: pre-existing ObjectDB/resource-leak reports at process exit,
+intentional negative ProfileStore JSON parse cases, one discipline-test
+profile-directory warning, and intentional co-op negative-parse cases. No failed
+marker and no newly introduced runtime/parse error in the final run.

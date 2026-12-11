@@ -5627,6 +5627,151 @@
         "revisit_when": "Owner selects the next responsibility.",
         "claim_ceiling": "No Episode 68 authorization."
       }
+    },
+    {
+      "id": "observation:epoch-ix-final-integration",
+      "kind": "observation",
+      "statement": "Epoch IX's final bounded product-experience integration connected the constructed content into one continuing life without a third production proof: post-First-Journey title orientation, an Archive-record-to-Tideweave warning discovery chain, public/custody/layered disclosure, a Warning navigator/crew later-life activity, and the connected First Journey Continue-to-Tideweave path. The work also corrected X/U interaction ownership, Job-inappropriate Hold the Line prompts, dead-companion brace participation, Chronos wording, incomplete-Saga recovery wording and enemy strike teardown.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-ix-final-product-integration.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-ix-final-product-integration.md",
+        "file:docs/assets/epoch-ix-final-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Epoch IX product integration.",
+        "primary_evidence": "96-check VERIFY_OK at 47be41d; FIRST_JOURNEY_CONTINUE_OK; EP67_PUBLIC_OK",
+        "original_outcome": "One connected continuing game at the construction ceiling.",
+        "revisit_when": "Field qualification is authorized.",
+        "claim_ceiling": "No human readability/balance/release claim."
+      }
+    },
+    {
+      "id": "observation:warning-lifecycle-authority",
+      "kind": "observation",
+      "statement": "WarningExpedition is now profile-scoped and title-reset; profile replacement cannot leak record/milestone state. Mid-expedition abandonment leaves no History; warning persistence fails closed and remains retryable; one successful commit writes exactly once. The warning station is blocked during Atlas/Chronos and an active Tideweave Saga. A separate lifecycle contract covers profile isolation, title reset, locked-profile fail-closed behavior and commit-once.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-ix-final-product-integration.md",
+      "evidence_refs": [
+        "file:tests/smoke_ep67_warning_lifecycle.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Bounded warning session.",
+        "primary_evidence": "EP67_WARNING_LIFECYCLE_OK profile_isolation=true title_reset=true locked_fail_closed=true commit_once=true",
+        "original_outcome": "No cross-character leakage or false completion.",
+        "revisit_when": "Another optional expedition needs transient state.",
+        "claim_ceiling": "One bounded session, not a framework."
+      }
+    },
+    {
+      "id": "observation:connected-continue",
+      "kind": "observation",
+      "statement": "The earned First Journey profile now continues from the completed title into the Causeway and reaches Tideweave through ordinary V travel without direct scene loading: FIRST_JOURNEY_CONTINUE_OK after FIRST_JOURNEY_PLAYTHROUGH_OK (3/3 Sagas, 0 defeats). This demonstrates the weakest constructed transition: completion to continuing regional activity.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-ix-final-product-integration.md",
+      "evidence_refs": [
+        "file:tests/playthrough_first_journey.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Continuing journey.",
+        "primary_evidence": "FIRST_JOURNEY_CONTINUE_OK",
+        "original_outcome": "Completion leads to the retained world.",
+        "revisit_when": "Human field journey is observed.",
+        "claim_ceiling": "Bot/structural, not human."
+      }
+    },
+    {
+      "id": "observation:presentation-evidence",
+      "kind": "observation",
+      "statement": "Windowed 1280x720 captures show the post-First-Journey title, Archive record acknowledgment, Warning disclosure station HUD, public escort and later warning route. Inspection found and corrected the warning station/Migrant School overlap, a competing Tide Assembly panel, a missing parent-HUD hint due child/parent ready order, and duplicated later-route heading text. Presentation remains primitive geometry/labels.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-ix-final-product-integration.md",
+      "evidence_refs": [
+        "file:docs/assets/ep67-final-product/01-title-continuing.png",
+        "file:docs/assets/ep67-final-product/03-warning-disclosure-station.png",
+        "file:docs/assets/ep67-final-product/04-warning-escort.png"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Representative presentation.",
+        "original_outcome": "Legible station/HUD/orientation at prototype ceiling.",
+        "revisit_when": "Human/visual qualification begins.",
+        "claim_ceiling": "Representative, prepared capture; no art/aesthetic claim."
+      }
+    },
+    {
+      "id": "lesson:product-integration",
+      "kind": "lesson",
+      "statement": "Product integration is distinct from adding content: the same constructed adventures became a coherent game through title orientation, an intelligible discovery chain, profile-scoped transient state, correct interaction ownership, an observable later-life consequence and a fail-closed evidence path. The weakest transitions (completion to Continue, Archive record to Tideweave warning, return after completion) were the highest-value work.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-ix-final-product-integration.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-ix-final-product-integration.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Construction methodology.",
+        "original_outcome": "Integration, not another adventure.",
+        "revisit_when": "A future epoch considers breadth vs integration.",
+        "claim_ceiling": "One epoch."
+      }
+    },
+    {
+      "id": "observation:verification-integrity-fix",
+      "kind": "observation",
+      "statement": "Package 12's Silent Archive assembled-scene smoke now sets the active scene, clears it before teardown and uses a 15-second watchdog that exits non-zero on incomplete execution. Enemy area/line/hook strikes and the Castellan heavy line guard against a null/freed current scene. The test passes without the prior add_child script error and fails closed.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-ix-final-product-integration.md",
+      "evidence_refs": [
+        "file:tests/smoke_package_12_second_scene.gd",
+        "file:game/scripts/runtime/enemy_actor.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Verification integrity.",
+        "primary_evidence": "PACKAGE_12_SECOND_SCENE_SMOKE_OK; no teardown error",
+        "original_outcome": "Fail-closed evidence.",
+        "revisit_when": "Another teardown failure appears.",
+        "claim_ceiling": "One affected smoke."
+      }
+    },
+    {
+      "id": "decision:epoch-ix-reconciled",
+      "kind": "decision",
+      "statement": "Epoch IX — Production Breadth is reconciled as sufficiently constructed under its six adopted exit clauses. The two production proofs are The Waters That Divide and The Warning That Travels; the final integration supplies the release-shaped coherence and connected product experience. Human qualification, production art and release readiness are not claimed.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-ix-reconciliation.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-ix-reconciliation.md",
+        "file:docs/assets/epoch-ix-final-verify/receipt.txt"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Epoch IX.",
+        "original_outcome": "Construction reconciled; not release-ready.",
+        "revisit_when": "Epoch X authorization.",
+        "claim_ceiling": "Construction, not human/release qualification."
+      }
+    },
+    {
+      "id": "decision:recommend-epoch-x",
+      "kind": "decision",
+      "statement": "Recommend Epoch X — Field / Release Qualification, using FP-001 and the existing qualification launcher, with a bounded matrix covering the First Journey baseline, Continue-to-Tideweave, complete and incomplete Tideweave Saga, Warning public/custody/layered paths and lifecycle, Atlas/Chronos entry-return, durability and recoverability. Do not start it, publish a release or initiate Episode 68 without explicit owner authorization.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-x-field-release-qualification-plan.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-x-field-release-qualification-plan.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Next epoch.",
+        "original_outcome": "Recommendation and plan only.",
+        "revisit_when": "Owner authorizes field qualification.",
+        "claim_ceiling": "No human evidence collected."
+      }
     }
   ],
   "relations": [
@@ -8925,6 +9070,62 @@
       "predicate": "learned_from",
       "object": "observation:ep63-portable-hearth",
       "evidence_refs": ["file:docs/implementation/episode-67-warning-that-travels.md"]
+    },
+    {
+      "id": "rel:final-integration-learned-from-ep67",
+      "subject": "observation:epoch-ix-final-integration",
+      "predicate": "learned_from",
+      "object": "observation:ep67-warning-adventure",
+      "evidence_refs": ["file:docs/implementation/epoch-ix-final-product-integration.md"]
+    },
+    {
+      "id": "rel:warning-lifecycle-learned-from-final",
+      "subject": "observation:warning-lifecycle-authority",
+      "predicate": "learned_from",
+      "object": "observation:epoch-ix-final-integration",
+      "evidence_refs": ["file:tests/smoke_ep67_warning_lifecycle.gd"]
+    },
+    {
+      "id": "rel:connected-continue-learned-from-final",
+      "subject": "observation:connected-continue",
+      "predicate": "learned_from",
+      "object": "observation:epoch-ix-final-integration",
+      "evidence_refs": ["file:tests/playthrough_first_journey.gd"]
+    },
+    {
+      "id": "rel:presentation-learned-from-final",
+      "subject": "observation:presentation-evidence",
+      "predicate": "learned_from",
+      "object": "observation:epoch-ix-final-integration",
+      "evidence_refs": ["file:docs/implementation/epoch-ix-final-product-integration.md"]
+    },
+    {
+      "id": "rel:product-integration-learned-from-final",
+      "subject": "lesson:product-integration",
+      "predicate": "learned_from",
+      "object": "observation:epoch-ix-final-integration",
+      "evidence_refs": ["file:docs/implementation/epoch-ix-final-product-integration.md"]
+    },
+    {
+      "id": "rel:verification-integrity-learned-from-final",
+      "subject": "observation:verification-integrity-fix",
+      "predicate": "learned_from",
+      "object": "observation:epoch-ix-final-integration",
+      "evidence_refs": ["file:tests/smoke_package_12_second_scene.gd"]
+    },
+    {
+      "id": "rel:epoch-ix-reconciled-learned-from-final",
+      "subject": "decision:epoch-ix-reconciled",
+      "predicate": "learned_from",
+      "object": "observation:epoch-ix-final-integration",
+      "evidence_refs": ["file:docs/implementation/epoch-ix-reconciliation.md"]
+    },
+    {
+      "id": "rel:recommend-epoch-x-learned-from-reconciliation",
+      "subject": "decision:recommend-epoch-x",
+      "predicate": "learned_from",
+      "object": "decision:epoch-ix-reconciled",
+      "evidence_refs": ["file:docs/implementation/epoch-x-field-release-qualification-plan.md"]
     }
   ]
 }

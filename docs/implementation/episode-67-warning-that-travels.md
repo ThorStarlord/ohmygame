@@ -1,8 +1,8 @@
 # Episode 67 — The Warning That Travels
 
 **Status:** implemented and verified at clean exact head
-`16785fcc3c0120dfc255c816feb834cbf5f4b1f5` (`VERIFY_OK`,
-`WORKTREE_DIRTY=false`, 95 registered invocations, 0 failed markers); receipt
+`47be41df15ed4344dfd71c6e1da2f944ea77b93c` (`VERIFY_OK`,
+`WORKTREE_DIRTY=false`, 96 registered invocations, 0 failed markers); receipt
 `docs/assets/ep67-verify/receipt.txt`. Epoch IX's second production proof is
 substantially realized; the release-shaped coherence pass has begun. No Episode 68 or
 Epoch X.
@@ -71,15 +71,23 @@ Completion writes one existing `world_event` History:
 `history.tideweave.warning_that_travels`, with disclosure mode and companion
 milestones in metadata. It does **not** grant Saga milestones, Gold, Hearth domains
 or mastery. A later visit shows `WarningPassageMarker` with the mode-specific public
-route/custody/layered arrangement. The warning is a continuing practical
-arrangement, not a new inventory.
+route/custody/layered arrangement and a **Warning Navigator + LaterWarningCrew**.
+The navigator can be consulted with L; the crew then takes the marked route. This is
+a modest observable later-life activity, not a new inventory or quest system.
 
-## 3 — Bounded session
+## 3 — Bounded session and lifecycle
 
 `WarningExpedition` is a transient, non-serialized autoload for this one adventure:
 record read, mode, milestone flags, crew-safe, stage. It is not a knowledge
 inventory, reputation system or world-state catalog. Durable recognition uses the
 existing History authority only.
+
+The session records the owning profile id. Profile replacement resets it; explicit
+return to title resets it; Atlas/Chronos and an active Tideweave Saga block the
+station. Mid-expedition abandonment leaves no History. Failed warning persistence
+remains retryable and does not mark the warning set. `smoke_ep67_warning_lifecycle`
+pins profile isolation, title reset, fail-closed locked-profile persistence and one
+committed History.
 
 ## 4 — Actual connected evidence
 
@@ -89,10 +97,12 @@ existing History authority only.
 - travels to the Silent Archive, reads the record, returns through the Causeway and
   travels to Tideweave using real markers;
 - mature case: prepared Eira/Sigrid relationship milestones (disclosed) → layered
-  warning, three actual escort responsibilities, warning set, one History, later
-  re-entry;
+  warning, three actual escort responsibilities, warning set, one History, navigator
+  consultation, later re-entry;
 - baseline case: no milestones → controlled custody, three responsibilities, no
-  layered option; no Saga/Gold progression from the warning.
+  layered option; no Saga/Gold progression from the warning;
+- public case: no milestones → public warning, four responsibilities, also no
+  Saga/Gold.
 
 Observed:
 
@@ -100,13 +110,18 @@ Observed:
 EP67_RECORD_OK mature=true
 EP67_DISCLOSURE_OK mode=layered
 EP67_WAVE_OK index=0..2
-EP67_WARNING_SET_OK abilities=6 companions=52 damage=542.0
-EP67_LATER_LIFE_OK
+EP67_WARNING_SET_OK abilities=6 companions=53 damage=548.0
+EP67_LATER_LIFE_OK navigator=true
 EP67_RECORD_OK mature=false
 EP67_DISCLOSURE_OK mode=custody
 EP67_WAVE_OK index=0..2
-EP67_WARNING_SET_OK abilities=12 companions=102 damage=1062.0
+EP67_WARNING_SET_OK abilities=10 companions=103 damage=1055.0
 EP67_BASELINE_OK
+EP67_RECORD_OK mature=false
+EP67_DISCLOSURE_OK mode=public
+EP67_WAVE_OK index=0..3
+EP67_WARNING_SET_OK abilities=16 companions=171 damage=1759.0
+EP67_PUBLIC_OK
 EP67_WARNING_TRAVELS_OK
 ```
 

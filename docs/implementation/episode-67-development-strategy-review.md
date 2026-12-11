@@ -1,8 +1,8 @@
 # Episode 67 Development Strategy Review
 
 **Status:** retained review for Epoch IX — Production Breadth. Clean exact-head
-verifier at `16785fcc3c0120dfc255c816feb834cbf5f4b1f5` (`VERIFY_OK`,
-`WORKTREE_DIRTY=false`, 95 registered invocations, 0 failed markers); receipt
+verifier at `47be41df15ed4344dfd71c6e1da2f944ea77b93c` (`VERIFY_OK`,
+`WORKTREE_DIRTY=false`, 96 registered invocations, 0 failed markers); receipt
 `docs/assets/ep67-verify/receipt.txt`. No human/release claim.
 
 ## Value
@@ -69,14 +69,18 @@ The finite program has:
    Even Hand protection/dead companions, tether overlap, warning progression
    leakage, warning context guard, HUD).
 
-Epoch IX is a **reconciliation candidate, not closed**. The release-shaped coherence
-work is begun but not complete: discoverability/onboarding, visual evidence, human
-readability and release qualification remain. The next warranted responsibility is a
-bounded **release-shaped coherence increment**, not Episode 68 or a third proof.
-Do not start it automatically.
+Epoch IX is **reconciled as sufficiently constructed**. The final product-experience
+integration completed the bounded release-shaped coherence work: post-First-Journey
+title orientation, Warning discovery/lifecycle and navigator/crew later life,
+public-warning exercise, U/X interaction correction, Job-appropriate Hold the Line,
+dead-companion brace correction, Chronos wording and Package 12 fail-closed evidence.
+See `docs/decisions/epoch-ix-reconciliation.md`. Epoch X — Field / Release
+Qualification is recommended, not started. Human readability/balance and release
+qualification remain deferred.
 
 ## Decision
 
 Preserve The Warning That Travels and The Waters That Divide as the Epoch IX
 production baseline. Do not generalize the warning session, add a knowledge
-inventory, or claim Epoch IX closure. No Episode 68/Epoch X.
+inventory or start Episode 68. Epoch IX construction is reconciled; Epoch X is a
+recommendation requiring explicit authorization.
