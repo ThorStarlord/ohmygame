@@ -5772,6 +5772,138 @@
         "revisit_when": "Owner authorizes field qualification.",
         "claim_ceiling": "No human evidence collected."
       }
+    },
+    {
+      "id": "observation:epoch-x-adopted",
+      "kind": "observation",
+      "statement": "Epoch X — Field / Release Qualification is adopted as the active frontier after Epoch IX construction reconciliation. It is not another content epoch and does not start Episode 68. Preparation preserves the FP-001/Package 8 authority and distinguishes construction completeness, qualification readiness, obtained human evidence, product-hypothesis support, release readiness and release authorization.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-x-field-release-qualification.md",
+      "evidence_refs": ["file:docs/implementation/epoch-x-field-release-qualification.md"],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Epoch X.",
+        "original_outcome": "Qualification active; no human evidence.",
+        "revisit_when": "Real human sessions are available.",
+        "claim_ceiling": "Preparation only."
+      }
+    },
+    {
+      "id": "observation:qualification-candidate",
+      "kind": "observation",
+      "statement": "A stable local qualification candidate was prepared at clean runtime/tests head 403e842 with 98 registered invocations, zero failed markers and VERIFY_OK, plus docs-only heads. Godot 4.7.2 is pinned; Start-Atlas-Qualification.cmd starts the actual game for participants; the source launcher is the current distribution because matching Windows export templates are absent. No binary or release was published.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-x-candidate-receipt.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-x-candidate-receipt.md",
+        "file:docs/assets/epoch-x-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Local candidate.",
+        "primary_evidence": "VERIFY_OK at 403e842; 98 checks; no export templates",
+        "original_outcome": "Reproducible local launch; no packaged release.",
+        "revisit_when": "Field/release qualification proceeds.",
+        "claim_ceiling": "No release readiness/authorization."
+      }
+    },
+    {
+      "id": "observation:profile-isolation",
+      "kind": "observation",
+      "statement": "Participant profiles are isolated by ATLAS_QUALIFICATION_SESSION_ID under user://qualification/<session>/profiles, with an optional disclosed checkpoint identity. The owner's live profile is not used. EPOCH_X_PROFILE_ISOLATION_OK owner_mtime_unchanged=true pins it; the windowed title launch and scenario rehearsal confirmed an isolated participant profile.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-x-qualification-readiness.md",
+      "evidence_refs": ["file:tests/smoke_epoch_x_profile_isolation.gd"],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Participant isolation.",
+        "primary_evidence": "EPOCH_X_PROFILE_ISOLATION_OK",
+        "original_outcome": "Owner save protected.",
+        "revisit_when": "Launcher/profile layout changes.",
+        "claim_ceiling": "Implemented/tested paths."
+      }
+    },
+    {
+      "id": "observation:instrument-rehearsal",
+      "kind": "observation",
+      "statement": "Automated rehearsal established only plumbing: prepare-only session creation, Counterguard scenario bootstrap, isolated profile, telemetry_counterguard.jsonl with run_started/run_ended on normal scene exit, disclosed checkpoint copy, and fail-closed validation (empty evidence -> QUALIFICATION_EVIDENCE_INCOMPLETE, strict exit 2). No human observation was supplied. The rehearsal cannot establish readability, enjoyment, balance or hypothesis support.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-x-qualification-readiness.md",
+      "evidence_refs": [
+        "file:tests/smoke_epoch_x_qualification_readiness.gd",
+        "file:docs/assets/epoch-x-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Qualification instruments.",
+        "primary_evidence": "EPOCH_X_QUALIFICATION_REHEARSAL_OK; incomplete validation",
+        "original_outcome": "Instruments execute; human boundary intact.",
+        "revisit_when": "Real session begins.",
+        "claim_ceiling": "No human/product claim."
+      }
+    },
+    {
+      "id": "observation:qualification-authority-recovered",
+      "kind": "observation",
+      "statement": "Retained qualification authority remains: FP-001/Package 8 receipt, four-Job launcher, observation capture, telemetry recorder, machine summary, evidence validation and reconciliation preparation. The Windows export script exists, but matching Godot 4.7.2 export templates are absent, so no exported binary was produced. The existing authority was extended rather than replaced.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-x-qualification-readiness.md",
+      "evidence_refs": ["file:docs/implementation/epoch-x-qualification-readiness.md"],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Qualification tools.",
+        "original_outcome": "Reuse plus bounded hardening.",
+        "revisit_when": "Export templates become available.",
+        "claim_ceiling": "No export package."
+      }
+    },
+    {
+      "id": "lesson:qualification-boundary",
+      "kind": "lesson",
+      "statement": "A green verifier, working launcher, telemetry and observation templates prove only that the process works. They cannot establish that playing is readable, enjoyable, balanced or meaningful. Qualification must stop at the genuine human-evidence boundary and must not let an autonomous agent impersonate a participant or synthesize observations.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-x-development-strategy-review.md",
+      "evidence_refs": ["file:docs/implementation/epoch-x-development-strategy-review.md"],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Evidence integrity.",
+        "original_outcome": "No synthetic human evidence.",
+        "revisit_when": "Human sessions are run.",
+        "claim_ceiling": "Process only."
+      }
+    },
+    {
+      "id": "lesson:prepared-checkpoints",
+      "kind": "lesson",
+      "statement": "Bounded targeted qualification can use prepared checkpoints, but they must be explicitly disclosed and never treated as the participant's earned biography. The launcher labels PREPARED_CHECKPOINT and the manifest records checkpoint_source/profile_id; observation templates require disclosure before play.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-x-human-handoff.md",
+      "evidence_refs": ["file:docs/implementation/epoch-x-human-handoff.md"],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Targeted sessions.",
+        "original_outcome": "Prepared state disclosed.",
+        "revisit_when": "Targeted human sessions begin.",
+        "claim_ceiling": "One local checkpoint rehearsal."
+      }
+    },
+    {
+      "id": "decision:human-evidence-pending",
+      "kind": "decision",
+      "statement": "Epoch X preparation is complete at the human-evidence boundary: no real participant was available, no observation field was populated, and no product hypothesis is supported. The next action is a real participant session using the handoff, followed by preserving and validating the evidence. No release, publication, external recruitment or Episode 68 is authorized. Epoch X remains active in preparation.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-x-human-handoff.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-x-human-handoff.md",
+        "file:docs/implementation/epoch-x-hypotheses.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Disposition.",
+        "original_outcome": "Stop at human boundary.",
+        "revisit_when": "Participant available.",
+        "claim_ceiling": "No qualification outcome."
+      }
     }
   ],
   "relations": [
@@ -9126,6 +9258,62 @@
       "predicate": "learned_from",
       "object": "decision:epoch-ix-reconciled",
       "evidence_refs": ["file:docs/implementation/epoch-x-field-release-qualification-plan.md"]
+    },
+    {
+      "id": "rel:epoch-x-learned-from-epoch-ix",
+      "subject": "observation:epoch-x-adopted",
+      "predicate": "learned_from",
+      "object": "decision:epoch-ix-reconciled",
+      "evidence_refs": ["file:docs/implementation/epoch-x-field-release-qualification.md"]
+    },
+    {
+      "id": "rel:candidate-learned-from-epoch-x",
+      "subject": "observation:qualification-candidate",
+      "predicate": "learned_from",
+      "object": "observation:epoch-x-adopted",
+      "evidence_refs": ["file:docs/implementation/epoch-x-candidate-receipt.md"]
+    },
+    {
+      "id": "rel:profile-isolation-learned-from-candidate",
+      "subject": "observation:profile-isolation",
+      "predicate": "learned_from",
+      "object": "observation:qualification-candidate",
+      "evidence_refs": ["file:tests/smoke_epoch_x_profile_isolation.gd"]
+    },
+    {
+      "id": "rel:rehearsal-learned-from-candidate",
+      "subject": "observation:instrument-rehearsal",
+      "predicate": "learned_from",
+      "object": "observation:qualification-candidate",
+      "evidence_refs": ["file:tests/smoke_epoch_x_qualification_readiness.gd"]
+    },
+    {
+      "id": "rel:authority-learned-from-candidate",
+      "subject": "observation:qualification-authority-recovered",
+      "predicate": "learned_from",
+      "object": "observation:qualification-candidate",
+      "evidence_refs": ["file:docs/implementation/epoch-x-qualification-readiness.md"]
+    },
+    {
+      "id": "rel:boundary-learned-from-rehearsal",
+      "subject": "lesson:qualification-boundary",
+      "predicate": "learned_from",
+      "object": "observation:instrument-rehearsal",
+      "evidence_refs": ["file:docs/implementation/epoch-x-development-strategy-review.md"]
+    },
+    {
+      "id": "rel:checkpoints-learned-from-rehearsal",
+      "subject": "lesson:prepared-checkpoints",
+      "predicate": "learned_from",
+      "object": "observation:instrument-rehearsal",
+      "evidence_refs": ["file:docs/implementation/epoch-x-human-handoff.md"]
+    },
+    {
+      "id": "rel:human-pending-learned-from-boundary",
+      "subject": "decision:human-evidence-pending",
+      "predicate": "learned_from",
+      "object": "lesson:qualification-boundary",
+      "evidence_refs": ["file:docs/implementation/epoch-x-human-handoff.md"]
     }
   ]
 }
