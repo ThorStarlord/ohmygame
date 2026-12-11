@@ -1,7 +1,7 @@
 # Epoch IX — Final Product Experience Integration
 
 **Status:** final bounded integration increment; no third production proof and no
-Episode 68. Clean exact-head verifier at `47be41df15ed4344dfd71c6e1da2f944ea77b93c`
+Episode 68. Clean exact-head verifier at `565879fcf46f0e855d28d6869c82041c2f5da7fe`
 (`VERIFY_OK`, `WORKTREE_DIRTY=false`, 96 registered invocations, 0 failed markers);
 receipt `docs/assets/epoch-ix-final-verify/receipt.txt`. Human qualification is not
 claimed.

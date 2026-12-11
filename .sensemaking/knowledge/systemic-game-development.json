@@ -5641,7 +5641,7 @@
       "epistemic_status": "observed",
       "attributes": {
         "scope": "Epoch IX product integration.",
-        "primary_evidence": "96-check VERIFY_OK at 47be41d; FIRST_JOURNEY_CONTINUE_OK; EP67_PUBLIC_OK",
+        "primary_evidence": "96-check VERIFY_OK at 565879f; FIRST_JOURNEY_CONTINUE_OK; EP67_PUBLIC_OK",
         "original_outcome": "One connected continuing game at the construction ceiling.",
         "revisit_when": "Field qualification is authorized.",
         "claim_ceiling": "No human readability/balance/release claim."

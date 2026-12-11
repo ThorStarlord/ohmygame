@@ -1,7 +1,7 @@
 # Episode 67 — The Warning That Travels: Pilot Evidence
 
 **Status:** clean exact-head verifier passed at
-`47be41df15ed4344dfd71c6e1da2f944ea77b93c` (`VERIFY_OK`,
+`565879fcf46f0e855d28d6869c82041c2f5da7fe` (`VERIFY_OK`,
 `WORKTREE_DIRTY=false`, 96 registered invocations, 0 failed markers); receipt
 `docs/assets/ep67-verify/receipt.txt`. Disposable profiles only; owner save untouched.
 
