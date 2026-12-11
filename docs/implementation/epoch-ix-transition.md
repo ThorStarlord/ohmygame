@@ -1,12 +1,13 @@
 # Epoch IX Transition — Production Breadth
 
 **Status:** ADOPTED 2026-12-11 by owner direction in the Episode 66 mission. Epoch
-VIII is reconciled and closed. Episode 66 begins Epoch IX; it does not authorize
-Episode 67. First production proof verified at clean head `3318ee8` (`VERIFY_OK`,
-`WORKTREE_DIRTY=false`, 93 registered invocations, 0 failed markers); receipt
-`docs/assets/ep66-verify/receipt.txt`. Episode 67 adds the second production proof
-(The Warning That Travels) and begins the release-shaped coherence pass. Epoch IX is
-a reconciliation candidate, not closed; no Episode 68/Epoch X.
+VIII is reconciled and closed. Episode 66 begins Epoch IX; Episode 67 adds the second
+production proof (The Warning That Travels) and the final product-experience
+integration completes the release-shaped coherence pass. **Epoch IX is reconciled as
+sufficiently constructed** at clean exact head `47be41d` (full verifier receipt
+recorded after the final integration commit). See
+`docs/decisions/epoch-ix-reconciliation.md`. Epoch X — Field / Release Qualification is
+recommended but not authorized or started. No Episode 68.
 
 ## Purpose
 

@@ -1,8 +1,8 @@
 # Episode 67 — The Warning That Travels: Pilot Evidence
 
 **Status:** clean exact-head verifier passed at
-`16785fcc3c0120dfc255c816feb834cbf5f4b1f5` (`VERIFY_OK`,
-`WORKTREE_DIRTY=false`, 95 registered invocations, 0 failed markers); receipt
+`47be41df15ed4344dfd71c6e1da2f944ea77b93c` (`VERIFY_OK`,
+`WORKTREE_DIRTY=false`, 96 registered invocations, 0 failed markers); receipt
 `docs/assets/ep67-verify/receipt.txt`. Disposable profiles only; owner save untouched.
 
 ## Verdict
@@ -25,8 +25,13 @@ EP67_DISCLOSURE_OK mode=custody
 EP67_WAVE_OK index=0..2
 EP67_WARNING_SET_OK abilities=12 companions=102 damage=1062.0
 EP67_BASELINE_OK
+EP67_PUBLIC_OK
 EP67_WARNING_TRAVELS_OK
 ```
+
+Lifecycle evidence: `EP67_WARNING_LIFECYCLE_OK profile_isolation=true
+title_reset=true locked_fail_closed=true commit_once=true`. Connected journey:
+`FIRST_JOURNEY_CONTINUE_OK`.
 
 ## Preparation (disclosed)
 
@@ -57,7 +62,11 @@ EP67_WARNING_TRAVELS_OK
    test asserts no Tideweave Saga milestones and no Gold added.
 7. **Later life:** return to Causeway and re-enter Tideweave; the
    `WarningPassageMarker` persists with mode-specific public/custody/layered
-   language.
+   language. A Warning Navigator can be consulted with L; the later crew then takes
+   the marked route.
+8. **Public path:** a third disposable profile exercises the four-responsibility
+   public warning; it is materially broader/earlier and more exposed than custody
+   or layered.
 
 ## What this establishes
 

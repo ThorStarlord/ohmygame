@@ -1,7 +1,7 @@
 # Episode 67 — Release-Shaped Coherence Pass
 
 **Status:** bounded coherence pass begun and verified at clean head `16785fc`
-(`VERIFY_OK`, `WORKTREE_DIRTY=false`, 95 registered invocations, 0 failed markers);
+(`VERIFY_OK`, `WORKTREE_DIRTY=false`, 96 registered invocations, 0 failed markers);
 receipt `docs/assets/ep67-verify/receipt.txt`. Not a full release qualification. The
 independent audit is `docs/analysis/2026-12-11-epoch-ix-coherence-review.md`.
 
@@ -32,9 +32,10 @@ independent audit is `docs/analysis/2026-12-11-epoch-ix-coherence-review.md`.
 
 ## Remaining coherence work
 
-- Onboarding/discoverability of the Archive record → Tideweave warning station.
-- Visual evidence for the warning route and companion contributions.
-- Human readability/balance of the disclosure choices and escort.
-- Full release qualification; Epoch IX remains a candidate, not closed.
-
-These are a bounded next responsibility, not Episode 68.
+The final Epoch IX product-experience integration addressed the construction-level
+items: post-First-Journey title orientation, Warning discovery chain and station HUD,
+public-warning exercise, navigator/crew later life, U/X interaction separation,
+Job-appropriate Hold the Line, dead-companion brace participation, Chronos wording,
+incomplete-Saga recovery and Package 12 fail-closed evidence. Human readability,
+balance, production art and release qualification remain field work for the
+recommended Epoch X — Field / Release Qualification. No Episode 68.
