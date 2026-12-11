@@ -1,8 +1,10 @@
 # Saga: Division in Tideweave Reach
 
-**Status:** selected Saga-shaped pressure for the Episode 62 bounded second-region
-slice. Division remains an exploratory canonical Concept; this is one regional,
-playable expression, not a full Saga or a new cosmology authority.
+**Status:** canonical regional Saga shape for **The Waters That Divide** (Epoch IX,
+Episode 66). The Episode 62 Compact pressure is the Saga's opening act, not a
+replacement. Division remains an exploratory canonical Concept; this is one regional,
+playable expression, not a new cosmology authority. First Journey remains its finite
+three-Saga contract.
 
 ## Concept
 
@@ -118,6 +120,70 @@ existing movement, guard, companion presence and interaction.
 - Future integration may gate a route, preparation or Hearth service on this
   History; this slice does not add such a system.
 
+## The Waters That Divide — full Saga
+
+After the Compact is renewed, the Reach can begin **The Waters That Divide**. The
+Compact event remains a world event; Saga mastery requires the playable sequence and
+its own `history.saga.tideweave_waters_divide`. A character who only completed the
+Episode 62–63 slice is not retroactively a Saga master.
+
+### Act I — The ordinary crossing
+
+The existing Morning Weave, portable Hearth, Migrant School, salvage crew and Tide
+Assembly are the introduction. The player sets a tow, hears the School's own lesson
+and learns that the Hearth is carried, not fixed.
+
+### Act II — Division escalates
+
+The Compact holds, but the Reach's tethers begin to fail. The Saga invitation at the
+Assembly opens a crossing in four escalating responsibilities:
+
+1. **Sift swarms at the Assembly** — the common table itself is tested.
+2. **The School raft** — a Rift Caller pressures the children's lesson; the School
+   tether is severed. The school remains competent; the link is what fails.
+3. **The salvage raft** — a Tidebound Warden anchors the salvage crew's independence;
+   the salvage tether severs. The crew still knows its work.
+4. **The Divided Channel** — the Hearth tether severs. The portable Hearth can still
+   keep its own fire, but the crossing loses its memory of why the crews move
+   together.
+
+Each wave has a different responsibility (swarm pressure, ranged knowledge pressure,
+stability/melee, mixed control). Restoring a tether is a positional interaction, not a
+damage check.
+
+### Act III — The Even Hand
+
+The Even Hand is no longer a distant image. It is a substantial boss whose protection
+is **cooperation**, not a health sponge:
+
+- while any of the three tethers is severed, or no companion is within range, the
+  Even Hand takes 15% damage and no stability progress;
+- when all three tethers are restored and a companion is close enough to act
+  together, it opens a bounded 5-second vulnerability window;
+- when the window closes, it severs one tether and the loop repeats;
+- every six seconds a separation pulse pushes party actors away, applies the existing
+  Fracture status and severs a tether that the pulse reaches;
+- it uses the existing line/area strike authority and the existing
+  `apply_external_push`, Combatant and Stability authority.
+
+The climax is therefore about **restoring the conditions of cooperation** while
+surviving the pressure: positioning, tether restoration, companion proximity,
+protective abilities and resource decisions. It is not a numerical endurance test.
+Different Jobs can contribute through their existing protective, stability,
+interrupt, healing and damage roles.
+
+### Resolution and Living Restoration
+
+The final wave writes the Saga History through the existing progression authority.
+The portable Hearth reaches Connected through the five existing Tideweave continuity
+domains (restored by the Saga's responsibilities; no domain is manufactured for a
+maximum indicator). Existing services become available, the School board teaches the
+crossing, and a **Saga Memorial** stands at the Assembly.
+
+On a later visit, the memorial, the School board, the connected Hearth and its
+services persist. The unselected tow remains a legitimate ledger choice. The Reach
+does not become a fixed town; the crossing is a practice carried by many hands.
+
 ## Avatar and imagery
 
 **The Even Hand** — two tall, mirrored white-gold halves with a bright seam, a crown
@@ -133,6 +199,8 @@ relational, and the world continues — which is the point.
 
 ## Claim ceiling
 
-This is one bounded, playable regional pressure. It does not establish Division as
-the next canonical Saga, define a full enemy roster, or claim that the slice is a
-complete Saga campaign.
+This is one complete regional Saga with a bounded Even Hand encounter, real
+progression/History authority and a later-life consequence. It does not establish
+Division as the next cosmology authority, a full enemy roster, a generic Saga
+framework or production art quality. First Journey remains three Sagas; Tideweave is
+a fourth, separate Saga.

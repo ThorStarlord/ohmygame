@@ -1,8 +1,9 @@
 # Epoch VIII Transition — Endgame Atlas
 
-**Status:** ADOPTED 2026-12-10 by owner direction. Epoch VII is reconciled and closed
-([reconciliation](epoch-vii-reconciliation.md)). Episode 64 begins Epoch VIII; it
-does **not** authorize Episode 65.
+**Status:** ADOPTED 2026-12-10 by owner direction; **RECONCILED and CLOSED
+2026-12-11** under [Epoch VIII reconciliation](epoch-viii-reconciliation.md). Epoch
+VII is reconciled and closed ([reconciliation](epoch-vii-reconciliation.md)). Epoch
+IX — Production Breadth is current.
 
 ## Purpose
 

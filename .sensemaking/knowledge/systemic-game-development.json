@@ -5338,6 +5338,152 @@
         "revisit_when": "Owner selects the next epoch.",
         "claim_ceiling": "No implementation authorization."
       }
+    },
+    {
+      "id": "observation:ep66-tideweave-saga",
+      "kind": "observation",
+      "statement": "Episode 66 composes Tideweave's complete Saga, The Waters That Divide. The Episode 62-63 slice is retained as the ordinary-life opening. Five new Saga milestones/packs escalate through Assembly Sift swarms, a School Rift Caller, a salvage Tidebound Warden, a channel Warden, and the Even Hand. Completion writes the separate history.saga.tideweave_waters_divide, connects the portable Hearth through its five existing domains, updates the Migrant School board, and raises an Assembly memorial. A Compact-only character has no Saga milestones and is not retroactively a Saga master; First Journey remains its explicit three-Saga contract.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-66-waters-divide.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-11-episode-66-waters-divide.md",
+        "file:docs/assets/ep66-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Tideweave complete Saga.",
+        "primary_evidence": "EP66_WATERS_DIVIDE_OK; 93-check VERIFY_OK",
+        "original_outcome": "A complete regional Saga with later-life consequence.",
+        "revisit_when": "A second production proof is selected.",
+        "claim_ceiling": "One Saga; no production-art/human claim."
+      }
+    },
+    {
+      "id": "lesson:boss-protects-relationship",
+      "kind": "lesson",
+      "statement": "The Even Hand is a stronger Division climax because it protects a relationship rather than a health bar. It takes 15% damage and no stability until all three tethers are restored and a companion is near; cooperation opens a bounded 5s window, and window/pulse sever a tether. The fight is about restoring the conditions of cooperation, not enduring a bigger number. Existing line/area/push/stability authority carries it without a new combat subsystem.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-66-waters-divide.md",
+      "evidence_refs": [
+        "file:game/scripts/runtime/even_hand_boss.gd",
+        "file:tests/smoke_ep66_even_hand.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Even Hand climax.",
+        "primary_evidence": "EP66_EVEN_HAND_OK protected=0.15 stability=none ...",
+        "original_outcome": "Cooperation-gated boss rather than endurance test.",
+        "revisit_when": "Another Division or cooperation boss is designed.",
+        "claim_ceiling": "One boss; primitive presentation."
+      }
+    },
+    {
+      "id": "observation:ep66-even-hand",
+      "kind": "observation",
+      "statement": "The Even Hand boss uses existing Combatant/Stability/line/area/push authority: protected 15% damage/no stability until three tethers + companion proximity; 5s vulnerable window; window close severs one tether; ~6s separation pulse pushes, applies Fracture and severs a reached tether. In the full Saga active run, the player restored tethers, opened cooperation, and defeated it with actual player/companion abilities (10 accepted player abilities, 128 companion abilities, 1382 actual damage). No direct health writes.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-11-episode-66-waters-divide.md",
+      "evidence_refs": [
+        "file:tests/play_ep66_waters_divide.gd",
+        "file:docs/assets/ep66-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Even Hand active play.",
+        "primary_evidence": "EP66_COOPERATION_OK; EP66_SAGA_CLIMAX_OK abilities=10 companions=128 damage=1382.0",
+        "original_outcome": "Cooperation mechanics exercised end to end.",
+        "revisit_when": "Human readability/balance is tested.",
+        "claim_ceiling": "One run; bot/prepared positioning."
+      }
+    },
+    {
+      "id": "observation:ep66-later-life",
+      "kind": "observation",
+      "statement": "After Saga completion, the portable Hearth is Connected through its existing five domains and existing services; the Migrant School board says the crossing is taught; the Assembly bears a Saga Memorial. Ordinary Causeway travel back and re-entry preserve the memorial, School board and Hearth state. Compact-only characters remain in the earlier slice state; no domain was manufactured for a maximum indicator.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-66-waters-divide.md",
+      "evidence_refs": [
+        "file:tests/play_ep66_waters_divide.gd",
+        "file:docs/world/saga-division-tideweave.md"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Tideweave Living Restoration/later life.",
+        "primary_evidence": "EP66_LATER_LIFE_OK",
+        "original_outcome": "Restoration visible on a later visit.",
+        "revisit_when": "A second Tideweave consequence is designed.",
+        "claim_ceiling": "One Saga; no production-art claim."
+      }
+    },
+    {
+      "id": "observation:epoch-viii-closed",
+      "kind": "observation",
+      "statement": "Epoch VIII is reconciled and closed under the bounded repository-runtime standard. Rift Echo's prepared complete route/bounded active combat, Echo Chorus's full active route, equipment/regional preparation, companion participation vs biographical consequence, non-destructive context/failure authority and first-clear idempotency are preserved as distinct evidence. The closure does not require another Rift run or every Corruption/Pinnacle/human qualification.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-viii-reconciliation.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-viii-reconciliation.md",
+        "file:docs/assets/ep65-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Epoch VIII.",
+        "original_outcome": "Closed; Epoch IX adopted.",
+        "revisit_when": "Do not reopen without contradictory evidence.",
+        "claim_ceiling": "Bounded evidence; no human claim."
+      }
+    },
+    {
+      "id": "observation:epoch-ix-active",
+      "kind": "observation",
+      "statement": "Epoch IX - Production Breadth is current with Scale A active, Scale B/C retained and composed, Scale D held. The finite program is one complete Tideweave Saga plus one additional production proof selected by DSR and a release-shaped coherence pass. It is not a quota of regions/Sagas/bosses/companions. Tideweave is the first production proof; Epoch IX is not closed.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-ix-transition.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-ix-transition.md",
+        "file:docs/implementation/construction-scale-and-roadmap-model.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Epoch IX.",
+        "original_outcome": "Active; first proof complete.",
+        "revisit_when": "The second production proof is selected.",
+        "claim_ceiling": "One proof; no epoch closure claim."
+      }
+    },
+    {
+      "id": "lesson:compact-not-mastery",
+      "kind": "lesson",
+      "statement": "A prior bounded regional event must not be silently promoted to Saga mastery. Tideweave's Compact remains a world event and prerequisite; the Saga has its own milestones and History. Characters who completed only the slice keep that accomplishment but are not retroactively Saga masters. This preserves earned progression while allowing the region to grow into a complete Saga.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-66-waters-divide.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-66-waters-divide.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Progression authority.",
+        "original_outcome": "Compact prerequisite, not mastery.",
+        "revisit_when": "Another slice is expanded into a Saga.",
+        "claim_ceiling": "One Saga; no schema change."
+      }
+    },
+    {
+      "id": "decision:next-production-proof",
+      "kind": "decision",
+      "statement": "The next warranted production responsibility is the second proof in Epoch IX's finite program: a second complete Saga content slice, a companion/civic arc with durable later-life consequence, or a region-breadth addition using established grammar. Select from concrete release-shaped value; do not start Episode 67 or a second proof automatically, do not generalize the Saga/tether director yet, and do not multiply content to fill a quota.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-66-development-strategy-review.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-66-development-strategy-review.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Epoch IX next work.",
+        "original_outcome": "Recommendation only.",
+        "revisit_when": "The owner selects the next responsibility.",
+        "claim_ceiling": "No Episode 67 authorization."
+      }
     }
   ],
   "relations": [
@@ -8510,6 +8656,69 @@
       "predicate": "learned_from",
       "object": "observation:ep65-context-authority",
       "evidence_refs": ["file:docs/implementation/episode-65-veterans-choice.md"]
+    },
+    {
+      "id": "rel:ep66-saga-learned-from-ep63",
+      "subject": "observation:ep66-tideweave-saga",
+      "predicate": "learned_from",
+      "object": "observation:ep63-portable-hearth",
+      "evidence_refs": ["file:docs/implementation/episode-66-waters-divide.md"]
+    },
+    {
+      "id": "rel:relationship-boss-learned-from-ep66",
+      "subject": "lesson:boss-protects-relationship",
+      "predicate": "learned_from",
+      "object": "observation:ep66-tideweave-saga",
+      "evidence_refs": ["file:docs/implementation/episode-66-waters-divide.md"]
+    },
+    {
+      "id": "rel:even-hand-learned-from-ep66",
+      "subject": "observation:ep66-even-hand",
+      "predicate": "learned_from",
+      "object": "lesson:boss-protects-relationship",
+      "evidence_refs": ["file:docs/pilots/2026-12-11-episode-66-waters-divide.md"]
+    },
+    {
+      "id": "rel:later-life-learned-from-ep66",
+      "subject": "observation:ep66-later-life",
+      "predicate": "learned_from",
+      "object": "observation:ep66-tideweave-saga",
+      "evidence_refs": ["file:docs/implementation/episode-66-waters-divide.md"]
+    },
+    {
+      "id": "rel:epoch-viii-closed-learned-from-ep65",
+      "subject": "observation:epoch-viii-closed",
+      "predicate": "learned_from",
+      "object": "observation:epoch-viii-reconciliation",
+      "evidence_refs": ["file:docs/implementation/epoch-viii-reconciliation.md"]
+    },
+    {
+      "id": "rel:epoch-ix-learned-from-epoch-viii",
+      "subject": "observation:epoch-ix-active",
+      "predicate": "learned_from",
+      "object": "observation:epoch-viii-closed",
+      "evidence_refs": ["file:docs/implementation/epoch-ix-transition.md"]
+    },
+    {
+      "id": "rel:compact-not-mastery-learned-from-ep66",
+      "subject": "lesson:compact-not-mastery",
+      "predicate": "learned_from",
+      "object": "observation:ep66-tideweave-saga",
+      "evidence_refs": ["file:docs/implementation/episode-66-waters-divide.md"]
+    },
+    {
+      "id": "rel:next-proof-learned-from-epoch-ix",
+      "subject": "decision:next-production-proof",
+      "predicate": "learned_from",
+      "object": "observation:epoch-ix-active",
+      "evidence_refs": ["file:docs/implementation/episode-66-development-strategy-review.md"]
+    },
+    {
+      "id": "rel:ep66-saga-learned-from-epoch-ix",
+      "subject": "observation:ep66-tideweave-saga",
+      "predicate": "learned_from",
+      "object": "observation:epoch-ix-active",
+      "evidence_refs": ["file:docs/implementation/episode-66-waters-divide.md"]
     }
   ]
 }

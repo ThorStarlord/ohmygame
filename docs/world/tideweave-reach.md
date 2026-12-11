@@ -1,8 +1,9 @@
 # Tideweave Reach — A Second-Region Conception
 
-**Status:** selected second-region candidate, designed and implemented as a bounded
-playable slice in Episode 62. This is regional design authority for the slice, not
-a full regional canon or a global encyclopedia.
+**Status:** selected second region, implemented as a bounded slice in Episode 62 and
+developed into the complete **Waters That Divide** Saga in Episode 66. This is
+regional design authority for the region, not a global encyclopedia or a quota for
+future regions.
 
 ## Considered regional conceptions
 
@@ -203,6 +204,7 @@ not carved stone.
 
 ## Claim ceiling
 
-This document designs one bounded region for a generative test. It does not claim a
-full campaign, a fixed regional history, a complete creature catalog, a production
-art target, or that Tideweave is the only valid second region.
+This document designs one materially distinct region and its complete regional Saga.
+It does not claim a fixed regional history, a complete creature catalog, a production
+art target, a generic Saga framework, or that Tideweave is the only valid second
+region. First Journey remains its finite three-Saga contract.
