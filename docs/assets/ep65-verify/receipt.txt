@@ -1,0 +1,68 @@
+Episode 65 exact-head local verifier receipt
+
+command: ./scripts/verify.ps1 (Windows, bundled Godot 4.7.2.stable.official.ed1daf0bf)
+CANDIDATE_SHA=b0236ca2f4e4616e3f757e91afb9f5fbc7754a92
+WORKTREE_DIRTY=false
+registered check invocations: 91
+failed markers: 0
+VERIFY_OK
+VERIFY_EXIT=0
+
+Episode 65 checks in this run:
+- res://tests/play_ep65_veteran_choice.gd
+  EP65_PREPARATION_OK equipment=bastion preparation=route_support
+  EP65_SELECTION_OK modifier=barrage difficulty=interlocked frozen=true
+  EP65_ACTIVE_COMBAT_OK abilities=6 companion_abilities=23 damage=290.0 enemies=4
+  EP65_ABORT_OK durable=true first_clear=false
+  EP65_CONTRAST_OK modifier=fracture difficulty=standard enemies=3 damage=225.0
+  EP65_VETERAN_CHOICE_OK
+- res://tests/smoke_ep65_context_authority.gd
+  EP65_CONTEXT_AUTHORITY_OK
+  atlas_refused_during_chronos=true chronos_refused_during_atlas=true
+  travel_refused_during_atlas=true abort_safe=true retry_preserved=true
+  title_context_clean=true journey_exit_clean=true
+  first_clear_idempotent=true durable_identity=true
+- res://tests/play_ep65_echo_chorus.gd
+  EP65_ECHO_CHORUS_OK first_clear=true lucid=true hush_pressure=true
+  split_asymmetric=true canonical_gate=true return=true replay_idempotent=true defeats=0
+
+Earlier continuity still passes:
+- EP64_VETERAN_COORDINATED_OK, EP64_VETERAN_BASELINE_OK, EP64_VETERAN_RETURN_OK
+- EP63_TIDEWEAVE_HEARTH_OK, EP63_MOSSBELL_OWNER_OK
+- EP62_TIDEWEAVE_REACH_OK, EP62_INTERACTION_OWNER_OK
+- EP61_COURAGE_TO_TRUST_OK, EP61_INTERACTION_OWNERSHIP_OK
+- EP60_TEACHING_INDEX_OK, EP59_* (archive herald, waykeeper, builds, disciplines)
+- EP58_RECOVERY_OK, EP57_*, EP56_*, EP55_TRAFFIC_OK, EP54_*
+- FIRST_JOURNEY_PLAYTHROUGH_OK (3/3, defeats=0), route/title/retry/completion
+- Package 11/12/13/15/16-35 and co-op/replica smokes.
+
+Construction:
+- Visible Rift modifier/difficulty selection at the Veteran Return station; practical
+  responsibility descriptions; effective configuration frozen for the attempt.
+- Bastion Focus + Route Support prepared through existing equipment/regional
+  authority; verified effective.
+- Actively played Barrage/Interlocked responsibility with real player/companion
+  input: 6 accepted player abilities, 23 companion abilities, 290 actual health
+  loss, 4 enemies. Fracture/Standard contrast: 3 enemies, 225 damage.
+- Abort before first clear writes no History/revision and preserves equipment/Hearth.
+- Echo Chorus composed end to end: Hushed pressure, Split asymmetry, canonical
+  gates, actual Herald combat, one Lucid first clear, return, idempotent replay.
+
+Authority corrections:
+- Chronos refuses while Atlas is active (B key and API); Atlas already refused during
+  Chronos.
+- Ordinary Saga travel refuses while Atlas is active with an explanatory prompt.
+- Retry return-to-title and Journey title/walk-home exits clear transient Atlas and
+  Chronos contexts; Retry still preserves the active attempt.
+- Atlas action remapped to O, away from the focus-reforge N key; HUD/presentation
+  agree.
+- No loss economy, co-op expansion, seasonal reset, entry fee, endless tier or second
+  equipment ladder.
+
+Runtime-integrity note:
+No Episode 65-specific `SCRIPT ERROR` or absolute-path teardown error appeared.
+Remaining console noise is pre-existing (enemy add_child during teardown, ObjectDB/
+resource leaks, intentional ProfileStore negative JSON cases, one discipline-test
+profile-directory warning) and does not change the exit status.
+
+Epoch VIII remains a reconciliation candidate; no Episode 66 or Epoch IX is started.
