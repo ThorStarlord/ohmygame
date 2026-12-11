@@ -2,9 +2,10 @@
 
 **Status:** CANONICAL SYSTEM OVERVIEW. Packages 26–33 were reconciled against the
 runtime and repaired in Episode 64; **Rift Echo is composed end to end as “A
-Veteran's Return.”** Echo Chorus data/reward authority is retained, but its scene
-presentation and full adventure are not composed. Product-depth extensions remain
-governed by explicit future decisions.
+Veteran's Return.”** **Echo Chorus is composed end to end in Episode 65** with its
+retained data/reward authority, a bounded hub selection surface, and a
+Hushed/Split presentation layer. Product-depth extensions remain governed by
+explicit future decisions.
 
 ## Purpose
 
@@ -101,7 +102,18 @@ This protects familiar geography as a stable mastery surface while allowing chal
 - Split Resonance removes opening Hushed and makes Choir/Scriptorium wing responsibilities more asymmetric;
 - first-clear History: history.atlas.silent_archive.echo_chorus;
 - reward entitlement: unlock.atlas.focus.lucid;
-- reward expression: Lucid Focus.
+- reward expression: Lucid Focus;
+- composed adventure: enter with **O** at the Silent Archive hub after Archive
+  mastery, select Hushed Pulse/Split Resonance and the Standard step at the hub
+  anchors, fight the five transformed responsibilities, receive the first-clear
+  History/unlock, return with **O**, and replay idempotently;
+- presentation: a bounded primitive Hushed veil or Split wing-spire layer, hidden
+  in ordinary Archive play;
+- Standard is the retained Archive step with no additional enemy overlay; no
+  second Archive difficulty tier was authored;
+- Resonant Focus is deliberately not a gate here: its interrupt bonus only feeds
+  the existing `interrupt_power > 0` checks, so it creates no distinct Echo
+  Chorus interruption window without a new magnitude threshold.
 
 ## Reward philosophy
 
@@ -176,7 +188,7 @@ Package 32 establishes exactly one bounded authored mastery step on Rift Echo:
 - no enemy-health or enemy-damage multiplier is introduced;
 - no difficulty-dependent reward, entry currency, or schema field is added.
 
-Difficulty selection is session-only, frozen at run entry, and recorded as first-clear History provenance.
+Difficulty selection is session-only, frozen at run entry, and recorded as first-clear History provenance. Echo Chorus exposes its retained Standard step as a visible hub anchor; it adds no second Archive mastery tier.
 
 Decision authority:
 

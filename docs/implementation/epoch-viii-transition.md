@@ -79,3 +79,8 @@ human qualification or release readiness are **not** required for this bounded e
 - Exact-head verification at `b7cad4d06e7b860bdf265b8f77a7d3f58ca70f35` (`VERIFY_OK`,
   `WORKTREE_DIRTY=false`, 88 registered invocations, 0 failed markers); receipt
   `docs/assets/ep64-verify/receipt.txt`.
+- Episode 65 adds the player-facing Rift choice/preparation/active combat, composes
+  Echo Chorus end to end, and corrects bidirectional context isolation/failure. Its
+  Epoch VIII reconciliation is a sufficiently-constructed candidate:
+  `docs/analysis/2026-12-10-epoch-viii-reconciliation.md`. It recommends Epoch IX —
+  Production Breadth subject to owner adoption and does not start it.

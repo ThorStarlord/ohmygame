@@ -5192,6 +5192,152 @@
         "revisit_when": "The owner selects the next bounded responsibility.",
         "claim_ceiling": "Recommendation only; no Episode 65."
       }
+    },
+    {
+      "id": "observation:ep65-rift-choice",
+      "kind": "observation",
+      "statement": "Episode 65 adds a player-facing Rift Echo selection surface at the restored Causeway's Veteran Return station. L cycles Fracture Echo/Rift Barrage, K cycles Standard Echo/Interlocked Trial, X toggles Tidewise when Tideweave's Compact + Hearth Connection exist, and O enters. The marker explains practical differences in responsibility terms (opening Fracture vs Bombardier-heavy packs; extra Hexer/Bombardier per pack). The active HUD/session matches the visible choice, and selection is rejected while an attempt is active, so the configuration is frozen. No generic modifier framework, tier ladder or reward multiplier.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-65-veterans-choice.md",
+      "evidence_refs": [
+        "file:game/scripts/world/veteran_return_station.gd",
+        "file:tests/play_ep65_veteran_choice.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Rift Echo challenge selection.",
+        "primary_evidence": "EP65_SELECTION_OK modifier=barrage difficulty=interlocked frozen=true",
+        "original_outcome": "Visible, frozen, effective veteran choice.",
+        "revisit_when": "Another Corruption or player-facing difficulty anchor is added.",
+        "claim_ceiling": "Rift Echo; one bounded surface."
+      }
+    },
+    {
+      "id": "lesson:choice-is-responsibility-not-affix",
+      "kind": "lesson",
+      "statement": "A meaningful endgame choice names and changes encounter responsibilities, not just a modifier label. Barrage removes opening Fracture but makes Bombardier-heavy packs; Interlocked adds a Hexer/Bombardier to every responsibility. The veteran can prepare differently (Bastion/Route Support) and read the effective difference. The selection must be frozen and visibly equal to the active configuration or it becomes a menu detached from play.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-65-veterans-choice.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-65-veterans-choice.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Endgame choice design.",
+        "original_outcome": "Responsibility-first selection.",
+        "revisit_when": "A new endgame choice is designed.",
+        "claim_ceiling": "One Corruption."
+      }
+    },
+    {
+      "id": "observation:ep65-active-combat",
+      "kind": "observation",
+      "statement": "The Episode 65 focused test actively plays a transformed Barrage/Interlocked approach responsibility through real player movement/basic/ability input and companion AI, with no direct health/enemy/free/complete commands. It records 6 accepted player abilities, 22-23 companion abilities, 290 actual enemy health loss and 4 enemies. A Fracture/Standard contrast produces 3 enemies and 225 damage. Bastion Focus (damage taken 0.96) and Route Support were prepared and verified. The abort writes no first clear/revision and preserves equipment/Hearth identity.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-10-episode-65-veterans-choice.md",
+      "evidence_refs": [
+        "file:tests/play_ep65_veteran_choice.gd",
+        "file:docs/assets/ep65-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Endgame active combat/preparation.",
+        "primary_evidence": "EP65_ACTIVE_COMBAT_OK abilities=6 companion_abilities=23 damage=290.0 enemies=4",
+        "original_outcome": "Meaningful actively played veteran encounter.",
+        "revisit_when": "A full actively played Rift route is attempted.",
+        "claim_ceiling": "One responsibility plus contrast; no human claim."
+      }
+    },
+    {
+      "id": "observation:ep65-context-authority",
+      "kind": "observation",
+      "statement": "Four context-transition defects were established and fixed in Episode 65: Chronos could open while Atlas was active; ordinary Saga travel was authorized while Atlas was active; return-to-title from Retry leaked Atlas/Chronos; Journey title/walk-home exits leaked Atlas. Chronos now refuses in process/API, travel refuses with a prompt, title/journey exits clear transient contexts, and Retry still preserves the active attempt. A fail-closed regression also verifies Atlas refusal during Chronos, non-destructive abort, frozen selection, defeat/retry, durable equipment/biography/Hearth, and first-clear idempotency.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-65-veterans-choice.md",
+      "evidence_refs": [
+        "file:tests/smoke_ep65_context_authority.gd",
+        "file:docs/assets/ep65-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Atlas/Chronos/travel/failure isolation.",
+        "primary_evidence": "EP65_CONTEXT_AUTHORITY_OK ... chronos_refused_during_atlas=true travel_refused_during_atlas=true",
+        "original_outcome": "Bidirectional non-destructive context isolation.",
+        "revisit_when": "A new context transition or exit is added.",
+        "claim_ceiling": "Existing context authority; no generic framework."
+      }
+    },
+    {
+      "id": "observation:ep65-echo-chorus",
+      "kind": "observation",
+      "statement": "Echo Chorus is composed end to end in the Silent Archive: hub selection of Hushed Pulse/Split Resonance and the Standard step, Hushed resource pressure at every encounter start, Split asymmetric Choir/Scriptorium packs, canonical gate identity, a bounded Hushed/Split environment, real player/companion Herald combat, exactly one Lucid History/unlock, return, and idempotent full Split replay (defeats=0). Ordinary Herald behavior and Archive knowledge authority are unchanged.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-65-veterans-choice.md",
+      "evidence_refs": [
+        "file:tests/play_ep65_echo_chorus.gd",
+        "file:docs/assets/ep65-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Second composed Corruption.",
+        "primary_evidence": "EP65_ECHO_CHORUS_OK first_clear=true lucid=true hush_pressure=true split_asymmetric=true canonical_gate=true return=true replay_idempotent=true defeats=0",
+        "original_outcome": "Echo Chorus adventure, not a Rift reskin.",
+        "revisit_when": "A third Corruption is designed.",
+        "claim_ceiling": "One Archive adventure; no human/visual claim."
+      }
+    },
+    {
+      "id": "lesson:resonant-not-forced",
+      "kind": "lesson",
+      "statement": "Earned Resonant Focus was intentionally not made an Echo Chorus gate. Its +4 interrupt bonus only feeds existing interrupt_power > 0 checks, and the Herald's knowledge-gated opening has no magnitude threshold; forcing a new threshold would alter ordinary Herald authority. A reward can remain meaningful build expression without being retrofitted as a mandatory key to every new context.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-65-veterans-choice.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-65-veterans-choice.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Resonant Focus/Echo Chorus.",
+        "original_outcome": "Intentional omission, no forced threshold.",
+        "revisit_when": "A distinct interruption opportunity is designed.",
+        "claim_ceiling": "One interaction; no new interrupt system."
+      }
+    },
+    {
+      "id": "observation:epoch-viii-reconciliation",
+      "kind": "observation",
+      "statement": "Epoch VIII is a sufficiently-constructed reconciliation candidate at the bounded repository-runtime class: Rift Echo and Echo Chorus are composed; Echo is actively played end to end; equipment/regional preparation/companions participate; first-clear/replay/failure authority is non-destructive and idempotent; Tidewise and Rift selection are accumulated practical consequences; bidirectional context isolation is fixed; exact-head verification is 91 checks with 0 failed markers. The bounded condition does not require every Corruption/modifier/Pinnacle/human qualification.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-viii-reconciliation.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-viii-reconciliation.md",
+        "file:docs/assets/ep65-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Epoch VIII.",
+        "primary_evidence": "Seven clauses assessed; candidate.",
+        "original_outcome": "Reconciliation candidate, not automatically closed.",
+        "revisit_when": "Owner adopts/rejects the candidate.",
+        "claim_ceiling": "Bounded repository-runtime evidence."
+      }
+    },
+    {
+      "id": "decision:epoch-ix-candidate",
+      "kind": "decision",
+      "statement": "Recommend Epoch IX - Production Breadth as the next-frontier candidate, with Scale A active and Scale B/C retained, subject to owner adoption. The reusable endgame grammar now exists; the next question is release-scale content without diluting world/History authority. Do not start Episode 66 or Epoch IX automatically. If Epoch VIII continues, only a materially different Corruption or one bounded difficulty anchor is warranted, not a generic Atlas engine.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/epoch-viii-reconciliation.md",
+      "evidence_refs": [
+        "file:docs/implementation/epoch-viii-reconciliation.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Next frontier.",
+        "original_outcome": "Recommendation only.",
+        "revisit_when": "Owner selects the next epoch.",
+        "claim_ceiling": "No implementation authorization."
+      }
     }
   ],
   "relations": [
@@ -8301,6 +8447,69 @@
       "predicate": "learned_from",
       "object": "observation:epoch-vii-closed",
       "evidence_refs": ["file:docs/implementation/episode-64-veterans-return.md"]
+    },
+    {
+      "id": "rel:ep65-choice-learned-from-ep64",
+      "subject": "observation:ep65-rift-choice",
+      "predicate": "learned_from",
+      "object": "observation:ep64-tidewise-passage",
+      "evidence_refs": ["file:docs/implementation/episode-65-veterans-choice.md"]
+    },
+    {
+      "id": "rel:responsibility-choice-learned-from-ep65",
+      "subject": "lesson:choice-is-responsibility-not-affix",
+      "predicate": "learned_from",
+      "object": "observation:ep65-rift-choice",
+      "evidence_refs": ["file:docs/implementation/episode-65-veterans-choice.md"]
+    },
+    {
+      "id": "rel:active-combat-learned-from-ep65-choice",
+      "subject": "observation:ep65-active-combat",
+      "predicate": "learned_from",
+      "object": "observation:ep65-rift-choice",
+      "evidence_refs": ["file:docs/pilots/2026-12-10-episode-65-veterans-choice.md"]
+    },
+    {
+      "id": "rel:context-authority-learned-from-ep64",
+      "subject": "observation:ep65-context-authority",
+      "predicate": "learned_from",
+      "object": "observation:ep64-rift-echo-composed",
+      "evidence_refs": ["file:tests/smoke_ep65_context_authority.gd"]
+    },
+    {
+      "id": "rel:echo-learned-from-ep65-choice",
+      "subject": "observation:ep65-echo-chorus",
+      "predicate": "learned_from",
+      "object": "observation:ep65-rift-choice",
+      "evidence_refs": ["file:docs/implementation/episode-65-veterans-choice.md"]
+    },
+    {
+      "id": "rel:resonant-lesson-learned-from-echo",
+      "subject": "lesson:resonant-not-forced",
+      "predicate": "learned_from",
+      "object": "observation:ep65-echo-chorus",
+      "evidence_refs": ["file:docs/implementation/episode-65-veterans-choice.md"]
+    },
+    {
+      "id": "rel:epoch-viii-learned-from-ep65",
+      "subject": "observation:epoch-viii-reconciliation",
+      "predicate": "learned_from",
+      "object": "observation:ep65-active-combat",
+      "evidence_refs": ["file:docs/implementation/epoch-viii-reconciliation.md"]
+    },
+    {
+      "id": "rel:epoch-ix-learned-from-epoch-viii",
+      "subject": "decision:epoch-ix-candidate",
+      "predicate": "learned_from",
+      "object": "observation:epoch-viii-reconciliation",
+      "evidence_refs": ["file:docs/implementation/epoch-viii-reconciliation.md"]
+    },
+    {
+      "id": "rel:echo-learned-from-context-authority",
+      "subject": "observation:ep65-echo-chorus",
+      "predicate": "learned_from",
+      "object": "observation:ep65-context-authority",
+      "evidence_refs": ["file:docs/implementation/episode-65-veterans-choice.md"]
     }
   ]
 }
