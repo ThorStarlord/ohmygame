@@ -143,9 +143,9 @@ Assembly opens a crossing in four escalating responsibilities:
    tether is severed. The school remains competent; the link is what fails.
 3. **The salvage raft** — a Tidebound Warden anchors the salvage crew's independence;
    the salvage tether severs. The crew still knows its work.
-4. **The Divided Channel** — the Hearth tether severs. The portable Hearth can still
-   keep its own fire, but the crossing loses its memory of why the crews move
-   together.
+4. **The Divided Channel** — the Assembly tether severs. The common table can
+   still meet, but the crossing loses the shared obligation that made meeting
+   matter.
 
 Each wave has a different responsibility (swarm pressure, ranged knowledge pressure,
 stability/melee, mixed control). Restoring a tether is a positional interaction, not a

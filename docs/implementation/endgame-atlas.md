@@ -85,7 +85,7 @@ This protects familiar geography as a stable mastery surface while allowing chal
 - first-clear History: history.atlas.ruined_causeway.rift_echo;
 - reward entitlement: unlock.atlas.focus.resonant;
 - reward expression: Resonant Focus;
-- composed adventure: enter with **O** at the restored Causeway, fight the five
+- composed adventure: enter with **I** at the restored Causeway, fight the five
   transformed responsibilities, receive the first-clear History/unlock, return with
   O, and replay idempotently;
 - optional **Tidewise passage** when Tideweave's Compact and portable Hearth
@@ -103,10 +103,10 @@ This protects familiar geography as a stable mastery surface while allowing chal
 - first-clear History: history.atlas.silent_archive.echo_chorus;
 - reward entitlement: unlock.atlas.focus.lucid;
 - reward expression: Lucid Focus;
-- composed adventure: enter with **O** at the Silent Archive hub after Archive
+- composed adventure: enter with **I** at the Silent Archive hub after Archive
   mastery, select Hushed Pulse/Split Resonance and the Standard step at the hub
   anchors, fight the five transformed responsibilities, receive the first-clear
-  History/unlock, return with **O**, and replay idempotently;
+  History/unlock, return with **I**, and replay idempotently;
 - presentation: a bounded primitive Hushed veil or Split wing-spire layer, hidden
   in ordinary Archive play;
 - Standard is the retained Archive step with no additional enemy overlay; no

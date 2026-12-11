@@ -77,15 +77,15 @@ foci instead of stalling.
   `AtlasRiftEchoEnvironment` markers/lights only while the Corruption is active.
 - `VeteranReturnStation` at the restored camp reads the actual Profile:
   - sealed before Causeway mastery;
-  - “RIFT ECHO / O — Enter” when eligible;
-  - “VETERAN OF THE RIFT / O — Replay” after first clear;
+  - “RIFT ECHO / I — Enter” when eligible;
+  - “VETERAN OF THE RIFT / I — Replay” after first clear;
   - **Tidewise passage** option when Tideweave's `history.tideweave.compact_renewed`
     and the portable Hearth's `continuity.tideweave.connection` are present.
 - `CausewayAtlasAdventure` implements the optional practical opportunity: with the
   Tidewise passage selected, the approach responsibility is read in advance (trigger
   and gate removed) and a side passage opens to the bridge. Bridge, courtyard, elite
   and boss remain; the baseline run is unchanged and fully viable without it.
-- Return via O reloads the restored Causeway and clears session state; the camp marker
+- Return via I reloads the restored Causeway and clears session state; the camp marker
   still remembers the clear through History. No durable state is written by the
   station or the passage.
 
@@ -107,7 +107,7 @@ case, Tideweave Compact + three Hearth domains). It then:
    combatants;
 4. checks exactly one first-clear commit, History, Resonant unlock, and reforge/
    modifiers;
-5. returns with O and checks the veteran marker on the restored Causeway;
+5. returns with I and checks the veteran marker on the restored Causeway;
 6. re-enters and verifies replay idempotency (no revision/History change);
 7. repeats the complete baseline run without Tideweave (approach present, full route
    viable).
@@ -120,7 +120,7 @@ EP64_VETERAN_RETURN_OK
 
 ## Files
 
-- `project.godot` — `EndgameAtlas` autoload, `atlas_corruption` action (O).
+- `project.godot` — `EndgameAtlas` autoload, `atlas_corruption` action (I).
 - `game/scripts/content/encounter_catalog.gd` — authored Atlas packs.
 - `game/scripts/runtime/encounter_director.gd` — transformation/pressure/completion,
   canonical gate identity.

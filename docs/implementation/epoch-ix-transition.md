@@ -4,7 +4,9 @@
 VIII is reconciled and closed. Episode 66 begins Epoch IX; it does not authorize
 Episode 67. First production proof verified at clean head `3318ee8` (`VERIFY_OK`,
 `WORKTREE_DIRTY=false`, 93 registered invocations, 0 failed markers); receipt
-`docs/assets/ep66-verify/receipt.txt`.
+`docs/assets/ep66-verify/receipt.txt`. Episode 67 adds the second production proof
+(The Warning That Travels) and begins the release-shaped coherence pass. Epoch IX is
+a reconciliation candidate, not closed; no Episode 68/Epoch X.
 
 ## Purpose
 

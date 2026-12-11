@@ -5484,6 +5484,149 @@
         "revisit_when": "The owner selects the next responsibility.",
         "claim_ceiling": "No Episode 67 authorization."
       }
+    },
+    {
+      "id": "observation:ep67-warning-adventure",
+      "kind": "observation",
+      "statement": "Episode 67 composes The Warning That Travels, the second Epoch IX production proof. A Silent Archive salvage record establishes a hazard pattern; ordinary Causeway/Archive travel carries it to Tideweave; the Reach's warning station offers public warning, controlled custody, or (with Eira's Responsible Disclosure milestone) a layered public-route/restricted-annex warning. Sigrid's Shared Authority shelters the crew before movement. The player escorts a traveling crew through actual warning-only encounters and sets the channel warning. One world-event History records mode/milestones; no Saga mastery, Gold, Hearth domain or knowledge inventory. A later route marker persists.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-67-warning-that-travels.md",
+      "evidence_refs": [
+        "file:docs/pilots/2026-12-11-episode-67-warning-that-travels.md",
+        "file:docs/assets/ep67-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Interregional companion adventure.",
+        "primary_evidence": "EP67_WARNING_TRAVELS_OK; mature layered and baseline custody",
+        "original_outcome": "Second production proof with later-life warning route.",
+        "revisit_when": "Release-shaped coherence work is selected.",
+        "claim_ceiling": "One adventure; prepared milestones/positioning; no human claim."
+      }
+    },
+    {
+      "id": "lesson:companion-milestones-organize",
+      "kind": "lesson",
+      "statement": "Companion personal development is dramatically meaningful when it changes the organization of a response rather than adding a reward. Eira's Responsible Disclosure makes a layered public-route/restricted-annex warning available; Sigrid's Shared Authority shelters the crew before movement. Baseline controlled custody remains viable without either, so the milestone is not an automatic superior reward. Absent companions/milestones do not fabricate participation.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-67-warning-that-travels.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-67-warning-that-travels.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Companion dramatic expression.",
+        "original_outcome": "Milestones change organization, not reward.",
+        "revisit_when": "Another companion-led adventure is designed.",
+        "claim_ceiling": "Two milestones; one adventure."
+      }
+    },
+    {
+      "id": "observation:ep67-interregional",
+      "kind": "observation",
+      "statement": "The adventure makes ordinary travel consequential: the Lantern Vale archive record is read in the Silent Archive, then carried through the Causeway to Tideweave, and the later warning marker is reachable again by ordinary travel. Lantern Vale contributes archival pattern/interpretation; Tideweave contributes water/route/crew competence. Both are necessary; neither is decorative.",
+      "authority_kind": "document",
+      "authority_ref": "docs/pilots/2026-12-11-episode-67-warning-that-travels.md",
+      "evidence_refs": [
+        "file:tests/play_ep67_warning_travels.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Interregional dependency.",
+        "original_outcome": "Archive-to-water practical warning.",
+        "revisit_when": "Another interregional adventure is designed.",
+        "claim_ceiling": "One route; prepared positioning/travel."
+      }
+    },
+    {
+      "id": "observation:ep67-warning-consequence",
+      "kind": "observation",
+      "statement": "Warning completion writes exactly one existing world_event History with disclosure mode and companion milestone provenance. It grants no Tideweave Saga milestones, Gold, Hearth domains or mastery. Warning encounters use separate pack.warning.* compositions with records_progression=false. On re-entry, WarningPassageMarker shows the mode-specific public/custody/layered arrangement. The warning is a continuing practical arrangement, not a generic knowledge inventory.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-67-warning-that-travels.md",
+      "evidence_refs": [
+        "file:tests/play_ep67_warning_travels.gd",
+        "file:docs/assets/ep67-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Continuing consequence/authority.",
+        "original_outcome": "One world event, no Saga/reward inflation.",
+        "revisit_when": "A later warning use is designed.",
+        "claim_ceiling": "One adventure; no inventory/schema."
+      }
+    },
+    {
+      "id": "observation:ep67-coherence-fixes",
+      "kind": "observation",
+      "statement": "Episode 67's coherence pass corrected established consequential seams: Atlas/companion O key collision (Atlas now I), Even Hand protected-death (floor 1 HP), dead companion cooperation bypass, School tether/Migrant School station overlap, Saga wave/Assembly label mismatch, warning Saga-progression leakage, warning Atlas/Chronos context guard, and stale Tideweave M-mute HUD. Progression report four archived Sagas vs three Chronos rifts is retained as a truthful distinction. The pre-existing smoke_package_12_second_scene teardown errors remain recorded.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-67-coherence-pass.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-67-coherence-pass.md",
+        "file:tests/smoke_ep67_even_hand_authority.gd"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Release-shaped coherence.",
+        "primary_evidence": "EP67_EVEN_HAND_AUTHORITY_OK; 95-check VERIFY_OK",
+        "original_outcome": "Consequential defects fixed; remaining limits named.",
+        "revisit_when": "Human/visual/release qualification begins.",
+        "claim_ceiling": "Bounded pass; not release qualification."
+      }
+    },
+    {
+      "id": "observation:epoch-ix-candidate",
+      "kind": "observation",
+      "statement": "Epoch IX is a reconciliation candidate, not closed. The finite program now has two production proofs (The Waters That Divide Saga; The Warning That Travels) and a begun release-shaped coherence pass with consequential corrections. Remaining: discoverability/onboarding, visual evidence, human readability/balance and release qualification. The next warranted responsibility is a bounded coherence increment, not a third proof, Episode 68 or Epoch X.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-67-development-strategy-review.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-67-development-strategy-review.md",
+        "file:docs/assets/ep67-verify/receipt.txt"
+      ],
+      "epistemic_status": "observed",
+      "attributes": {
+        "scope": "Epoch IX.",
+        "original_outcome": "Candidate; not closed.",
+        "revisit_when": "Owner selects the coherence increment.",
+        "claim_ceiling": "Repository-runtime evidence; no human claim."
+      }
+    },
+    {
+      "id": "lesson:warning-not-saga",
+      "kind": "lesson",
+      "statement": "An ordinary expedition must not borrow Saga mastery. The warning adventure uses its own History and warning-only encounter packs; it grants no Tideweave Saga milestones, Gold, Hearth domains or mastery. Reusing Saga packs would have silently advanced the Saga in the background, so progression writing was explicitly disabled for warning encounters.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-67-warning-that-travels.md",
+      "evidence_refs": [
+        "file:game/scripts/runtime/encounter_director.gd",
+        "file:tests/play_ep67_warning_travels.gd"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Ordinary expedition authority.",
+        "original_outcome": "No Saga/reward inflation.",
+        "revisit_when": "Another optional expedition is designed.",
+        "claim_ceiling": "One adventure; no generic session."
+      }
+    },
+    {
+      "id": "decision:next-coherence-increment",
+      "kind": "decision",
+      "statement": "The next warranted responsibility is a bounded release-shaped coherence increment: onboarding/discoverability of the Archive-record-to-Tideweave warning chain, visual evidence for the warning route/companion contributions, and human-readable/qualified choice presentation. It should not add a third production proof, a generic adventure/knowledge framework, Episode 68 or Epoch X. Select and authorize explicitly.",
+      "authority_kind": "document",
+      "authority_ref": "docs/implementation/episode-67-development-strategy-review.md",
+      "evidence_refs": [
+        "file:docs/implementation/episode-67-development-strategy-review.md"
+      ],
+      "epistemic_status": "declared",
+      "attributes": {
+        "scope": "Next Epoch IX work.",
+        "original_outcome": "Recommendation only.",
+        "revisit_when": "Owner selects the next responsibility.",
+        "claim_ceiling": "No Episode 68 authorization."
+      }
     }
   ],
   "relations": [
@@ -8719,6 +8862,69 @@
       "predicate": "learned_from",
       "object": "observation:epoch-ix-active",
       "evidence_refs": ["file:docs/implementation/episode-66-waters-divide.md"]
+    },
+    {
+      "id": "rel:ep67-learned-from-ep66",
+      "subject": "observation:ep67-warning-adventure",
+      "predicate": "learned_from",
+      "object": "observation:ep66-tideweave-saga",
+      "evidence_refs": ["file:docs/implementation/episode-67-warning-that-travels.md"]
+    },
+    {
+      "id": "rel:companion-organization-learned-from-ep67",
+      "subject": "lesson:companion-milestones-organize",
+      "predicate": "learned_from",
+      "object": "observation:ep67-warning-adventure",
+      "evidence_refs": ["file:docs/implementation/episode-67-warning-that-travels.md"]
+    },
+    {
+      "id": "rel:interregional-learned-from-ep67",
+      "subject": "observation:ep67-interregional",
+      "predicate": "learned_from",
+      "object": "observation:ep67-warning-adventure",
+      "evidence_refs": ["file:docs/pilots/2026-12-11-episode-67-warning-that-travels.md"]
+    },
+    {
+      "id": "rel:warning-consequence-learned-from-ep67",
+      "subject": "observation:ep67-warning-consequence",
+      "predicate": "learned_from",
+      "object": "observation:ep67-warning-adventure",
+      "evidence_refs": ["file:docs/implementation/episode-67-warning-that-travels.md"]
+    },
+    {
+      "id": "rel:coherence-fixes-learned-from-audit",
+      "subject": "observation:ep67-coherence-fixes",
+      "predicate": "learned_from",
+      "object": "observation:ep67-interregional",
+      "evidence_refs": ["file:docs/implementation/episode-67-coherence-pass.md"]
+    },
+    {
+      "id": "rel:epoch-ix-candidate-learned-from-ep67",
+      "subject": "observation:epoch-ix-candidate",
+      "predicate": "learned_from",
+      "object": "observation:ep67-warning-adventure",
+      "evidence_refs": ["file:docs/implementation/episode-67-development-strategy-review.md"]
+    },
+    {
+      "id": "rel:warning-not-saga-learned-from-ep67",
+      "subject": "lesson:warning-not-saga",
+      "predicate": "learned_from",
+      "object": "observation:ep67-warning-consequence",
+      "evidence_refs": ["file:docs/implementation/episode-67-warning-that-travels.md"]
+    },
+    {
+      "id": "rel:next-coherence-learned-from-epoch-ix",
+      "subject": "decision:next-coherence-increment",
+      "predicate": "learned_from",
+      "object": "observation:epoch-ix-candidate",
+      "evidence_refs": ["file:docs/implementation/episode-67-development-strategy-review.md"]
+    },
+    {
+      "id": "rel:ep67-learned-from-ep63",
+      "subject": "observation:ep67-warning-adventure",
+      "predicate": "learned_from",
+      "object": "observation:ep63-portable-hearth",
+      "evidence_refs": ["file:docs/implementation/episode-67-warning-that-travels.md"]
     }
   ]
 }
