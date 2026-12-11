@@ -33,12 +33,38 @@ between participants or infer what someone "must" have felt.
 
 ### The Warning That Travels
 
+Record natural play before asking these questions. One disclosure route is a
+valid session; do not explain unplayed choices or require a second run merely
+to make the answers comparative.
+
 - How did they discover the Archive record and the reason to return?
-- Which disclosure did they choose, and why?
-- Did public/custody/layered feel materially different in timing, route and exposure?
-- Did the crew and companion contributions feel real? What did they notice?
-- Did the later navigator/crew activity register as a consequence?
+- Which choices did they notice? Which did they choose, and why?
+- What did they expect their choice to change? What did they actually notice
+  about when and where the crew traveled, their exposure and the party's work?
+- What did they do to protect the crew? What did the companions do without or
+  with intervention? What did the participant notice or rely on?
+- On a later visit, what did they notice about the navigator, crew or route?
+  Did they connect any of it to their earlier decision, without being told?
 - If they abandoned or were defeated, could they recover without confusion?
+
+Observer-only reconciliation (not a participant questionnaire):
+
+- Record offered versus noticed versus selected disclosure, actual route
+  played, and any prompt. Mark unplayed modes unassessed for this participant.
+- Record whether the Eira/Sigrid milestones and relevant companions were
+  present, earned in observed play, or supplied by a disclosed checkpoint.
+  A prepared option can establish comprehension of a present choice, not
+  recognition of an earned biography.
+- Separate enacted protection and durable History/navigation from the
+  participant's recognition of those consequences. Completion or a route
+  marker alone is not evidence of felt responsibility.
+- Compare timing, route and exposure only across separately recorded actual
+  encounters, noting differing milestones, Jobs, checkpoint conditions,
+  experience and observer prompts. Do not infer a preference or meaningful
+  contrast from completion, combat counts or an unplayed alternative. The
+  [construction report](episode-67-warning-that-travels.md) and
+  [Epoch X plan](epoch-x-field-release-qualification-plan.md#d-the-warning-that-travels)
+  describe the mechanically distinct routes, not participant experience.
 
 ### Companion personal development
 
