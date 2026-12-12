@@ -72,7 +72,7 @@ const en = {
     scenarioEngineOutput: "Engine output",
     scenarioOutputOmitted: "The retained output excerpt is bounded; the full engine output is not stored.",
     scenarioRuns: "Scenario runs",
-    scenarioNoRuns: "No scenario has run in this app session.",
+    scenarioNoRuns: "No scenario has run yet.",
     scenarioRunProvenance: "Engine run {{run}} · plugin {{version}}",
     scenarioExecuted: "Engine selection: {{selection}}",
     scenarioBaselines: "Regression baselines available: {{count}}.",

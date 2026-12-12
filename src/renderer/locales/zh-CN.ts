@@ -73,7 +73,7 @@ const zhCN: typeof en = {
     scenarioEngineOutput: "引擎输出",
     scenarioOutputOmitted: "保留的输出片段是有界的；完整引擎输出不会被存储。",
     scenarioRuns: "场景运行",
-    scenarioNoRuns: "本次应用会话中尚未运行任何场景。",
+    scenarioNoRuns: "尚未运行任何场景。",
     scenarioRunProvenance: "引擎运行 {{run}} · 插件 {{version}}",
     scenarioExecuted: "引擎选择：{{selection}}",
     scenarioBaselines: "可用回归基线截图：{{count}} 张。",
