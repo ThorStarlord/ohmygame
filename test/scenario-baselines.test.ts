@@ -1,0 +1,93 @@
+import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { adoptScenarioBaseline, ScenarioBaselineError } from "../src/daemon/scenario-baselines.js";
+import type { ScenarioCheckpoint } from "../src/shared/engine-observations.js";
+
+const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+const directories: string[] = [];
+
+function png(size = 64): string {
+  const buffer = Buffer.alloc(Math.max(24, size));
+  Buffer.from(PNG_SIGNATURE).copy(buffer, 0);
+  buffer.write("IHDR", 12, "ascii");
+  buffer.writeUInt32BE(1, 16);
+  buffer.writeUInt32BE(1, 20);
+  return buffer.toString("base64");
+}
+
+function checkpoint(overrides: Partial<ScenarioCheckpoint> = {}): ScenarioCheckpoint {
+  return {
+    id: "11111111-1111-4111-8111-111111111111",
+    runId: "22222222-2222-4222-8222-222222222222",
+    plugin: "thorstarlord/renpy",
+    scenario: "flow",
+    name: "scene/01",
+    file: "scene/01.png",
+    kind: "exploratory",
+    mode: "exploratory",
+    order: 0,
+    width: 1,
+    height: 1,
+    mediaType: "image/png",
+    bytes: 24,
+    capturedAt: 1,
+    retained: true,
+    data: png(),
+    ...overrides,
+  };
+}
+
+async function project(): Promise<{ id: string; workspacePath: string }> {
+  const directory = await mkdtemp(path.join(tmpdir(), "omg-baseline-"));
+  directories.push(directory);
+  return { id: "project-a", workspacePath: directory };
+}
+
+afterEach(async () => {
+  await Promise.all(directories.splice(0).map((directory) => rm(directory, { recursive: true, force: true })));
+});
+
+describe("Scenario baseline adoption", () => {
+  it("writes the exact checkpoint PNG into the default baseline folder", async () => {
+    const root = await project();
+    const source = checkpoint();
+    const result = await adoptScenarioBaseline(root, source);
+    expect(result).toMatchObject({
+      checkpointId: source.id,
+      runId: source.runId,
+      scenario: "flow",
+      checkpointName: "scene/01",
+      baselinePath: "tests/screenshots/scene/01.png",
+      bytes: Buffer.from(source.data!, "base64").length,
+    });
+    const written = await readFile(path.join(root.workspacePath, "tests", "screenshots", "scene", "01.png"));
+    expect(written.equals(Buffer.from(source.data!, "base64"))).toBe(true);
+  });
+
+  it("requires confirmation before replacing an existing baseline", async () => {
+    const root = await project();
+    const first = await adoptScenarioBaseline(root, checkpoint());
+    const replacement = checkpoint({ data: png(128) });
+    await expect(adoptScenarioBaseline(root, replacement)).rejects.toMatchObject({ statusCode: 409 });
+    await expect(adoptScenarioBaseline(root, replacement)).rejects.toBeInstanceOf(ScenarioBaselineError);
+    const adopted = await adoptScenarioBaseline(root, replacement, { confirmOverwrite: true });
+    expect(adopted.replaced).toMatchObject({ sha256: first.sha256, bytes: first.bytes });
+    const written = await stat(path.join(root.workspacePath, "tests", "screenshots", "scene", "01.png"));
+    expect(written.size).toBe(Buffer.from(replacement.data!, "base64").length);
+  });
+
+  it("refuses an absolute or parent baseline folder", async () => {
+    const root = await project();
+    await expect(adoptScenarioBaseline(root, checkpoint(), { baselineDirectory: "../outside" })).rejects.toMatchObject({ statusCode: 400 });
+    await expect(adoptScenarioBaseline(root, checkpoint(), { baselineDirectory: "C:/outside" })).rejects.toMatchObject({ statusCode: 400 });
+    await expect(adoptScenarioBaseline(root, checkpoint(), { baselineDirectory: "/outside" })).rejects.toMatchObject({ statusCode: 400 });
+  });
+
+  it("refuses a difference image and an evicted checkpoint", async () => {
+    const root = await project();
+    await expect(adoptScenarioBaseline(root, checkpoint({ kind: "difference" }))).rejects.toMatchObject({ statusCode: 409 });
+    await expect(adoptScenarioBaseline(root, checkpoint({ retained: false, data: undefined }))).rejects.toMatchObject({ statusCode: 410 });
+  });
+});

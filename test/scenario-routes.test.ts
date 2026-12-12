@@ -1,4 +1,7 @@
 import Fastify from "fastify";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { registerScenarioRoutes } from "../src/daemon/scenario-routes.js";
 import type { ProjectState } from "../src/shared/contracts.js";
@@ -52,7 +55,11 @@ function setup() {
 }
 
 const apps: ReturnType<typeof Fastify>[] = [];
-afterEach(async () => { await Promise.all(apps.splice(0).map((app) => app.close())); });
+const directories: string[] = [];
+afterEach(async () => {
+  await Promise.all(apps.splice(0).map((app) => app.close()));
+  await Promise.all(directories.splice(0).map((directory) => rm(directory, { recursive: true, force: true })));
+});
 
 describe("Scenario HTTP routes", () => {
   it("discovers engine scenarios and runs one explicitly", async () => {
@@ -123,5 +130,50 @@ describe("Scenario HTTP routes", () => {
     const response = await evictedApp.inject({ method: "GET", url: "/projects/evicted/scenario-checkpoints/evicted-1" });
     expect(response.statusCode).toBe(410);
     expect(response.json()).toEqual({ error: "That scenario checkpoint's image is no longer retained" });
+  });
+
+  it("writes a retained checkpoint as a baseline through the HTTP route", async () => {
+    const directory = await mkdtemp(path.join(tmpdir(), "omg-baseline-route-"));
+    directories.push(directory);
+    const realProject = { ...project, id: "baseline-project", workspacePath: directory };
+    const data = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).toString("base64");
+    const baselineCheckpoint = {
+      ...checkpoint,
+      id: "cp-baseline",
+      runId: "run-1",
+      scenario: "flow",
+      name: "scene/01",
+      file: "scene/01.png",
+      kind: "exploratory" as const,
+      data,
+    } as ScenarioCheckpoint;
+    const app = Fastify();
+    apps.push(app);
+    registerScenarioRoutes(app, {
+      projects: { get: (id) => id === realProject.id ? realProject : undefined },
+      playtests: {
+        discover: async () => discovery,
+        run: async () => run,
+        list: () => [],
+        find: (_id, checkpointId) => checkpointId === baselineCheckpoint.id ? summary : undefined,
+        checkpoint: () => baselineCheckpoint,
+      },
+    });
+    const first = await app.inject({
+      method: "POST", url: "/projects/baseline-project/scenario-checkpoints/cp-baseline/baseline", payload: {},
+    });
+    expect(first.statusCode).toBe(200);
+    expect(first.json()).toMatchObject({ baselinePath: "tests/screenshots/scene/01.png", checkpointId: "cp-baseline" });
+    const conflict = await app.inject({
+      method: "POST", url: "/projects/baseline-project/scenario-checkpoints/cp-baseline/baseline", payload: {},
+    });
+    expect(conflict.statusCode).toBe(409);
+    expect(conflict.json().error).toContain("confirm replacing");
+    const confirmed = await app.inject({
+      method: "POST", url: "/projects/baseline-project/scenario-checkpoints/cp-baseline/baseline",
+      payload: { confirmOverwrite: true },
+    });
+    expect(confirmed.statusCode).toBe(200);
+    expect(confirmed.json().replaced).toBeDefined();
   });
 });

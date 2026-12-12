@@ -76,6 +76,20 @@ export interface ScenarioCheckpoint extends ScenarioCheckpointSummary {
   data: string;
 }
 
+/** The exact checkpoint bytes written into a project's regression baseline folder. */
+export interface ScenarioBaselineAdoption {
+  checkpointId: string;
+  runId: string;
+  scenario: string;
+  checkpointName: string;
+  /** Project-relative path of the written baseline, using forward slashes. */
+  baselinePath: string;
+  bytes: number;
+  sha256: string;
+  /** The file that was replaced, when the caller confirmed an overwrite. */
+  replaced?: { sha256: string; bytes: number };
+}
+
 /** One scripted scenario execution and its checkpoint evidence. */
 export interface ScenarioRunSummary {
   id: string;

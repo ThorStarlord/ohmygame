@@ -42,14 +42,14 @@ Verified from the SDK source and real execution:
 - Screenshots are redirected to `game/.ohmygame-scenario/<runId>/screenshots` in the mirror, and the guard resolves every `screenshot` statement's real path. A path that leaves that controlled folder, including a `..` filename or a symlink/junction, fails the scenario before any file is written. This was verified with a real escape attempt against a linked root `tests/` directory: the run failed with the guard message, produced no checkpoint, and did not create the canonical file.
 - Only engine-created PNGs from that controlled directory are copied to the project's transient staging folder, `.ohmygame/scenario-runs/<runId>/checkpoints/`. The app resolves each staged file's real path and refuses one reached through a parent junction.
 - The app ingests those files into daemon memory, removes the staging copy, and retains bounded evidence. The plugin also prunes old staging runs when a direct plugin call leaves them.
-- Canonical source, player saves, persistent data, compiled artifacts and screenshot baselines are not promoted or overwritten by the app or by the screenshot mechanism. Project Python still runs with the user's authority and can write through linked resources; that is outside the screenshot guard.
+- Canonical source, player saves, persistent data, compiled artifacts and screenshot baselines are not promoted or overwritten by the app or by the screenshot mechanism, except for an explicit person-initiated "Use as baseline" action that writes one checkpoint file and confirms before replacing an existing baseline. Project Python still runs with the user's authority and can write through linked resources; that is outside the screenshot guard.
 
 The existing mirror is still path-based, not a filesystem sandbox. Project init code and testcases can write through linked root resources with the user's authority; player data under another name or through `config.extra_savedirs` remains outside its guarantees. A scenario run that needs a stronger sandbox is not claimed.
 
 ### Exploratory and regression modes
 
 - **Exploratory** runs in a fresh screenshot directory and keeps every `screenshot` result. A difference is expected and is not interpreted as a regression.
-- **Regression** copies the project's baseline PNGs from `tests/screenshots` (or an explicit safe project-relative folder) into the disposable run directory, then lets Ren'Py compare. Mismatches produce `.new` and `.diff` images and fail the scenario. The project's baselines are never modified.
+- **Regression** copies the project's baseline PNGs from `tests/screenshots` (or an explicit safe project-relative folder) into the disposable run directory, then lets Ren'Py compare. Mismatches produce `.new` and `.diff` images and fail the scenario. Regression itself never modifies the project's baselines; a person can explicitly accept a retained checkpoint as a baseline from the panel.
 - A matched baseline is not presented as a fresh checkpoint: the engine does not save a new image on a match, so the run reports the pass without treating the copied reference as a newly executed screenshot and warns that no new screenshots were produced.
 - A baseline folder that is a symbolic link, outside the project, larger than 512 files or 128 MiB, containing unsafe paths, or containing no usable PNG is refused. Screenshots without a matching baseline are marked `no-baseline` and warned about rather than treated as compared.
 - The engine's final report distinguishes passed, failed and skipped runs. A selected testsuite that executes no testcase is reported `skipped` and recorded as `unknown` in check history, not as a pass.
@@ -88,7 +88,7 @@ Problems & engine status now includes **Scenario playtests**:
 - The section appears only when the project has an active scenario-capable Ren'Py plugin.
 - Discover engine-registered scenarios explicitly; discovery is not run automatically on panel open.
 - Select a scenario, exploratory or regression mode, and a project-relative baseline folder in regression mode, then run it explicitly.
-- Read status, engine selection, available baseline count and folder, structured diagnostics, bounded engine output, and checkpoint warnings.
+- Read status, engine selection, available baseline count and folder, structured diagnostics, bounded engine output, and checkpoint warnings.\n- Accept a retained non-difference checkpoint as a regression baseline, with a confirmation step before replacing an existing file; the panel reports the written path.
 - View ordered checkpoints, including an explicit not-retained state. A cached image is not shown after its checkpoint is no longer retained.
 - Pick two retained checkpoints for before/after comparison; the view states whether the pair is comparable and why.
 - Ask the agent to inspect a specific run by its retained run ID.

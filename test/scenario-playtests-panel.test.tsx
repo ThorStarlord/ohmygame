@@ -196,3 +196,37 @@ it("does not keep showing a cached image after its checkpoint is no longer retai
   expect(container.querySelector("img")).toBeNull();
   expect(container.textContent).toContain("This image is not retained");
 });
+
+it("accepts a retained checkpoint as a baseline and confirms a replacement", async () => {
+  const changed = vi.fn();
+  const bodies: unknown[] = [];
+  let first = true;
+  const one = run({ id: "run-5", startedAt: 5, checkpointId: "checkpoint-5" });
+  const fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (String(input).endsWith("/baseline")) {
+      bodies.push(JSON.parse(String(init?.body)));
+      if (first) {
+        first = false;
+        return Response.json({ error: "A baseline already exists at tests/screenshots/scene-01.png; confirm replacing it." }, { status: 409 });
+      }
+      return Response.json({
+        checkpointId: "checkpoint-5", runId: "run-5", scenario: "flow", checkpointName: "scene/01",
+        baselinePath: "tests/screenshots/scene-01.png", bytes: 68, sha256: "abc",
+      });
+    }
+    return new Response("not found", { status: 404 });
+  });
+  vi.stubGlobal("fetch", fetch);
+  await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[one]} onChanged={changed} />));
+  await act(async () => {
+    [...container.querySelectorAll("button")].find((button) => button.textContent === "Use as baseline")!.click();
+  });
+  await vi.waitFor(() => expect(container.textContent).toContain("Replace existing baseline"));
+  await act(async () => {
+    [...container.querySelectorAll("button")].find((button) => button.textContent === "Replace existing baseline")!.click();
+  });
+  await vi.waitFor(() => expect(container.textContent).toContain("Baseline written to tests/screenshots/scene-01.png."));
+  expect(changed).toHaveBeenCalled();
+  expect(bodies[0]).toEqual({ baselineDirectory: "tests/screenshots" });
+  expect(bodies[1]).toEqual({ baselineDirectory: "tests/screenshots", confirmOverwrite: true });
+});

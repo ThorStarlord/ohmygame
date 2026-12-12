@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import type {
+  ScenarioBaselineAdoption,
   ScenarioCheckpoint,
   ScenarioCheckpointKind,
+  ScenarioCheckpointSummary,
   ScenarioDiscovery,
   ScenarioRunMode,
   ScenarioRunStatus,
@@ -77,6 +79,10 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
   const [images, setImages] = useState<Record<string, string>>({});
   const [viewing, setViewing] = useState<string>();
   const [imageError, setImageError] = useState<string>();
+  const [adopting, setAdopting] = useState<string>();
+  const [baselineConflict, setBaselineConflict] = useState<string>();
+  const [baselineNotice, setBaselineNotice] = useState<string>();
+  const [baselineError, setBaselineError] = useState<string>();
   const [beforeId, setBeforeId] = useState<string>();
   const [afterId, setAfterId] = useState<string>();
 
@@ -163,6 +169,34 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
     }
   }
 
+  async function adoptBaseline(checkpoint: ScenarioCheckpointSummary, confirmOverwrite = false) {
+    if (adopting) return;
+    setAdopting(checkpoint.id);
+    setBaselineError(undefined);
+    setBaselineNotice(undefined);
+    try {
+      const adopted = await request<ScenarioBaselineAdoption>(
+        `/projects/${encodeURIComponent(projectId)}/scenario-checkpoints/${encodeURIComponent(checkpoint.id)}/baseline`,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            ...(baselineDirectory.trim() ? { baselineDirectory: baselineDirectory.trim() } : {}),
+            ...(confirmOverwrite ? { confirmOverwrite: true } : {}),
+          }),
+        },
+      );
+      setBaselineConflict(undefined);
+      setBaselineNotice(t("engineObservations.scenarioBaselineSaved", { path: adopted.baselinePath }));
+      onChanged();
+    } catch (cause) {
+      const message = cause instanceof Error ? cause.message : String(cause);
+      setBaselineError(message);
+      setBaselineConflict(message.toLowerCase().includes("confirm replacing") ? checkpoint.id : undefined);
+    } finally {
+      setAdopting(undefined);
+    }
+  }
+
   return <section data-scenario-playtests="">
     <p><strong>{t("engineObservations.scenarios")}</strong></p>
     <p>{t("engineObservations.scenarioDiscoverHint")}</p>
@@ -186,10 +220,6 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
             <option value="regression">{t("engineObservations.scenarioModeRegression")}</option>
           </select>
         </label>
-        {mode === "regression" ? <label>{t("engineObservations.scenarioBaselineDirectory")}
-          <input value={baselineDirectory} maxLength={300} onChange={(event) => setBaselineDirectory(event.target.value)} />
-          <small>{t("engineObservations.scenarioBaselineHint")}</small>
-        </label> : null}
         <Button size="sm" disabled={running || !scenario} onClick={() => void runScenario()}>
           {running ? t("engineObservations.scenarioRunning") : t("engineObservations.scenarioRun")}
         </Button>
@@ -199,6 +229,13 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
     </> : null}
     {runError ? <p role="alert">{runError}</p> : null}
     {imageError ? <p role="alert">{imageError}</p> : null}
+    {baselineError ? <p role="alert">{baselineError}</p> : null}
+    {baselineNotice ? <p role="status">{baselineNotice}</p> : null}
+
+    <label>{t("engineObservations.scenarioBaselineDirectory")}
+      <input value={baselineDirectory} maxLength={300} onChange={(event) => setBaselineDirectory(event.target.value)} />
+      <small>{t("engineObservations.scenarioBaselineHint")}</small>
+    </label>
 
     <p><strong>{t("engineObservations.scenarioRuns")}</strong></p>
     {runs.length ? runs.map((run) => <details key={run.id} open={runs[0]?.id === run.id}>
@@ -222,9 +259,16 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
       {run.checkpoints.length ? run.checkpoints.map((checkpoint) => <div key={checkpoint.id}>
         <p>{checkpoint.order + 1}. {checkpoint.name} · {kindLabel(checkpoint.kind)} · {checkpoint.width}×{checkpoint.height}</p>
         {checkpoint.retained
-          ? <Button size="sm" variant="ghost" disabled={viewing === checkpoint.id} onClick={() => void viewCheckpoint(checkpoint.id)}>
+          ? <><Button size="sm" variant="ghost" disabled={viewing === checkpoint.id} onClick={() => void viewCheckpoint(checkpoint.id)}>
               {viewing === checkpoint.id ? t("engineObservations.scenarioViewing") : t("engineObservations.scenarioViewCheckpoint")}
             </Button>
+            {checkpoint.kind !== "difference" ? <Button size="sm" variant="ghost" disabled={adopting === checkpoint.id} onClick={() => void adoptBaseline(checkpoint)}>
+              {adopting === checkpoint.id ? t("engineObservations.scenarioBaselineSaving") : t("engineObservations.scenarioBaselineUse")}
+            </Button> : null}
+            {baselineConflict === checkpoint.id && checkpoint.kind !== "difference" ? <Button size="sm" onClick={() => void adoptBaseline(checkpoint, true)}>
+              {t("engineObservations.scenarioBaselineReplace")}
+            </Button> : null}
+          </>
           : <small>{t("engineObservations.scenarioEvicted")}</small>}
         {checkpoint.retained && images[checkpoint.id] ? <figure>
           <img src={`data:image/png;base64,${images[checkpoint.id]}`} alt={t("engineObservations.scenarioCheckpointAlt", { name: checkpoint.name })} style={{ maxWidth: "100%", height: "auto" }} />

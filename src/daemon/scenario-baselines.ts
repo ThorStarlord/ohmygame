@@ -1,0 +1,126 @@
+import { createHash, randomUUID } from "node:crypto";
+import { lstat, mkdir, readFile, realpath, rename, unlink, writeFile } from "node:fs/promises";
+import path from "node:path";
+import type { ProjectState } from "../shared/contracts.js";
+import type { ScenarioBaselineAdoption, ScenarioCheckpoint } from "../shared/engine-observations.js";
+
+const DEFAULT_BASELINE_DIRECTORY = "tests/screenshots";
+const MAX_FILE_BYTES = 16 * 1024 * 1024;
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+export interface AdoptScenarioBaselineInput {
+  baselineDirectory?: string;
+  confirmOverwrite?: boolean;
+}
+
+/** A refused baseline write with the HTTP status its route should use. */
+export class ScenarioBaselineError extends Error {
+  constructor(message: string, readonly statusCode: number) {
+    super(message);
+    this.name = "ScenarioBaselineError";
+  }
+}
+
+function normalizeDirectory(value: string | undefined): string {
+  const raw = value ?? DEFAULT_BASELINE_DIRECTORY;
+  if (typeof raw !== "string" || !raw.trim() || raw.length > 300)
+    throw new ScenarioBaselineError("A baseline folder must be a non-empty project-relative path.", 400);
+  const text = raw.replaceAll("\\", "/").replace(/\/+$/, "");
+  if (text === "." || text.startsWith("/") || /^[A-Za-z]:/.test(text) || text.includes("\0"))
+    throw new ScenarioBaselineError("The baseline folder must stay inside the project.", 400);
+  if (text.split("/").some((part) => !part || part === "." || part === ".." || /[\u0000-\u001f]/.test(part)))
+    throw new ScenarioBaselineError("The baseline folder must not contain empty, parent or control path segments.", 400);
+  return text;
+}
+
+function normalizeRelativeFile(value: string): string {
+  const text = value.replaceAll("\\", "/");
+  if (!text || text.startsWith("/") || /^[A-Za-z]:/.test(text) || text.includes("\0"))
+    throw new ScenarioBaselineError("The checkpoint file must be a project-relative path.", 400);
+  const parts = text.split("/");
+  if (parts.some((part) => !part || part === "." || part === ".." || /[\u0000-\u001f]/.test(part)))
+    throw new ScenarioBaselineError("The checkpoint file must not contain empty, parent or control path segments.", 400);
+  if (!text.toLowerCase().endsWith(".png") || text.toLowerCase().endsWith(".new.png") || text.toLowerCase().endsWith(".diff.png"))
+    throw new ScenarioBaselineError("Only a rendered PNG checkpoint can become a baseline.", 400);
+  return text;
+}
+
+function inside(root: string, target: string): boolean {
+  const relative = path.relative(root, target);
+  return relative !== "" && !relative.startsWith("..") && !path.isAbsolute(relative);
+}
+
+function sha256(bytes: Buffer): string {
+  return createHash("sha256").update(bytes).digest("hex");
+}
+
+/**
+ * Write one retained scenario checkpoint into the project's regression baseline
+ * folder. The operation is person-initiated, refuses escapes and links, and
+ * requires an explicit confirmation before replacing an existing file.
+ */
+export async function adoptScenarioBaseline(
+  project: Pick<ProjectState, "id" | "workspacePath">,
+  checkpoint: ScenarioCheckpoint,
+  input: AdoptScenarioBaselineInput = {},
+): Promise<ScenarioBaselineAdoption> {
+  if (checkpoint.kind === "difference")
+    throw new ScenarioBaselineError("A difference image is not a rendered frame and cannot become a baseline.", 409);
+  if (!checkpoint.retained || !checkpoint.data)
+    throw new ScenarioBaselineError("That checkpoint's image is no longer retained.", 410);
+  const directory = normalizeDirectory(input.baselineDirectory);
+  const relativeFile = normalizeRelativeFile(checkpoint.file);
+  const bytes = Buffer.from(checkpoint.data, "base64");
+  if (bytes.length === 0 || bytes.length > MAX_FILE_BYTES || !bytes.subarray(0, 8).equals(PNG_SIGNATURE))
+    throw new ScenarioBaselineError("That checkpoint's image is not a supported PNG within the baseline limit.", 409);
+
+  const root = await realpath(project.workspacePath).catch(() => undefined);
+  if (!root) throw new ScenarioBaselineError("The project folder does not exist.", 404);
+  const folder = path.join(root, directory);
+  const target = path.join(folder, relativeFile);
+  if (!inside(root, target)) throw new ScenarioBaselineError("The baseline path must stay inside the project.", 400);
+
+  await mkdir(folder, { recursive: true });
+  const realFolder = await realpath(folder).catch(() => undefined);
+  if (!realFolder || !(realFolder === root || inside(root, realFolder)))
+    throw new ScenarioBaselineError("The baseline folder resolves outside the project.", 400);
+  const resolvedTarget = path.join(realFolder, relativeFile);
+  if (!inside(realFolder, resolvedTarget))
+    throw new ScenarioBaselineError("The baseline file must stay inside its folder.", 400);
+  await mkdir(path.dirname(resolvedTarget), { recursive: true });
+
+  let replaced: ScenarioBaselineAdoption["replaced"];
+  try {
+    const existing = await lstat(resolvedTarget);
+    if (existing.isSymbolicLink() || !existing.isFile())
+      throw new ScenarioBaselineError("The baseline path must be a regular file, not a link or folder.", 409);
+    if (!input.confirmOverwrite)
+      throw new ScenarioBaselineError(
+        `A baseline already exists at ${directory}/${relativeFile}; confirm replacing it.`,
+        409,
+      );
+    replaced = { sha256: sha256(await readFile(resolvedTarget)), bytes: existing.size };
+  } catch (cause) {
+    if (cause instanceof ScenarioBaselineError) throw cause;
+    if ((cause as NodeJS.ErrnoException).code !== "ENOENT") throw cause;
+  }
+
+  const temporary = `${resolvedTarget}.${randomUUID()}.tmp`;
+  try {
+    await writeFile(temporary, bytes, { flag: "wx" });
+    await rename(temporary, resolvedTarget);
+  } catch (cause) {
+    await unlink(temporary).catch(() => undefined);
+    throw cause;
+  }
+  return {
+    checkpointId: checkpoint.id,
+    runId: checkpoint.runId,
+    scenario: checkpoint.scenario,
+    checkpointName: checkpoint.name,
+    baselinePath: `${directory}/${relativeFile}`,
+    bytes: bytes.length,
+    sha256: sha256(bytes),
+    ...(replaced ? { replaced } : {}),
+  };
+}

@@ -7,6 +7,7 @@ import type {
   ScenarioRunMode,
   ScenarioRunSummary,
 } from "../shared/engine-observations.js";
+import { adoptScenarioBaseline, ScenarioBaselineError } from "./scenario-baselines.js";
 
 export interface ScenarioRouteService {
   discover(project: ProjectState, signal?: AbortSignal): Promise<ScenarioDiscovery>;
@@ -62,6 +63,41 @@ export function registerScenarioRoutes(app: FastifyInstance, options: ScenarioRo
         }, abort.signal);
       } catch (cause) {
         return reply.code(409).send({ error: cause instanceof Error ? cause.message : String(cause) });
+      }
+    },
+  );
+
+  app.post<{
+    Params: { projectId: string; checkpointId: string };
+    Body: { baselineDirectory?: string; confirmOverwrite?: boolean };
+  }>(
+    "/projects/:projectId/scenario-checkpoints/:checkpointId/baseline",
+    {
+      schema: {
+        body: {
+          type: "object", additionalProperties: false,
+          properties: {
+            baselineDirectory: { type: "string", minLength: 1, maxLength: 300 },
+            confirmOverwrite: { type: "boolean" },
+          },
+        },
+      },
+    },
+    async (request, reply) => {
+      const project = options.projects.get(request.params.projectId);
+      if (!project) return reply.code(404).send({ error: "Project not found" });
+      const summary = options.playtests.find(project.id, request.params.checkpointId);
+      if (!summary) return reply.code(404).send({ error: "That scenario checkpoint is no longer retained" });
+      if (!summary.retained) return reply.code(410).send({ error: "That scenario checkpoint's image is no longer retained" });
+      try {
+        const checkpoint = options.playtests.checkpoint(project.id, request.params.checkpointId);
+        return await adoptScenarioBaseline(project, checkpoint, {
+          ...(request.body?.baselineDirectory ? { baselineDirectory: request.body.baselineDirectory } : {}),
+          ...(request.body?.confirmOverwrite === true ? { confirmOverwrite: true } : {}),
+        });
+      } catch (cause) {
+        const status = cause instanceof ScenarioBaselineError ? cause.statusCode : 409;
+        return reply.code(status).send({ error: cause instanceof Error ? cause.message : String(cause) });
       }
     },
   );
