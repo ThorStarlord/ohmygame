@@ -4288,6 +4288,7 @@ export function createApp(options: AppOptions = {}) {
       agentPlaytests.delete(key);
     }
     closePluginGame(project.id);
+    scenarioRuns.forget(project.id);
     await conversationImages.removeProject(project.id);
     await canvasStore.cancelProject(project.id);
     await canvasStore.waitForProject(project.id);

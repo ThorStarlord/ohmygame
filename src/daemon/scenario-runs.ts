@@ -454,7 +454,7 @@ export class ScenarioRuns {
         file,
         kind: kind as ScenarioCheckpointKind,
         mode: item.mode === "regression" ? "regression" : "exploratory",
-        order: integer(entry.order, 0, 0, MAX_CHECKPOINTS),
+        order: integer(entry.order, 0, 0, Number.MAX_SAFE_INTEGER),
         width,
         height,
         mediaType: "image/png",
@@ -506,6 +506,8 @@ export class ScenarioRuns {
       if (this.#projects.size >= this.#maxProjects) break;
       this.#projects.set(projectId, runs.slice(0, this.#maxRuns));
     }
+    for (const projectId of this.#projects.keys()) this.#enforceProjectBudget(projectId);
+    this.#enforceTotalBudget();
   }
 }
 

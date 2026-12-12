@@ -63,14 +63,28 @@ describe("Durable scenario-run evidence", () => {
     directories.push(directory);
     const data = png(128);
     const runs = new ScenarioRuns({ directory });
-    const summary = runs.add("project-a", input({ checkpoints: [checkpoint("first", 0, data)] }));
+    const summary = runs.add("project-a", input({ checkpoints: [checkpoint("first", 100, data)] }));
     await runs.flush();
 
     const restored = new ScenarioRuns({ directory });
     expect(restored.list("project-a")).toMatchObject([{ scenario: "sample", status: "passed" }]);
     const checkpointId = summary.checkpoints[0]!.id;
-    expect(restored.find("project-a", checkpointId)).toMatchObject({ name: "first", retained: true });
+    expect(restored.find("project-a", checkpointId)).toMatchObject({ name: "first", order: 100, retained: true });
     expect(restored.get("project-a", checkpointId)?.data).toBe(data);
+  });
+
+  it("removes a forgotten project and its images after a restart" , async () => {
+    const directory = await mkdtemp(path.join(tmpdir(), "omg-scenario-runs-"));
+    directories.push(directory);
+    const runs = new ScenarioRuns({ directory });
+    runs.add("project-a", input({ checkpoints: [checkpoint("first", 0)] }));
+    await runs.flush();
+    runs.forget("project-a");
+    await runs.flush();
+
+    const restored = new ScenarioRuns({ directory });
+    expect(restored.list("project-a")).toEqual([]);
+    expect(await readdir(path.join(directory, "images"))).toEqual([]);
   });
 
   it("keeps checkpoint metadata when the saved image is missing after restart", async () => {
