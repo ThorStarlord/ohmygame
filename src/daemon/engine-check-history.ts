@@ -157,9 +157,12 @@ export function compareReportedChecks(current: EngineCheck, previous: EngineChec
   return { previousRunId: previous.id, recurring, newlyReported: current.diagnostics.length - recurring, noLongerReported: previous.diagnostics.length - recurring };
 }
 
-/** Bounded, daemon-local evidence; never writes to the project or starts an engine. */
+/** Bounded engine-check evidence; PluginServices persists it outside the project and never starts an engine. */
 export class EngineCheckHistory {
   readonly #projects = new Map<string, EngineCheck[]>();
+
+  /** @param onChange - receives a detached snapshot after every mutation. */
+  constructor(private readonly onChange?: (projects: ReadonlyMap<string, EngineCheck[]>) => void) {}
 
   begin(folder: string, plugin: string, version: string, operation: EngineCheckOperation): string {
     const runs = this.#projects.get(folder) ?? [];
@@ -169,6 +172,7 @@ export class EngineCheckHistory {
     this.#projects.delete(folder);
     this.#projects.set(folder, runs);
     while (this.#projects.size > MAX_PROJECTS) this.#projects.delete(this.#projects.keys().next().value!);
+    this.#changed();
     return id;
   }
 
@@ -207,7 +211,10 @@ export class EngineCheckHistory {
   #settle(folder: string, id: string, patch: Partial<EngineCheck>): void {
     const runs = this.#projects.get(folder);
     const run = runs?.find((candidate) => candidate.id === id);
-    if (run?.status === "running") Object.assign(run, patch, { completedAt: now() });
+    if (run?.status === "running") {
+      Object.assign(run, patch, { completedAt: now() });
+      this.#changed();
+    }
   }
 
   read(folder: string): EngineCheck[] {
@@ -224,5 +231,35 @@ export class EngineCheckHistory {
     return runs;
   }
 
-  forget(folder: string): void { this.#projects.delete(folder); }
+  forget(folder: string): void {
+    if (!this.#projects.delete(folder)) return;
+    this.#changed();
+  }
+
+  /** Replace the retained history with validated records without re-persisting them. */
+  restore(projects: ReadonlyMap<string, EngineCheck[]>): void {
+    this.#projects.clear();
+    for (const [folder, runs] of projects) {
+      if (this.#projects.size >= MAX_PROJECTS) break;
+      this.#projects.set(folder, runs.slice(0, MAX_RUNS).map((run) => {
+        const restored = structuredClone(run);
+        if (restored.status !== "running") return restored;
+        return {
+          ...restored,
+          status: "unknown",
+          failure: "The app stopped before this check completed.",
+          completedAt: now(),
+        };
+      }));
+    }
+  }
+
+  /** A detached copy for persistence; callers never receive the live arrays. */
+  snapshot(): ReadonlyMap<string, EngineCheck[]> {
+    return structuredClone(new Map(this.#projects));
+  }
+
+  #changed(): void {
+    this.onChange?.(this.snapshot());
+  }
 }

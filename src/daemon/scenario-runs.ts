@@ -1,4 +1,7 @@
 import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { mkdir, readdir, rename, unlink, writeFile } from "node:fs/promises";
+import path from "node:path";
 import type {
   EngineDiagnostic,
   ScenarioCheckpoint,
@@ -23,6 +26,8 @@ const MAX_PROJECT_BYTES = 32 * 1024 * 1024;
 const MAX_TOTAL_BYTES = 128 * 1024 * 1024;
 const MAX_CHECKPOINTS = 40;
 const RUN_ID = /^[a-z0-9]{8,40}$/;
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const CHECKPOINT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const statuses = new Set<ScenarioRunStatus>([
   "passed", "failed", "skipped", "timed-out", "cancelled", "not-found", "invocation-error", "unknown",
@@ -47,6 +52,8 @@ export interface ScenarioRunsOptions {
   runs?: number;
   projectBytes?: number;
   totalBytes?: number;
+  /** When set, retain runs and checkpoint images in this directory across restarts. */
+  directory?: string;
 }
 
 export interface ScenarioRunInput {
@@ -142,12 +149,16 @@ export class ScenarioRuns {
   readonly #maxRuns: number;
   readonly #maxProjectBytes: number;
   readonly #maxTotalBytes: number;
+  readonly #directory: string | undefined;
+  #writes: Promise<void> = Promise.resolve();
 
   constructor(options: ScenarioRunsOptions = {}) {
     this.#maxProjects = options.projects ?? MAX_PROJECTS;
     this.#maxRuns = options.runs ?? MAX_RUNS;
     this.#maxProjectBytes = options.projectBytes ?? MAX_PROJECT_BYTES;
     this.#maxTotalBytes = options.totalBytes ?? MAX_TOTAL_BYTES;
+    this.#directory = options.directory;
+    if (this.#directory !== undefined) this.#restore(this.#readSync());
   }
 
   add(projectId: string, input: ScenarioRunInput): ScenarioRunSummary {
@@ -227,6 +238,7 @@ export class ScenarioRuns {
     while (this.#projects.size > this.#maxProjects) this.#projects.delete(this.#projects.keys().next().value!);
     this.#enforceProjectBudget(projectId);
     this.#enforceTotalBudget();
+    this.#changed();
     return runSummary(run);
   }
 
@@ -262,7 +274,13 @@ export class ScenarioRuns {
   }
 
   forget(projectId: string): void {
-    this.#projects.delete(projectId);
+    if (!this.#projects.delete(projectId)) return;
+    this.#changed();
+  }
+
+  /** Wait for queued evidence writes so shutdown keeps the latest run. */
+  async flush(): Promise<void> {
+    await this.#writes;
   }
 
   #enforceProjectBudget(projectId: string): void {
@@ -305,6 +323,191 @@ export class ScenarioRuns {
         delete checkpoint.data;
       }
     }
+  }
+
+  /** Queue one serialized snapshot; the latest write always wins. */
+  #changed(): void {
+    if (this.#directory === undefined) return;
+    const snapshot = structuredClone(this.#projects);
+    this.#writes = this.#writes
+      .then(() => this.#save(snapshot))
+      .catch((error: unknown) => {
+        console.warn(`Could not save scenario-run evidence: ${String(error)}`);
+      });
+  }
+
+  #metadataPath(): string {
+    return path.join(this.#directory!, "scenario-runs.json");
+  }
+
+  #imagesPath(): string {
+    return path.join(this.#directory!, "images");
+  }
+
+  /** Write metadata and retained images atomically, then prune images no run references. */
+  async #save(snapshot: ReadonlyMap<string, StoredRun[]>): Promise<void> {
+    const images = this.#imagesPath();
+    await mkdir(images, { recursive: true });
+    const referenced = new Set<string>();
+    const projects: Record<string, unknown> = {};
+    for (const [projectId, runs] of snapshot) {
+      projects[projectId] = runs.map((run) => ({
+        ...run,
+        checkpoints: run.checkpoints.map(({ data, ...checkpoint }) => {
+          const retained = data !== undefined;
+          if (data !== undefined) {
+            referenced.add(`${checkpoint.id}.png`);
+            return { ...checkpoint, retained, image: `${checkpoint.id}.png`, imageBytes: Buffer.from(data, "base64") };
+          }
+          return { ...checkpoint, retained };
+        }),
+      }));
+    }
+    // Write images before the metadata that references them, so a crash cannot
+    // publish metadata pointing at a missing file.
+    for (const runs of Object.values(projects) as Array<Array<{ checkpoints: Array<{ image?: string; imageBytes?: Buffer }> }>>) {
+      for (const run of runs) {
+        for (const checkpoint of run.checkpoints) {
+          if (checkpoint.image === undefined || checkpoint.imageBytes === undefined) continue;
+          await writeFile(path.join(images, checkpoint.image), checkpoint.imageBytes);
+          delete checkpoint.imageBytes;
+        }
+      }
+    }
+    const temporary = `${this.#metadataPath()}.${randomUUID()}.tmp`;
+    await writeFile(temporary, `${JSON.stringify({ version: 1, projects })}\n`, "utf8");
+    await rename(temporary, this.#metadataPath());
+    for (const entry of await readdir(images)) {
+      if (!entry.endsWith(".png") || referenced.has(entry)) continue;
+      await unlink(path.join(images, entry)).catch(() => undefined);
+    }
+  }
+
+  /** Read the durable store synchronously at startup; malformed evidence is ignored. */
+  #readSync(): Map<string, StoredRun[]> {
+    const restored = new Map<string, StoredRun[]>();
+    if (this.#directory === undefined) return restored;
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(readFileSync(this.#metadataPath(), "utf8"));
+    } catch {
+      return restored;
+    }
+    const top = parsed as { version?: unknown; projects?: unknown } | null;
+    if (!top || top.version !== 1 || !top.projects || typeof top.projects !== "object" || Array.isArray(top.projects)) return restored;
+    let totalBytes = 0;
+    for (const [projectId, values] of Object.entries(top.projects)) {
+      if (restored.size >= this.#maxProjects) break;
+      const key = text(projectId, 4_096);
+      if (!key || !Array.isArray(values)) continue;
+      const runs: StoredRun[] = [];
+      for (const value of values.slice(0, this.#maxRuns)) {
+        const run = this.#readRun(value, key, () => totalBytes);
+        if (run === undefined) continue;
+        runs.push(run);
+        totalBytes += run.checkpoints.reduce((sum, item) => sum + (item.data?.length ?? 0), 0);
+      }
+      if (runs.length > 0) restored.set(key, runs);
+    }
+    return restored;
+  }
+
+  #readRun(value: unknown, projectId: string, totalBytes: () => number): StoredRun | undefined {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+    const item = value as Record<string, unknown>;
+    const id = text(item.id, 40);
+    const plugin = text(item.plugin, 200);
+    const scenario = text(item.scenario, 200);
+    if (!id || !plugin || !scenario || typeof item.status !== "string" || !statuses.has(item.status as ScenarioRunStatus)) return undefined;
+    const checkpoints: StoredCheckpoint[] = [];
+    for (const raw of Array.isArray(item.checkpoints) ? item.checkpoints.slice(0, MAX_CHECKPOINTS) : []) {
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+      const entry = raw as Record<string, unknown>;
+      const checkpointId = text(entry.id, 40);
+      const name = text(entry.name, 300);
+      const file = text(entry.file, 300);
+      const kind = entry.kind;
+      if (!CHECKPOINT_ID.test(checkpointId) || !name || !file || typeof kind !== "string" || !kinds.has(kind as ScenarioCheckpointKind)) continue;
+      const width = integer(entry.width, 0, 1, 16_384);
+      const height = integer(entry.height, 0, 1, 16_384);
+      const bytes = integer(entry.bytes, 0, 1, MAX_IMAGE_BYTES);
+      const capturedAt = typeof entry.capturedAt === "number" && Number.isFinite(entry.capturedAt) ? entry.capturedAt : 0;
+      if (!width || !height || !bytes || !capturedAt || width * height > MAX_PIXELS) continue;
+      let data: string | undefined;
+      if (entry.retained === true) {
+        try {
+          const image = readFileSync(path.join(this.#imagesPath(), `${checkpointId}.png`));
+          data = image.length > 0 && image.length <= MAX_IMAGE_BYTES && image.subarray(0, 8).equals(PNG_SIGNATURE)
+            ? image.toString("base64")
+            : undefined;
+        } catch {
+          data = undefined;
+        }
+        if (data !== undefined && totalBytes() + data.length > this.#maxTotalBytes) data = undefined;
+      }
+      checkpoints.push({
+        id: checkpointId,
+        runId: id,
+        plugin,
+        scenario,
+        name,
+        file,
+        kind: kind as ScenarioCheckpointKind,
+        mode: item.mode === "regression" ? "regression" : "exploratory",
+        order: integer(entry.order, 0, 0, Number.MAX_SAFE_INTEGER),
+        width,
+        height,
+        mediaType: "image/png",
+        bytes,
+        capturedAt,
+        retained: data !== undefined,
+        ...(data !== undefined ? { data } : {}),
+      });
+    }
+    const diagnostics = parseScenarioDiagnostics(item.diagnostics);
+    const warnings = Array.isArray(item.checkpointWarnings)
+      ? item.checkpointWarnings.slice(0, MAX_WARNINGS).map(warning).filter(Boolean)
+      : [];
+    if (checkpoints.some((checkpoint) => !checkpoint.retained && checkpoint.bytes > 0)) {
+      warnings.push("A saved checkpoint image was unavailable after restart; its metadata remains.");
+    }
+    return {
+      id,
+      projectId,
+      plugin,
+      pluginVersion: text(item.pluginVersion, 100),
+      engineRunId: text(item.engineRunId, 40),
+      scenario,
+      ...(text(item.executedSelection, 200) ? { executedSelection: text(item.executedSelection, 200) } : {}),
+      mode: item.mode === "regression" ? "regression" : "exploratory",
+      status: item.status as ScenarioRunStatus,
+      startedAt: typeof item.startedAt === "number" && Number.isFinite(item.startedAt) ? item.startedAt : 0,
+      completedAt: typeof item.completedAt === "number" && Number.isFinite(item.completedAt) ? item.completedAt : 0,
+      exitCode: item.exitCode === null || (typeof item.exitCode === "number" && Number.isSafeInteger(item.exitCode)) ? item.exitCode as number | null : null,
+      timedOut: item.timedOut === true,
+      cancelled: item.cancelled === true,
+      ...(text(item.failure, MAX_MESSAGE) ? { failure: text(item.failure, MAX_MESSAGE) } : {}),
+      ...(text(item.baselineDirectory, 300) ? { baselineDirectory: text(item.baselineDirectory, 300) } : {}),
+      ...(typeof item.baselineFiles === "number" && Number.isSafeInteger(item.baselineFiles) ? { baselineFiles: item.baselineFiles } : {}),
+      checkpointOrder: "file-write-time",
+      checkpointLimitReached: item.checkpointLimitReached === true,
+      checkpointWarnings: warnings.slice(0, MAX_WARNINGS),
+      checkpoints,
+      diagnostics: diagnostics.diagnostics,
+      diagnosticsComplete: item.diagnosticsComplete === true && diagnostics.complete,
+      ...(text(item.outputExcerpt, MAX_OUTPUT) ? { outputExcerpt: text(item.outputExcerpt, MAX_OUTPUT) } : {}),
+      ...(item.outputOmitted === true ? { outputOmitted: true } : {}),
+    };
+  }
+
+  #restore(projects: Map<string, StoredRun[]>): void {
+    this.#projects.clear();
+    for (const [projectId, runs] of projects) {
+      if (this.#projects.size >= this.#maxProjects) break;
+      this.#projects.set(projectId, runs.slice(0, this.#maxRuns));
+    }
+    for (const projectId of this.#projects.keys()) this.#enforceProjectBudget(projectId);
+    this.#enforceTotalBudget();
   }
 }
 
