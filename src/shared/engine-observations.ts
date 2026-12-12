@@ -215,7 +215,8 @@ export function isNativeWindowCaptureInput(value: unknown): value is NativeWindo
 export interface EngineObservationSnapshot {
   projectId: string;
   observedAt: number;
-  historyRetention: "daemon-memory";
+  /** Where the retained checks live: this daemon process or the project data directory. */
+  historyRetention: "daemon-memory" | "durable";
   preview: Pick<PreviewRuntimeState, "status" | "phase" | "revision" | "startedAt" | "error" | "sourceRevision" | "sourceDirty"> & { diagnostics: PreviewDiagnostic[] };
   nativeSessions: NativeSessionView[];
   captures: NativeWindowCaptureSummary[];

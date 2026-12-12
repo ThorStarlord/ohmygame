@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EngineCheckHistory, compareReportedChecks, godotCheckOperation, pluginCheckOperation, renpyCheckOperation, renpyCommandOperation } from "../src/daemon/engine-check-history.js";
-import type { EngineDiagnostic } from "../src/shared/engine-observations.js";
+import type { EngineCheck, EngineDiagnostic } from "../src/shared/engine-observations.js";
 
 const plugin = "thorstarlord/renpy";
 const plain = (text: string) => text;
@@ -156,5 +156,44 @@ describe("Engine check observations", () => {
     }, plain);
     expect(history.read("G")[0]!.diagnostics).toHaveLength(3);
     expect(history.read("G")[0]!.diagnostics.every((item) => item.path === undefined)).toBe(true);
+  });
+
+  it("reports detached snapshots and restores them without re-persisting", () => {
+    const snapshots: Array<ReadonlyMap<string, EngineCheck[]>> = [];
+    const history = new EngineCheckHistory((projects) => snapshots.push(projects));
+    const id = history.begin("A", plugin, "1", "lint");
+    history.complete("A", id, result([diagnostic("bad")]), plain);
+    expect(snapshots.length).toBeGreaterThanOrEqual(2);
+    const latest = snapshots.at(-1)!;
+    expect(latest.get("A")?.[0]?.status).toBe("failed");
+    latest.get("A")![0]!.status = "passed";
+    expect(history.read("A")[0]?.status).toBe("failed");
+
+    const restored = new EngineCheckHistory(() => {
+      throw new Error("restore must not persist");
+    });
+    restored.restore(new Map([["B", [history.read("A")[0]!]]]));
+    expect(restored.read("B")[0]?.id).toBe(id);
+    expect(restored.read("B")[0]?.status).toBe("failed");
+  });
+
+  it("does not restore an interrupted running check as still running", () => {
+    const history = new EngineCheckHistory();
+    history.restore(new Map([["A", [{
+      id: "interrupted",
+      plugin,
+      version: "1",
+      operation: "lint",
+      startedAt: 1,
+      status: "running",
+      sourceFreshness: "unknown",
+      diagnostics: [],
+      diagnosticsComplete: false,
+    }]]]));
+    expect(history.read("A")[0]).toMatchObject({
+      status: "unknown",
+      failure: "The app stopped before this check completed.",
+    });
+    expect(typeof history.read("A")[0]?.completedAt).toBe("number");
   });
 });

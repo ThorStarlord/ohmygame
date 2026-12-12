@@ -1057,7 +1057,7 @@ export function createApp(options: AppOptions = {}) {
   /** Bounded observation authority; daemon-memory only and never persisted. */
   const observationGrants = new ObservationGrants();
   /** Engine-native scenario runs and their bounded checkpoint evidence. */
-  const scenarioRuns = new ScenarioRuns();
+  const scenarioRuns = new ScenarioRuns({ directory: path.join(dataDirectory, "scenario-runs") });
   const scenarioPlaytests = new ScenarioPlaytests({
     plugins: pluginServices,
     runs: scenarioRuns,
@@ -4288,6 +4288,7 @@ export function createApp(options: AppOptions = {}) {
       agentPlaytests.delete(key);
     }
     closePluginGame(project.id);
+    scenarioRuns.forget(project.id);
     await conversationImages.removeProject(project.id);
     await canvasStore.cancelProject(project.id);
     await canvasStore.waitForProject(project.id);
@@ -5988,6 +5989,8 @@ export function createApp(options: AppOptions = {}) {
     notices.close();
     // Indexing writes to the plugin store and restarts sessions; it finishes before they close.
     await pluginServicesReady;
+    await pluginServices.flushEngineChecks();
+    await scenarioRuns.flush();
     catalogRefresh.close();
     await externalMcp.close();
     codexImages.close();

@@ -94,7 +94,7 @@ it("discovers engine scenarios, runs one explicitly, and views exact checkpoints
 
   await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[]} onChanged={changed} />));
   expect(container.textContent).toContain("Scenario playtests");
-  expect(container.textContent).toContain("No scenario has run in this app session.");
+  expect(container.textContent).toContain("No scenario has run yet.");
   await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[after, before]} onChanged={changed} />));
   expect(container.textContent).toContain("These checkpoints share the same scenario");
   await vi.waitFor(() => {
