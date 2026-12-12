@@ -47,7 +47,29 @@ function normalizeRelativeFile(value: string): string {
 
 function inside(root: string, target: string): boolean {
   const relative = path.relative(root, target);
-  return relative !== "" && !relative.startsWith("..") && !path.isAbsolute(relative);
+  return relative !== "" && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+}
+
+async function prepareBaselineFolder(root: string, directory: string): Promise<string> {
+  let current = root;
+  for (const part of directory.split("/")) {
+    const candidate = path.join(current, part);
+    let info;
+    try {
+      info = await lstat(candidate);
+    } catch (cause) {
+      if ((cause as NodeJS.ErrnoException).code !== "ENOENT") throw cause;
+      await mkdir(candidate);
+      current = candidate;
+      continue;
+    }
+    if (info.isSymbolicLink() || !info.isDirectory())
+      throw new ScenarioBaselineError("The baseline folder must contain only regular directories.", 400);
+    current = await realpath(candidate);
+    if (!(current === root || inside(root, current)))
+      throw new ScenarioBaselineError("The baseline folder resolves outside the project.", 400);
+  }
+  return current;
 }
 
 async function prepareBaselineTarget(root: string, folder: string, relativeFile: string): Promise<string> {
@@ -73,6 +95,14 @@ async function prepareBaselineTarget(root: string, folder: string, relativeFile:
   return path.join(current, parts.at(-1)!);
 }
 
+function baselineFile(checkpoint: ScenarioCheckpoint): string {
+  const file = checkpoint.file;
+  const candidate = checkpoint.kind === "mismatched" && file.toLowerCase().endsWith(".new.png")
+    ? `${file.slice(0, -".new.png".length)}.png`
+    : file;
+  return normalizeRelativeFile(candidate);
+}
+
 function sha256(bytes: Buffer): string {
   return createHash("sha256").update(bytes).digest("hex");
 }
@@ -92,24 +122,14 @@ export async function adoptScenarioBaseline(
   if (!checkpoint.retained || !checkpoint.data)
     throw new ScenarioBaselineError("That checkpoint's image is no longer retained.", 410);
   const directory = normalizeDirectory(input.baselineDirectory);
-  const relativeFile = normalizeRelativeFile(checkpoint.file);
+  const relativeFile = baselineFile(checkpoint);
   const bytes = Buffer.from(checkpoint.data, "base64");
   if (bytes.length === 0 || bytes.length > MAX_FILE_BYTES || !bytes.subarray(0, 8).equals(PNG_SIGNATURE))
     throw new ScenarioBaselineError("That checkpoint's image is not a supported PNG within the baseline limit.", 409);
 
   const root = await realpath(project.workspacePath).catch(() => undefined);
   if (!root) throw new ScenarioBaselineError("The project folder does not exist.", 404);
-  const folder = path.join(root, directory);
-  const target = path.join(folder, relativeFile);
-  if (!inside(root, target)) throw new ScenarioBaselineError("The baseline path must stay inside the project.", 400);
-
-  await mkdir(folder, { recursive: true });
-  const realFolder = await realpath(folder).catch(() => undefined);
-  if (!realFolder || !(realFolder === root || inside(root, realFolder)))
-    throw new ScenarioBaselineError("The baseline folder resolves outside the project.", 400);
-  const resolvedTarget = path.join(realFolder, relativeFile);
-  if (!inside(realFolder, resolvedTarget))
-    throw new ScenarioBaselineError("The baseline file must stay inside its folder.", 400);
+  const realFolder = await prepareBaselineFolder(root, directory);
   const finalTarget = await prepareBaselineTarget(root, realFolder, relativeFile);
 
   let replaced: ScenarioBaselineAdoption["replaced"];
@@ -117,12 +137,13 @@ export async function adoptScenarioBaseline(
     const existing = await lstat(finalTarget);
     if (existing.isSymbolicLink() || !existing.isFile())
       throw new ScenarioBaselineError("The baseline path must be a regular file, not a link or folder.", 409);
+    const existingBytes = await readFile(finalTarget);
     if (!input.confirmOverwrite)
       throw new ScenarioBaselineError(
-        `A baseline already exists at ${directory}/${relativeFile}; confirm replacing it.`,
+        `A baseline already exists at ${directory}/${relativeFile} (SHA-256 ${sha256(existingBytes)}, ${existing.size} bytes); confirm replacing it.`,
         409,
       );
-    replaced = { sha256: sha256(await readFile(finalTarget)), bytes: existing.size };
+    replaced = { sha256: sha256(existingBytes), bytes: existing.size };
   } catch (cause) {
     if (cause instanceof ScenarioBaselineError) throw cause;
     if ((cause as NodeJS.ErrnoException).code !== "ENOENT") throw cause;

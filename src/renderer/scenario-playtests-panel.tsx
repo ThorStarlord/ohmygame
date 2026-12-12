@@ -80,7 +80,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
   const [viewing, setViewing] = useState<string>();
   const [imageError, setImageError] = useState<string>();
   const [adopting, setAdopting] = useState<string>();
-  const [baselineConflict, setBaselineConflict] = useState<string>();
+  const [baselineConflict, setBaselineConflict] = useState<{ checkpointId: string; directory: string }>();
   const [baselineNotice, setBaselineNotice] = useState<string>();
   const [baselineError, setBaselineError] = useState<string>();
   const [beforeId, setBeforeId] = useState<string>();
@@ -169,7 +169,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
     }
   }
 
-  async function adoptBaseline(checkpoint: ScenarioCheckpointSummary, confirmOverwrite = false) {
+  async function adoptBaseline(checkpoint: ScenarioCheckpointSummary, confirmOverwrite = false, directory = baselineDirectory) {
     if (adopting) return;
     setAdopting(checkpoint.id);
     setBaselineError(undefined);
@@ -180,7 +180,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
         {
           method: "POST",
           body: JSON.stringify({
-            ...(baselineDirectory.trim() ? { baselineDirectory: baselineDirectory.trim() } : {}),
+            ...(directory.trim() ? { baselineDirectory: directory.trim() } : {}),
             ...(confirmOverwrite ? { confirmOverwrite: true } : {}),
           }),
         },
@@ -191,7 +191,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : String(cause);
       setBaselineError(message);
-      setBaselineConflict(message.toLowerCase().includes("confirm replacing") ? checkpoint.id : undefined);
+      setBaselineConflict(message.toLowerCase().includes("confirm replacing") ? { checkpointId: checkpoint.id, directory } : undefined);
     } finally {
       setAdopting(undefined);
     }
@@ -233,7 +233,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
     {baselineNotice ? <p role="status">{baselineNotice}</p> : null}
 
     <label>{t("engineObservations.scenarioBaselineDirectory")}
-      <input value={baselineDirectory} maxLength={300} onChange={(event) => setBaselineDirectory(event.target.value)} />
+      <input value={baselineDirectory} maxLength={300} onChange={(event) => { setBaselineDirectory(event.target.value); setBaselineConflict(undefined); }} />
       <small>{t("engineObservations.scenarioBaselineHint")}</small>
     </label>
 
@@ -265,7 +265,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
             {checkpoint.kind !== "difference" ? <Button size="sm" variant="ghost" disabled={adopting === checkpoint.id} onClick={() => void adoptBaseline(checkpoint)}>
               {adopting === checkpoint.id ? t("engineObservations.scenarioBaselineSaving") : t("engineObservations.scenarioBaselineUse")}
             </Button> : null}
-            {baselineConflict === checkpoint.id && checkpoint.kind !== "difference" ? <Button size="sm" onClick={() => void adoptBaseline(checkpoint, true)}>
+            {baselineConflict?.checkpointId === checkpoint.id && checkpoint.kind !== "difference" ? <Button size="sm" onClick={() => void adoptBaseline(checkpoint, true, baselineConflict.directory)}>
               {t("engineObservations.scenarioBaselineReplace")}
             </Button> : null}
           </>

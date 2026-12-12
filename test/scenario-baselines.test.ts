@@ -104,6 +104,28 @@ describe("Scenario baseline adoption", () => {
     await expect(adoptScenarioBaseline(root, checkpoint({ file: "scene/01.png:ads.png" }))).rejects.toMatchObject({ statusCode: 400 });
   });
 
+  it("accepts a mismatched .new.png checkpoint as the matching .png baseline", async () => {
+    const root = await project();
+    const result = await adoptScenarioBaseline(root, checkpoint({ kind: "mismatched", file: "scene/01.new.png" }));
+    expect(result.baselinePath).toBe("tests/screenshots/scene/01.png");
+    const written = await readFile(path.join(root.workspacePath, "tests", "screenshots", "scene", "01.png"));
+    expect(written.length).toBeGreaterThan(0);
+  });
+
+  it("refuses an escaping checkpoint file and non-PNG bytes", async () => {
+    const root = await project();
+    await expect(adoptScenarioBaseline(root, checkpoint({ file: "../outside.png" }))).rejects.toMatchObject({ statusCode: 400 });
+    await expect(adoptScenarioBaseline(root, checkpoint({ data: "bm90IGEgcG5n" }))).rejects.toMatchObject({ statusCode: 409 });
+  });
+
+  it("leaves an existing baseline byte-identical when replacement is refused", async () => {
+    const root = await project();
+    const first = await adoptScenarioBaseline(root, checkpoint());
+    const original = await readFile(path.join(root.workspacePath, "tests", "screenshots", "scene", "01.png"));
+    await expect(adoptScenarioBaseline(root, checkpoint({ data: png(128) }))).rejects.toMatchObject({ statusCode: 409 });
+    expect((await readFile(path.join(root.workspacePath, "tests", "screenshots", "scene", "01.png"))).equals(original)).toBe(true);
+    expect(first.sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
   it("refuses a difference image and an evicted checkpoint", async () => {
     const root = await project();
     await expect(adoptScenarioBaseline(root, checkpoint({ kind: "difference" }))).rejects.toMatchObject({ statusCode: 409 });

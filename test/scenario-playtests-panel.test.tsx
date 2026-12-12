@@ -200,13 +200,13 @@ it("does not keep showing a cached image after its checkpoint is no longer retai
 it("accepts a retained checkpoint as a baseline and confirms a replacement", async () => {
   const changed = vi.fn();
   const bodies: unknown[] = [];
-  let first = true;
+  let conflicts = 2;
   const one = run({ id: "run-5", startedAt: 5, checkpointId: "checkpoint-5" });
   const fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     if (String(input).endsWith("/baseline")) {
       bodies.push(JSON.parse(String(init?.body)));
-      if (first) {
-        first = false;
+      if (conflicts > 0) {
+        conflicts -= 1;
         return Response.json({ error: "A baseline already exists at tests/screenshots/scene-01.png; confirm replacing it." }, { status: 409 });
       }
       return Response.json({
@@ -223,10 +223,23 @@ it("accepts a retained checkpoint as a baseline and confirms a replacement", asy
   });
   await vi.waitFor(() => expect(container.textContent).toContain("Replace existing baseline"));
   await act(async () => {
+    const input = container.querySelector("input") as HTMLInputElement;
+    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+    setValue.call(input, "tests/custom");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  expect(container.textContent).not.toContain("Replace existing baseline");
+  await act(async () => {
+    [...container.querySelectorAll("button")].find((button) => button.textContent === "Use as baseline")!.click();
+  });
+  await vi.waitFor(() => expect(container.textContent).toContain("Replace existing baseline"));
+  await act(async () => {
     [...container.querySelectorAll("button")].find((button) => button.textContent === "Replace existing baseline")!.click();
   });
   await vi.waitFor(() => expect(container.textContent).toContain("Baseline written to tests/screenshots/scene-01.png."));
+
   expect(changed).toHaveBeenCalled();
   expect(bodies[0]).toEqual({ baselineDirectory: "tests/screenshots" });
-  expect(bodies[1]).toEqual({ baselineDirectory: "tests/screenshots", confirmOverwrite: true });
+  expect(bodies[1]).toEqual({ baselineDirectory: "tests/custom" });
+  expect(bodies[2]).toEqual({ baselineDirectory: "tests/custom", confirmOverwrite: true });
 });
