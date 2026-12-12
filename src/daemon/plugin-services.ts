@@ -18,9 +18,10 @@ import { isNewerPluginVersion, PLUGIN_NPM_REGISTRIES, type McpServerDefinition, 
 import { compileInputMap } from "../shared/preview-input.js";
 import type { PluginUiCapabilities } from "../shared/plugin-ui-protocol.js";
 import type { LibrarySource, ProjectState } from "../shared/contracts.js";
-import type { EngineObservationSnapshot, NativeWindowCaptureSummary } from "../shared/engine-observations.js";
+import type { EngineCheck, EngineObservationSnapshot, NativeWindowCaptureSummary } from "../shared/engine-observations.js";
 import { createLogRedactor } from "../shared/log-redaction.js";
 import { EngineCheckHistory, pluginCheckOperation, renpyCommandOperation } from "./engine-check-history.js";
+import { loadEngineChecks, saveEngineChecks } from "./engine-check-store.js";
 import type { PluginBrowserShortcut } from "../shared/browser.js";
 import { PROJECT_FILE_NAME, projectTypePlugin } from "../shared/project-file.js";
 import { appWidePluginSuits } from "../shared/project-runtime.js";
@@ -303,7 +304,9 @@ export class PluginServices {
   readonly safeMode: boolean;
   /** What each plugin printed and what of its failed, since the app started. */
   readonly logs = new PluginLogs((plugin) => this.values.secrets(plugin));
-  readonly #engineChecks = new EngineCheckHistory();
+  readonly #engineChecks: EngineCheckHistory;
+  readonly #engineCheckDirectory: string;
+  #engineCheckWrites: Promise<void> = Promise.resolve();
   readonly #engineRedactor = createLogRedactor();
   /** Where signed releases are unpacked; uninstalling deletes its folders. */
   readonly packagesDirectory: string;
@@ -346,6 +349,8 @@ export class PluginServices {
     this.#projectKind = options.projectKind;
     this.#projectFolders = options.projectFolders;
     this.dataDirectory = path.join(options.directory, "data");
+    this.#engineCheckDirectory = options.directory;
+    this.#engineChecks = new EngineCheckHistory((projects) => this.#persistEngineChecks(projects));
     this.#bundled = options;
     this.native = new NativePlugins({
       index: this.index,
@@ -373,11 +378,25 @@ export class PluginServices {
     return this.#loaded;
   }
 
+  /**
+   * Queue one bounded history write. Writes are serialized so an older snapshot
+   * can never land after a newer one; a failed write keeps the in-memory
+   * evidence and reports the loss instead of failing the check.
+   */
+  #persistEngineChecks(projects: ReadonlyMap<string, EngineCheck[]>): void {
+    this.#engineCheckWrites = this.#engineCheckWrites
+      .then(() => saveEngineChecks(this.#engineCheckDirectory, projects))
+      .catch((error: unknown) => {
+        console.warn(`Could not save engine-check history: ${String(error)}`);
+      });
+  }
+
   #load(): Promise<void> {
     this.#files ??= Promise.all([
       this.index.load(),
       this.grants.load(),
       this.values.load(),
+      loadEngineChecks(this.#engineCheckDirectory).then((restored) => this.#engineChecks.restore(restored)),
     ]).then(() => {
       // What installed plugins asked for, which older grants left waiting. The
       // agent's own installs (`personal/`) still wait until the person turns them on.
@@ -1508,7 +1527,7 @@ export class PluginServices {
     return {
       projectId: project.id,
       observedAt: Date.now(),
-      historyRetention: "daemon-memory",
+      historyRetention: "durable",
       preview: {
         status: preview.status, phase: preview.phase, revision: preview.revision, startedAt: preview.startedAt,
         ...(preview.sourceRevision ? { sourceRevision: preview.sourceRevision } : {}),
