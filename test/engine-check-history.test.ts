@@ -176,4 +176,24 @@ describe("Engine check observations", () => {
     expect(restored.read("B")[0]?.id).toBe(id);
     expect(restored.read("B")[0]?.status).toBe("failed");
   });
+
+  it("does not restore an interrupted running check as still running", () => {
+    const history = new EngineCheckHistory();
+    history.restore(new Map([["A", [{
+      id: "interrupted",
+      plugin,
+      version: "1",
+      operation: "lint",
+      startedAt: 1,
+      status: "running",
+      sourceFreshness: "unknown",
+      diagnostics: [],
+      diagnosticsComplete: false,
+    }]]]));
+    expect(history.read("A")[0]).toMatchObject({
+      status: "unknown",
+      failure: "The app stopped before this check completed.",
+    });
+    expect(typeof history.read("A")[0]?.completedAt).toBe("number");
+  });
 });

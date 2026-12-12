@@ -391,6 +391,11 @@ export class PluginServices {
       });
   }
 
+  /** Wait for queued engine-check writes so shutdown does not drop the newest check. */
+  async flushEngineChecks(): Promise<void> {
+    await this.#engineCheckWrites;
+  }
+
   #load(): Promise<void> {
     this.#files ??= Promise.all([
       this.index.load(),

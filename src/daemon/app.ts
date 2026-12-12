@@ -5988,6 +5988,7 @@ export function createApp(options: AppOptions = {}) {
     notices.close();
     // Indexing writes to the plugin store and restarts sessions; it finishes before they close.
     await pluginServicesReady;
+    await pluginServices.flushEngineChecks();
     catalogRefresh.close();
     await externalMcp.close();
     codexImages.close();

@@ -241,7 +241,16 @@ export class EngineCheckHistory {
     this.#projects.clear();
     for (const [folder, runs] of projects) {
       if (this.#projects.size >= MAX_PROJECTS) break;
-      this.#projects.set(folder, runs.slice(0, MAX_RUNS).map((run) => structuredClone(run)));
+      this.#projects.set(folder, runs.slice(0, MAX_RUNS).map((run) => {
+        const restored = structuredClone(run);
+        if (restored.status !== "running") return restored;
+        return {
+          ...restored,
+          status: "unknown",
+          failure: "The app stopped before this check completed.",
+          completedAt: now(),
+        };
+      }));
     }
   }
 
