@@ -38,7 +38,7 @@ function normalizeRelativeFile(value: string): string {
   if (!text || text.startsWith("/") || /^[A-Za-z]:/.test(text) || text.includes("\0"))
     throw new ScenarioBaselineError("The checkpoint file must be a project-relative path.", 400);
   const parts = text.split("/");
-  if (parts.some((part) => !part || part === "." || part === ".." || /[\u0000-\u001f]/.test(part)))
+  if (parts.some((part) => !part || part === "." || part === ".." || /[\u0000-\u001f:]/.test(part)))
     throw new ScenarioBaselineError("The checkpoint file must not contain empty, parent or control path segments.", 400);
   if (!text.toLowerCase().endsWith(".png") || text.toLowerCase().endsWith(".new.png") || text.toLowerCase().endsWith(".diff.png"))
     throw new ScenarioBaselineError("Only a rendered PNG checkpoint can become a baseline.", 400);
@@ -48,6 +48,29 @@ function normalizeRelativeFile(value: string): string {
 function inside(root: string, target: string): boolean {
   const relative = path.relative(root, target);
   return relative !== "" && !relative.startsWith("..") && !path.isAbsolute(relative);
+}
+
+async function prepareBaselineTarget(root: string, folder: string, relativeFile: string): Promise<string> {
+  let current = folder;
+  const parts = relativeFile.split("/");
+  for (const part of parts.slice(0, -1)) {
+    const candidate = path.join(current, part);
+    let info;
+    try {
+      info = await lstat(candidate);
+    } catch (cause) {
+      if ((cause as NodeJS.ErrnoException).code !== "ENOENT") throw cause;
+      await mkdir(candidate);
+      current = candidate;
+      continue;
+    }
+    if (info.isSymbolicLink() || !info.isDirectory())
+      throw new ScenarioBaselineError("The baseline file must stay inside a regular folder.", 400);
+    current = await realpath(candidate);
+    if (!(current === root || inside(root, current)))
+      throw new ScenarioBaselineError("The baseline file resolves outside the project.", 400);
+  }
+  return path.join(current, parts.at(-1)!);
 }
 
 function sha256(bytes: Buffer): string {
@@ -87,11 +110,11 @@ export async function adoptScenarioBaseline(
   const resolvedTarget = path.join(realFolder, relativeFile);
   if (!inside(realFolder, resolvedTarget))
     throw new ScenarioBaselineError("The baseline file must stay inside its folder.", 400);
-  await mkdir(path.dirname(resolvedTarget), { recursive: true });
+  const finalTarget = await prepareBaselineTarget(root, realFolder, relativeFile);
 
   let replaced: ScenarioBaselineAdoption["replaced"];
   try {
-    const existing = await lstat(resolvedTarget);
+    const existing = await lstat(finalTarget);
     if (existing.isSymbolicLink() || !existing.isFile())
       throw new ScenarioBaselineError("The baseline path must be a regular file, not a link or folder.", 409);
     if (!input.confirmOverwrite)
@@ -99,16 +122,16 @@ export async function adoptScenarioBaseline(
         `A baseline already exists at ${directory}/${relativeFile}; confirm replacing it.`,
         409,
       );
-    replaced = { sha256: sha256(await readFile(resolvedTarget)), bytes: existing.size };
+    replaced = { sha256: sha256(await readFile(finalTarget)), bytes: existing.size };
   } catch (cause) {
     if (cause instanceof ScenarioBaselineError) throw cause;
     if ((cause as NodeJS.ErrnoException).code !== "ENOENT") throw cause;
   }
 
-  const temporary = `${resolvedTarget}.${randomUUID()}.tmp`;
+  const temporary = `${finalTarget}.${randomUUID()}.tmp`;
   try {
     await writeFile(temporary, bytes, { flag: "wx" });
-    await rename(temporary, resolvedTarget);
+    await rename(temporary, finalTarget);
   } catch (cause) {
     await unlink(temporary).catch(() => undefined);
     throw cause;

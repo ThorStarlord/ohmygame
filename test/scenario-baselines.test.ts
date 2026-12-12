@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readFile, rm, stat, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -83,6 +83,25 @@ describe("Scenario baseline adoption", () => {
     await expect(adoptScenarioBaseline(root, checkpoint(), { baselineDirectory: "../outside" })).rejects.toMatchObject({ statusCode: 400 });
     await expect(adoptScenarioBaseline(root, checkpoint(), { baselineDirectory: "C:/outside" })).rejects.toMatchObject({ statusCode: 400 });
     await expect(adoptScenarioBaseline(root, checkpoint(), { baselineDirectory: "/outside" })).rejects.toMatchObject({ statusCode: 400 });
+  });
+
+  it("refuses a symlinked baseline subfolder instead of writing through it", async () => {
+    const root = await project();
+    const outside = await mkdtemp(path.join(tmpdir(), "omg-baseline-outside-"));
+    directories.push(outside);
+    await mkdir(path.join(root.workspacePath, "tests", "screenshots"), { recursive: true });
+    try {
+      await symlink(outside, path.join(root.workspacePath, "tests", "screenshots", "scene"), "junction");
+    } catch {
+      return;
+    }
+    await expect(adoptScenarioBaseline(root, checkpoint())).rejects.toMatchObject({ statusCode: 400 });
+    await expect(access(path.join(outside, "01.png"))).rejects.toThrow();
+  });
+
+  it("refuses a checkpoint file containing a Windows alternate-data-stream separator", async () => {
+    const root = await project();
+    await expect(adoptScenarioBaseline(root, checkpoint({ file: "scene/01.png:ads.png" }))).rejects.toMatchObject({ statusCode: 400 });
   });
 
   it("refuses a difference image and an evicted checkpoint", async () => {
