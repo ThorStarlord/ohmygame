@@ -11,6 +11,8 @@ const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0
 export interface AdoptScenarioBaselineInput {
   baselineDirectory?: string;
   confirmOverwrite?: boolean;
+  /** SHA-256 the caller saw in the overwrite conflict; binds the confirmation to that exact file. */
+  expectedSha256?: string;
 }
 
 /** A refused baseline write with the HTTP status its route should use. */
@@ -126,6 +128,9 @@ export async function adoptScenarioBaseline(
   const bytes = Buffer.from(checkpoint.data, "base64");
   if (bytes.length === 0 || bytes.length > MAX_FILE_BYTES || !bytes.subarray(0, 8).equals(PNG_SIGNATURE))
     throw new ScenarioBaselineError("That checkpoint's image is not a supported PNG within the baseline limit.", 409);
+  const expectedSha256 = input.expectedSha256?.toLowerCase();
+  if (expectedSha256 !== undefined && !/^[0-9a-f]{64}$/.test(expectedSha256))
+    throw new ScenarioBaselineError("The expected baseline SHA-256 must be 64 lowercase or uppercase hexadecimal characters.", 400);
 
   const root = await realpath(project.workspacePath).catch(() => undefined);
   if (!root) throw new ScenarioBaselineError("The project folder does not exist.", 404);
@@ -138,12 +143,23 @@ export async function adoptScenarioBaseline(
     if (existing.isSymbolicLink() || !existing.isFile())
       throw new ScenarioBaselineError("The baseline path must be a regular file, not a link or folder.", 409);
     const existingBytes = await readFile(finalTarget);
+    const existingSha256 = sha256(existingBytes);
     if (!input.confirmOverwrite)
       throw new ScenarioBaselineError(
-        `A baseline already exists at ${directory}/${relativeFile} (SHA-256 ${sha256(existingBytes)}, ${existing.size} bytes); confirm replacing it.`,
+        `A baseline already exists at ${directory}/${relativeFile} (SHA-256 ${existingSha256}, ${existing.size} bytes); confirm replacing it.`,
         409,
       );
-    replaced = { sha256: sha256(existingBytes), bytes: existing.size };
+    if (expectedSha256 === undefined)
+      throw new ScenarioBaselineError(
+        `A baseline already exists at ${directory}/${relativeFile} (SHA-256 ${existingSha256}, ${existing.size} bytes); confirmation must include that SHA-256.`,
+        409,
+      );
+    if (expectedSha256 !== existingSha256)
+      throw new ScenarioBaselineError(
+        `The baseline at ${directory}/${relativeFile} changed after confirmation (now SHA-256 ${existingSha256}, ${existing.size} bytes); review and confirm the current file.`,
+        409,
+      );
+    replaced = { sha256: existingSha256, bytes: existing.size };
   } catch (cause) {
     if (cause instanceof ScenarioBaselineError) throw cause;
     if ((cause as NodeJS.ErrnoException).code !== "ENOENT") throw cause;

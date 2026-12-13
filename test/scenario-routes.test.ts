@@ -169,9 +169,11 @@ describe("Scenario HTTP routes", () => {
     });
     expect(conflict.statusCode).toBe(409);
     expect(conflict.json().error).toContain("confirm replacing");
+    const conflictSha256 = (conflict.json().error as string).match(/SHA-256 ([0-9a-f]{64})/i)?.[1];
+    expect(conflictSha256).toBeDefined();
     const confirmed = await app.inject({
       method: "POST", url: "/projects/baseline-project/scenario-checkpoints/cp-baseline/baseline",
-      payload: { confirmOverwrite: true },
+      payload: { confirmOverwrite: true, expectedSha256: conflictSha256 },
     });
     expect(confirmed.statusCode).toBe(200);
     expect(confirmed.json().replaced).toBeDefined();

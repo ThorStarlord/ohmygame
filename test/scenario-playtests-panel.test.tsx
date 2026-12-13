@@ -207,7 +207,7 @@ it("accepts a retained checkpoint as a baseline and confirms a replacement", asy
       bodies.push(JSON.parse(String(init?.body)));
       if (conflicts > 0) {
         conflicts -= 1;
-        return Response.json({ error: "A baseline already exists at tests/screenshots/scene-01.png; confirm replacing it." }, { status: 409 });
+        return Response.json({ error: "A baseline already exists at tests/screenshots/scene-01.png (SHA-256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, 64 bytes); confirm replacing it." }, { status: 409 });
       }
       return Response.json({
         checkpointId: "checkpoint-5", runId: "run-5", scenario: "flow", checkpointName: "scene/01",
@@ -241,5 +241,5 @@ it("accepts a retained checkpoint as a baseline and confirms a replacement", asy
   expect(changed).toHaveBeenCalled();
   expect(bodies[0]).toEqual({ baselineDirectory: "tests/screenshots" });
   expect(bodies[1]).toEqual({ baselineDirectory: "tests/custom" });
-  expect(bodies[2]).toEqual({ baselineDirectory: "tests/custom", confirmOverwrite: true });
+  expect(bodies[2]).toEqual({ baselineDirectory: "tests/custom", confirmOverwrite: true, expectedSha256: "a".repeat(64) });
 });

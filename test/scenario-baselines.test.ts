@@ -1,4 +1,5 @@
-import { access, mkdir, mkdtemp, readFile, rm, stat, symlink } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { access, mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -72,7 +73,7 @@ describe("Scenario baseline adoption", () => {
     const replacement = checkpoint({ data: png(128) });
     await expect(adoptScenarioBaseline(root, replacement)).rejects.toMatchObject({ statusCode: 409 });
     await expect(adoptScenarioBaseline(root, replacement)).rejects.toBeInstanceOf(ScenarioBaselineError);
-    const adopted = await adoptScenarioBaseline(root, replacement, { confirmOverwrite: true });
+    const adopted = await adoptScenarioBaseline(root, replacement, { confirmOverwrite: true, expectedSha256: first.sha256 });
     expect(adopted.replaced).toMatchObject({ sha256: first.sha256, bytes: first.bytes });
     const written = await stat(path.join(root.workspacePath, "tests", "screenshots", "scene", "01.png"));
     expect(written.size).toBe(Buffer.from(replacement.data!, "base64").length);
@@ -131,4 +132,32 @@ describe("Scenario baseline adoption", () => {
     await expect(adoptScenarioBaseline(root, checkpoint({ kind: "difference" }))).rejects.toMatchObject({ statusCode: 409 });
     await expect(adoptScenarioBaseline(root, checkpoint({ retained: false, data: undefined }))).rejects.toMatchObject({ statusCode: 410 });
   });
+});
+
+it("refuses a confirmation whose baseline changed before replacement", async () => {
+  const root = await project();
+  const first = await adoptScenarioBaseline(root, checkpoint());
+  const replacement = checkpoint({ data: png(128) });
+  await expect(adoptScenarioBaseline(root, replacement)).rejects.toMatchObject({ statusCode: 409 });
+
+  const target = path.join(root.workspacePath, "tests", "screenshots", "scene", "01.png");
+  const changed = Buffer.from(png(192), "base64");
+  await writeFile(target, changed);
+
+  const stale = await adoptScenarioBaseline(root, replacement, {
+    confirmOverwrite: true,
+    expectedSha256: first.sha256,
+  }).catch((cause: unknown) => cause);
+  expect(stale).toBeInstanceOf(ScenarioBaselineError);
+  expect(stale).toMatchObject({ statusCode: 409 });
+  expect((stale as Error).message).toContain("changed after confirmation");
+  expect((await readFile(target)).equals(changed)).toBe(true);
+
+  const currentSha256 = createHash("sha256").update(changed).digest("hex");
+  const adopted = await adoptScenarioBaseline(root, replacement, {
+    confirmOverwrite: true,
+    expectedSha256: currentSha256,
+  });
+  expect(adopted.replaced).toMatchObject({ sha256: currentSha256, bytes: changed.length });
+  expect((await readFile(target)).equals(Buffer.from(replacement.data!, "base64"))).toBe(true);
 });

@@ -80,7 +80,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
   const [viewing, setViewing] = useState<string>();
   const [imageError, setImageError] = useState<string>();
   const [adopting, setAdopting] = useState<string>();
-  const [baselineConflict, setBaselineConflict] = useState<{ checkpointId: string; directory: string }>();
+  const [baselineConflict, setBaselineConflict] = useState<{ checkpointId: string; directory: string; sha256: string }>();
   const [baselineNotice, setBaselineNotice] = useState<string>();
   const [baselineError, setBaselineError] = useState<string>();
   const [beforeId, setBeforeId] = useState<string>();
@@ -169,7 +169,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
     }
   }
 
-  async function adoptBaseline(checkpoint: ScenarioCheckpointSummary, confirmOverwrite = false, directory = baselineDirectory) {
+  async function adoptBaseline(checkpoint: ScenarioCheckpointSummary, confirmOverwrite = false, directory = baselineDirectory, expectedSha256?: string) {
     if (adopting) return;
     setAdopting(checkpoint.id);
     setBaselineError(undefined);
@@ -182,6 +182,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
           body: JSON.stringify({
             ...(directory.trim() ? { baselineDirectory: directory.trim() } : {}),
             ...(confirmOverwrite ? { confirmOverwrite: true } : {}),
+            ...(confirmOverwrite && expectedSha256 ? { expectedSha256 } : {}),
           }),
         },
       );
@@ -191,7 +192,10 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : String(cause);
       setBaselineError(message);
-      setBaselineConflict(message.toLowerCase().includes("confirm replacing") ? { checkpointId: checkpoint.id, directory } : undefined);
+      const hash = message.match(/SHA-256 ([0-9a-f]{64})/i)?.[1];
+      setBaselineConflict(message.toLowerCase().includes("confirm replacing") && hash
+        ? { checkpointId: checkpoint.id, directory, sha256: hash }
+        : undefined);
     } finally {
       setAdopting(undefined);
     }
@@ -265,7 +269,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
             {checkpoint.kind !== "difference" ? <Button size="sm" variant="ghost" disabled={adopting === checkpoint.id} onClick={() => void adoptBaseline(checkpoint)}>
               {adopting === checkpoint.id ? t("engineObservations.scenarioBaselineSaving") : t("engineObservations.scenarioBaselineUse")}
             </Button> : null}
-            {baselineConflict?.checkpointId === checkpoint.id && checkpoint.kind !== "difference" ? <Button size="sm" onClick={() => void adoptBaseline(checkpoint, true, baselineConflict.directory)}>
+            {baselineConflict?.checkpointId === checkpoint.id && checkpoint.kind !== "difference" ? <Button size="sm" onClick={() => void adoptBaseline(checkpoint, true, baselineConflict.directory, baselineConflict.sha256)}>
               {t("engineObservations.scenarioBaselineReplace")}
             </Button> : null}
           </>

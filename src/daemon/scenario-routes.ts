@@ -69,7 +69,7 @@ export function registerScenarioRoutes(app: FastifyInstance, options: ScenarioRo
 
   app.post<{
     Params: { projectId: string; checkpointId: string };
-    Body: { baselineDirectory?: string; confirmOverwrite?: boolean };
+    Body: { baselineDirectory?: string; confirmOverwrite?: boolean; expectedSha256?: string };
   }>(
     "/projects/:projectId/scenario-checkpoints/:checkpointId/baseline",
     {
@@ -79,6 +79,7 @@ export function registerScenarioRoutes(app: FastifyInstance, options: ScenarioRo
           properties: {
             baselineDirectory: { type: "string", minLength: 1, maxLength: 300 },
             confirmOverwrite: { type: "boolean" },
+            expectedSha256: { type: "string", pattern: "^[0-9a-fA-F]{64}$" },
           },
         },
       },
@@ -94,6 +95,7 @@ export function registerScenarioRoutes(app: FastifyInstance, options: ScenarioRo
         return await adoptScenarioBaseline(project, checkpoint, {
           ...(request.body?.baselineDirectory ? { baselineDirectory: request.body.baselineDirectory } : {}),
           ...(request.body?.confirmOverwrite === true ? { confirmOverwrite: true } : {}),
+          ...(request.body?.expectedSha256 ? { expectedSha256: request.body.expectedSha256 } : {}),
         });
       } catch (cause) {
         const status = cause instanceof ScenarioBaselineError ? cause.statusCode : 409;
