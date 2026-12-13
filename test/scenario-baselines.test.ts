@@ -180,3 +180,14 @@ it("records baseline acceptance history newest first", async () => {
   expect(history[0]).toMatchObject({ checkpointId: first.checkpointId, baselinePath: first.baselinePath, sha256: first.sha256 });
   expect(Number.isNaN(Date.parse(history[0]!.at))).toBe(false);
 });
+it("keeps only the newest 50 baseline history entries", async () => {
+  const root = await project();
+  for (let index = 0; index < 51; index += 1) {
+    const name = `scene/${String(index).padStart(2, "0")}`;
+    await adoptScenarioBaseline(root, checkpoint({ id: `11111111-1111-4111-8111-${String(index).padStart(12, "0")}`, name, file: `${name}.png` }));
+  }
+  const history = await readScenarioBaselineHistory(root);
+  expect(history).toHaveLength(50);
+  expect(history[0]?.checkpointName).toBe("scene/50");
+  expect(history[49]?.checkpointName).toBe("scene/01");
+});
