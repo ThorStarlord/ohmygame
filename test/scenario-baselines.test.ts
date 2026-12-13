@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { access, mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readFile, readdir, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -216,4 +216,19 @@ it("refuses to restore over a baseline that changed after the acceptance", async
   const secondEntry = (await readScenarioBaselineHistory(root)).find((entry) => entry.sha256 === secondAdoption.sha256)!;
   expect(secondEntry.previous?.sha256).toBe(firstAdoption.sha256);
   await expect(restoreScenarioBaseline(root, secondEntry.id)).rejects.toThrow("changed after that acceptance");
+});
+it("does not create snapshot state through a symlinked .ohmygame folder", async () => {
+  const root = await project();
+  const outside = await mkdtemp(path.join(tmpdir(), "omg-baseline-outside-"));
+  directories.push(outside);
+  try {
+    await symlink(outside, path.join(root.workspacePath, ".ohmygame"), "junction");
+  } catch {
+    return;
+  }
+  const first = checkpoint();
+  const firstAdoption = await adoptScenarioBaseline(root, first);
+  const second = checkpoint({ id: "66666666-6666-4666-8666-666666666666", data: png(88) });
+  await adoptScenarioBaseline(root, second, { confirmOverwrite: true, expectedSha256: firstAdoption.sha256 });
+  expect(await readdir(outside)).not.toContain("scenario-baseline-snapshots");
 });

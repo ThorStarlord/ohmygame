@@ -290,8 +290,7 @@ async function historyDirectory(root: string, create: boolean): Promise<string |
   if (create) await mkdir(directory, { recursive: true });
   const real = await realpath(directory).catch(() => undefined);
   if (!real) return undefined;
-  const relative = path.relative(root, real);
-  return relative.startsWith("..") || path.isAbsolute(relative) ? undefined : real;
+  return escapesProject(root, real) ? undefined : real;
 }
 
 function isHistoryEntry(value: unknown): value is ScenarioBaselineHistoryEntry {
@@ -401,10 +400,20 @@ async function storePreviousBaseline(root: string, bytes: Buffer, hash: string):
 }
 
 async function snapshotDirectory(root: string): Promise<string | undefined> {
-  const directory = path.join(root, ".ohmygame", "scenario-baseline-snapshots");
+  const base = path.join(root, ".ohmygame");
+  let baseReal = await realpath(base).catch(() => undefined);
+  if (!baseReal) {
+    await mkdir(base, { recursive: true });
+    baseReal = await realpath(base).catch(() => undefined);
+  }
+  if (!baseReal || escapesProject(root, baseReal)) return undefined;
+  const directory = path.join(baseReal, "scenario-baseline-snapshots");
   await mkdir(directory, { recursive: true });
   const real = await realpath(directory).catch(() => undefined);
-  if (!real) return undefined;
-  const relative = path.relative(root, real);
-  return relative.startsWith("..") || path.isAbsolute(relative) ? undefined : real;
+  return real && !escapesProject(root, real) ? real : undefined;
+}
+
+function escapesProject(root: string, candidate: string): boolean {
+  const relative = path.relative(root, candidate);
+  return relative.startsWith("..") || path.isAbsolute(relative);
 }
