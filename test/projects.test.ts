@@ -309,7 +309,7 @@ describe("Web Game project codebase", () => {
       // What is already in `.ohmygame/` is kept, and what would replace it stays behind.
       expect((await readdir(path.join(workspace, ".data"))).sort()).toEqual(["asset-previews", "notes.txt"]);
       expect(await read(".data/asset-previews/hero.jpg")).toBe("old preview");
-      expect(await read(".ohmygame/.gitignore")).toBe("local/\nbuild/\n");
+      expect(await read(".ohmygame/.gitignore")).toBe("local/\nbuild/\nscenario-baseline-snapshots/\n");
       expect(await read(".ohmygame/asset-previews/hero.jpg")).toBe("new preview");
       expect(await read(".ohmygame/local/attachments/batch/files/a.txt")).toBe("attachment");
       expect(await read(".ohmygame/local/thumbnails/menu.webp")).toBe("thumbnail");

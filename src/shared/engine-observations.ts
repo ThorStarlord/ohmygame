@@ -76,6 +76,59 @@ export interface ScenarioCheckpoint extends ScenarioCheckpointSummary {
   data: string;
 }
 
+/** The exact checkpoint bytes written into a project's regression baseline folder. */
+export interface ScenarioBaselineAdoption {
+  checkpointId: string;
+  runId: string;
+  scenario: string;
+  checkpointName: string;
+  /** Project-relative path of the written baseline, using forward slashes. */
+  baselinePath: string;
+  bytes: number;
+  sha256: string;
+  /** The file that was replaced, when the caller confirmed an overwrite. */
+  replaced?: { sha256: string; bytes: number };
+  /** Whether the project-local audit append succeeded. */
+  historyRecorded?: boolean;
+  /** Creator-supplied reason for accepting this baseline. */
+  note?: string;
+}
+
+/** One person-initiated baseline acceptance, retained for a project-local audit trail. */
+export interface ScenarioBaselineHistoryEntry extends ScenarioBaselineAdoption {
+  /** Stable identity for this acceptance entry. */
+  id: string;
+  /** ISO-8601 time at which the baseline file was written. */
+  at: string;
+  /** Preserved file replaced by this acceptance, when one existed. */
+  previous?: { sha256: string; bytes: number; snapshotPath: string };
+  /** Previous accepted hash this entry restored, when the action was a restore. */
+  restoredFrom?: string;
+}
+
+/** Result of restoring a preserved baseline after an acceptance. */
+export interface ScenarioBaselineRestore {
+  checkpointId: string;
+  baselinePath: string;
+  bytes: number;
+  sha256: string;
+  restoredFrom: string;
+  /** Whether the project-local audit append succeeded. */
+  historyRecorded?: boolean;
+}
+
+/** Current file at a checkpoint's baseline path, for an informed overwrite decision. */
+export interface ScenarioBaselinePreview {
+  /** Project-relative path of the existing baseline, using forward slashes. */
+  baselinePath: string;
+  bytes: number;
+  sha256: string;
+  /** Base64 PNG bytes of the current baseline. */
+  data: string;
+  /** Creator note recorded with the acceptance of this baseline path. */
+  note?: string;
+}
+
 /** One scripted scenario execution and its checkpoint evidence. */
 export interface ScenarioRunSummary {
   id: string;

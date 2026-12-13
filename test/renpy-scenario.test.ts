@@ -4,6 +4,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 // @ts-expect-error Plugin native modules are intentionally plain JavaScript.
 import { discoverScenarios, runScenario, scenarioSelection, scenarioStatus } from "../plugins/renpy/native/scenario.mjs";
+import { adoptScenarioBaseline } from "../src/daemon/scenario-baselines.js";
 
 // A complete 1x1 PNG, so checkpoint validation sees a real engine-shaped file.
 const PNG = Buffer.from(
@@ -208,6 +209,40 @@ describe("Ren'Py scenario execution", () => {
 });
 
 describe("Ren'Py scenario regression observation", () => {
+  it("loads a baseline accepted through the scenario baseline writer", async () => {
+    const adopted = await adoptScenarioBaseline(
+      { id: "project", workspacePath: folder },
+      {
+        id: "11111111-1111-4111-8111-111111111111",
+        runId: "22222222-2222-4222-8222-222222222222",
+        plugin: "thorstarlord/renpy",
+        scenario: "sample",
+        name: "scene/01",
+        file: "scene/01.png",
+        kind: "exploratory",
+        mode: "exploratory",
+        order: 0,
+        width: 1,
+        height: 1,
+        mediaType: "image/png",
+        bytes: PNG.length,
+        capturedAt: 1,
+        retained: true,
+        data: PNG.toString("base64"),
+      },
+    );
+    let copied: Buffer | undefined;
+    const run = async (_command: unknown, args: string[]) => {
+      const root = await scenarioRunRoot(args);
+      copied = await readFile(path.join(root, "screenshots", "scene", "01.png"));
+      return result("[rpytest] [log] Running 1 test(s) marked with 'only' flag.\nStatus: PASSED\n");
+    };
+    const runResult = await runScenario(command(), folder, { testcase: "sample", mode: "regression" }, { execute: run });
+    expect(adopted.baselinePath).toBe("tests/screenshots/scene/01.png");
+    expect(copied?.equals(PNG)).toBe(true);
+    expect(runResult.scenario).toMatchObject({ status: "passed", mode: "regression", baselineDirectory: "tests/screenshots", baselineFiles: 1 });
+  });
+
   it("compares against copied baselines, keeps mismatches as evidence and leaves the project baseline untouched", async () => {
     const baseline = path.join(folder, "tests", "screenshots", "scene-01.png");
     await mkdir(path.dirname(baseline), { recursive: true });

@@ -8,6 +8,7 @@ import type { ScenarioRunSummary } from "../src/shared/engine-observations.js";
 let root: ReturnType<typeof createRoot>, container: HTMLDivElement;
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ entries: [] })));
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -182,7 +183,9 @@ it("shows run evidence, evicted metadata and a regression baseline count", async
 it("does not keep showing a cached image after its checkpoint is no longer retained", async () => {
   const changed = vi.fn();
   const retained = run({ id: "run-4", startedAt: 4, checkpointId: "checkpoint-4" });
-  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ ...retained.checkpoints[0]!, data: "iVBORw0KGgo=" })));
+  vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => String(input).includes("/scenario-baselines/history")
+    ? Response.json({ entries: [] })
+    : Response.json({ ...retained.checkpoints[0]!, data: "iVBORw0KGgo=" })));
   await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[retained]} onChanged={changed} />));
   await act(async () => {
     [...container.querySelectorAll("button")].find((button) => button.textContent === "View checkpoint")!.click();
@@ -195,4 +198,115 @@ it("does not keep showing a cached image after its checkpoint is no longer retai
   await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[evicted]} onChanged={changed} />));
   expect(container.querySelector("img")).toBeNull();
   expect(container.textContent).toContain("This image is not retained");
+});
+
+it("accepts a retained checkpoint as a baseline and confirms a replacement", async () => {
+  const changed = vi.fn();
+  const bodies: unknown[] = [];
+  let conflicts = 2;
+  const one = run({ id: "run-5", startedAt: 5, checkpointId: "checkpoint-5" });
+  const fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (String(input).endsWith("/restore") && init?.method === "POST") {
+      return Response.json({
+        checkpointId: "checkpoint-5", baselinePath: "tests/screenshots/scene-01.png",
+        bytes: 64, sha256: "a".repeat(64), restoredFrom: "b".repeat(64),
+      });
+    }
+    if (String(input).endsWith("/scenario-baselines/history")) {
+      return Response.json({ entries: [{
+        id: "history-1", checkpointId: "checkpoint-5", runId: "run-5", scenario: "flow", checkpointName: "scene/01",
+        baselinePath: "tests/screenshots/scene-01.png", bytes: 64, sha256: "b".repeat(64), at: "2026-12-13T12:00:00.000Z",
+        previous: { sha256: "a".repeat(64), bytes: 64, snapshotPath: ".ohmygame/scenario-baseline-snapshots/aaaa.png" },
+      }] });
+    }
+    if (String(input).includes("/baseline") && (init?.method ?? "GET") === "GET") {
+      return Response.json({
+        baselinePath: "tests/screenshots/scene-01.png",
+        bytes: 64,
+        sha256: "a".repeat(64),
+        data: "iVBORw0KGgo=",
+      });
+    }
+    if (String(input).endsWith("/baseline")) {
+      bodies.push(JSON.parse(String(init?.body)));
+      if (conflicts > 0) {
+        conflicts -= 1;
+        return Response.json({ error: "A baseline already exists at tests/screenshots/scene-01.png (SHA-256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, 64 bytes); confirm replacing it." }, { status: 409 });
+      }
+      return Response.json({
+        checkpointId: "checkpoint-5", runId: "run-5", scenario: "flow", checkpointName: "scene/01",
+        baselinePath: "tests/screenshots/scene-01.png", bytes: 68, sha256: "abc",
+      });
+    }
+    return new Response("not found", { status: 404 });
+  });
+  vi.stubGlobal("fetch", fetch);
+  await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[one]} onChanged={changed} />));
+  await vi.waitFor(() => expect(container.querySelector("[data-baseline-history]")).not.toBeNull());
+  expect(container.querySelector("[data-baseline-history]")?.textContent).toContain("bbbbbbbbbbbb");
+  expect([...container.querySelectorAll("button")].filter((button) => button.textContent === "Restore previous baseline")).toHaveLength(1);
+  await act(async () => {
+    [...container.querySelectorAll("button")].find((button) => button.textContent === "Restore previous baseline")!.click();
+  });
+  await vi.waitFor(() => expect(container.textContent).toContain("Previous baseline restored to tests/screenshots/scene-01.png."));
+  await act(async () => {
+    [...container.querySelectorAll("button")].find((button) => button.textContent === "Use as baseline")!.click();
+  });
+  await vi.waitFor(() => expect(container.textContent).toContain("Replace existing baseline"));
+  await vi.waitFor(() => expect(container.textContent).toContain("Current baseline"));
+  await act(async () => {
+    const input = container.querySelector("input") as HTMLInputElement;
+    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+    setValue.call(input, "tests/custom");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  expect(container.textContent).not.toContain("Replace existing baseline");
+  await act(async () => {
+    [...container.querySelectorAll("button")].find((button) => button.textContent === "Use as baseline")!.click();
+  });
+  await vi.waitFor(() => expect(container.textContent).toContain("Replace existing baseline"));
+  await act(async () => {
+    const note = [...container.querySelectorAll("input")][1] as HTMLInputElement;
+    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+    setValue.call(note, "Intentional character pose");
+    note.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await act(async () => {
+    [...container.querySelectorAll("button")].find((button) => button.textContent === "Replace existing baseline")!.click();
+  });
+  await vi.waitFor(() => expect(container.textContent).toContain("Baseline written to tests/screenshots/scene-01.png."));
+
+  expect(changed).toHaveBeenCalled();
+  expect(bodies[0]).toEqual({ baselineDirectory: "tests/screenshots" });
+  expect(bodies[1]).toEqual({ baselineDirectory: "tests/custom" });
+  expect(bodies[2]).toMatchObject({ baselineDirectory: "tests/custom", confirmOverwrite: true, note: "Intentional character pose" });
+});
+
+it("compares a retained checkpoint with the current baseline image", async () => {
+  const one = run({ id: "run-compare", startedAt: 6, checkpointId: "checkpoint-compare" });
+  const fetch = vi.fn(async (input: RequestInfo | URL) => {
+    if (String(input).includes("/baseline")) {
+      return Response.json({
+        baselinePath: "tests/screenshots/scene-01.png", bytes: 64, sha256: "c".repeat(64), data: "iVBORw0KGgo=", note: "Intentional expression update",
+      });
+    }
+    return new Response("not found", { status: 404 });
+  });
+  vi.stubGlobal("fetch", fetch);
+  await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[one]} onChanged={vi.fn()} />));
+  await act(async () => {
+    [...container.querySelectorAll("button")].find((button) => button.textContent === "Compare with baseline")!.click();
+  });
+  await vi.waitFor(() => expect(container.querySelector("[data-baseline-preview]")).not.toBeNull());
+  expect(container.textContent).toContain("Current baseline");
+  expect(container.textContent).toContain("Accepted intent: Intentional expression update");
+});
+it("explains a missing baseline instead of exposing a 404", async () => {
+  const one = run({ id: "run-missing-baseline", startedAt: 6, checkpointId: "checkpoint-missing" });
+  vi.stubGlobal("fetch", vi.fn(async () => new Response("not found", { status: 404 })));
+  await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[one]} onChanged={vi.fn()} />));
+  await act(async () => {
+    [...container.querySelectorAll("button")].find((button) => button.textContent === "Compare with baseline")!.click();
+  });
+  await vi.waitFor(() => expect(container.textContent).toContain("No baseline exists at this checkpoint's path yet"));
 });

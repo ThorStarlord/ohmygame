@@ -44,4 +44,4 @@ export const PROJECT_IDENTITY_FILES = [
 ] as const;
 
 /** What `.ohmygame/.gitignore` leaves out of a project's repository. */
-export const PROJECT_DATA_GITIGNORE = "local/\nbuild/\n";
+export const PROJECT_DATA_GITIGNORE = "local/\nbuild/\nscenario-baseline-snapshots/\n";
