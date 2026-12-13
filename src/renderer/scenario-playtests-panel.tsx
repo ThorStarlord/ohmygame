@@ -3,6 +3,7 @@ import type {
   ScenarioBaselineAdoption,
   ScenarioBaselineHistoryEntry,
   ScenarioBaselinePreview,
+  ScenarioBaselineRestore,
   ScenarioCheckpoint,
   ScenarioCheckpointKind,
   ScenarioCheckpointSummary,
@@ -85,6 +86,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
   const [baselineConflict, setBaselineConflict] = useState<{ checkpointId: string; directory: string; sha256: string }>();
   const [baselinePreview, setBaselinePreview] = useState<{ checkpointId: string; data: string }>();
   const [baselineHistory, setBaselineHistory] = useState<ScenarioBaselineHistoryEntry[]>([]);
+  const [restoringBaseline, setRestoringBaseline] = useState<string>();
   const [baselineNotice, setBaselineNotice] = useState<string>();
   const [baselineError, setBaselineError] = useState<string>();
   const [beforeId, setBeforeId] = useState<string>();
@@ -102,6 +104,26 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
   }, [projectId]);
 
   useEffect(() => { void refreshBaselineHistory(); }, [refreshBaselineHistory]);
+
+  async function restoreBaseline(entry: ScenarioBaselineHistoryEntry) {
+    if (restoringBaseline) return;
+    setRestoringBaseline(entry.id);
+    setBaselineError(undefined);
+    setBaselineNotice(undefined);
+    try {
+      const restored = await request<ScenarioBaselineRestore>(
+        `/projects/${encodeURIComponent(projectId)}/scenario-baselines/history/${encodeURIComponent(entry.id)}/restore`,
+        { method: "POST" },
+      );
+      setBaselineNotice(t("engineObservations.scenarioBaselineRestored", { path: restored.baselinePath }));
+      onChanged();
+      void refreshBaselineHistory();
+    } catch (cause) {
+      setBaselineError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setRestoringBaseline(undefined);
+    }
+  }
 
   const retained = runs.flatMap((run) => run.checkpoints
     .filter((checkpoint) => checkpoint.retained)
@@ -277,6 +299,9 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
     {baselineHistory.length
       ? <ul data-baseline-history="">{baselineHistory.slice(0, 5).map((entry) => <li key={`${entry.runId}:${entry.at}`}>
           <code>{entry.baselinePath}</code> · {entry.bytes} B · <code>{entry.sha256.slice(0, 12)}</code> · {entry.at}
+          {entry.previous ? <Button size="sm" variant="ghost" disabled={restoringBaseline === entry.id} onClick={() => void restoreBaseline(entry)}>
+            {restoringBaseline === entry.id ? t("engineObservations.scenarioBaselineRestoring") : t("engineObservations.scenarioBaselineRestore")}
+          </Button> : null}
         </li>)}</ul>
       : <p>{t("engineObservations.scenarioBaselineHistoryEmpty")}</p>}
 

@@ -185,5 +185,13 @@ describe("Scenario HTTP routes", () => {
     });
     expect(confirmed.statusCode).toBe(200);
     expect(confirmed.json().replaced).toBeDefined();
+    const latest = await app.inject({ method: "GET", url: "/projects/baseline-project/scenario-baselines/history" });
+    const accepted = latest.json().entries[0];
+    expect(accepted.previous?.sha256).toBeDefined();
+    const restored = await app.inject({
+      method: "POST", url: `/projects/baseline-project/scenario-baselines/history/${accepted.id}/restore`,
+    });
+    expect(restored.statusCode).toBe(200);
+    expect(restored.json().sha256).toBe(first.json().sha256);
   });
 });

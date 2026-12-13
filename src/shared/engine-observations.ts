@@ -92,8 +92,23 @@ export interface ScenarioBaselineAdoption {
 
 /** One person-initiated baseline acceptance, retained for a project-local audit trail. */
 export interface ScenarioBaselineHistoryEntry extends ScenarioBaselineAdoption {
+  /** Stable identity for this acceptance entry. */
+  id: string;
   /** ISO-8601 time at which the baseline file was written. */
   at: string;
+  /** Preserved file replaced by this acceptance, when one existed. */
+  previous?: { sha256: string; bytes: number; snapshotPath: string };
+  /** Previous accepted hash this entry restored, when the action was a restore. */
+  restoredFrom?: string;
+}
+
+/** Result of restoring a preserved baseline after an acceptance. */
+export interface ScenarioBaselineRestore {
+  checkpointId: string;
+  baselinePath: string;
+  bytes: number;
+  sha256: string;
+  restoredFrom: string;
 }
 
 /** Current file at a checkpoint's baseline path, for an informed overwrite decision. */

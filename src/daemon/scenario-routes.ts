@@ -7,7 +7,7 @@ import type {
   ScenarioRunMode,
   ScenarioRunSummary,
 } from "../shared/engine-observations.js";
-import { adoptScenarioBaseline, readScenarioBaseline, readScenarioBaselineHistory, ScenarioBaselineError } from "./scenario-baselines.js";
+import { adoptScenarioBaseline, readScenarioBaseline, readScenarioBaselineHistory, restoreScenarioBaseline, ScenarioBaselineError } from "./scenario-baselines.js";
 
 export interface ScenarioRouteService {
   discover(project: ProjectState, signal?: AbortSignal): Promise<ScenarioDiscovery>;
@@ -140,6 +140,19 @@ export function registerScenarioRoutes(app: FastifyInstance, options: ScenarioRo
     if (!project) return reply.code(404).send({ error: "Project not found" });
     return { entries: await readScenarioBaselineHistory(project) };
   });
+  app.post<{ Params: { projectId: string; entryId: string } }>(
+    "/projects/:projectId/scenario-baselines/history/:entryId/restore",
+    async (request, reply) => {
+      const project = options.projects.get(request.params.projectId);
+      if (!project) return reply.code(404).send({ error: "Project not found" });
+      try {
+        return await restoreScenarioBaseline(project, request.params.entryId);
+      } catch (cause) {
+        const status = cause instanceof ScenarioBaselineError ? cause.statusCode : 409;
+        return reply.code(status).send({ error: cause instanceof Error ? cause.message : String(cause) });
+      }
+    },
+  );
   app.get<{ Params: { projectId: string } }>("/projects/:projectId/scenario-runs", async (request, reply) => {
     const project = options.projects.get(request.params.projectId);
     if (!project) return reply.code(404).send({ error: "Project not found" });

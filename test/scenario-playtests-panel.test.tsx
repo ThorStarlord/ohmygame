@@ -206,10 +206,17 @@ it("accepts a retained checkpoint as a baseline and confirms a replacement", asy
   let conflicts = 2;
   const one = run({ id: "run-5", startedAt: 5, checkpointId: "checkpoint-5" });
   const fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (String(input).endsWith("/restore") && init?.method === "POST") {
+      return Response.json({
+        checkpointId: "checkpoint-5", baselinePath: "tests/screenshots/scene-01.png",
+        bytes: 64, sha256: "a".repeat(64), restoredFrom: "b".repeat(64),
+      });
+    }
     if (String(input).endsWith("/scenario-baselines/history")) {
       return Response.json({ entries: [{
-        checkpointId: "checkpoint-5", runId: "run-5", scenario: "flow", checkpointName: "scene/01",
+        id: "history-1", checkpointId: "checkpoint-5", runId: "run-5", scenario: "flow", checkpointName: "scene/01",
         baselinePath: "tests/screenshots/scene-01.png", bytes: 64, sha256: "b".repeat(64), at: "2026-12-13T12:00:00.000Z",
+        previous: { sha256: "a".repeat(64), bytes: 64, snapshotPath: ".ohmygame/scenario-baseline-snapshots/aaaa.png" },
       }] });
     }
     if (String(input).includes("/baseline") && (init?.method ?? "GET") === "GET") {
@@ -237,6 +244,10 @@ it("accepts a retained checkpoint as a baseline and confirms a replacement", asy
   await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[one]} onChanged={changed} />));
   await vi.waitFor(() => expect(container.querySelector("[data-baseline-history]")).not.toBeNull());
   expect(container.querySelector("[data-baseline-history]")?.textContent).toContain("bbbbbbbbbbbb");
+  await act(async () => {
+    [...container.querySelectorAll("button")].find((button) => button.textContent === "Restore previous baseline")!.click();
+  });
+  await vi.waitFor(() => expect(container.textContent).toContain("Previous baseline restored to tests/screenshots/scene-01.png."));
   await act(async () => {
     [...container.querySelectorAll("button")].find((button) => button.textContent === "Use as baseline")!.click();
   });

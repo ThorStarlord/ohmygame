@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { lstat, mkdir, readFile, realpath, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { ProjectState } from "../shared/contracts.js";
-import type { ScenarioBaselineAdoption, ScenarioBaselineHistoryEntry, ScenarioBaselinePreview, ScenarioCheckpoint } from "../shared/engine-observations.js";
+import type { ScenarioBaselineAdoption, ScenarioBaselineHistoryEntry, ScenarioBaselinePreview, ScenarioBaselineRestore, ScenarioCheckpoint } from "../shared/engine-observations.js";
 
 const DEFAULT_BASELINE_DIRECTORY = "tests/screenshots";
 const MAX_FILE_BYTES = 16 * 1024 * 1024;
@@ -141,6 +141,7 @@ export async function adoptScenarioBaseline(
   const finalTarget = await prepareBaselineTarget(root, realFolder, relativeFile);
 
   let replaced: ScenarioBaselineAdoption["replaced"];
+  let previousSnapshot: ScenarioBaselineHistoryEntry["previous"];
   try {
     const existing = await lstat(finalTarget);
     if (existing.isSymbolicLink() || !existing.isFile())
@@ -163,6 +164,7 @@ export async function adoptScenarioBaseline(
         409,
       );
     replaced = { sha256: existingSha256, bytes: existing.size };
+    previousSnapshot = await storePreviousBaseline(root, existingBytes, existingSha256).catch((_error: unknown) => undefined);
   } catch (cause) {
     if (cause instanceof ScenarioBaselineError) throw cause;
     if ((cause as NodeJS.ErrnoException).code !== "ENOENT") throw cause;
@@ -186,7 +188,13 @@ export async function adoptScenarioBaseline(
     sha256: sha256(bytes),
     ...(replaced ? { replaced } : {}),
   };
-  await recordScenarioBaselineHistory(root, adoption).catch((_error: unknown) => {
+  const historyEntry: ScenarioBaselineHistoryEntry = {
+    ...adoption,
+    id: randomUUID(),
+    at: new Date().toISOString(),
+    ...(previousSnapshot === undefined ? {} : { previous: previousSnapshot }),
+  };
+  await recordScenarioBaselineHistory(root, historyEntry).catch((_error: unknown) => {
     // The baseline is already committed; a failed audit append must not misreport the write.
   });
   return adoption;
@@ -251,7 +259,7 @@ export async function readScenarioBaselineHistory(
 
 async function recordScenarioBaselineHistory(
   root: string,
-  adoption: ScenarioBaselineAdoption,
+  entry: ScenarioBaselineHistoryEntry,
 ): Promise<void> {
   const directory = await historyDirectory(root, true);
   if (!directory) throw new Error("The baseline history folder is outside the project.");
@@ -266,7 +274,7 @@ async function recordScenarioBaselineHistory(
     const code = (cause as NodeJS.ErrnoException).code;
     if (code !== "ENOENT" && !(cause instanceof SyntaxError)) throw cause;
   }
-  entries.unshift({ ...adoption, at: new Date().toISOString() });
+  entries.unshift(entry);
   const temporary = `${file}.${randomUUID()}.tmp`;
   try {
     await writeFile(temporary, `${JSON.stringify(entries.slice(0, HISTORY_LIMIT), null, 2)}\n`, { flag: "wx" });
@@ -293,4 +301,110 @@ function isHistoryEntry(value: unknown): value is ScenarioBaselineHistoryEntry {
     && typeof entry.scenario === "string" && typeof entry.checkpointName === "string"
     && typeof entry.baselinePath === "string" && typeof entry.sha256 === "string"
     && typeof entry.bytes === "number" && typeof entry.at === "string";
+}
+/** Restore the file preserved by a history entry when the accepted baseline is still current. */
+export async function restoreScenarioBaseline(
+  project: Pick<ProjectState, "id" | "workspacePath">,
+  entryId: string,
+): Promise<ScenarioBaselineRestore> {
+  const root = await realpath(project.workspacePath).catch(() => undefined);
+  if (!root) throw new ScenarioBaselineError("The project folder does not exist.", 404);
+  const history = await readScenarioBaselineHistory(project);
+  const entry = history.find((item) => item.id === entryId);
+  if (!entry) throw new ScenarioBaselineError("That baseline history entry no longer exists.", 404);
+  if (!entry.previous) throw new ScenarioBaselineError("That acceptance has no preserved previous baseline.", 409);
+
+  const parts = entry.baselinePath.split("/");
+  const fileName = parts.pop();
+  if (!fileName) throw new ScenarioBaselineError("The recorded baseline path is not valid.", 409);
+  const directory = normalizeDirectory(parts.join("/"));
+  const realFolder = await prepareBaselineFolder(root, directory);
+  const target = await prepareBaselineTarget(root, realFolder, fileName);
+  let current;
+  try {
+    current = await lstat(target);
+  } catch (cause) {
+    if ((cause as NodeJS.ErrnoException).code === "ENOENT")
+      throw new ScenarioBaselineError("The accepted baseline is no longer present.", 409);
+    throw cause;
+  }
+  if (current.isSymbolicLink() || !current.isFile())
+    throw new ScenarioBaselineError("The baseline path must be a regular file, not a link or folder.", 409);
+  const currentBytes = await readFile(target);
+  if (sha256(currentBytes) !== entry.sha256)
+    throw new ScenarioBaselineError("The baseline changed after that acceptance; refusing to overwrite it with a restore.", 409);
+
+  const snapshotPath = entry.previous.snapshotPath;
+  if (!snapshotPath.startsWith(".ohmygame/scenario-baseline-snapshots/") || snapshotPath.includes(".."))
+    throw new ScenarioBaselineError("The preserved baseline path is not valid.", 409);
+  const snapshot = await realpath(path.join(root, snapshotPath)).catch(() => undefined);
+  if (!snapshot || !snapshot.startsWith(`${root}${path.sep}`))
+    throw new ScenarioBaselineError("The preserved baseline is unavailable.", 409);
+  const snapshotInfo = await lstat(snapshot);
+  if (snapshotInfo.isSymbolicLink() || !snapshotInfo.isFile())
+    throw new ScenarioBaselineError("The preserved baseline must be a regular file.", 409);
+  const bytes = await readFile(snapshot);
+  if (sha256(bytes) !== entry.previous.sha256)
+    throw new ScenarioBaselineError("The preserved baseline failed its integrity check.", 409);
+
+  const temporary = `${target}.${randomUUID()}.restore.tmp`;
+  try {
+    await writeFile(temporary, bytes, { flag: "wx" });
+    await rename(temporary, target);
+  } catch (cause) {
+    await unlink(temporary).catch(() => undefined);
+    throw cause;
+  }
+  const restored: ScenarioBaselineRestore = {
+    checkpointId: entry.checkpointId,
+    baselinePath: entry.baselinePath,
+    bytes: bytes.length,
+    sha256: entry.previous.sha256,
+    restoredFrom: entry.sha256,
+  };
+  await recordScenarioBaselineHistory(root, {
+    ...entry,
+    id: randomUUID(),
+    at: new Date().toISOString(),
+    bytes: bytes.length,
+    sha256: entry.previous.sha256,
+    replaced: { sha256: entry.sha256, bytes: currentBytes.length },
+    restoredFrom: entry.sha256,
+    previous: undefined,
+  }).catch((_error: unknown) => {
+    // The restored file is committed; a failed audit append must not misreport the restore.
+  });
+  return restored;
+}
+
+async function storePreviousBaseline(root: string, bytes: Buffer, hash: string): Promise<ScenarioBaselineHistoryEntry["previous"]> {
+  const directory = await snapshotDirectory(root);
+  if (!directory) return undefined;
+  const file = path.join(directory, `${hash}.png`);
+  const relative = `.ohmygame/scenario-baseline-snapshots/${hash}.png`;
+  try {
+    const info = await lstat(file);
+    if (info.isSymbolicLink() || !info.isFile()) return undefined;
+    if (sha256(await readFile(file)) === hash) return { sha256: hash, bytes: bytes.length, snapshotPath: relative };
+  } catch (cause) {
+    if ((cause as NodeJS.ErrnoException).code !== "ENOENT") return undefined;
+  }
+  const temporary = `${file}.${randomUUID()}.tmp`;
+  try {
+    await writeFile(temporary, bytes, { flag: "wx" });
+    await rename(temporary, file);
+    return { sha256: hash, bytes: bytes.length, snapshotPath: relative };
+  } catch {
+    await unlink(temporary).catch(() => undefined);
+    return undefined;
+  }
+}
+
+async function snapshotDirectory(root: string): Promise<string | undefined> {
+  const directory = path.join(root, ".ohmygame", "scenario-baseline-snapshots");
+  await mkdir(directory, { recursive: true });
+  const real = await realpath(directory).catch(() => undefined);
+  if (!real) return undefined;
+  const relative = path.relative(root, real);
+  return relative.startsWith("..") || path.isAbsolute(relative) ? undefined : real;
 }

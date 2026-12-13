@@ -3,7 +3,7 @@ import { access, mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from "
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { adoptScenarioBaseline, readScenarioBaseline, readScenarioBaselineHistory, ScenarioBaselineError } from "../src/daemon/scenario-baselines.js";
+import { adoptScenarioBaseline, readScenarioBaseline, readScenarioBaselineHistory, restoreScenarioBaseline, ScenarioBaselineError } from "../src/daemon/scenario-baselines.js";
 import type { ScenarioCheckpoint } from "../src/shared/engine-observations.js";
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
@@ -190,4 +190,18 @@ it("keeps only the newest 50 baseline history entries", async () => {
   expect(history).toHaveLength(50);
   expect(history[0]?.checkpointName).toBe("scene/50");
   expect(history[49]?.checkpointName).toBe("scene/01");
+});
+it("restores the preserved baseline when the accepted file is still current", async () => {
+  const root = await project();
+  const first = checkpoint();
+  const firstAdoption = await adoptScenarioBaseline(root, first);
+  const second = checkpoint({ id: "33333333-3333-4333-8333-333333333333", data: png(80) });
+  await adoptScenarioBaseline(root, second, { confirmOverwrite: true, expectedSha256: firstAdoption.sha256 });
+  const history = await readScenarioBaselineHistory(root);
+  const accepted = history[0]!;
+  expect(accepted.previous?.sha256).toBe(firstAdoption.sha256);
+
+  const restored = await restoreScenarioBaseline(root, accepted.id);
+  expect(restored.sha256).toBe(firstAdoption.sha256);
+  expect((await readScenarioBaseline(root, second)).sha256).toBe(firstAdoption.sha256);
 });
