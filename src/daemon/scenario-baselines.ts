@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
-import { lstat, mkdir, readFile, readdir, realpath, rename, unlink, writeFile } from "node:fs/promises";
+import { lstat, mkdir, open, readFile, readdir, realpath, rename, stat, unlink, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import type { ProjectState } from "../shared/contracts.js";
 import type { ScenarioBaselineAdoption, ScenarioBaselineHistoryEntry, ScenarioBaselinePreview, ScenarioBaselineRestore, ScenarioCheckpoint } from "../shared/engine-observations.js";
@@ -18,6 +19,38 @@ function serializeBaselineWrite<T>(projectPath: string, run: () => Promise<T>): 
   return next.finally(() => {
     if (baselineWrites.get(key) === next) baselineWrites.delete(key);
   });
+}
+
+const LOCK_TIMEOUT_MS = 1_000;
+const LOCK_STALE_MS = 30_000;
+
+async function withBaselineFileLock<T>(projectPath: string, run: () => Promise<T>): Promise<T> {
+  const key = sha256(Buffer.from(path.resolve(projectPath).toLowerCase()));
+  const lock = path.join(tmpdir(), `ohmygame-baseline-${key.slice(0, 24)}.lock`);
+  const deadline = Date.now() + LOCK_TIMEOUT_MS;
+  let handle;
+  while (handle === undefined) {
+    try {
+      handle = await open(lock, "wx");
+    } catch (cause) {
+      if ((cause as NodeJS.ErrnoException).code !== "EEXIST") throw cause;
+      const info = await stat(lock).catch(() => undefined);
+      if (info !== undefined && Date.now() - info.mtimeMs > LOCK_STALE_MS) {
+        await unlink(lock).catch(() => undefined);
+        continue;
+      }
+      if (Date.now() >= deadline)
+        throw new ScenarioBaselineError("Another baseline write is still in progress; retry after it finishes.", 409);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+  }
+  try {
+    await handle.writeFile(JSON.stringify({ pid: process.pid, at: new Date().toISOString() }));
+    return await run();
+  } finally {
+    await handle.close().catch(() => undefined);
+    await unlink(lock).catch(() => undefined);
+  }
 }
 
 export interface AdoptScenarioBaselineInput {
@@ -133,7 +166,7 @@ export async function adoptScenarioBaseline(
   checkpoint: ScenarioCheckpoint,
   input: AdoptScenarioBaselineInput = {},
 ): Promise<ScenarioBaselineAdoption> {
-  return serializeBaselineWrite(project.workspacePath, () => adoptScenarioBaselineUnlocked(project, checkpoint, input));
+  return serializeBaselineWrite(project.workspacePath, () => withBaselineFileLock(project.workspacePath, () => adoptScenarioBaselineUnlocked(project, checkpoint, input)));
 }
 
 async function adoptScenarioBaselineUnlocked(
@@ -328,7 +361,7 @@ export async function restoreScenarioBaseline(
   project: Pick<ProjectState, "id" | "workspacePath">,
   entryId: string,
 ): Promise<ScenarioBaselineRestore> {
-  return serializeBaselineWrite(project.workspacePath, () => restoreScenarioBaselineUnlocked(project, entryId));
+  return serializeBaselineWrite(project.workspacePath, () => withBaselineFileLock(project.workspacePath, () => restoreScenarioBaselineUnlocked(project, entryId)));
 }
 
 async function restoreScenarioBaselineUnlocked(

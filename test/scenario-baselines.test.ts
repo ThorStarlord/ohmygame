@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { access, mkdir, mkdtemp, readFile, readdir, rm, stat, symlink, writeFile } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readFile, readdir, rm, stat, symlink, unlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -280,4 +280,15 @@ it("prunes snapshot files that no retained history entry references", async () =
   await writeFile(orphan, Buffer.from([0x89, 0x50, 0x4e, 0x47]));
   await adoptScenarioBaseline(root, checkpoint());
   await expect(access(orphan)).rejects.toBeDefined();
+});
+it("refuses a concurrent baseline write while another process holds the lock", async () => {
+  const root = await project();
+  const key = createHash("sha256").update(path.resolve(root.workspacePath).toLowerCase()).digest("hex").slice(0, 24);
+  const lock = path.join(tmpdir(), `ohmygame-baseline-${key}.lock`);
+  await writeFile(lock, "held");
+  try {
+    await expect(adoptScenarioBaseline(root, checkpoint())).rejects.toThrow("still in progress");
+  } finally {
+    await unlink(lock).catch(() => undefined);
+  }
 });
