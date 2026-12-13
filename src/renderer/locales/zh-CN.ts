@@ -70,6 +70,7 @@ const zhCN: typeof en = {
     scenarioBaselineNote: "为什么此基线是正确的",
     scenarioBaselineNoteHint: "可选的一行意图说明，随接受记录保存。",
     scenarioBaselineCompare: "与基线比较",
+    scenarioBaselineAcceptedIntent: "已接受的意图",
     scenarioBaselineNone: "此检查点路径尚不存在基线。请先使用“用作基线”。",
     scenarioBaselineComparing: "正在加载基线……",
     scenarioBaselineHistoryEmpty: "该项目尚未接受任何基线。",

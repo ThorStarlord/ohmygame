@@ -287,7 +287,7 @@ it("compares a retained checkpoint with the current baseline image", async () =>
   const fetch = vi.fn(async (input: RequestInfo | URL) => {
     if (String(input).includes("/baseline")) {
       return Response.json({
-        baselinePath: "tests/screenshots/scene-01.png", bytes: 64, sha256: "c".repeat(64), data: "iVBORw0KGgo=",
+        baselinePath: "tests/screenshots/scene-01.png", bytes: 64, sha256: "c".repeat(64), data: "iVBORw0KGgo=", note: "Intentional expression update",
       });
     }
     return new Response("not found", { status: 404 });
@@ -299,6 +299,7 @@ it("compares a retained checkpoint with the current baseline image", async () =>
   });
   await vi.waitFor(() => expect(container.querySelector("[data-baseline-preview]")).not.toBeNull());
   expect(container.textContent).toContain("Current baseline");
+  expect(container.textContent).toContain("Accepted intent: Intentional expression update");
 });
 it("explains a missing baseline instead of exposing a 404", async () => {
   const one = run({ id: "run-missing-baseline", startedAt: 6, checkpointId: "checkpoint-missing" });

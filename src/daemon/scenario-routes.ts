@@ -127,9 +127,12 @@ export function registerScenarioRoutes(app: FastifyInstance, options: ScenarioRo
       if (!summary.retained) return reply.code(410).send({ error: "That scenario checkpoint's image is no longer retained" });
       try {
         const checkpoint = options.playtests.checkpoint(project.id, request.params.checkpointId);
-        return await readScenarioBaseline(project, checkpoint, {
+        const preview = await readScenarioBaseline(project, checkpoint, {
           ...(request.query?.baselineDirectory ? { baselineDirectory: request.query.baselineDirectory } : {}),
         });
+        const history = await readScenarioBaselineHistory(project).catch(() => []);
+        const note = history.find(entry => entry.baselinePath === preview.baselinePath)?.note;
+        return note === undefined ? preview : { ...preview, note };
       } catch (cause) {
         const status = cause instanceof ScenarioBaselineError ? cause.statusCode : 409;
         return reply.code(status).send({ error: cause instanceof Error ? cause.message : String(cause) });

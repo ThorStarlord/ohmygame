@@ -125,6 +125,8 @@ export interface ScenarioBaselinePreview {
   sha256: string;
   /** Base64 PNG bytes of the current baseline. */
   data: string;
+  /** Creator note recorded with the acceptance of this baseline path. */
+  note?: string;
 }
 
 /** One scripted scenario execution and its checkpoint evidence. */

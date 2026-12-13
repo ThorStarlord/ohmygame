@@ -85,7 +85,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
   const [imageError, setImageError] = useState<string>();
   const [adopting, setAdopting] = useState<string>();
   const [baselineConflict, setBaselineConflict] = useState<{ checkpointId: string; directory: string; sha256: string }>();
-  const [baselinePreview, setBaselinePreview] = useState<{ checkpointId: string; data: string; sha256?: string; baselinePath?: string }>();
+  const [baselinePreview, setBaselinePreview] = useState<{ checkpointId: string; data: string; sha256?: string; baselinePath?: string; note?: string }>();
   const [comparingBaseline, setComparingBaseline] = useState<string>();
   const [baselineHistory, setBaselineHistory] = useState<ScenarioBaselineHistoryEntry[]>([]);
   const [restoringBaseline, setRestoringBaseline] = useState<string>();
@@ -137,7 +137,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
       const preview = await request<ScenarioBaselinePreview>(
         `/projects/${encodeURIComponent(projectId)}/scenario-checkpoints/${encodeURIComponent(checkpoint.id)}/baseline${query}`,
       );
-      setBaselinePreview({ checkpointId: checkpoint.id, data: preview.data, sha256: preview.sha256, baselinePath: preview.baselinePath });
+      setBaselinePreview({ checkpointId: checkpoint.id, data: preview.data, sha256: preview.sha256, baselinePath: preview.baselinePath, note: preview.note });
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : String(cause);
       setBaselineError(/404|not found/i.test(message) ? t("engineObservations.scenarioBaselineNone") : message);
@@ -375,6 +375,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
         </figure> : null}
         {baselinePreview?.checkpointId === checkpoint.id ? <figure data-baseline-preview="">
           <figcaption>{t("engineObservations.scenarioBaselineCurrent")}</figcaption>
+          {baselinePreview.note ? <small>{t("engineObservations.scenarioBaselineAcceptedIntent")}: {baselinePreview.note}</small> : null}
           <img src={`data:image/png;base64,${baselinePreview.data}`} alt={t("engineObservations.scenarioBaselineCurrent")} style={{ maxWidth: "100%", height: "auto" }} />
         </figure> : null}
       </div>) : <p>{t("engineObservations.scenarioNoCheckpoints")}</p>}
