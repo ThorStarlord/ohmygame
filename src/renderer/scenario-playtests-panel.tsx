@@ -251,6 +251,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
       );
       setBaselineConflict(undefined);
       setBaselinePreview(undefined);
+      setBaselineNote("");
       setBaselineNotice(t(adopted.historyRecorded === false ? "engineObservations.scenarioBaselineSavedNoAudit" : "engineObservations.scenarioBaselineSaved", { path: adopted.baselinePath }));
       onChanged();
       void refreshBaselineHistory();
@@ -269,7 +270,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
           const preview = await request<ScenarioBaselinePreview>(
             `/projects/${encodeURIComponent(projectId)}/scenario-checkpoints/${encodeURIComponent(checkpoint.id)}/baseline${query}`,
           );
-          setBaselinePreview({ checkpointId: checkpoint.id, data: preview.data });
+          setBaselinePreview({ checkpointId: checkpoint.id, data: preview.data, sha256: preview.sha256, baselinePath: preview.baselinePath, note: preview.note });
         } catch {
           // The conflict remains actionable without a preview.
         }

@@ -131,7 +131,7 @@ export function registerScenarioRoutes(app: FastifyInstance, options: ScenarioRo
           ...(request.query?.baselineDirectory ? { baselineDirectory: request.query.baselineDirectory } : {}),
         });
         const history = await readScenarioBaselineHistory(project).catch(() => []);
-        const note = history.find(entry => entry.baselinePath === preview.baselinePath)?.note;
+        const note = history.find(entry => entry.baselinePath === preview.baselinePath && entry.sha256 === preview.sha256)?.note;
         return note === undefined ? preview : { ...preview, note };
       } catch (cause) {
         const status = cause instanceof ScenarioBaselineError ? cause.statusCode : 409;
