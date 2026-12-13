@@ -67,6 +67,8 @@ const zhCN: typeof en = {
     scenarioBaselineDirectory: "基线文件夹",
     scenarioBaselineHint: "相对于项目；默认为 tests/screenshots。也是接受检查点作为基线时的目标位置。",
     scenarioBaselineHistory: "基线历史",
+    scenarioBaselineNote: "为什么此基线是正确的",
+    scenarioBaselineNoteHint: "可选的一行意图说明，随接受记录保存。",
     scenarioBaselineCompare: "与基线比较",
     scenarioBaselineComparing: "正在加载基线……",
     scenarioBaselineHistoryEmpty: "该项目尚未接受任何基线。",

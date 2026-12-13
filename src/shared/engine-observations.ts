@@ -90,6 +90,8 @@ export interface ScenarioBaselineAdoption {
   replaced?: { sha256: string; bytes: number };
   /** Whether the project-local audit append succeeded. */
   historyRecorded?: boolean;
+  /** Creator-supplied reason for accepting this baseline. */
+  note?: string;
 }
 
 /** One person-initiated baseline acceptance, retained for a project-local audit trail. */

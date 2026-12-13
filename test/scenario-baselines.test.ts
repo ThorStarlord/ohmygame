@@ -292,3 +292,10 @@ it("refuses a concurrent baseline write while another process holds the lock", a
     await unlink(lock).catch(() => undefined);
   }
 });
+it("retains a creator intent note with the baseline acceptance", async () => {
+  const root = await project();
+  const adopted = await adoptScenarioBaseline(root, checkpoint(), { note: "Intentional new character pose" });
+  const history = await readScenarioBaselineHistory(root);
+  expect(adopted.note).toBe("Intentional new character pose");
+  expect(history[0]?.note).toBe("Intentional new character pose");
+});

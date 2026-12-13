@@ -58,6 +58,8 @@ export interface AdoptScenarioBaselineInput {
   confirmOverwrite?: boolean;
   /** SHA-256 the caller saw in the overwrite conflict; binds the confirmation to that exact file. */
   expectedSha256?: string;
+  /** Short creator explanation of why this baseline is intended. */
+  note?: string;
 }
 
 /** A refused baseline write with the HTTP status its route should use. */
@@ -184,6 +186,9 @@ async function adoptScenarioBaselineUnlocked(
   if (bytes.length === 0 || bytes.length > MAX_FILE_BYTES || !bytes.subarray(0, 8).equals(PNG_SIGNATURE))
     throw new ScenarioBaselineError("That checkpoint's image is not a supported PNG within the baseline limit.", 409);
   const expectedSha256 = input.expectedSha256?.toLowerCase();
+  const note = input.note === undefined ? undefined : input.note.trim();
+  if (note !== undefined && (!note || note.length > 500 || /[\u0000-\u001f]/.test(note)))
+    throw new ScenarioBaselineError("A baseline note must be one line of 1-500 visible characters.", 400);
   if (expectedSha256 !== undefined && !/^[0-9a-f]{64}$/.test(expectedSha256))
     throw new ScenarioBaselineError("The expected baseline SHA-256 must be 64 lowercase or uppercase hexadecimal characters.", 400);
 
@@ -239,6 +244,7 @@ async function adoptScenarioBaselineUnlocked(
     bytes: bytes.length,
     sha256: sha256(bytes),
     ...(replaced ? { replaced } : {}),
+    ...(note === undefined ? {} : { note }),
   };
   const historyEntry: ScenarioBaselineHistoryEntry = {
     ...adoption,

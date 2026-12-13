@@ -77,6 +77,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
   const [scenario, setScenario] = useState("");
   const [mode, setMode] = useState<ScenarioRunMode>("exploratory");
   const [baselineDirectory, setBaselineDirectory] = useState("tests/screenshots");
+  const [baselineNote, setBaselineNote] = useState("");
   const [running, setRunning] = useState(false);
   const [runError, setRunError] = useState<string>();
   const [images, setImages] = useState<Record<string, string>>({});
@@ -243,6 +244,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
             ...(directory.trim() ? { baselineDirectory: directory.trim() } : {}),
             ...(confirmOverwrite ? { confirmOverwrite: true } : {}),
             ...(confirmOverwrite && expectedSha256 ? { expectedSha256 } : {}),
+            ...(baselineNote.trim() ? { note: baselineNote.trim() } : {}),
           }),
         },
       );
@@ -315,11 +317,15 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
       <input value={baselineDirectory} maxLength={300} onChange={(event) => { setBaselineDirectory(event.target.value); setBaselineConflict(undefined); setBaselinePreview(undefined); }} />
       <small>{t("engineObservations.scenarioBaselineHint")}</small>
     </label>
+    <label>{t("engineObservations.scenarioBaselineNote")}
+      <input value={baselineNote} maxLength={500} placeholder={t("engineObservations.scenarioBaselineNoteHint")} onChange={(event) => setBaselineNote(event.target.value)} />
+    </label>
 
     <p><strong>{t("engineObservations.scenarioBaselineHistory")}</strong></p>
     {baselineHistory.length
       ? <ul data-baseline-history="">{baselineHistory.slice(0, 5).map((entry) => <li key={`${entry.runId}:${entry.at}`}>
           <code>{entry.baselinePath}</code> · {entry.scenario} / {entry.checkpointName} · {entry.bytes} B · <code>{entry.sha256.slice(0, 12)}</code> · {entry.at}
+          {entry.note ? <small> — {entry.note}</small> : null}
           {entry.previous && entry.id === latestHistoryId ? <Button size="sm" variant="ghost" disabled={restoringBaseline === entry.id} onClick={() => void restoreBaseline(entry)}>
             {restoringBaseline === entry.id ? t("engineObservations.scenarioBaselineRestoring") : t("engineObservations.scenarioBaselineRestore")}
           </Button> : null}

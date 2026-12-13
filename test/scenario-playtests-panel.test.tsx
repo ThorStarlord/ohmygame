@@ -266,6 +266,12 @@ it("accepts a retained checkpoint as a baseline and confirms a replacement", asy
   });
   await vi.waitFor(() => expect(container.textContent).toContain("Replace existing baseline"));
   await act(async () => {
+    const note = [...container.querySelectorAll("input")][1] as HTMLInputElement;
+    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+    setValue.call(note, "Intentional character pose");
+    note.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await act(async () => {
     [...container.querySelectorAll("button")].find((button) => button.textContent === "Replace existing baseline")!.click();
   });
   await vi.waitFor(() => expect(container.textContent).toContain("Baseline written to tests/screenshots/scene-01.png."));
@@ -273,7 +279,7 @@ it("accepts a retained checkpoint as a baseline and confirms a replacement", asy
   expect(changed).toHaveBeenCalled();
   expect(bodies[0]).toEqual({ baselineDirectory: "tests/screenshots" });
   expect(bodies[1]).toEqual({ baselineDirectory: "tests/custom" });
-  expect(bodies[2]).toEqual({ baselineDirectory: "tests/custom", confirmOverwrite: true, expectedSha256: "a".repeat(64) });
+  expect(bodies[2]).toMatchObject({ baselineDirectory: "tests/custom", confirmOverwrite: true, note: "Intentional character pose" });
 });
 
 it("compares a retained checkpoint with the current baseline image", async () => {

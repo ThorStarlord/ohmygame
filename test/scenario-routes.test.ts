@@ -160,7 +160,7 @@ describe("Scenario HTTP routes", () => {
       },
     });
     const first = await app.inject({
-      method: "POST", url: "/projects/baseline-project/scenario-checkpoints/cp-baseline/baseline", payload: {},
+      method: "POST", url: "/projects/baseline-project/scenario-checkpoints/cp-baseline/baseline", payload: { note: "Intentional baseline" },
     });
     expect(first.statusCode).toBe(200);
     expect(first.json()).toMatchObject({ baselinePath: "tests/screenshots/scene/01.png", checkpointId: "cp-baseline" });
@@ -171,9 +171,9 @@ describe("Scenario HTTP routes", () => {
     expect(preview.json()).toMatchObject({ baselinePath: "tests/screenshots/scene/01.png", sha256: first.json().sha256, data });
     const history = await app.inject({ method: "GET", url: "/projects/baseline-project/scenario-baselines/history" });
     expect(history.statusCode).toBe(200);
-    expect(history.json().entries[0]).toMatchObject({ checkpointId: "cp-baseline", baselinePath: "tests/screenshots/scene/01.png" });
+    expect(history.json().entries[0]).toMatchObject({ checkpointId: "cp-baseline", baselinePath: "tests/screenshots/scene/01.png", note: "Intentional baseline" });
     const conflict = await app.inject({
-      method: "POST", url: "/projects/baseline-project/scenario-checkpoints/cp-baseline/baseline", payload: {},
+      method: "POST", url: "/projects/baseline-project/scenario-checkpoints/cp-baseline/baseline", payload: { note: "Intentional baseline" },
     });
     expect(conflict.statusCode).toBe(409);
     expect(conflict.json().error).toContain("confirm replacing");
