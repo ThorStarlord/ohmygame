@@ -244,6 +244,7 @@ it("accepts a retained checkpoint as a baseline and confirms a replacement", asy
   await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[one]} onChanged={changed} />));
   await vi.waitFor(() => expect(container.querySelector("[data-baseline-history]")).not.toBeNull());
   expect(container.querySelector("[data-baseline-history]")?.textContent).toContain("bbbbbbbbbbbb");
+  expect([...container.querySelectorAll("button")].filter((button) => button.textContent === "Restore previous baseline")).toHaveLength(1);
   await act(async () => {
     [...container.querySelectorAll("button")].find((button) => button.textContent === "Restore previous baseline")!.click();
   });

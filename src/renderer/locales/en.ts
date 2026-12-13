@@ -67,6 +67,7 @@ const en = {
     scenarioBaselineHint: "Project-relative; defaults to tests/screenshots. Also the destination for a checkpoint accepted as a baseline.",
     scenarioBaselineHistory: "Baseline history",
     scenarioBaselineHistoryEmpty: "No baseline has been accepted for this project yet.",
+    scenarioBaselineHistoryCount: "Showing {{shown}} of {{total}} acceptances. Restore is offered only for the latest acceptance while its file is still current.",
     scenarioBaselineRestore: "Restore previous baseline",
     scenarioBaselineRestoring: "Restoring…",
     scenarioBaselineRestored: "Previous baseline restored to {{path}}.",

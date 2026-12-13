@@ -68,6 +68,7 @@ const zhCN: typeof en = {
     scenarioBaselineHint: "相对于项目；默认为 tests/screenshots。也是接受检查点作为基线时的目标位置。",
     scenarioBaselineHistory: "基线历史",
     scenarioBaselineHistoryEmpty: "该项目尚未接受任何基线。",
+    scenarioBaselineHistoryCount: "显示 {{total}} 条接受记录中的 {{shown}} 条。仅当最新接受记录的文件仍是当前文件时提供恢复。",
     scenarioBaselineRestore: "恢复之前的基线",
     scenarioBaselineRestoring: "正在恢复……",
     scenarioBaselineRestored: "之前的基线已恢复到 {{path}}。",

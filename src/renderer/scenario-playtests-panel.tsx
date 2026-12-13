@@ -129,6 +129,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
     .filter((checkpoint) => checkpoint.retained)
     .map((checkpoint) => ({ run, checkpoint })));
   const retainedKey = retained.map(({ checkpoint }) => checkpoint.id).join("|");
+  const latestHistoryId = baselineHistory[0]?.id;
   const newestRunId = runs[0]?.id;
 
   useEffect(() => {
@@ -298,12 +299,13 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
     <p><strong>{t("engineObservations.scenarioBaselineHistory")}</strong></p>
     {baselineHistory.length
       ? <ul data-baseline-history="">{baselineHistory.slice(0, 5).map((entry) => <li key={`${entry.runId}:${entry.at}`}>
-          <code>{entry.baselinePath}</code> · {entry.bytes} B · <code>{entry.sha256.slice(0, 12)}</code> · {entry.at}
-          {entry.previous ? <Button size="sm" variant="ghost" disabled={restoringBaseline === entry.id} onClick={() => void restoreBaseline(entry)}>
+          <code>{entry.baselinePath}</code> · {entry.scenario} / {entry.checkpointName} · {entry.bytes} B · <code>{entry.sha256.slice(0, 12)}</code> · {entry.at}
+          {entry.previous && entry.id === latestHistoryId ? <Button size="sm" variant="ghost" disabled={restoringBaseline === entry.id} onClick={() => void restoreBaseline(entry)}>
             {restoringBaseline === entry.id ? t("engineObservations.scenarioBaselineRestoring") : t("engineObservations.scenarioBaselineRestore")}
           </Button> : null}
         </li>)}</ul>
       : <p>{t("engineObservations.scenarioBaselineHistoryEmpty")}</p>}
+    {baselineHistory.length > 5 ? <small>{t("engineObservations.scenarioBaselineHistoryCount", { shown: 5, total: baselineHistory.length })}</small> : null}
 
     <p><strong>{t("engineObservations.scenarioRuns")}</strong></p>
     {runs.length ? runs.map((run) => <details key={run.id} open={runs[0]?.id === run.id}>
