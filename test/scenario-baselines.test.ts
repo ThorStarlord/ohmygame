@@ -272,3 +272,12 @@ it("reports when the baseline audit could not be recorded", async () => {
   expect(adopted.historyRecorded).toBe(false);
   expect((await readScenarioBaseline(root, checkpoint())).sha256).toBe(adopted.sha256);
 });
+it("prunes snapshot files that no retained history entry references", async () => {
+  const root = await project();
+  const snapshots = path.join(root.workspacePath, ".ohmygame", "scenario-baseline-snapshots");
+  await mkdir(snapshots, { recursive: true });
+  const orphan = path.join(snapshots, "orphan.png");
+  await writeFile(orphan, Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+  await adoptScenarioBaseline(root, checkpoint());
+  await expect(access(orphan)).rejects.toBeDefined();
+});

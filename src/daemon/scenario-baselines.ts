@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { lstat, mkdir, readFile, realpath, rename, unlink, writeFile } from "node:fs/promises";
+import { lstat, mkdir, readFile, readdir, realpath, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { ProjectState } from "../shared/contracts.js";
 import type { ScenarioBaselineAdoption, ScenarioBaselineHistoryEntry, ScenarioBaselinePreview, ScenarioBaselineRestore, ScenarioCheckpoint } from "../shared/engine-observations.js";
@@ -300,6 +300,7 @@ async function recordScenarioBaselineHistory(
   try {
     await writeFile(temporary, `${JSON.stringify(entries.slice(0, HISTORY_LIMIT), null, 2)}\n`, { flag: "wx" });
     await rename(temporary, file);
+    await pruneSnapshots(root, entries).catch(() => undefined);
   } catch (cause) {
     await unlink(temporary).catch(() => undefined);
     throw cause;
@@ -431,6 +432,18 @@ async function storePreviousBaseline(root: string, bytes: Buffer, hash: string):
   }
 }
 
+async function pruneSnapshots(root: string, entries: readonly ScenarioBaselineHistoryEntry[]): Promise<void> {
+  const directory = await snapshotDirectory(root);
+  if (!directory) return;
+  const referenced = new Set(entries.flatMap((entry) =>
+    entry.previous === undefined ? [] : [path.basename(entry.previous.snapshotPath)]));
+  for (const name of await readdir(directory)) {
+    if (!name.endsWith(".png") || referenced.has(name)) continue;
+    const file = path.join(directory, name);
+    const info = await lstat(file).catch(() => undefined);
+    if (info?.isFile() && !info.isSymbolicLink()) await unlink(file).catch(() => undefined);
+  }
+}
 async function snapshotDirectory(root: string): Promise<string | undefined> {
   const base = path.join(root, ".ohmygame");
   let baseReal = await realpath(base).catch(() => undefined);
