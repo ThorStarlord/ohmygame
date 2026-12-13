@@ -84,7 +84,8 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
   const [imageError, setImageError] = useState<string>();
   const [adopting, setAdopting] = useState<string>();
   const [baselineConflict, setBaselineConflict] = useState<{ checkpointId: string; directory: string; sha256: string }>();
-  const [baselinePreview, setBaselinePreview] = useState<{ checkpointId: string; data: string }>();
+  const [baselinePreview, setBaselinePreview] = useState<{ checkpointId: string; data: string; sha256?: string; baselinePath?: string }>();
+  const [comparingBaseline, setComparingBaseline] = useState<string>();
   const [baselineHistory, setBaselineHistory] = useState<ScenarioBaselineHistoryEntry[]>([]);
   const [restoringBaseline, setRestoringBaseline] = useState<string>();
   const [baselineNotice, setBaselineNotice] = useState<string>();
@@ -123,6 +124,24 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
       setBaselineError(cause instanceof Error ? cause.message : String(cause));
     } finally {
       setRestoringBaseline(undefined);
+    }
+  }
+
+  async function compareWithBaseline(checkpoint: ScenarioCheckpointSummary) {
+    if (comparingBaseline) return;
+    setComparingBaseline(checkpoint.id);
+    setBaselineError(undefined);
+    try {
+      const query = baselineDirectory.trim() ? `?baselineDirectory=${encodeURIComponent(baselineDirectory.trim())}` : "";
+      const preview = await request<ScenarioBaselinePreview>(
+        `/projects/${encodeURIComponent(projectId)}/scenario-checkpoints/${encodeURIComponent(checkpoint.id)}/baseline${query}`,
+      );
+      setBaselinePreview({ checkpointId: checkpoint.id, data: preview.data, sha256: preview.sha256, baselinePath: preview.baselinePath });
+    } catch (cause) {
+      setBaselineError(cause instanceof Error ? cause.message : String(cause));
+      setBaselinePreview(undefined);
+    } finally {
+      setComparingBaseline(undefined);
     }
   }
 
@@ -333,7 +352,9 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
           ? <><Button size="sm" variant="ghost" disabled={viewing === checkpoint.id} onClick={() => void viewCheckpoint(checkpoint.id)}>
               {viewing === checkpoint.id ? t("engineObservations.scenarioViewing") : t("engineObservations.scenarioViewCheckpoint")}
             </Button>
-            {checkpoint.kind !== "difference" ? <Button size="sm" variant="ghost" disabled={adopting === checkpoint.id} onClick={() => void adoptBaseline(checkpoint)}>
+            {checkpoint.kind !== "difference" ? <Button size="sm" variant="ghost" disabled={comparingBaseline === checkpoint.id} onClick={() => void compareWithBaseline(checkpoint)}>
+              {comparingBaseline === checkpoint.id ? t("engineObservations.scenarioBaselineComparing") : t("engineObservations.scenarioBaselineCompare")}
+            </Button> : null}            {checkpoint.kind !== "difference" ? <Button size="sm" variant="ghost" disabled={adopting === checkpoint.id} onClick={() => void adoptBaseline(checkpoint)}>
               {adopting === checkpoint.id ? t("engineObservations.scenarioBaselineSaving") : t("engineObservations.scenarioBaselineUse")}
             </Button> : null}
             {baselineConflict?.checkpointId === checkpoint.id && checkpoint.kind !== "difference" ? <Button size="sm" onClick={() => void adoptBaseline(checkpoint, true, baselineConflict.directory, baselineConflict.sha256)}>

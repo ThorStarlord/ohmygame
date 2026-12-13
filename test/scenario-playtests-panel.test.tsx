@@ -275,3 +275,22 @@ it("accepts a retained checkpoint as a baseline and confirms a replacement", asy
   expect(bodies[1]).toEqual({ baselineDirectory: "tests/custom" });
   expect(bodies[2]).toEqual({ baselineDirectory: "tests/custom", confirmOverwrite: true, expectedSha256: "a".repeat(64) });
 });
+
+it("compares a retained checkpoint with the current baseline image", async () => {
+  const one = run({ id: "run-compare", startedAt: 6, checkpointId: "checkpoint-compare" });
+  const fetch = vi.fn(async (input: RequestInfo | URL) => {
+    if (String(input).includes("/baseline")) {
+      return Response.json({
+        baselinePath: "tests/screenshots/scene-01.png", bytes: 64, sha256: "c".repeat(64), data: "iVBORw0KGgo=",
+      });
+    }
+    return new Response("not found", { status: 404 });
+  });
+  vi.stubGlobal("fetch", fetch);
+  await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[one]} onChanged={vi.fn()} />));
+  await act(async () => {
+    [...container.querySelectorAll("button")].find((button) => button.textContent === "Compare with baseline")!.click();
+  });
+  await vi.waitFor(() => expect(container.querySelector("[data-baseline-preview]")).not.toBeNull());
+  expect(container.textContent).toContain("Current baseline");
+});

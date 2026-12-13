@@ -66,6 +66,8 @@ const en = {
     scenarioBaselineDirectory: "Baseline folder",
     scenarioBaselineHint: "Project-relative; defaults to tests/screenshots. Also the destination for a checkpoint accepted as a baseline.",
     scenarioBaselineHistory: "Baseline history",
+    scenarioBaselineCompare: "Compare with baseline",
+    scenarioBaselineComparing: "Loading baseline…",
     scenarioBaselineHistoryEmpty: "No baseline has been accepted for this project yet.",
     scenarioBaselineHistoryCount: "Showing {{shown}} of {{total}} acceptances. Restore is offered only for the latest acceptance while its file is still current.",
     scenarioBaselineRestore: "Restore previous baseline",
