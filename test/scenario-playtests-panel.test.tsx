@@ -300,3 +300,12 @@ it("compares a retained checkpoint with the current baseline image", async () =>
   await vi.waitFor(() => expect(container.querySelector("[data-baseline-preview]")).not.toBeNull());
   expect(container.textContent).toContain("Current baseline");
 });
+it("explains a missing baseline instead of exposing a 404", async () => {
+  const one = run({ id: "run-missing-baseline", startedAt: 6, checkpointId: "checkpoint-missing" });
+  vi.stubGlobal("fetch", vi.fn(async () => new Response("not found", { status: 404 })));
+  await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[one]} onChanged={vi.fn()} />));
+  await act(async () => {
+    [...container.querySelectorAll("button")].find((button) => button.textContent === "Compare with baseline")!.click();
+  });
+  await vi.waitFor(() => expect(container.textContent).toContain("No baseline exists at this checkpoint's path yet"));
+});

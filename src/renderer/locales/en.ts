@@ -69,6 +69,7 @@ const en = {
     scenarioBaselineNote: "Why this baseline is correct",
     scenarioBaselineNoteHint: "Optional one-line intent note, stored with the acceptance.",
     scenarioBaselineCompare: "Compare with baseline",
+    scenarioBaselineNone: "No baseline exists at this checkpoint's path yet. Use \"Use as baseline\" first.",
     scenarioBaselineComparing: "Loading baseline…",
     scenarioBaselineHistoryEmpty: "No baseline has been accepted for this project yet.",
     scenarioBaselineHistoryCount: "Showing {{shown}} of {{total}} acceptances. Restore is offered only for the latest acceptance while its file is still current.",

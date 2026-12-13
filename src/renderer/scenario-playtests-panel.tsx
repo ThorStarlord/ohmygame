@@ -139,7 +139,8 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
       );
       setBaselinePreview({ checkpointId: checkpoint.id, data: preview.data, sha256: preview.sha256, baselinePath: preview.baselinePath });
     } catch (cause) {
-      setBaselineError(cause instanceof Error ? cause.message : String(cause));
+      const message = cause instanceof Error ? cause.message : String(cause);
+      setBaselineError(/404|not found/i.test(message) ? t("engineObservations.scenarioBaselineNone") : message);
       setBaselinePreview(undefined);
     } finally {
       setComparingBaseline(undefined);
