@@ -7,7 +7,7 @@ import type {
   ScenarioRunMode,
   ScenarioRunSummary,
 } from "../shared/engine-observations.js";
-import { adoptScenarioBaseline, ScenarioBaselineError } from "./scenario-baselines.js";
+import { adoptScenarioBaseline, readScenarioBaseline, ScenarioBaselineError } from "./scenario-baselines.js";
 
 export interface ScenarioRouteService {
   discover(project: ProjectState, signal?: AbortSignal): Promise<ScenarioDiscovery>;
@@ -96,6 +96,37 @@ export function registerScenarioRoutes(app: FastifyInstance, options: ScenarioRo
           ...(request.body?.baselineDirectory ? { baselineDirectory: request.body.baselineDirectory } : {}),
           ...(request.body?.confirmOverwrite === true ? { confirmOverwrite: true } : {}),
           ...(request.body?.expectedSha256 ? { expectedSha256: request.body.expectedSha256 } : {}),
+        });
+      } catch (cause) {
+        const status = cause instanceof ScenarioBaselineError ? cause.statusCode : 409;
+        return reply.code(status).send({ error: cause instanceof Error ? cause.message : String(cause) });
+      }
+    },
+  );
+
+  app.get<{
+    Params: { projectId: string; checkpointId: string };
+    Querystring: { baselineDirectory?: string };
+  }>(
+    "/projects/:projectId/scenario-checkpoints/:checkpointId/baseline",
+    {
+      schema: {
+        querystring: {
+          type: "object", additionalProperties: false,
+          properties: { baselineDirectory: { type: "string", minLength: 1, maxLength: 300 } },
+        },
+      },
+    },
+    async (request, reply) => {
+      const project = options.projects.get(request.params.projectId);
+      if (!project) return reply.code(404).send({ error: "Project not found" });
+      const summary = options.playtests.find(project.id, request.params.checkpointId);
+      if (!summary) return reply.code(404).send({ error: "That scenario checkpoint is no longer retained" });
+      if (!summary.retained) return reply.code(410).send({ error: "That scenario checkpoint's image is no longer retained" });
+      try {
+        const checkpoint = options.playtests.checkpoint(project.id, request.params.checkpointId);
+        return await readScenarioBaseline(project, checkpoint, {
+          ...(request.query?.baselineDirectory ? { baselineDirectory: request.query.baselineDirectory } : {}),
         });
       } catch (cause) {
         const status = cause instanceof ScenarioBaselineError ? cause.statusCode : 409;

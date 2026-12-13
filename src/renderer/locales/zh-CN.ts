@@ -69,6 +69,7 @@ const zhCN: typeof en = {
     scenarioBaselineUse: "用作基线",
     scenarioBaselineSaving: "正在保存基线……",
     scenarioBaselineReplace: "替换现有基线",
+    scenarioBaselineCurrent: "当前基线",
     scenarioBaselineSaved: "基线已写入 {{path}}。",
     scenarioRun: "运行场景",
     scenarioRunning: "正在运行场景…",

@@ -3,7 +3,7 @@ import { access, mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from "
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { adoptScenarioBaseline, ScenarioBaselineError } from "../src/daemon/scenario-baselines.js";
+import { adoptScenarioBaseline, readScenarioBaseline, ScenarioBaselineError } from "../src/daemon/scenario-baselines.js";
 import type { ScenarioCheckpoint } from "../src/shared/engine-observations.js";
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
@@ -160,4 +160,14 @@ it("refuses a confirmation whose baseline changed before replacement", async () 
   });
   expect(adopted.replaced).toMatchObject({ sha256: currentSha256, bytes: changed.length });
   expect((await readFile(target)).equals(Buffer.from(replacement.data!, "base64"))).toBe(true);
+});
+it("reads the current baseline without creating folders or writing", async () => {
+  const root = await project();
+  const source = checkpoint();
+  const written = await adoptScenarioBaseline(root, source);
+  const preview = await readScenarioBaseline(root, source);
+  expect(preview).toMatchObject({ baselinePath: "tests/screenshots/scene/01.png", bytes: written.bytes, sha256: written.sha256 });
+  expect(preview.data).toBe(source.data);
+  expect(await readScenarioBaseline(root, source, { baselineDirectory: "tests/other" }).catch((cause: unknown) => cause))
+    .toMatchObject({ statusCode: 404 });
 });

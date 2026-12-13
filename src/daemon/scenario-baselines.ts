@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { lstat, mkdir, readFile, realpath, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { ProjectState } from "../shared/contracts.js";
-import type { ScenarioBaselineAdoption, ScenarioCheckpoint } from "../shared/engine-observations.js";
+import type { ScenarioBaselineAdoption, ScenarioBaselinePreview, ScenarioCheckpoint } from "../shared/engine-observations.js";
 
 const DEFAULT_BASELINE_DIRECTORY = "tests/screenshots";
 const MAX_FILE_BYTES = 16 * 1024 * 1024;
@@ -52,7 +52,7 @@ function inside(root: string, target: string): boolean {
   return relative !== "" && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
 }
 
-async function prepareBaselineFolder(root: string, directory: string): Promise<string> {
+async function prepareBaselineFolder(root: string, directory: string, create = true): Promise<string> {
   let current = root;
   for (const part of directory.split("/")) {
     const candidate = path.join(current, part);
@@ -61,6 +61,7 @@ async function prepareBaselineFolder(root: string, directory: string): Promise<s
       info = await lstat(candidate);
     } catch (cause) {
       if ((cause as NodeJS.ErrnoException).code !== "ENOENT") throw cause;
+      if (!create) throw new ScenarioBaselineError("No baseline exists at that folder and file.", 404);
       await mkdir(candidate);
       current = candidate;
       continue;
@@ -74,7 +75,7 @@ async function prepareBaselineFolder(root: string, directory: string): Promise<s
   return current;
 }
 
-async function prepareBaselineTarget(root: string, folder: string, relativeFile: string): Promise<string> {
+async function prepareBaselineTarget(root: string, folder: string, relativeFile: string, create = true): Promise<string> {
   let current = folder;
   const parts = relativeFile.split("/");
   for (const part of parts.slice(0, -1)) {
@@ -84,6 +85,7 @@ async function prepareBaselineTarget(root: string, folder: string, relativeFile:
       info = await lstat(candidate);
     } catch (cause) {
       if ((cause as NodeJS.ErrnoException).code !== "ENOENT") throw cause;
+      if (!create) throw new ScenarioBaselineError("No baseline exists at that folder and file.", 404);
       await mkdir(candidate);
       current = candidate;
       continue;
@@ -182,5 +184,40 @@ export async function adoptScenarioBaseline(
     bytes: bytes.length,
     sha256: sha256(bytes),
     ...(replaced ? { replaced } : {}),
+  };
+}
+
+/** Read the current baseline file for a checkpoint without creating folders or writing anything. */
+export async function readScenarioBaseline(
+  project: Pick<ProjectState, "id" | "workspacePath">,
+  checkpoint: ScenarioCheckpoint,
+  input: Pick<AdoptScenarioBaselineInput, "baselineDirectory"> = {},
+): Promise<ScenarioBaselinePreview> {
+  if (checkpoint.kind === "difference")
+    throw new ScenarioBaselineError("A difference image does not have a rendered baseline.", 409);
+  const directory = normalizeDirectory(input.baselineDirectory);
+  const relativeFile = baselineFile(checkpoint);
+  const root = await realpath(project.workspacePath).catch(() => undefined);
+  if (!root) throw new ScenarioBaselineError("The project folder does not exist.", 404);
+  const realFolder = await prepareBaselineFolder(root, directory, false);
+  const target = await prepareBaselineTarget(root, realFolder, relativeFile, false);
+  let info;
+  try {
+    info = await lstat(target);
+  } catch (cause) {
+    if ((cause as NodeJS.ErrnoException).code === "ENOENT")
+      throw new ScenarioBaselineError("No baseline exists at that folder and file.", 404);
+    throw cause;
+  }
+  if (info.isSymbolicLink() || !info.isFile())
+    throw new ScenarioBaselineError("The baseline path must be a regular file, not a link or folder.", 409);
+  const bytes = await readFile(target);
+  if (bytes.length === 0 || bytes.length > MAX_FILE_BYTES || !bytes.subarray(0, 8).equals(PNG_SIGNATURE))
+    throw new ScenarioBaselineError("The existing baseline is not a supported PNG within the baseline limit.", 409);
+  return {
+    baselinePath: `${directory}/${relativeFile}`,
+    bytes: bytes.length,
+    sha256: sha256(bytes),
+    data: bytes.toString("base64"),
   };
 }

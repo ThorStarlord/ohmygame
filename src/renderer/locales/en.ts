@@ -68,6 +68,7 @@ const en = {
     scenarioBaselineUse: "Use as baseline",
     scenarioBaselineSaving: "Saving baseline…",
     scenarioBaselineReplace: "Replace existing baseline",
+    scenarioBaselineCurrent: "Current baseline",
     scenarioBaselineSaved: "Baseline written to {{path}}.",
     scenarioRun: "Run scenario",
     scenarioRunning: "Running scenario…",

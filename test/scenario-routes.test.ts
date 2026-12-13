@@ -164,6 +164,11 @@ describe("Scenario HTTP routes", () => {
     });
     expect(first.statusCode).toBe(200);
     expect(first.json()).toMatchObject({ baselinePath: "tests/screenshots/scene/01.png", checkpointId: "cp-baseline" });
+    const preview = await app.inject({
+      method: "GET", url: "/projects/baseline-project/scenario-checkpoints/cp-baseline/baseline",
+    });
+    expect(preview.statusCode).toBe(200);
+    expect(preview.json()).toMatchObject({ baselinePath: "tests/screenshots/scene/01.png", sha256: first.json().sha256, data });
     const conflict = await app.inject({
       method: "POST", url: "/projects/baseline-project/scenario-checkpoints/cp-baseline/baseline", payload: {},
     });

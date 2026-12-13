@@ -90,6 +90,16 @@ export interface ScenarioBaselineAdoption {
   replaced?: { sha256: string; bytes: number };
 }
 
+/** Current file at a checkpoint's baseline path, for an informed overwrite decision. */
+export interface ScenarioBaselinePreview {
+  /** Project-relative path of the existing baseline, using forward slashes. */
+  baselinePath: string;
+  bytes: number;
+  sha256: string;
+  /** Base64 PNG bytes of the current baseline. */
+  data: string;
+}
+
 /** One scripted scenario execution and its checkpoint evidence. */
 export interface ScenarioRunSummary {
   id: string;

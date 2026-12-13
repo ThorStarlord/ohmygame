@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type {
   ScenarioBaselineAdoption,
+  ScenarioBaselinePreview,
   ScenarioCheckpoint,
   ScenarioCheckpointKind,
   ScenarioCheckpointSummary,
@@ -81,6 +82,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
   const [imageError, setImageError] = useState<string>();
   const [adopting, setAdopting] = useState<string>();
   const [baselineConflict, setBaselineConflict] = useState<{ checkpointId: string; directory: string; sha256: string }>();
+  const [baselinePreview, setBaselinePreview] = useState<{ checkpointId: string; data: string }>();
   const [baselineNotice, setBaselineNotice] = useState<string>();
   const [baselineError, setBaselineError] = useState<string>();
   const [beforeId, setBeforeId] = useState<string>();
@@ -187,15 +189,29 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
         },
       );
       setBaselineConflict(undefined);
+      setBaselinePreview(undefined);
       setBaselineNotice(t("engineObservations.scenarioBaselineSaved", { path: adopted.baselinePath }));
       onChanged();
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : String(cause);
       setBaselineError(message);
       const hash = message.match(/SHA-256 ([0-9a-f]{64})/i)?.[1];
-      setBaselineConflict(message.toLowerCase().includes("confirm replacing") && hash
+      const conflict = message.toLowerCase().includes("confirm replacing") && hash
         ? { checkpointId: checkpoint.id, directory, sha256: hash }
-        : undefined);
+        : undefined;
+      setBaselineConflict(conflict);
+      setBaselinePreview(undefined);
+      if (conflict) {
+        try {
+          const query = directory.trim() ? `?baselineDirectory=${encodeURIComponent(directory.trim())}` : "";
+          const preview = await request<ScenarioBaselinePreview>(
+            `/projects/${encodeURIComponent(projectId)}/scenario-checkpoints/${encodeURIComponent(checkpoint.id)}/baseline${query}`,
+          );
+          setBaselinePreview({ checkpointId: checkpoint.id, data: preview.data });
+        } catch {
+          // The conflict remains actionable without a preview.
+        }
+      }
     } finally {
       setAdopting(undefined);
     }
@@ -237,7 +253,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
     {baselineNotice ? <p role="status">{baselineNotice}</p> : null}
 
     <label>{t("engineObservations.scenarioBaselineDirectory")}
-      <input value={baselineDirectory} maxLength={300} onChange={(event) => { setBaselineDirectory(event.target.value); setBaselineConflict(undefined); }} />
+      <input value={baselineDirectory} maxLength={300} onChange={(event) => { setBaselineDirectory(event.target.value); setBaselineConflict(undefined); setBaselinePreview(undefined); }} />
       <small>{t("engineObservations.scenarioBaselineHint")}</small>
     </label>
 
@@ -277,6 +293,10 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
         {checkpoint.retained && images[checkpoint.id] ? <figure>
           <img src={`data:image/png;base64,${images[checkpoint.id]}`} alt={t("engineObservations.scenarioCheckpointAlt", { name: checkpoint.name })} style={{ maxWidth: "100%", height: "auto" }} />
           <figcaption>{checkpoint.scenario} · {checkpoint.name} · {modeLabel(checkpoint.mode)}</figcaption>
+        </figure> : null}
+        {baselinePreview?.checkpointId === checkpoint.id ? <figure data-baseline-preview="">
+          <figcaption>{t("engineObservations.scenarioBaselineCurrent")}</figcaption>
+          <img src={`data:image/png;base64,${baselinePreview.data}`} alt={t("engineObservations.scenarioBaselineCurrent")} style={{ maxWidth: "100%", height: "auto" }} />
         </figure> : null}
       </div>) : <p>{t("engineObservations.scenarioNoCheckpoints")}</p>}
       {onAskAgent ? <Button size="sm" variant="ghost" onClick={() => onAskAgent(`Inspect the retained scenario run with engine_observations runId ${run.id} for this project. Retrieve its retained checkpoints with engine_scenario_checkpoint by exact checkpointId, and use engine_scenario_compare for corresponding checkpoints. Distinguish observed differences, your interpretation, possible causes, and remaining uncertainty. Do not claim improvement from an image difference or a passing assertion alone.`)}>{t("engineObservations.scenarioInspect")}</Button> : null}

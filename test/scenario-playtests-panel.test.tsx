@@ -203,6 +203,14 @@ it("accepts a retained checkpoint as a baseline and confirms a replacement", asy
   let conflicts = 2;
   const one = run({ id: "run-5", startedAt: 5, checkpointId: "checkpoint-5" });
   const fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (String(input).includes("/baseline") && (init?.method ?? "GET") === "GET") {
+      return Response.json({
+        baselinePath: "tests/screenshots/scene-01.png",
+        bytes: 64,
+        sha256: "a".repeat(64),
+        data: "iVBORw0KGgo=",
+      });
+    }
     if (String(input).endsWith("/baseline")) {
       bodies.push(JSON.parse(String(init?.body)));
       if (conflicts > 0) {
@@ -222,6 +230,7 @@ it("accepts a retained checkpoint as a baseline and confirms a replacement", asy
     [...container.querySelectorAll("button")].find((button) => button.textContent === "Use as baseline")!.click();
   });
   await vi.waitFor(() => expect(container.textContent).toContain("Replace existing baseline"));
+  await vi.waitFor(() => expect(container.textContent).toContain("Current baseline"));
   await act(async () => {
     const input = container.querySelector("input") as HTMLInputElement;
     const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
