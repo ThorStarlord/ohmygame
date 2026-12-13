@@ -380,6 +380,7 @@ async function restoreScenarioBaselineUnlocked(
   const entry = history.find((item) => item.id === entryId);
   if (!entry) throw new ScenarioBaselineError("That baseline history entry no longer exists.", 404);
   if (!entry.previous) throw new ScenarioBaselineError("That acceptance has no preserved previous baseline.", 409);
+  const previous = entry.previous;
 
   const parts = entry.baselinePath.split("/");
   const rawFile = parts.pop();
@@ -403,7 +404,7 @@ async function restoreScenarioBaselineUnlocked(
   if (sha256(currentBytes) !== entry.sha256)
     throw new ScenarioBaselineError("The baseline changed after that acceptance; refusing to overwrite it with a restore.", 409);
 
-  const snapshotPath = entry.previous.snapshotPath;
+  const snapshotPath = previous.snapshotPath;
   if (!snapshotPath.startsWith(".ohmygame/scenario-baseline-snapshots/") || snapshotPath.includes(".."))
     throw new ScenarioBaselineError("The preserved baseline path is not valid.", 409);
   const snapshot = await realpath(path.join(root, snapshotPath)).catch(() => undefined);
@@ -413,7 +414,7 @@ async function restoreScenarioBaselineUnlocked(
   if (snapshotInfo.isSymbolicLink() || !snapshotInfo.isFile())
     throw new ScenarioBaselineError("The preserved baseline must be a regular file.", 409);
   const bytes = await readFile(snapshot);
-  if (sha256(bytes) !== entry.previous.sha256)
+  if (sha256(bytes) !== previous.sha256)
     throw new ScenarioBaselineError("The preserved baseline failed its integrity check.", 409);
 
   const temporary = `${target}.${randomUUID()}.restore.tmp`;
@@ -424,23 +425,32 @@ async function restoreScenarioBaselineUnlocked(
     await unlink(temporary).catch(() => undefined);
     throw cause;
   }
+  // The acceptance being reverted describes the image this restore overwrites,
+  // not the one it brings back. The restored bytes were written by the earlier
+  // acceptance of that path, so their identity comes from that entry, and the
+  // reverted acceptance's note is not carried onto them.
+  const producer = history.find((item) => item.id !== entry.id && item.sha256 === previous.sha256);
   const restored: ScenarioBaselineRestore = {
-    checkpointId: entry.checkpointId,
+    checkpointId: producer?.checkpointId ?? "",
     baselinePath: entry.baselinePath,
     bytes: bytes.length,
-    sha256: entry.previous.sha256,
+    sha256: previous.sha256,
     restoredFrom: entry.sha256,
   };
   let historyRecorded = true;
   await recordScenarioBaselineHistory(root, {
-    ...entry,
     id: randomUUID(),
     at: new Date().toISOString(),
+    checkpointId: producer?.checkpointId ?? "",
+    runId: producer?.runId ?? "",
+    scenario: producer?.scenario ?? "",
+    checkpointName: producer?.checkpointName ?? "",
+    ...(producer?.note === undefined ? {} : { note: producer.note }),
+    baselinePath: entry.baselinePath,
     bytes: bytes.length,
-    sha256: entry.previous.sha256,
+    sha256: previous.sha256,
     replaced: { sha256: entry.sha256, bytes: currentBytes.length },
     restoredFrom: entry.sha256,
-    previous: undefined,
   }).catch((_error: unknown) => {
     historyRecorded = false;
     // The restored file is committed; a failed audit append must not misreport the restore.

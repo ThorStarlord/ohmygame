@@ -205,6 +205,38 @@ it("restores the preserved baseline when the accepted file is still current", as
   expect(restored.sha256).toBe(firstAdoption.sha256);
   expect((await readScenarioBaseline(root, second)).sha256).toBe(firstAdoption.sha256);
 });
+it("does not give a restored baseline the reverted acceptance's identity or intent", async () => {
+  const root = await project();
+  const original = checkpoint();
+  const firstAdoption = await adoptScenarioBaseline(root, original, { note: "Opening frame is intended" });
+  const replacement = checkpoint({
+    id: "33333333-3333-4333-8333-333333333333",
+    runId: "44444444-4444-4444-8444-444444444444",
+    scenario: "other-flow",
+    name: "scene/01-take-2",
+    data: png(80),
+  });
+  const secondAdoption = await adoptScenarioBaseline(root, replacement, {
+    confirmOverwrite: true,
+    expectedSha256: firstAdoption.sha256,
+    note: "Replacement frame is intended",
+  });
+  const accepted = (await readScenarioBaselineHistory(root))[0]!;
+  expect(accepted.note).toBe("Replacement frame is intended");
+
+  await restoreScenarioBaseline(root, accepted.id);
+
+  const restored = (await readScenarioBaselineHistory(root))[0]!;
+  expect(restored.id).not.toBe(accepted.id);
+  expect(restored.sha256).toBe(firstAdoption.sha256);
+  expect(restored.restoredFrom).toBe(secondAdoption.sha256);
+  expect(restored.checkpointId).toBe(original.id);
+  expect(restored.runId).toBe(original.runId);
+  expect(restored.scenario).toBe(original.scenario);
+  expect(restored.checkpointName).toBe(original.name);
+  expect(restored.note).toBe("Opening frame is intended");
+  expect(restored.previous).toBeUndefined();
+});
 it("refuses to restore over a baseline that changed after the acceptance", async () => {
   const root = await project();
   const first = checkpoint();
