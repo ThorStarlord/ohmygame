@@ -70,6 +70,8 @@ const en = {
     scenarioBaselineRestore: "Restore previous baseline",
     scenarioBaselineRestoring: "Restoring…",
     scenarioBaselineRestored: "Previous baseline restored to {{path}}.",
+    scenarioBaselineSavedNoAudit: "Baseline written to {{path}}, but the audit history could not be recorded.",
+    scenarioBaselineRestoredNoAudit: "Previous baseline restored to {{path}}, but the audit history could not be recorded.",
     scenarioBaselineUse: "Use as baseline",
     scenarioBaselineSaving: "Saving baseline…",
     scenarioBaselineReplace: "Replace existing baseline",

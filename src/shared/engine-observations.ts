@@ -88,6 +88,8 @@ export interface ScenarioBaselineAdoption {
   sha256: string;
   /** The file that was replaced, when the caller confirmed an overwrite. */
   replaced?: { sha256: string; bytes: number };
+  /** Whether the project-local audit append succeeded. */
+  historyRecorded?: boolean;
 }
 
 /** One person-initiated baseline acceptance, retained for a project-local audit trail. */
@@ -109,6 +111,8 @@ export interface ScenarioBaselineRestore {
   bytes: number;
   sha256: string;
   restoredFrom: string;
+  /** Whether the project-local audit append succeeded. */
+  historyRecorded?: boolean;
 }
 
 /** Current file at a checkpoint's baseline path, for an informed overwrite decision. */

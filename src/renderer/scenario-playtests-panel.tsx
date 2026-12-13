@@ -115,7 +115,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
         `/projects/${encodeURIComponent(projectId)}/scenario-baselines/history/${encodeURIComponent(entry.id)}/restore`,
         { method: "POST" },
       );
-      setBaselineNotice(t("engineObservations.scenarioBaselineRestored", { path: restored.baselinePath }));
+      setBaselineNotice(t(restored.historyRecorded === false ? "engineObservations.scenarioBaselineRestoredNoAudit" : "engineObservations.scenarioBaselineRestored", { path: restored.baselinePath }));
       onChanged();
       void refreshBaselineHistory();
     } catch (cause) {
@@ -227,7 +227,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
       );
       setBaselineConflict(undefined);
       setBaselinePreview(undefined);
-      setBaselineNotice(t("engineObservations.scenarioBaselineSaved", { path: adopted.baselinePath }));
+      setBaselineNotice(t(adopted.historyRecorded === false ? "engineObservations.scenarioBaselineSavedNoAudit" : "engineObservations.scenarioBaselineSaved", { path: adopted.baselinePath }));
       onChanged();
       void refreshBaselineHistory();
     } catch (cause) {

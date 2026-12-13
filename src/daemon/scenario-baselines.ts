@@ -213,10 +213,12 @@ async function adoptScenarioBaselineUnlocked(
     at: new Date().toISOString(),
     ...(previousSnapshot === undefined ? {} : { previous: previousSnapshot }),
   };
+  let historyRecorded = true;
   await recordScenarioBaselineHistory(root, historyEntry).catch((_error: unknown) => {
+    historyRecorded = false;
     // The baseline is already committed; a failed audit append must not misreport the write.
   });
-  return adoption;
+  return { ...adoption, historyRecorded };
 }
 
 /** Read the current baseline file for a checkpoint without creating folders or writing anything. */
@@ -389,6 +391,7 @@ async function restoreScenarioBaselineUnlocked(
     sha256: entry.previous.sha256,
     restoredFrom: entry.sha256,
   };
+  let historyRecorded = true;
   await recordScenarioBaselineHistory(root, {
     ...entry,
     id: randomUUID(),
@@ -399,9 +402,10 @@ async function restoreScenarioBaselineUnlocked(
     restoredFrom: entry.sha256,
     previous: undefined,
   }).catch((_error: unknown) => {
+    historyRecorded = false;
     // The restored file is committed; a failed audit append must not misreport the restore.
   });
-  return restored;
+  return { ...restored, historyRecorded };
 }
 
 async function storePreviousBaseline(root: string, bytes: Buffer, hash: string): Promise<ScenarioBaselineHistoryEntry["previous"]> {

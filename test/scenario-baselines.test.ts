@@ -265,3 +265,10 @@ it("serializes concurrent replacements against the same expected baseline", asyn
   expect(rejected?.status).toBe("rejected");
   if (rejected?.status === "rejected") expect(String(rejected.reason)).toContain("changed after confirmation");
 });
+it("reports when the baseline audit could not be recorded", async () => {
+  const root = await project();
+  await writeFile(path.join(root.workspacePath, ".ohmygame"), "not a directory");
+  const adopted = await adoptScenarioBaseline(root, checkpoint());
+  expect(adopted.historyRecorded).toBe(false);
+  expect((await readScenarioBaseline(root, checkpoint())).sha256).toBe(adopted.sha256);
+});

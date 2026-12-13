@@ -71,6 +71,8 @@ const zhCN: typeof en = {
     scenarioBaselineRestore: "恢复之前的基线",
     scenarioBaselineRestoring: "正在恢复……",
     scenarioBaselineRestored: "之前的基线已恢复到 {{path}}。",
+    scenarioBaselineSavedNoAudit: "基线已写入 {{path}}，但无法记录审计历史。",
+    scenarioBaselineRestoredNoAudit: "之前的基线已恢复到 {{path}}，但无法记录审计历史。",
     scenarioBaselineUse: "用作基线",
     scenarioBaselineSaving: "正在保存基线……",
     scenarioBaselineReplace: "替换现有基线",
