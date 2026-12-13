@@ -250,3 +250,18 @@ it("rejects a crafted history baseline path that escapes the project", async () 
   await expect(restoreScenarioBaseline(root, "77777777-7777-4777-8777-777777777777"))
     .rejects.toThrow("checkpoint file must not contain");
 });
+it("serializes concurrent replacements against the same expected baseline", async () => {
+  const root = await project();
+  const first = checkpoint();
+  const firstAdoption = await adoptScenarioBaseline(root, first);
+  const second = checkpoint({ id: "88888888-8888-4888-8888-888888888888", data: png(80) });
+  const third = checkpoint({ id: "99999999-9999-4999-8999-999999999999", data: png(96) });
+  const outcomes = await Promise.allSettled([
+    adoptScenarioBaseline(root, second, { confirmOverwrite: true, expectedSha256: firstAdoption.sha256 }),
+    adoptScenarioBaseline(root, third, { confirmOverwrite: true, expectedSha256: firstAdoption.sha256 }),
+  ]);
+  expect(outcomes.filter((outcome) => outcome.status === "fulfilled")).toHaveLength(1);
+  const rejected = outcomes.find((outcome) => outcome.status === "rejected");
+  expect(rejected?.status).toBe("rejected");
+  if (rejected?.status === "rejected") expect(String(rejected.reason)).toContain("changed after confirmation");
+});

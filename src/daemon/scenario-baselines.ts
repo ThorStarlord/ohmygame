@@ -8,6 +8,17 @@ const DEFAULT_BASELINE_DIRECTORY = "tests/screenshots";
 const MAX_FILE_BYTES = 16 * 1024 * 1024;
 const HISTORY_LIMIT = 50;
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const baselineWrites = new Map<string, Promise<unknown>>();
+
+function serializeBaselineWrite<T>(projectPath: string, run: () => Promise<T>): Promise<T> {
+  const key = path.resolve(projectPath).toLowerCase();
+  const previous = baselineWrites.get(key) ?? Promise.resolve();
+  const next = previous.catch(() => undefined).then(run);
+  baselineWrites.set(key, next);
+  return next.finally(() => {
+    if (baselineWrites.get(key) === next) baselineWrites.delete(key);
+  });
+}
 
 export interface AdoptScenarioBaselineInput {
   baselineDirectory?: string;
@@ -118,6 +129,14 @@ function sha256(bytes: Buffer): string {
  * requires an explicit confirmation before replacing an existing file.
  */
 export async function adoptScenarioBaseline(
+  project: Pick<ProjectState, "id" | "workspacePath">,
+  checkpoint: ScenarioCheckpoint,
+  input: AdoptScenarioBaselineInput = {},
+): Promise<ScenarioBaselineAdoption> {
+  return serializeBaselineWrite(project.workspacePath, () => adoptScenarioBaselineUnlocked(project, checkpoint, input));
+}
+
+async function adoptScenarioBaselineUnlocked(
   project: Pick<ProjectState, "id" | "workspacePath">,
   checkpoint: ScenarioCheckpoint,
   input: AdoptScenarioBaselineInput = {},
@@ -303,6 +322,13 @@ function isHistoryEntry(value: unknown): value is ScenarioBaselineHistoryEntry {
 }
 /** Restore the file preserved by a history entry when the accepted baseline is still current. */
 export async function restoreScenarioBaseline(
+  project: Pick<ProjectState, "id" | "workspacePath">,
+  entryId: string,
+): Promise<ScenarioBaselineRestore> {
+  return serializeBaselineWrite(project.workspacePath, () => restoreScenarioBaselineUnlocked(project, entryId));
+}
+
+async function restoreScenarioBaselineUnlocked(
   project: Pick<ProjectState, "id" | "workspacePath">,
   entryId: string,
 ): Promise<ScenarioBaselineRestore> {
