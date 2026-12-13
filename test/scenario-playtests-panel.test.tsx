@@ -8,6 +8,7 @@ import type { ScenarioRunSummary } from "../src/shared/engine-observations.js";
 let root: ReturnType<typeof createRoot>, container: HTMLDivElement;
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ entries: [] })));
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -182,7 +183,9 @@ it("shows run evidence, evicted metadata and a regression baseline count", async
 it("does not keep showing a cached image after its checkpoint is no longer retained", async () => {
   const changed = vi.fn();
   const retained = run({ id: "run-4", startedAt: 4, checkpointId: "checkpoint-4" });
-  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ ...retained.checkpoints[0]!, data: "iVBORw0KGgo=" })));
+  vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => String(input).includes("/scenario-baselines/history")
+    ? Response.json({ entries: [] })
+    : Response.json({ ...retained.checkpoints[0]!, data: "iVBORw0KGgo=" })));
   await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[retained]} onChanged={changed} />));
   await act(async () => {
     [...container.querySelectorAll("button")].find((button) => button.textContent === "View checkpoint")!.click();
@@ -203,6 +206,12 @@ it("accepts a retained checkpoint as a baseline and confirms a replacement", asy
   let conflicts = 2;
   const one = run({ id: "run-5", startedAt: 5, checkpointId: "checkpoint-5" });
   const fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (String(input).endsWith("/scenario-baselines/history")) {
+      return Response.json({ entries: [{
+        checkpointId: "checkpoint-5", runId: "run-5", scenario: "flow", checkpointName: "scene/01",
+        baselinePath: "tests/screenshots/scene-01.png", bytes: 64, sha256: "b".repeat(64), at: "2026-12-13T12:00:00.000Z",
+      }] });
+    }
     if (String(input).includes("/baseline") && (init?.method ?? "GET") === "GET") {
       return Response.json({
         baselinePath: "tests/screenshots/scene-01.png",
@@ -226,6 +235,8 @@ it("accepts a retained checkpoint as a baseline and confirms a replacement", asy
   });
   vi.stubGlobal("fetch", fetch);
   await act(async () => root.render(<ScenarioPlaytestsPanel projectId="project" runs={[one]} onChanged={changed} />));
+  await vi.waitFor(() => expect(container.querySelector("[data-baseline-history]")).not.toBeNull());
+  expect(container.querySelector("[data-baseline-history]")?.textContent).toContain("bbbbbbbbbbbb");
   await act(async () => {
     [...container.querySelectorAll("button")].find((button) => button.textContent === "Use as baseline")!.click();
   });

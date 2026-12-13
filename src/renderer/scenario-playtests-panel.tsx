@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type {
   ScenarioBaselineAdoption,
+  ScenarioBaselineHistoryEntry,
   ScenarioBaselinePreview,
   ScenarioCheckpoint,
   ScenarioCheckpointKind,
@@ -83,10 +84,24 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
   const [adopting, setAdopting] = useState<string>();
   const [baselineConflict, setBaselineConflict] = useState<{ checkpointId: string; directory: string; sha256: string }>();
   const [baselinePreview, setBaselinePreview] = useState<{ checkpointId: string; data: string }>();
+  const [baselineHistory, setBaselineHistory] = useState<ScenarioBaselineHistoryEntry[]>([]);
   const [baselineNotice, setBaselineNotice] = useState<string>();
   const [baselineError, setBaselineError] = useState<string>();
   const [beforeId, setBeforeId] = useState<string>();
   const [afterId, setAfterId] = useState<string>();
+
+  const refreshBaselineHistory = useCallback(async () => {
+    try {
+      const result = await request<{ entries: ScenarioBaselineHistoryEntry[] }>(
+        `/projects/${encodeURIComponent(projectId)}/scenario-baselines/history`,
+      );
+      setBaselineHistory(result.entries);
+    } catch {
+      // A project without baseline history is ordinary; the empty state explains it.
+    }
+  }, [projectId]);
+
+  useEffect(() => { void refreshBaselineHistory(); }, [refreshBaselineHistory]);
 
   const retained = runs.flatMap((run) => run.checkpoints
     .filter((checkpoint) => checkpoint.retained)
@@ -192,6 +207,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
       setBaselinePreview(undefined);
       setBaselineNotice(t("engineObservations.scenarioBaselineSaved", { path: adopted.baselinePath }));
       onChanged();
+      void refreshBaselineHistory();
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : String(cause);
       setBaselineError(message);
@@ -256,6 +272,13 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
       <input value={baselineDirectory} maxLength={300} onChange={(event) => { setBaselineDirectory(event.target.value); setBaselineConflict(undefined); setBaselinePreview(undefined); }} />
       <small>{t("engineObservations.scenarioBaselineHint")}</small>
     </label>
+
+    <p><strong>{t("engineObservations.scenarioBaselineHistory")}</strong></p>
+    {baselineHistory.length
+      ? <ul data-baseline-history="">{baselineHistory.slice(0, 5).map((entry) => <li key={`${entry.runId}:${entry.at}`}>
+          <code>{entry.baselinePath}</code> · {entry.bytes} B · <code>{entry.sha256.slice(0, 12)}</code> · {entry.at}
+        </li>)}</ul>
+      : <p>{t("engineObservations.scenarioBaselineHistoryEmpty")}</p>}
 
     <p><strong>{t("engineObservations.scenarioRuns")}</strong></p>
     {runs.length ? runs.map((run) => <details key={run.id} open={runs[0]?.id === run.id}>

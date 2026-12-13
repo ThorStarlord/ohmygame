@@ -65,6 +65,8 @@ const en = {
     scenarioModeHint: "Exploratory saves fresh engine-rendered screenshots. Regression compares against the project's existing screenshot baselines and never changes them.",
     scenarioBaselineDirectory: "Baseline folder",
     scenarioBaselineHint: "Project-relative; defaults to tests/screenshots. Also the destination for a checkpoint accepted as a baseline.",
+    scenarioBaselineHistory: "Baseline history",
+    scenarioBaselineHistoryEmpty: "No baseline has been accepted for this project yet.",
     scenarioBaselineUse: "Use as baseline",
     scenarioBaselineSaving: "Saving baseline…",
     scenarioBaselineReplace: "Replace existing baseline",

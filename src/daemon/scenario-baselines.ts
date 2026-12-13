@@ -2,10 +2,11 @@ import { createHash, randomUUID } from "node:crypto";
 import { lstat, mkdir, readFile, realpath, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { ProjectState } from "../shared/contracts.js";
-import type { ScenarioBaselineAdoption, ScenarioBaselinePreview, ScenarioCheckpoint } from "../shared/engine-observations.js";
+import type { ScenarioBaselineAdoption, ScenarioBaselineHistoryEntry, ScenarioBaselinePreview, ScenarioCheckpoint } from "../shared/engine-observations.js";
 
 const DEFAULT_BASELINE_DIRECTORY = "tests/screenshots";
 const MAX_FILE_BYTES = 16 * 1024 * 1024;
+const HISTORY_LIMIT = 50;
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 export interface AdoptScenarioBaselineInput {
@@ -175,7 +176,7 @@ export async function adoptScenarioBaseline(
     await unlink(temporary).catch(() => undefined);
     throw cause;
   }
-  return {
+  const adoption: ScenarioBaselineAdoption = {
     checkpointId: checkpoint.id,
     runId: checkpoint.runId,
     scenario: checkpoint.scenario,
@@ -185,6 +186,10 @@ export async function adoptScenarioBaseline(
     sha256: sha256(bytes),
     ...(replaced ? { replaced } : {}),
   };
+  await recordScenarioBaselineHistory(root, adoption).catch((_error: unknown) => {
+    // The baseline is already committed; a failed audit append must not misreport the write.
+  });
+  return adoption;
 }
 
 /** Read the current baseline file for a checkpoint without creating folders or writing anything. */
@@ -220,4 +225,72 @@ export async function readScenarioBaseline(
     sha256: sha256(bytes),
     data: bytes.toString("base64"),
   };
+}
+
+/** Read the project-local baseline acceptance audit, newest first. Missing or malformed history is empty. */
+export async function readScenarioBaselineHistory(
+  project: Pick<ProjectState, "id" | "workspacePath">,
+): Promise<readonly ScenarioBaselineHistoryEntry[]> {
+  const root = await realpath(project.workspacePath).catch(() => undefined);
+  if (!root) return [];
+  const directory = await historyDirectory(root, false);
+  if (!directory) return [];
+  const file = path.join(directory, "scenario-baseline-history.json");
+  try {
+    const info = await lstat(file);
+    if (info.isSymbolicLink() || !info.isFile()) return [];
+    const parsed: unknown = JSON.parse(await readFile(file, "utf8"));
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(isHistoryEntry).slice(0, HISTORY_LIMIT);
+  } catch (cause) {
+    const code = (cause as NodeJS.ErrnoException).code;
+    if (code === "ENOENT" || cause instanceof SyntaxError) return [];
+    throw cause;
+  }
+}
+
+async function recordScenarioBaselineHistory(
+  root: string,
+  adoption: ScenarioBaselineAdoption,
+): Promise<void> {
+  const directory = await historyDirectory(root, true);
+  if (!directory) throw new Error("The baseline history folder is outside the project.");
+  const file = path.join(directory, "scenario-baseline-history.json");
+  let entries: ScenarioBaselineHistoryEntry[] = [];
+  try {
+    const info = await lstat(file);
+    if (info.isSymbolicLink() || !info.isFile()) throw new Error("The baseline history path is not a regular file.");
+    const parsed: unknown = JSON.parse(await readFile(file, "utf8"));
+    if (Array.isArray(parsed)) entries = parsed.filter(isHistoryEntry);
+  } catch (cause) {
+    const code = (cause as NodeJS.ErrnoException).code;
+    if (code !== "ENOENT" && !(cause instanceof SyntaxError)) throw cause;
+  }
+  entries.unshift({ ...adoption, at: new Date().toISOString() });
+  const temporary = `${file}.${randomUUID()}.tmp`;
+  try {
+    await writeFile(temporary, `${JSON.stringify(entries.slice(0, HISTORY_LIMIT), null, 2)}\n`, { flag: "wx" });
+    await rename(temporary, file);
+  } catch (cause) {
+    await unlink(temporary).catch(() => undefined);
+    throw cause;
+  }
+}
+
+async function historyDirectory(root: string, create: boolean): Promise<string | undefined> {
+  const directory = path.join(root, ".ohmygame");
+  if (create) await mkdir(directory, { recursive: true });
+  const real = await realpath(directory).catch(() => undefined);
+  if (!real) return undefined;
+  const relative = path.relative(root, real);
+  return relative.startsWith("..") || path.isAbsolute(relative) ? undefined : real;
+}
+
+function isHistoryEntry(value: unknown): value is ScenarioBaselineHistoryEntry {
+  if (typeof value !== "object" || value === null) return false;
+  const entry = value as Record<string, unknown>;
+  return typeof entry.checkpointId === "string" && typeof entry.runId === "string"
+    && typeof entry.scenario === "string" && typeof entry.checkpointName === "string"
+    && typeof entry.baselinePath === "string" && typeof entry.sha256 === "string"
+    && typeof entry.bytes === "number" && typeof entry.at === "string";
 }

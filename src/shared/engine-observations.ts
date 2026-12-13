@@ -90,6 +90,12 @@ export interface ScenarioBaselineAdoption {
   replaced?: { sha256: string; bytes: number };
 }
 
+/** One person-initiated baseline acceptance, retained for a project-local audit trail. */
+export interface ScenarioBaselineHistoryEntry extends ScenarioBaselineAdoption {
+  /** ISO-8601 time at which the baseline file was written. */
+  at: string;
+}
+
 /** Current file at a checkpoint's baseline path, for an informed overwrite decision. */
 export interface ScenarioBaselinePreview {
   /** Project-relative path of the existing baseline, using forward slashes. */

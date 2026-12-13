@@ -66,6 +66,8 @@ const zhCN: typeof en = {
     scenarioModeHint: "探索模式会保存新的引擎渲染截图。回归模式会与项目现有的截图基线比较，且不会修改它们。",
     scenarioBaselineDirectory: "基线文件夹",
     scenarioBaselineHint: "相对于项目；默认为 tests/screenshots。也是接受检查点作为基线时的目标位置。",
+    scenarioBaselineHistory: "基线历史",
+    scenarioBaselineHistoryEmpty: "该项目尚未接受任何基线。",
     scenarioBaselineUse: "用作基线",
     scenarioBaselineSaving: "正在保存基线……",
     scenarioBaselineReplace: "替换现有基线",

@@ -3,7 +3,7 @@ import { access, mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from "
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { adoptScenarioBaseline, readScenarioBaseline, ScenarioBaselineError } from "../src/daemon/scenario-baselines.js";
+import { adoptScenarioBaseline, readScenarioBaseline, readScenarioBaselineHistory, ScenarioBaselineError } from "../src/daemon/scenario-baselines.js";
 import type { ScenarioCheckpoint } from "../src/shared/engine-observations.js";
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
@@ -170,4 +170,13 @@ it("reads the current baseline without creating folders or writing", async () =>
   expect(preview.data).toBe(source.data);
   expect(await readScenarioBaseline(root, source, { baselineDirectory: "tests/other" }).catch((cause: unknown) => cause))
     .toMatchObject({ statusCode: 404 });
+});
+it("records baseline acceptance history newest first", async () => {
+  const root = await project();
+  const source = checkpoint();
+  const first = await adoptScenarioBaseline(root, source);
+  const history = await readScenarioBaselineHistory(root);
+  expect(history).toHaveLength(1);
+  expect(history[0]).toMatchObject({ checkpointId: first.checkpointId, baselinePath: first.baselinePath, sha256: first.sha256 });
+  expect(Number.isNaN(Date.parse(history[0]!.at))).toBe(false);
 });

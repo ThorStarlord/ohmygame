@@ -7,7 +7,7 @@ import type {
   ScenarioRunMode,
   ScenarioRunSummary,
 } from "../shared/engine-observations.js";
-import { adoptScenarioBaseline, readScenarioBaseline, ScenarioBaselineError } from "./scenario-baselines.js";
+import { adoptScenarioBaseline, readScenarioBaseline, readScenarioBaselineHistory, ScenarioBaselineError } from "./scenario-baselines.js";
 
 export interface ScenarioRouteService {
   discover(project: ProjectState, signal?: AbortSignal): Promise<ScenarioDiscovery>;
@@ -135,6 +135,11 @@ export function registerScenarioRoutes(app: FastifyInstance, options: ScenarioRo
     },
   );
 
+  app.get<{ Params: { projectId: string } }>("/projects/:projectId/scenario-baselines/history", async (request, reply) => {
+    const project = options.projects.get(request.params.projectId);
+    if (!project) return reply.code(404).send({ error: "Project not found" });
+    return { entries: await readScenarioBaselineHistory(project) };
+  });
   app.get<{ Params: { projectId: string } }>("/projects/:projectId/scenario-runs", async (request, reply) => {
     const project = options.projects.get(request.params.projectId);
     if (!project) return reply.code(404).send({ error: "Project not found" });
