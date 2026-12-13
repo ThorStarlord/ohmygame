@@ -116,6 +116,7 @@ export function ScenarioPlaytestsPanel({ projectId, runs, onChanged, onAskAgent 
         { method: "POST" },
       );
       setBaselineNotice(t(restored.historyRecorded === false ? "engineObservations.scenarioBaselineRestoredNoAudit" : "engineObservations.scenarioBaselineRestored", { path: restored.baselinePath }));
+      setBaselinePreview(undefined);
       onChanged();
       void refreshBaselineHistory();
     } catch (cause) {
