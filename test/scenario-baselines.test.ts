@@ -205,3 +205,15 @@ it("restores the preserved baseline when the accepted file is still current", as
   expect(restored.sha256).toBe(firstAdoption.sha256);
   expect((await readScenarioBaseline(root, second)).sha256).toBe(firstAdoption.sha256);
 });
+it("refuses to restore over a baseline that changed after the acceptance", async () => {
+  const root = await project();
+  const first = checkpoint();
+  const firstAdoption = await adoptScenarioBaseline(root, first);
+  const second = checkpoint({ id: "44444444-4444-4444-8444-444444444444", data: png(80) });
+  const secondAdoption = await adoptScenarioBaseline(root, second, { confirmOverwrite: true, expectedSha256: firstAdoption.sha256 });
+  const third = checkpoint({ id: "55555555-5555-4555-8555-555555555555", data: png(96) });
+  await adoptScenarioBaseline(root, third, { confirmOverwrite: true, expectedSha256: secondAdoption.sha256 });
+  const secondEntry = (await readScenarioBaselineHistory(root)).find((entry) => entry.sha256 === secondAdoption.sha256)!;
+  expect(secondEntry.previous?.sha256).toBe(firstAdoption.sha256);
+  await expect(restoreScenarioBaseline(root, secondEntry.id)).rejects.toThrow("changed after that acceptance");
+});
