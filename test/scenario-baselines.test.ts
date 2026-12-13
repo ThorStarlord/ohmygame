@@ -232,3 +232,21 @@ it("does not create snapshot state through a symlinked .ohmygame folder", async 
   await adoptScenarioBaseline(root, second, { confirmOverwrite: true, expectedSha256: firstAdoption.sha256 });
   expect(await readdir(outside)).not.toContain("scenario-baseline-snapshots");
 });
+it("rejects a crafted history baseline path that escapes the project", async () => {
+  const root = await project();
+  await mkdir(path.join(root.workspacePath, ".ohmygame"), { recursive: true });
+  await writeFile(path.join(root.workspacePath, ".ohmygame", "scenario-baseline-history.json"), JSON.stringify([{
+    id: "77777777-7777-4777-8777-777777777777",
+    checkpointId: "11111111-1111-4111-8111-111111111111",
+    runId: "22222222-2222-4222-8222-222222222222",
+    scenario: "flow",
+    checkpointName: "scene/01",
+    baselinePath: "tests/screenshots/x\\..\\..\\..\\..\\evil.png",
+    bytes: 24,
+    sha256: "a".repeat(64),
+    at: "2026-12-13T12:00:00.000Z",
+    previous: { sha256: "b".repeat(64), bytes: 24, snapshotPath: ".ohmygame/scenario-baseline-snapshots/b.png" },
+  }]));
+  await expect(restoreScenarioBaseline(root, "77777777-7777-4777-8777-777777777777"))
+    .rejects.toThrow("checkpoint file must not contain");
+});

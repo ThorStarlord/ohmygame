@@ -314,11 +314,13 @@ export async function restoreScenarioBaseline(
   if (!entry.previous) throw new ScenarioBaselineError("That acceptance has no preserved previous baseline.", 409);
 
   const parts = entry.baselinePath.split("/");
-  const fileName = parts.pop();
-  if (!fileName) throw new ScenarioBaselineError("The recorded baseline path is not valid.", 409);
+  const rawFile = parts.pop();
+  if (!rawFile) throw new ScenarioBaselineError("The recorded baseline path is not valid.", 409);
+  const fileName = normalizeRelativeFile(rawFile);
   const directory = normalizeDirectory(parts.join("/"));
-  const realFolder = await prepareBaselineFolder(root, directory);
-  const target = await prepareBaselineTarget(root, realFolder, fileName);
+  const realFolder = await prepareBaselineFolder(root, directory, false);
+  const target = await prepareBaselineTarget(root, realFolder, fileName, false);
+  if (!inside(root, target)) throw new ScenarioBaselineError("The recorded baseline path escapes the project.", 409);
   let current;
   try {
     current = await lstat(target);
