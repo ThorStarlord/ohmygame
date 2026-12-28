@@ -33,7 +33,10 @@ export function offerPlaytestSnapshot(snapshot: () => unknown, scope: PlaytestSc
   if (typeof bridge.snapshot === "function") return () => {};
   bridge.snapshot = snapshot;
   if (existing === undefined) scope.__OHMYGAME_PLAYTEST__ = bridge;
+  let disposed = false;
   return () => {
+    if (disposed) return;
+    disposed = true;
     if (bridge.snapshot !== snapshot) return;
     delete bridge.snapshot;
     if (scope.__OHMYGAME_PLAYTEST__ === bridge && Object.keys(bridge).length === 0) delete scope.__OHMYGAME_PLAYTEST__;
